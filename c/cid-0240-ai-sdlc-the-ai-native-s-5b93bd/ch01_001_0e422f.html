@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="لینک‌ها و منابع تکمیلی دوره AI SDLC ادوارد دانر برای مهندسان نرم‌افزار هوش‌مصنوعی‌محور (AI-Native) در عصر ایجنت‌های کدنویسی">
+  <meta name="author" content="Edward Donner">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI SDLC: مهندس نرم‌افزار AI-Native در عصر ایجنت‌ها - ادوارد دانر">
+  <meta property="og:description" content="لینک‌ها و منابع تکمیلی دوره AI SDLC برای مهندسان نرم‌افزار هوش‌مصنوعی‌محور در یودمی">
+  <meta property="og:image" content="https://i0.wp.com/edwarddonner.com/wp-content/uploads/2026/11/adlc_course_image_gold.jpg?fit=1920%2C1080&ssl=1">
+  <title>AI SDLC: مهندس نرم‌افزار AI-Native در عصر ایجنت‌ها - ادوارد دانر</title>
+
+  <link rel="icon" href="https://i0.wp.com/edwarddonner.com/wp-content/uploads/2024/01/android-chrome-512x512-1.png?fit=32%2C32&ssl=1" sizes="32x32">
+  <link rel="icon" href="https://i0.wp.com/edwarddonner.com/wp-content/uploads/2024/01/android-chrome-512x512-1.png?fit=192%2C192&ssl=1" sizes="192x192">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-primary: #1f1f1d;
+      --color-secondary: #787670;
+      --color-foreground: #4a4946;
+      --color-background: #ffffff;
+      --color-surface: #f8f8f6;
+      --color-border: #e3e2de;
+      --color-accent: #b8862b;
+      --color-code-bg: #f1f0ec;
+      --content-width: 720px;
+      --wide-width: 1000px;
+      --font-sans: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-background);
+      color: var(--color-foreground);
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      line-height: 1.95;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: #c5c3bc;
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    }
+
+    a:hover {
+      color: var(--color-secondary);
+      text-decoration-color: transparent;
+    }
+
+    /* Sticky Header - Cloned from WordPress Hey Theme */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--color-primary);
+      color: var(--color-background);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      max-width: var(--wide-width);
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .site-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .site-brand:hover {
+      color: #e5e4df;
+    }
+
+    .site-logo-img {
+      width: 52px;
+      height: 52px;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      display: block;
+      background-color: #2e2e2a;
+    }
+
+    .site-brand-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .site-nav a {
+      color: #e9e8e4;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 0.25rem 0;
+    }
+
+    .site-nav a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Main Container */
+    .page-wrapper {
+      padding: 3.25rem 1.5rem 5rem;
+    }
+
+    .article-container {
+      max-width: var(--content-width);
+      margin: 0 auto;
+    }
+
+    /* Post Header */
+    .post-header {
+      margin-bottom: 2.25rem;
+    }
+
+    .post-title {
+      color: var(--color-primary);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.45;
+      margin: 0 0 0.55rem;
+      letter-spacing: -0.015em;
+    }
+
+    .post-subtitle-en {
+      direction: ltr;
+      text-align: right;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 0.95rem;
+      color: var(--color-secondary);
+      margin: 0 0 1.25rem;
+      font-weight: 500;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--color-secondary);
+      border-top: 1px solid var(--color-border);
+      padding-top: 0.9rem;
+    }
+
+    .post-meta a {
+      color: var(--color-secondary);
+      text-decoration: none;
+    }
+
+    .post-meta a:hover {
+      color: var(--color-primary);
+      text-decoration: underline;
+    }
+
+    .meta-badge {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 0.12rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-primary);
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .meta-tags a {
+      font-size: 0.78rem;
+      background: #f4f3ef;
+      padding: 0.1rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* Featured Image */
+    .featured-figure {
+      margin: 0 auto 2.75rem;
+      max-width: var(--content-width);
+    }
+
+    .featured-figure img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      box-shadow: 0 14px 36px rgba(31, 31, 29, 0.12);
+      border: 1px solid var(--color-border);
+      background-color: #161513;
+    }
+
+    .featured-caption {
+      font-size: 0.8rem;
+      color: var(--color-secondary);
+      text-align: center;
+      margin-top: 0.65rem;
+    }
+
+    /* Typography & Content */
+    .entry-content p {
+      margin: 0 0 1.35rem;
+    }
+
+    .entry-content h3 {
+      color: var(--color-primary);
+      font-size: 1.48rem;
+      font-weight: 800;
+      margin: 2.85rem 0 1.1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1.5px solid var(--color-border);
+      line-height: 1.5;
+    }
+
+    .entry-content h4 {
+      color: var(--color-primary);
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 2.15rem 0 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .entry-content h4::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.15em;
+      background-color: var(--color-accent);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .entry-content h5 {
+      color: var(--color-primary);
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 1.65rem 0 0.75rem;
+    }
+
+    .entry-content ul,
+    .entry-content ol {
+      margin: 0 0 1.5rem;
+      padding-right: 1.5rem;
+      padding-left: 0;
+    }
+
+    .entry-content li {
+      margin-bottom: 0.65rem;
+    }
+
+    .entry-content li strong {
+      color: var(--color-primary);
+    }
+
+    /* Inline Code */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      direction: ltr;
+      unicode-bidi: embed;
+      background-color: var(--color-code-bg);
+      color: #242320;
+      padding: 0.14rem 0.45rem;
+      border-radius: 5px;
+      border: 1px solid #e5e3dc;
+    }
+
+    .ltr-inline {
+      direction: ltr;
+      unicode-bidi: embed;
+      display: inline-block;
+    }
+
+    /* Callout Notes (Edit / Clarification / Correction) */
+    .note-tag {
+      display: inline-block;
+      background-color: #fdf6e7;
+      color: #7c5812;
+      border: 1px solid #ecd7a5;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.05rem 0.5rem;
+      border-radius: 6px;
+      margin-left: 0.35rem;
+    }
+
+    /* Prompt Blockquotes with Copy Button */
+    .prompt-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-right: 3.5px solid var(--color-primary);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin: 1.15rem 0 1.45rem;
+    }
+
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+      gap: 0.75rem;
+    }
+
+    .prompt-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--color-secondary);
+    }
+
+    .copy-btn {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      background-color: var(--color-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.22rem 0.85rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: #3d3c38;
+    }
+
+    .copy-btn.copied {
+      background-color: #1f7a4c;
+    }
+
+    .prompt-en {
+      direction: ltr;
+      text-align: left;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--color-primary);
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .prompt-fa {
+      margin: 0.7rem 0 0;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--color-border);
+      font-size: 0.88rem;
+      color: var(--color-secondary);
+      line-height: 1.8;
+    }
+
+    /* Responsive YouTube Embeds */
+    .video-embed {
+      margin: 1.5rem 0 1.85rem;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      background-color: #0f0f0e;
+    }
+
+    .video-ratio {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+    }
+
+    .video-ratio iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Share & Like Section */
+    .engagement-bar {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .share-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .engagement-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--color-secondary);
+      margin-left: 0.4rem;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--color-primary);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: var(--color-primary);
+      color: #ffffff;
+      border-color: var(--color-primary);
+    }
+
+    .like-btn.liked {
+      background-color: #fdf2f2;
+      border-color: #e09191;
+      color: #b42318;
+    }
+
+    /* Post Navigation */
+    .post-nav {
+      margin-top: 2.5rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .post-nav a {
+      color: var(--color-secondary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .post-nav a:hover {
+      color: var(--color-primary);
+      text-decoration: underline;
+    }
+
+    /* Comments Section */
+    .comments-section {
+      margin-top: 3.25rem;
+    }
+
+    .comments-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin: 0 0 1.5rem;
+    }
+
+    .comment-list {
+      list-style: none;
+      margin: 0 0 2.5rem;
+      padding: 0;
+    }
+
+    .comment-item {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .comment-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .comment-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--color-border);
+      background: #ffffff;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--color-primary);
+      line-height: 1.4;
+    }
+
+    .comment-date {
+      font-size: 0.78rem;
+      color: var(--color-secondary);
+    }
+
+    .comment-body {
+      font-size: 0.94rem;
+      margin: 0 0 0.75rem;
+      color: var(--color-foreground);
+    }
+
+    .comment-body-orig {
+      direction: ltr;
+      text-align: left;
+      font-size: 0.82rem;
+      color: var(--color-secondary);
+      margin: 0 0 0.75rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .comment-reply-btn {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--color-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      padding: 0.15rem 0.85rem;
+      text-decoration: none;
+      background: #ffffff;
+    }
+
+    .comment-reply-btn:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    /* Comment Form */
+    .comment-respond {
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .comment-respond h4 {
+      margin: 0 0 1rem;
+      font-size: 1.08rem;
+      color: var(--color-primary);
+    }
+
+    .comment-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .comment-input,
+    .comment-textarea {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--color-primary);
+      background: var(--color-surface);
+      border: 1px solid #d4d3cd;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .comment-input:focus,
+    .comment-textarea:focus {
+      border-color: var(--color-primary);
+      background: #ffffff;
+    }
+
+    .comment-textarea {
+      min-height: 110px;
+      resize: vertical;
+      margin-bottom: 0.85rem;
+    }
+
+    .comment-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .comment-identity {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.83rem;
+      color: var(--color-secondary);
+    }
+
+    .submit-btn {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      background-color: var(--color-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.55rem 1.75rem;
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--color-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--color-border);
+      background-color: var(--color-surface);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--color-secondary);
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .site-nav {
+        gap: 0.75rem 1rem;
+      }
+
+      .page-wrapper {
+        padding: 2rem 1.1rem 3.5rem;
+      }
+
+      .comment-form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="https://edwarddonner.com/" class="site-brand" target="_blank" rel="noopener">
+        <img
+          class="site-logo-img"
+          src="https://i0.wp.com/edwarddonner.com/wp-content/uploads/2023/12/cropped-edworkprofile2.png?fit=1128%2C1128&ssl=1"
+          alt="ادوارد دانر (Edward Donner)"
+          width="52"
+          height="52"
+          onerror="this.onerror=null; this.src='https://edwarddonner.com/wp-content/uploads/2023/12/cropped-edworkprofile2.png';"
+        >
+        <span class="site-brand-name">ادوارد دانر | Edward Donner</span>
+      </a>
+
+      <nav aria-label="منوی اصلی">
+        <ul class="site-nav">
+          <li><a href="https://edwarddonner.com/avatar/" target="_blank" rel="noopener">آواتار</a></li>
+          <li><a href="https://edwarddonner.com/curriculum/" target="_blank" rel="noopener">برنامه آموزشی</a></li>
+          <li><a href="https://edwarddonner.com/proficient/" target="_blank" rel="noopener">سطح مهارت</a></li>
+          <li><a href="https://edwarddonner.com/connect-four/" target="_blank" rel="noopener">C4</a></li>
+          <li><a href="https://edwarddonner.com/outsmart/" target="_blank" rel="noopener" title="آرنایی که مدل‌های زبانی بزرگ را در نبرد دیپلماسی و زیرکی روبه‌روی هم قرار می‌دهد">Outsmart</a></li>
+          <li><a href="https://edwarddonner.com/about-me-and-about-nebula/" target="_blank" rel="noopener">درباره من</a></li>
+          <li><a href="https://edwarddonner.com/posts/" target="_blank" rel="noopener">نوشته‌ها</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-wrapper">
+    <article class="article-container">
+
+      <!-- Post Header -->
+      <header class="post-header">
+        <h1 class="post-title">چرخه حیات توسعه نرم‌افزار با هوش مصنوعی (AI SDLC): مهندس نرم‌افزار هوش‌مصنوعی‌محور (AI-Native) در عصر ایجنت‌ها</h1>
+        <p class="post-subtitle-en">AI SDLC: The AI-Native Software Engineer in the Agentic Era</p>
+
+        <div class="post-meta">
+          <time datetime="2026-11-11T09:42:26-05:00">
+            <a href="https://edwarddonner.com/2026/11/11/ai-sdlc-the-ai-native-software-engineer-in-the-agentic-era/" target="_blank" rel="noopener">۱۱ نوامبر ۲۰۲۶ (۲۰ آبان ۱۴۰۵)</a>
+          </time>
+          <a href="https://edwarddonner.com/category/engineering/" class="meta-badge" target="_blank" rel="noopener">مهندسی نرم‌افزار</a>
+          <div class="meta-tags">
+            <a href="https://edwarddonner.com/tag/agent/" target="_blank" rel="noopener">#Agent</a>
+            <a href="https://edwarddonner.com/tag/agentic/" target="_blank" rel="noopener">#Agentic</a>
+            <a href="https://edwarddonner.com/tag/ai/" target="_blank" rel="noopener">#AI</a>
+            <a href="https://edwarddonner.com/tag/claude-code/" target="_blank" rel="noopener">#Claude Code</a>
+            <a href="https://edwarddonner.com/tag/coding-agents/" target="_blank" rel="noopener">#ایجنت‌های_کدنویسی</a>
+            <a href="https://edwarddonner.com/tag/llm/" target="_blank" rel="noopener">#LLM</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Course Image -->
+      <figure class="featured-figure">
+        <img
+          src="https://i0.wp.com/edwarddonner.com/wp-content/uploads/2026/11/adlc_course_image_gold.jpg?fit=1920%2C1080&ssl=1"
+          alt="دوره AI SDLC: مهندس نرم‌افزار هوش‌مصنوعی‌محور در عصر ایجنت‌ها - ادوارد دانر"
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+          onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='https://edwarddonner.com/wp-content/uploads/2026/11/adlc_course_image_gold.jpg';}else if(!this.dataset.f2){this.dataset.f2='1';this.src='adlc_course_image_gold_n0-1.jpg';}"
+        >
+        <figcaption class="featured-caption">دوره تخصصی AI SDLC — توسعه نرم‌افزار در عصر ایجنت‌های کدنویسی (ادوارد دانر)</figcaption>
+      </figure>
+
+      <!-- Article Body -->
+      <div class="entry-content">
+
+        <p>چه دوران شگفت‌انگیزی برای فعالیت در دنیای فناوری است! ایجنت‌های کدنویسی (Coding Agents) در حال دگرگون کردن همه‌چیز هستند. این دوره شما را برای موفقیت در خط مقدم این تحول آماده می‌کند.</p>
+
+        <p>این ۲ هفته فشرده شما را برای ورود حرفه‌ای به صنعت، به‌عنوان یک <strong>مهندس نرم‌افزار هوش‌مصنوعی‌محور (AI-Native Software Engineer)</strong> که دوشادوش ایجنت‌های کدنویسی نرم‌افزار تحویل می‌دهد، آماده می‌سازد.</p>
+
+        <p>مخزن گیت‌هاب (Repo) دوره شامل دستورالعمل‌های جامعی برای ایجنت کدنویسی شماست؛ می‌توانید سوالاتتان را از ایجنت بپرسید و او باید کاملاً توجیه شده باشد. اگر پاسخی نداشت، مستقیماً از خود من بپرسید!</p>
+
+        <h3>چهار روش برای گذراندن این دوره</h3>
+
+        <ol>
+          <li><strong>دقیقاً همگام با من پیش بروید.</strong> من از <code>Claude Code</code> در ترمینال داخل VS Code روی یک پلن پولی Claude (<a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a>) استفاده می‌کنم.</li>
+          <li><strong>از پلن پولی خودتان با یک ایجنت کدنویسی دیگر استفاده کنید.</strong> مخزن دوره شامل <a href="https://github.com/ed-donner/accountable/tree/main/course/coding_agents" target="_blank" rel="noopener">راهنماهایی برای تمام ایجنت‌های کدنویسی محبوب</a> است.</li>
+          <li><strong>از یک پلن رایگان یا ارزان استفاده کنید:</strong> ابزار OpenCode با مدل‌های رایگانش، ابزار Pi با OpenRouter یا Antigravity CLI روی یک اکانت رایگان گوگل. راهنمای مربوط به ایجنت خود را دنبال کنید. کار با مدل‌های رایگان نیازمند صبر و حوصله فراوان است. در مخزن دوره، به‌جای دنبال کردن دستورالعمل‌های مسیر <code>course/instructions</code>، از <strong><code>course/cheap_llm_instructions</code></strong> استفاده کنید. این مسیر دامنه پروژه را کوچک‌تر می‌کند تا برای یک مدل سبک و کوچک قابل انجام باشد.</li>
+          <li><strong>به‌صورت رایگان پیش بروید و از طریق کدهای من دوره را دنبال کنید.</strong> هر روز با استفاده از برنچ‌های (Branch) گیت زیر روی کدهای من سوییچ کنید و بدون مصرف توکن یا صرف زمان اضافی، خروجی‌های من را دریافت کنید.</li>
+        </ol>
+
+        <h3>لینک‌های اصلی دوره</h3>
+
+        <ul>
+          <li><a href="https://www.udemy.com/course/ai-sdlc-the-ai-native-software-engineer-in-the-agentic-era/?couponCode=LAUNCH" target="_blank" rel="noopener"><strong>صفحه این دوره</strong></a> در یودمی (Udemy)</li>
+          <li><a href="https://github.com/ed-donner/accountable" target="_blank" rel="noopener">مخزن گیت‌هاب پروژه Accountable</a></li>
+          <li><a href="https://github.com/ed-donner/accountable/blob/main/course/SETUP.md" target="_blank" rel="noopener">راهنمای نصب و راه‌اندازی برای مک و ویندوز (Setup)</a></li>
+          <li><a href="https://github.com/ed-donner/accountable/tree/main/course/coding_agents" target="_blank" rel="noopener">راهنماهای ایجنت‌های کدنویسی</a>:
+            <a href="https://github.com/ed-donner/accountable/blob/main/course/coding_agents/claude_code.md" target="_blank" rel="noopener">Claude Code</a>،
+            <a href="https://github.com/ed-donner/accountable/blob/main/course/coding_agents/codex.md" target="_blank" rel="noopener">Codex</a>،
+            <a href="https://github.com/ed-donner/accountable/blob/main/course/coding_agents/github_copilot.md" target="_blank" rel="noopener">GitHub Copilot</a>،
+            <a href="https://github.com/ed-donner/accountable/blob/main/course/coding_agents/cursor.md" target="_blank" rel="noopener">Cursor</a>،
+            <a href="https://github.com/ed-donner/accountable/blob/main/course/coding_agents/opencode.md" target="_blank" rel="noopener">OpenCode</a>،
+            <a href="https://github.com/ed-donner/accountable/blob/main/course/coding_agents/pi.md" target="_blank" rel="noopener">Pi</a> و
+            <a href="https://github.com/ed-donner/accountable/blob/main/course/coding_agents/antigravity.md" target="_blank" rel="noopener">Antigravity CLI</a>
+          </li>
+          <li><a href="https://drive.google.com/drive/folders/1ar40RuSIJxJC5CJavHsEDE8CECqEZrC1?usp=sharing" target="_blank" rel="noopener">اسلایدهای کامل دوره</a> (Google Drive)</li>
+          <li><a href="https://edwarddonner.com/curriculum" target="_blank" rel="noopener">برنامه آموزشی کامل من</a> و <a href="https://edwarddonner.com/avatar" target="_blank" rel="noopener">آواتار دیجیتال من</a></li>
+          <li>بسیار خوشحال می‌شوم اگر در <a href="https://www.linkedin.com/in/eddonner/" target="_blank" rel="noopener">لینکدین با من کانکت شوید یا مرا دنبال کنید</a> و کانال <a href="https://www.youtube.com/@Edward.Donner" target="_blank" rel="noopener">یوتیوب مرا سابسکرایب کنید</a>!</li>
+        </ul>
+
+        <h3>برنچ‌های گیت (Git Branches) در طول دوره</h3>
+
+        <p>در این دوره استفاده گسترده‌ای از برنچ‌های گیت دارم. ایجنت کدنویسی شما کاملاً در این مورد توجیه شده است؛ هر زمان ابهامی داشتید از او بخواهید برایتان شفاف‌سازی کند.</p>
+
+        <p>برنچ <code>main</code> شما اپلیکیشن شخصی خودتان را همگام با پیشرفتتان نگه می‌دارد. برنچ‌های پایان روزِ من (day-end branches) حاوی نتایج و کدهای نهایی من هستند. پیش از سوییچ کردن بین برنچ‌ها، حتماً تغییرات خود را کامیت (commit) کنید.</p>
+
+        <p>(اگر از مدل‌های ارزان یا رایگان با دامنه کاهش‌یافته استفاده می‌کنید، به‌جای سوییچ کردن روی برنچ‌های من، روی بیلد خودتان بمانید. روزهای ۲ تا ۴ از هفته دوم در این مسیر صرفاً به‌صورت ویدیویی/تئوری خواهند بود.)</p>
+
+        <p>از روز ۲ هفته دوم به بعد، دستورالعمل‌های چک‌پوینت (Checkpoint) پس از سوییچ برنچ از دستور <code>npm run seed</code> و سپس <code>npm run dev</code> استفاده می‌کنند. عملیات Seeding پایگاه داده محلی را به‌روزرسانی کرده و پس از تایید شما، رکوردهای آن را با داده‌های نمونه جایگزین می‌کند.</p>
+
+        <p>در روزهای ۲ تا ۴ هفته دوم، مسیر اصلی دوره «مرور گام‌به‌گام چک‌پوینت‌ها (Checkpoint Walkthroughs)» است؛ البته دستورالعمل‌های آن‌ها شامل مسیر ساخت کامل به‌صورت اختیاری نیز هست. در روز پنجم دوباره به ساخت یک قابلیت جدید در اپلیکیشن خودتان بازمی‌گردید. اجرای کارخانه نرم‌افزار ابری (Cloud Factory) اختیاری بوده و از مسیر پولی Claude استفاده می‌کند؛ من برنچ‌های حاوی تمام نتایج را در اختیارتان قرار می‌دهم.</p>
+
+        <p>عاشق این هستم که کارهای شما را ببینم! برای به اشتراک گذاشتن پیشرفتتان، <a href="https://github.com/ed-donner/accountable/blob/main/course/for_agents/AGENT_GIT_GUIDE.md" target="_blank" rel="noopener">راهنمای مشارکت (Contribution Guide)</a> را دنبال کنید و مستندات خواسته‌شده را در پوشه اختصاصی خودتان در مسیر <code>community_contributions/</code> ارسال نمایید؛ یا خیلی ساده این کار را به ایجنت کدنویسی‌تان بسپارید!</p>
+
+        <!-- WEEK 1 -->
+        <h3>هفته ۱: آماده برای صنعتِ امروز</h3>
+
+        <h4>هفته ۱، روز ۱: چرخه حیات توسعه نرم‌افزار با هوش مصنوعی (The AI SDLC)</h4>
+
+        <ul>
+          <li>برای تمرین افتتاحیه «ردیاب فروش (Sales Tracker)» از نسخه رایگان <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a> استفاده می‌کنم. راه‌اندازی پروژه Accountable از روز دوم آغاز می‌شود.</li>
+          <li>پیش از روز سوم، نگاهی اجمالی به <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noopener">دفترچه راهنمای AI-Native SDLC شرکت آنتروپیک</a> بیندازید. ما شش مرحله آن را در روز سوم روی پروژه Accountable پیاده‌سازی خواهیم کرد.</li>
+          <li><span class="note-tag">اصلاحیه</span> در ویدیو می‌گویم موقعیت‌های شغلی جونیور از ۳۰٪ به ۱۰٪ آگهی‌های شغلی کاهش یافته است. آمار دقیق‌تر مربوط به سهم فارغ‌التحصیلان تازه‌کار از کل استخدام‌های مهندسی در ۲۸ شرکت بزرگ فناوری آمریکاست که از حدود ۳۰٪ در سال ۲۰۲۳ به ۱۰٪ در سال ۲۰۲۵ رسیده است.</li>
+          <li><span class="note-tag">اصلاحیه</span> جایی که می‌گویم بازبینی Pull Requestها پنج برابر بیشتر طول می‌کشد، منظور زمان انتظار پیش از شروع بازبینی (Review) است، نه مدت‌زمان انجام خود بازبینی. طبق داده‌های LinearB، پول‌ریکوئست‌های نوشته‌شده توسط ایجنت‌ها ۱۷.۶ ساعت در صف انتظار ماندند، در حالی که این عدد برای PRهای نوشته‌شده بدون هوش مصنوعی ۳.۴ ساعت بوده است (در صدک ۷۵ام).</li>
+        </ul>
+
+        <p>پرامپت تمرین افتتاحیه برای کپی و جای‌گذاری در Claude:</p>
+
+        <div class="prompt-card">
+          <div class="prompt-header">
+            <span class="prompt-label">پرامپت اصلی (برای اجرا در Claude)</span>
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">کپی پرامپت</button>
+          </div>
+          <p class="prompt-en">Build me a simple sales pipeline tracker as an artifact that I can open on my phone. Each deal has a company name, a contact, a value in dollars and a stage: Lead, Qualified, Proposal, Won or Lost. Show the deals in columns by stage, let me move a deal to the next stage with one tap, and show the total value of each stage at the top. Start it with five example deals so I can see how it works, and make it easy to use on a small screen.</p>
+          <p class="prompt-fa"><strong>ترجمه:</strong> یک ردیاب ساده پایپ‌لاین فروش در قالب Artifact برایم بساز که بتوانم روی گوشی بازش کنم. هر معامله (Deal) دارای نام شرکت، نام مخاطب، ارزش دلاری و یک مرحله است: سرنخ (Lead)، واجد شرایط (Qualified)، پروپوزال (Proposal)، برنده شده (Won) یا از دست رفته (Lost). معاملات را در ستون‌هایی بر اساس مرحله نمایش بده، اجازه بده با یک لمس معامله را به مرحله بعدی منتقل کنم و مجموع ارزش هر مرحله را در بالای ستون نشان بده. آن را با پنج معامله نمونه شروع کن تا عملکردش را ببینم و کار با آن را روی صفحه‌نمایش کوچک ساده کن.</p>
+        </div>
+
+        <p>معاملات نمونه را بررسی کنید، یک معامله را بین مراحل جابه‌جا کنید و جمع کل هر مرحله را چک کنید. سعی کنید یک معامله جدید نیز اضافه کنید. برای باز کردن نتیجه روی گوشی (دقیقاً مثل کاری که من انجام می‌دهم)، از منوی Artifact گزینه <strong>Copy link</strong> را انتخاب کنید، آن لینک را روی گوشی باز کرده و با همان اکانت Claude وارد شوید.</p>
+
+        <h5>ساخت ردیاب فروش با مشخصات فنی (Spec) و برنامه اجرایی (Plan)</h5>
+
+        <p>در یک گفت‌وگوی جدید در Claude، این خط را بالای پرامپت اصلی ردیاب فروش قرار دهید:</p>
+
+        <div class="prompt-card">
+          <div class="prompt-header">
+            <span class="prompt-label">گام ۱ — اعلام نیت (Intent)</span>
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">کپی پرامپت</button>
+          </div>
+          <p class="prompt-en">This is my intent:</p>
+          <p class="prompt-fa"><strong>ترجمه:</strong> این خواسته و نیت من است:</p>
+        </div>
+
+        <p>و پیش از ارسال، این خط را در پایین پرامپت اضافه کنید:</p>
+
+        <div class="prompt-card">
+          <div class="prompt-header">
+            <span class="prompt-label">گام ۲ — درخواست نگارش مشخصات فنی (Spec)</span>
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">کپی پرامپت</button>
+          </div>
+          <p class="prompt-en">Do not start development yet. First, please write a detailed Spec and get my OK.</p>
+          <p class="prompt-fa"><strong>ترجمه:</strong> هنوز توسعه را شروع نکن. ابتدا لطفاً یک سند مشخصات فنی (Spec) دقیق بنویس و تایید مرا بگیر.</p>
+        </div>
+
+        <p>سند مشخصات (Spec) را بخوانید و هر تغییری که مد نظرتان است درخواست کنید. وقتی از آن راضی بودید، پیام زیر را بفرستید:</p>
+
+        <div class="prompt-card">
+          <div class="prompt-header">
+            <span class="prompt-label">گام ۳ — درخواست برنامه اجرایی و معیارهای موفقیت (Plan)</span>
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">کپی پرامپت</button>
+          </div>
+          <p class="prompt-en">OK that’s approved. Don’t start the build yet. First, please write a detailed Plan with success criteria.</p>
+          <p class="prompt-fa"><strong>ترجمه:</strong> عالی، تایید است. هنوز ساخت را شروع نکن. ابتدا لطفاً یک برنامه اجرایی (Plan) دقیق به همراه معیارهای موفقیت بنویس.</p>
+        </div>
+
+        <p>برنامه اجرایی را بررسی کنید و پیش از تایید نهایی برای ساخت، اصلاحات مورد نظرتان را بخواهید:</p>
+
+        <div class="prompt-card">
+          <div class="prompt-header">
+            <span class="prompt-label">گام ۴ — صدور مجوز ساخت (Build)</span>
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">کپی پرامپت</button>
+          </div>
+          <p class="prompt-en">OK – please start the build</p>
+          <p class="prompt-fa"><strong>ترجمه:</strong> بسیار خوب — لطفاً ساخت را شروع کن.</p>
+        </div>
+
+        <p>کنترل‌های جابه‌جایی معاملات، جمع کل هر مرحله، فرم افزودن معامله (Add Deal) و چیدمان موبایل را بررسی کنید. اپلیکیشن تولیدشده شما ممکن است با نسخه من کمی متفاوت باشد.</p>
+
+        <h4>هفته ۱، روز ۲: دوره فشرده ایجنت‌های کدنویسی (Coding Agents Crash Course)</h4>
+
+        <ul>
+          <li><a href="https://github.com/ed-donner/accountable/blob/main/course/SETUP.md" target="_blank" rel="noopener">راهنمای راه‌اندازی (Setup)</a> و <a href="https://github.com/ed-donner/accountable/tree/main/course/coding_agents" target="_blank" rel="noopener">راهنماهای ایجنت‌های کدنویسی</a></li>
+          <li>مراحل راه‌اندازی شامل نصب Google Chrome برای کتابخانه Playwright و اجرای تست‌های مرورگر است.</li>
+          <li><strong>برنچ مرجع:</strong> <code>week1day2-end</code> — این برنچ شامل پیکربندی Claude Code من است. اگر از ایجنت دیگری استفاده می‌کنید، مراحل راهنمای همان ایجنت را برای تطبیق این چک‌پوینت دنبال کنید.</li>
+        </ul>
+
+        <p>اگر با مدل‌های زبانی بزرگ (LLM) تازه آشنا شده‌اید، این پلی‌لیست یوتیوب من است که توضیح می‌دهد این «پارامترها» دقیقاً چه هستند:</p>
+
+        <div class="video-embed">
+          <div class="video-ratio">
+            <iframe src="https://www.youtube.com/embed/nYy-umCNKPQ" title="پلی‌لیست آشنایی با مدل‌های زبانی بزرگ و پارامترها - ادوارد دانر" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <p>و این هم پلی‌لیست من درباره ایجنت‌های کدنویسی، از جمله روش استفاده رایگان و کم‌هزینه از آن‌ها:</p>
+
+        <div class="video-embed">
+          <div class="video-ratio">
+            <iframe src="https://www.youtube.com/embed/Ef5zPm7U7So" title="پلی‌لیست ایجنت‌های کدنویسی و روش استفاده رایگان و کم‌هزینه - ادوارد دانر" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <h4>هفته ۱، روز ۳: چرخه AI-SDLC آنتروپیک</h4>
+
+        <ul>
+          <li>امیدوارم تکلیف خود را انجام داده و <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noopener">دفترچه راهنمای AI-Native SDLC آنتروپیک</a> را مرور کرده باشید!</li>
+          <li><a href="https://github.com/ed-donner/accountable/blob/main/course/instructions/week1day3.md" target="_blank" rel="noopener">تمامی پرامپت‌های روز سوم</a></li>
+          <li><strong>برنچ مرجع:</strong> <code>week1day3-end</code> — سیستم CRM محلی فروش.</li>
+          <li>به خاطر داشته باشید که اگر از مدل‌های رایگان یا ارزان استفاده می‌کنید، دستورالعمل‌های داخل پوشه <code>cheap_llm_instructions</code> را دنبال کنید.</li>
+          <li>در ابتدای روز مخزن را فورک (Fork) کنید. <a href="https://github.com/ed-donner/accountable/blob/main/course/for_agents/AGENT_GIT_GUIDE.md" target="_blank" rel="noopener">راهنمای گیت</a> نحوه به اشتراک‌گذاری مستندات شما در پایان روز را پوشش داده است.</li>
+        </ul>
+
+        <h4>هفته ۱، روز ۴: مهندسی هارنس (Harness Engineering)</h4>
+
+        <ul>
+          <li><a href="https://github.com/ed-donner/accountable/blob/main/course/instructions/week1day4.md" target="_blank" rel="noopener">تمامی پرامپت‌های روز چهارم</a></li>
+          <li>مطالعه تکمیلی مهندسی هارنس: مقاله <a href="https://mitchellh.com/writing/my-ai-adoption-journey" target="_blank" rel="noopener">My AI Adoption Journey</a> از میچل هاشیموتو، مقاله <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener">Harness engineering</a> از رایان لوپوپولو در OpenAI، و مقاله <a href="https://www.langchain.com/blog/the-anatomy-of-an-agent-harness" target="_blank" rel="noopener">The Anatomy of an Agent Harness</a> از ویوک تریودی در LangChain.</li>
+          <li><strong>برنچ مرجع:</strong> <code>week1day4-end</code> — شامل هارنس و حالت تاریک (Dark Mode). ابزار <code>gitleaks</code> را مطابق دستورالعمل نصب کنید؛ هوک کامیت (Commit Hook) از آن استفاده می‌کند.</li>
+          <li>هدف پوشش تست (Test Coverage) در پرامپت من ۸۰٪ است. مطابق توضیحات دستورالعمل، می‌توانید آن را کاهش دهید یا این شرط را حذف کنید.</li>
+          <li><span class="note-tag">توضیح تکمیلی</span> در ویدیو می‌گویم عملیات push تا زمانی که CI پاس نشود کامل نمی‌شود. در واقع CI جلوی push را نمی‌گیرد: ابتدا push کامل می‌شود و سپس GitHub Actions بررسی‌ها را روی کامیتی که push کرده‌اید اجرا می‌کند. برای جلوگیری از ادغام (Merge) یک تغییر تا پیش از پاس شدن CI، باید قانون Required Status Checks را روی برنچ تنظیم کنید که ما اینجا آن را پیکربندی نکرده‌ایم. همچنین جایی که می‌گویم هیچ راهی برای دور زدن CI وجود ندارد، باید توجه داشت که یک Workflow همچنان می‌تواند غیرفعال شود و درج عبارت <code>[skip ci]</code> در پیام کامیت باعث رد شدن از اجرای CI می‌شود.</li>
+        </ul>
+
+        <p>در ویدیوی زیر اطلاعات بیشتری درباره قابلیت <strong>Dynamic Workflows</strong> در Claude Code که در این جلسه نمایش می‌دهم ببینید:</p>
+
+        <div class="video-embed">
+          <div class="video-ratio">
+            <iframe src="https://www.youtube.com/embed/srlhW4H-Gtg" title="قابلیت Dynamic Workflows در Claude Code - ادوارد دانر" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <h4>هفته ۱، روز ۵: ساب‌ایجنت‌ها و تیم‌های ایجنتی (Subagents &amp; Agent Teams)</h4>
+
+        <ul>
+          <li><a href="https://github.com/ed-donner/accountable/blob/main/course/instructions/week1day5.md" target="_blank" rel="noopener">تمامی پرامپت‌ها و مراحل استقرار (Deployment)</a></li>
+          <li>مستندات رسمی Claude Code: <a href="https://code.claude.com/docs/en/agents" target="_blank" rel="noopener">اجرای موازی ایجنت‌ها</a>، <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">ساب‌ایجنت‌های سفارشی (Custom Subagents)</a> و <a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener">تیم‌های ایجنتی (Agent Teams)</a>.</li>
+          <li><strong>برنچ مرجع:</strong> <code>week1day5-end</code> — شامل ایجنت بازبین کد (Reviewer)، بررسی‌کننده رابط کاربری (UI Checker)، سیستم ورود (Sign-in)، جستجو و منوی کاربری.</li>
+          <li>دستور <code>npm run dev</code> از پایگاه داده محلی SQLite و اعضای تیم نمونه استفاده می‌کند. برای اپلیکیشن اشتراکی و استقرار روی Render، به پروژه Supabase و تنظیمات اختصاصی خودتان نیاز دارید. این تنظیمات را مطابق دستورالعمل، خودتان در فایل <code>.env</code> وارد کنید.</li>
+          <li>تکلیف این روز، پیاده‌سازی یک قابلیت به انتخاب خودتان در طول هر شش مرحله AI SDLC است. طراحی چیدمان اختصاصی برای موبایل یا تبلت یکی از گزینه‌های خوب است.</li>
+        </ul>
+
+        <!-- WEEK 2 -->
+        <h3>هفته ۲: آماده برای صنعتِ آینده</h3>
+
+        <h4>هفته ۲، روز ۱: AI SDLC در مقیاس صنعتی</h4>
+
+        <ul>
+          <li><a href="https://github.com/ed-donner/accountable/blob/main/course/instructions/week2day1.md" target="_blank" rel="noopener">دموی اختیاری Git Worktree</a></li>
+          <li>تمرین worktree از یک مخزن جداگانه به نام <code>demo</code> استفاده می‌کند. امروز برنچ جدیدی در پایان روز برای پروژه Accountable نداریم.</li>
+          <li>مطالعه تکمیلی درباره رویکردهای تیمی: مقاله <a href="https://www.salesforce.com/news/stories/how-engineering-became-agentic/" target="_blank" rel="noopener">Pioneering the Agentic Shift Within Salesforce Engineering</a> از Salesforce، گزارش <a href="https://www.atlassian.com/teams/software-development/state-of-developer-experience-2026" target="_blank" rel="noopener">State of Developer Experience Report 2026</a> از Atlassian، و وایت‌پیپر گوگل در Kaggle با عنوان <a href="https://www.kaggle.com/whitepaper-spec-driven-production-grade-development-in-the-age-of-vibe-coding" target="_blank" rel="noopener">Spec-Driven Production Grade Development in the Age of Vibe Coding</a>.</li>
+          <li><span class="note-tag">اصلاحیه (بخش ۱، دقیقه ۰۷:۰۴ و اسلاید مقایسه پنج چرخه حیات)</span> ابزارهای Atlassian فراتر از Jira و Confluence هستند. <a href="https://www.atlassian.com/blog/ai-at-work/ai-sdlc-transformation-playbook" target="_blank" rel="noopener">دفترچه راهنمای تحول AI SDLC آتلاسین</a> بر پایه Teamwork Graph بنا شده که Jira، Confluence و Loom را با سایر منابع متصل ترکیب می‌کند. این شرکت همچنین از Loom برای بازخورد طراحی و از ابزاری به نام DX برای سنجش تاثیر هوش مصنوعی استفاده می‌کند.</li>
+        </ul>
+
+        <h4>هفته ۲، روز ۲: تحویل نرم‌افزار در قالب یک تیم (Deliver as a Team)</h4>
+
+        <ul>
+          <li><a href="https://github.com/ed-donner/accountable/blob/main/course/instructions/week2day2.md" target="_blank" rel="noopener">مرور گام‌به‌گام چک‌پوینت و ساخت اختیاری</a></li>
+          <li><strong>چک‌پوینت‌ها:</strong> <code>week2day2-intents</code> و <code>week2day2-end</code> — پوشش‌دهنده بخش محصولات (Products) و تنظیمات شرکت (Company Settings).</li>
+        </ul>
+
+        <h4>هفته ۲، روز ۳: کدبیس‌های بزرگ، امنیت و تست</h4>
+
+        <ul>
+          <li><a href="https://github.com/ed-donner/accountable/blob/main/course/instructions/week2day3.md" target="_blank" rel="noopener">مرور گام‌به‌گام چک‌پوینت و ساخت اختیاری</a></li>
+          <li><strong>چک‌پوینت‌ها:</strong> <code>week2day3-intents</code>، <code>week2day3-merged</code> و <code>week2day3-end</code> — شامل پیش‌فاکتورها (Quotes)، فاکتورها (Invoices) و قبوض (Bills)، به همراه عملیات یکپارچه‌سازی و نمودار جریان نقدی (Cash-Flow Chart).</li>
+        </ul>
+
+        <h4>هفته ۲، روز ۴: ایجنت‌های ابری و کارخانه نرم‌افزار (Cloud Agents &amp; Software Factory)</h4>
+
+        <ul>
+          <li><a href="https://github.com/ed-donner/accountable/blob/main/course/instructions/week2day4.md" target="_blank" rel="noopener">مرور گام‌به‌گام چک‌پوینت و راه‌اندازی اختیاری کارخانه نرم‌افزار</a></li>
+          <li><strong>چک‌پوینت‌ها:</strong> <code>week2day4-books</code> و <code>week2day4-end</code> — شامل دفاتر حسابداری (Books)، گزارش‌های مالی و قابلیت تبدیل پیش‌فاکتور به فاکتور (Quote-to-Invoice).</li>
+          <li>مسیر اختیاری کارخانه نرم‌افزار شامل نیت‌های ایشو (Issue Intents)، راه‌اندازی و گام‌های بازبینی است. سرپرست تیم (Lead) پیش از ادغام کد، بررسی‌های محلی کامل را اجرا می‌کند؛ بررسی‌های سریع کارخانه شامل تست‌های سرتاسری (End-to-End) و تست‌های سرعت نیستند.</li>
+        </ul>
+
+        <h4>هفته ۲، روز ۵: پروژه نهایی (Capstone)</h4>
+
+        <ul>
+          <li><a href="https://github.com/ed-donner/accountable/blob/main/course/instructions/week2day5.md" target="_blank" rel="noopener">پرامپت‌های Copilot، استقرار و تکلیف نهایی</a></li>
+          <li>در مسیر ارزان یا رایگان، پروژه نهایی به‌جای Copilot یک بورد پایپ‌لاین (Pipeline Board) است و نیازی به کلید OpenRouter ندارد. از فایل <code>week2day5.md</code> در پوشه <code>cheap_llm_instructions</code> استفاده کنید.</li>
+          <li>کار را از اپلیکیشن اشتراکی خودتان یا یکی از برنچ‌های مرجع از <code>week1day5-end</code> به بعد شروع کنید و نیت (Intent) مربوط به Copilot را با قابلیت‌های همان نسخه تطبیق دهید.</li>
+          <li><strong>برنچ مرجع:</strong> <code>week2day5-end</code> — کلید اختصاصی OpenRouter خود را مطابق دستورالعمل در <code>.env</code> اضافه کنید. تنظیم پیش‌فرض مدل برابر با <code>openrouter/free</code> است.</li>
+          <li><span class="note-tag">اصلاحیه</span> برآورد من مبنی بر هزینه کمتر از یک ده‌هزارم دلار به ازای هر فراخوانی، بیش از حد پایین بود. در OpenRouter قیمت مدل GPT-6 Luna برابر با ۰.۱۰ دلار به ازای هر میلیون توکن ورودی و ۰.۵۰ دلار به ازای هر میلیون توکن خروجی است؛ بنابراین یک فراخوانی با ۱٬۰۰۰ توکن ورودی و ۲۰۰ توکن خروجی حدود ۰.۰۰۰۲ دلار هزینه دارد و یک مکالمه با Copilot می‌تواند چندین فراخوانی انجام دهد. این رقم همچنان بسیار ارزان است، اما حتماً یک سقف اعتبار کوچک روی کلید خود تنظیم کرده و مصرفتان را زیر نظر داشته باشید.</li>
+          <li>تکلیف نهایی پیاده‌سازی قابلیت درون‌ریزی داده (Import) از Salesforce، Pipedrive یا یک CRM دیگر است. دستورالعمل‌ها را برای خروجی گرفتن، نگاشت رکوردها (Record Mapping) و مدیریت درون‌ریزی‌های تکراری دنبال کنید.</li>
+        </ul>
+
+        <h3>لطفاً در تماس باشید!</h3>
+
+        <p>سپاسگزارم که تا انتهای مسیر همراه من ماندید! به یاد داشته باشید که من بخشی از این پکیج آموزشی هستم؛ بنابراین هر زمان که خواستید سوالاتتان را در یودمی از من بپرسید. همچنین می‌توانید در <a href="https://www.linkedin.com/in/eddonner/" target="_blank" rel="noopener">لینکدین با من کانکت شوید</a> یا در <a href="https://youtube.com/@edward.donner" target="_blank" rel="noopener">یوتیوب سابسکرایب کنید</a>. بی‌صبرانه منتظر دیدن اپلیکیشن تکمیل‌شده و تکلیف نهایی شما هستم؛ لطفاً ثبت Pull Request و انتشار پست درباره دستاوردتان را فراموش نکنید تا در موفقیت شما شریک شوم. تبریک می‌گویم!</p>
+
+        <!-- Share & Like -->
+        <div class="engagement-bar">
+          <div class="share-group">
+            <span class="engagement-title">اشتراک‌گذاری:</span>
+            <a class="pill-btn" href="https://edwarddonner.com/2026/11/11/ai-sdlc-the-ai-native-software-engineer-in-the-agentic-era/?share=linkedin&nb=1" target="_blank" rel="nofollow noopener noreferrer">LinkedIn</a>
+            <a class="pill-btn" href="https://edwarddonner.com/2026/11/11/ai-sdlc-the-ai-native-software-engineer-in-the-agentic-era/?share=x&nb=1" target="_blank" rel="nofollow noopener noreferrer">X</a>
+            <a class="pill-btn" href="https://edwarddonner.com/2026/11/11/ai-sdlc-the-ai-native-software-engineer-in-the-agentic-era/?share=facebook&nb=1" target="_blank" rel="nofollow noopener noreferrer">Facebook</a>
+          </div>
+
+          <button type="button" class="pill-btn like-btn" id="likeBtn" onclick="toggleLike()">
+            <span id="likeIcon">☆</span>
+            <span id="likeText">پسندیدن</span>
+            <span id="likeCount">(۱۲)</span>
+          </button>
+        </div>
+
+        <!-- Post Navigation -->
+        <nav class="post-nav" aria-label="ناوبری نوشته‌ها">
+          <a href="https://edwarddonner.com/2026/10/14/ai-fde-the-forward-deployed-engineer-agentic-ai-architect/" target="_blank" rel="noopener">
+            <span>→</span>
+            <span>نوشته قبلی: AI FDE — مهندس مستقر پیشرو و معمار هوش مصنوعی ایجنتیک</span>
+          </a>
+        </nav>
+
+        <!-- Comments Section -->
+        <section class="comments-section" id="comments">
+          <h3 class="comments-title" id="commentsHeading">یک دیدگاه برای «AI SDLC: مهندس نرم‌افزار AI-Native در عصر ایجنت‌ها»</h3>
+
+          <ol class="comment-list" id="commentList">
+            <li class="comment-item" id="comment-3211">
+              <div class="comment-header">
+                <div class="comment-avatar" aria-hidden="true">
+                  <!-- Crisp inline SVG recreation of Faisal Alkheraiji's red geometric identicon -->
+                  <svg viewBox="0 0 80 80" width="42" height="42" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="80" height="80" fill="#ffffff"/>
+                    <polygon points="0,0 10,0 0,10" fill="#ef3012"/>
+                    <polygon points="10,0 20,0 10,10" fill="#ef3012"/>
+                    <polygon points="0,10 10,20 0,20" fill="#ef3012"/>
+                    <polygon points="10,10 20,20 10,20" fill="#ef3012"/>
+                    <polygon points="60,0 70,10 70,0" fill="#ef3012"/>
+                    <polygon points="70,0 80,10 80,0" fill="#ef3012"/>
+                    <polygon points="60,20 70,20 70,10" fill="#ef3012"/>
+                    <polygon points="70,20 80,20 80,10" fill="#ef3012"/>
+                    <polygon points="20,10 30,5 40,10 30,15" fill="#ef3012"/>
+                    <polygon points="40,10 50,5 60,10 50,15" fill="#ef3012"/>
+                    <rect x="20" y="20" width="40" height="40" fill="#ef3012"/>
+                    <polygon points="30,25 35,30 30,35 25,30" fill="#ffffff"/>
+                    <polygon points="50,25 55,30 50,35 45,30" fill="#ffffff"/>
+                    <polygon points="30,45 35,50 30,55 25,50" fill="#ffffff"/>
+                    <polygon points="50,45 55,50 50,55 45,50" fill="#ffffff"/>
+                    <polygon points="0,30 10,25 20,30 10,35" fill="#ef3012"/>
+                    <polygon points="60,30 70,25 80,30 70,35" fill="#ef3012"/>
+                    <polygon points="10,40 15,50 10,60 5,50" fill="#ef3012"/>
+                    <polygon points="70,40 75,50 70,60 65,50" fill="#ef3012"/>
+                    <polygon points="0,60 10,70 0,70" fill="#ef3012"/>
+                    <polygon points="10,70 20,60 20,70" fill="#ef3012"/>
+                    <polygon points="0,70 10,80 0,80" fill="#ef3012"/>
+                    <polygon points="10,80 20,70 20,80" fill="#ef3012"/>
+                    <polygon points="30,60 35,70 30,80 25,70" fill="#ef3012"/>
+                    <polygon points="50,60 55,70 50,80 45,70" fill="#ef3012"/>
+                    <polygon points="60,60 70,70 60,70" fill="#ef3012"/>
+                    <polygon points="70,70 80,60 80,70" fill="#ef3012"/>
+                    <polygon points="60,70 70,80 60,80" fill="#ef3012"/>
+                    <polygon points="70,80 80,70 80,80" fill="#ef3012"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="comment-author">فیصل الخریجی (Faisal Alkheraiji)</div>
+                  <div class="comment-date">۱۴ نوامبر ۲۰۲۶ — ساعت ۶:۵۹ صبح</div>
+                </div>
+              </div>
+              <p class="comment-body">اد، به انتشار این دوره‌های عالی ادامه بده! بی‌نهایت هیجان‌زده‌ام که بعد از دوره AI FDE تو، این دوره را هم شروع کنم.</p>
+              <p class="comment-body-orig">Keep these courses coming Ed ! Excited to start this after your AI FDE course</p>
+              <a href="#respond" class="comment-reply-btn">پاسخ</a>
+            </li>
+          </ol>
+
+          <div class="comment-respond" id="respond">
+            <h4>دیدگاه خود را بنویسید</h4>
+            <form id="commentForm" onsubmit="addComment(event)">
+              <div class="comment-form-row">
+                <input type="text" id="commentAuthor" class="comment-input" placeholder="نام شما *" required>
+                <input type="email" id="commentEmail" class="comment-input" placeholder="ایمیل (نمایش داده نمی‌شود) *" required>
+              </div>
+              <textarea id="commentText" class="comment-textarea" placeholder="دیدگاه خود را درباره این دوره بنویسید..." required></textarea>
+              <div class="comment-actions">
+                <div class="comment-identity">
+                  <div class="comment-avatar" style="width:34px;height:34px;" aria-hidden="true">
+                    <!-- Crisp inline SVG recreation of the guest teal geometric identicon -->
+                    <svg viewBox="0 0 80 80" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="80" height="80" fill="#7ebcb5"/>
+                      <polygon points="0,0 20,0 0,20" fill="#ffffff"/>
+                      <polygon points="60,0 80,0 80,20" fill="#ffffff"/>
+                      <polygon points="0,60 20,80 0,80" fill="#ffffff"/>
+                      <polygon points="80,60 80,80 60,80" fill="#ffffff"/>
+                      <polygon points="40,0 60,20 40,20 20,20" fill="#ffffff"/>
+                      <polygon points="40,80 60,60 20,60" fill="#ffffff"/>
+                      <polygon points="0,40 20,20 20,60" fill="#ffffff"/>
+                      <polygon points="80,40 60,20 60,60" fill="#ffffff"/>
+                      <rect x="20" y="20" width="40" height="40" fill="#ffffff"/>
+                      <polygon points="40,20 46,34 60,40 46,46 40,60 34,46 20,40 34,34" fill="#7ebcb5"/>
+                    </svg>
+                  </div>
+                  <span>ارسال دیدگاه به‌صورت مهمان</span>
+                </div>
+                <button type="submit" class="submit-btn">ثبت دیدگاه</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin:0;">کلون فارسی‌شده از وب‌سایت <a href="https://edwarddonner.com/2026/11/11/ai-sdlc-the-ai-native-software-engineer-in-the-agentic-era/" target="_blank" rel="noopener">Edward Donner</a> — منابع و راهنمای تخصصی دوره AI SDLC</p>
+  </footer>
+
+  <script>
+    function copyPrompt(btn) {
+      const card = btn.closest('.prompt-card');
+      const text = card.querySelector('.prompt-en').innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = 'کپی شد ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = original;
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    }
+
+    let liked = false;
+    let likes = 12;
+    function toggleLike() {
+      liked = !liked;
+      likes += liked ? 1 : -1;
+      const btn = document.getElementById('likeBtn');
+      document.getElementById('likeIcon').textContent = liked ? '★' : '☆';
+      document.getElementById('likeText').textContent = liked ? 'پسندیده شد' : 'پسندیدن';
+      document.getElementById('likeCount').textContent = '(' + likes.toLocaleString('fa-IR') + ')';
+      btn.classList.toggle('liked', liked);
+    }
+
+    function addComment(e) {
+      e.preventDefault();
+      const author = document.getElementById('commentAuthor').value.trim();
+      const text = document.getElementById('commentText').value.trim();
+      if (!author || !text) return;
+
+      const list = document.getElementById('commentList');
+      const li = document.createElement('li');
+      li.className = 'comment-item';
+      li.innerHTML = `
+        <div class="comment-header">
+          <div class="comment-avatar" aria-hidden="true">
+            <svg viewBox="0 0 80 80" width="42" height="42" xmlns="http://www.w3.org/2000/svg">
+              <rect width="80" height="80" fill="#7ebcb5"/>
+              <rect x="20" y="20" width="40" height="40" fill="#ffffff"/>
+              <polygon points="40,20 46,34 60,40 46,46 40,60 34,46 20,40 34,34" fill="#7ebcb5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="comment-author"></div>
+            <div class="comment-date">هم‌اکنون</div>
+          </div>
+        </div>
+        <p class="comment-body"></p>
+      `;
+      li.querySelector('.comment-author').textContent = author;
+      li.querySelector('.comment-body').textContent = text;
+      list.appendChild(li);
+
+      const total = list.children.length;
+      document.getElementById('commentsHeading').textContent =
+        total.toLocaleString('fa-IR') + ' دیدگاه برای «AI SDLC: مهندس نرم‌افزار AI-Native در عصر ایجنت‌ها»';
+
+      document.getElementById('commentForm').reset();
+    }
+  </script>
+</body>
+</html>

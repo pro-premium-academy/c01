@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جزوه ایجنت‌های کدنویسی — راهنمای مرجع تک‌صفحه‌ای (AI SDLC)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #04232e;
+  --navy-deep: #073b4c;
+  --mint: #06d6a0;
+  --amber: #ffc145;
+  --coral: #f78c6b;
+  --ocean: #118ab2;
+  --pink: #ef476f;
+  --ink: #0f2933;
+  --muted: #526770;
+  --border: #dce5e8;
+  --code-bg: #eef4f6;
+  --code-dark-bg: #072d3a;
+  --surface: #ffffff;
+  --page-bg: #e9eff2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+  background: var(--page-bg);
+  color: var(--ink);
+  direction: rtl;
+  text-align: right;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Top Interactive Toolbar (Hidden on Print) ── */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(4, 35, 46, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--mint);
+  padding: 10px 18px;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(4, 35, 46, 0.25);
+}
+
+.toolbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.tab-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #d7e4e8;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  padding: 6px 11px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  background: rgba(6, 214, 160, 0.18);
+  border-color: var(--mint);
+  color: #fff;
+}
+
+.tab-btn.active {
+  background: var(--mint);
+  color: var(--navy);
+  border-color: var(--mint);
+  font-weight: 700;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 7px;
+  padding: 6px 12px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  width: 210px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.search-box::placeholder {
+  color: #9ab3bc;
+}
+
+.search-box:focus {
+  border-color: var(--mint);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.print-btn {
+  background: var(--amber);
+  color: var(--navy);
+  border: none;
+  border-radius: 7px;
+  padding: 6px 13px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+
+.print-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* ── Sheets Container ── */
+.sheets-wrap {
+  max-width: 1020px;
+  margin: 24px auto 48px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sheet {
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(4, 35, 46, 0.12), 0 2px 6px rgba(4, 35, 46, 0.06);
+  border: 1px solid #d7e2e6;
+  transition: opacity 0.2s;
+}
+
+.sheet.hidden-sheet {
+  display: none;
+}
+
+/* ── Sheet Header (Exact #04232e banner) ── */
+.sheet-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 4px solid var(--mint);
+}
+
+.sheet-title-group h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.sheet-title-group .sheet-subtitle {
+  font-size: 12.5px;
+  color: var(--mint);
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+.sheet-meta {
+  text-align: left;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #cbd8dc;
+  flex-shrink: 0;
+}
+
+.sheet-meta .meta-course {
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* ── Sheet Body ── */
+.sheet-body {
+  padding: 20px 26px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Grid Layouts matching PDF geometry */
+.top-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.96fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.p7-mid-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* ── Section Cards ── */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.card-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exact PDF Section Colors */
+.sec-mint .card-header { background: var(--mint); color: var(--navy); }
+.sec-mint .card-badge { color: var(--mint); }
+
+.sec-amber .card-header { background: var(--amber); color: var(--navy); }
+.sec-amber .card-badge { color: var(--amber); }
+
+.sec-coral .card-header { background: var(--coral); color: var(--navy); }
+.sec-coral .card-badge { color: var(--coral); }
+
+.sec-ocean .card-header { background: var(--ocean); color: #ffffff; }
+.sec-ocean .card-badge { background: #ffffff; color: var(--ocean); }
+
+.sec-pink .card-header { background: var(--pink); color: #ffffff; }
+.sec-pink .card-badge { background: #ffffff; color: var(--pink); }
+
+.sec-navy .card-header { background: var(--navy-deep); color: #ffffff; }
+.sec-navy .card-badge { background: #ffffff; color: var(--navy-deep); }
+
+.card-body {
+  padding: 12px 15px;
+  font-size: 12.6px;
+  color: var(--ink);
+  flex: 1;
+}
+
+/* Sub-banner on Page 7 */
+.sub-banner {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 9px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-right: 5px solid var(--mint);
+}
+
+.sub-banner.ide-banner {
+  border-right-color: var(--amber);
+  margin-top: 6px;
+}
+
+.sub-banner h2 {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.sub-banner span {
+  font-size: 12px;
+  color: #b7ccd2;
+  font-weight: 500;
+}
+
+/* ── Code Blocks & Inline Code ── */
+.cmd-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-top: 6px;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cmd-label:first-child {
+  margin-top: 0;
+}
+
+.cmd-box {
+  position: relative;
+  background: var(--code-dark-bg);
+  color: #e9f6f8;
+  border-radius: 7px;
+  padding: 7px 10px 7px 36px;
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: 11.4px;
+  line-height: 1.55;
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+  margin-bottom: 7px;
+  border: 1px solid #0e4457;
+}
+
+.cmd-box pre {
+  margin: 0;
+  font-family: inherit;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #cde3e8;
+  border: none;
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.copy-btn:hover {
+  background: var(--mint);
+  color: var(--navy);
+}
+
+.copy-btn.copied {
+  background: var(--mint);
+  color: var(--navy);
+}
+
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: 11.4px;
+  background: var(--code-bg);
+  color: #08485e;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid #d5e2e6;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+kbd {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  background: #f4f7f8;
+  color: var(--navy);
+  border: 1px solid #b9cbd1;
+  border-bottom: 2px solid #96aeb6;
+  border-radius: 4px;
+  padding: 0px 5px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  line-height: 1.45;
+}
+
+/* ── Text Paragraphs & Notes ── */
+.prose p {
+  margin-bottom: 7px;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.note-box {
+  margin-top: 9px;
+  padding: 7px 10px;
+  background: #f5f9fa;
+  border-right: 3px solid var(--ocean);
+  border-radius: 6px;
+  font-size: 11.6px;
+  color: #364e57;
+  line-height: 1.6;
+}
+
+/* ── Slash Commands Table ── */
+.cmd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.2px;
+}
+
+.cmd-table tr {
+  border-bottom: 1px dashed #e3ecef;
+}
+
+.cmd-table tr:last-child {
+  border-bottom: none;
+}
+
+.cmd-table td {
+  padding: 4px 4px;
+  vertical-align: top;
+}
+
+.cmd-table td.cmd-col {
+  width: 34%;
+  white-space: nowrap;
+  padding-left: 10px;
+}
+
+.cmd-table td.cmd-col code {
+  font-weight: 600;
+  color: #063d50;
+  background: #edf4f7;
+}
+
+/* ── File Tree / Folders Table ── */
+.folder-heading {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--navy-deep);
+  background: #f1f6f8;
+  padding: 4px 9px;
+  border-radius: 5px;
+  margin-top: 9px;
+  margin-bottom: 6px;
+  border-right: 3px solid var(--coral);
+  display: block;
+}
+
+.folder-heading:first-child {
+  margin-top: 0;
+}
+
+.file-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.file-table tr {
+  border-bottom: 1px dashed #e8eff2;
+}
+
+.file-table tr:last-child {
+  border-bottom: none;
+}
+
+.file-table td {
+  padding: 3.5px 4px;
+  vertical-align: top;
+}
+
+.file-table td.path-col {
+  width: 44%;
+  padding-left: 8px;
+}
+
+.file-table tr.dir-row td {
+  padding-top: 6px;
+  border-bottom: none;
+}
+
+.file-table tr.sub-row td.path-col {
+  padding-right: 16px;
+}
+
+.dir-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.4px;
+  font-weight: 700;
+  color: #b54524;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* ── Two-Column MCP & Plugins Inner Split ── */
+.split-2 {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.split-2 .col-divider {
+  border-right: 1px solid var(--border);
+  padding-right: 18px;
+}
+
+.sub-title {
+  font-size: 11.2px;
+  font-weight: 800;
+  color: var(--ocean);
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* ── Bullet Lists (Pro Tips & IDE) ── */
+.tip-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tip-list li {
+  position: relative;
+  padding-right: 14px;
+  font-size: 12.3px;
+  line-height: 1.62;
+}
+
+.tip-list li::before {
+  content: "•";
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: var(--pink);
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.sec-navy .tip-list li::before { color: var(--ocean); }
+.sec-mint .tip-list li::before { color: #059c74; }
+.sec-amber .tip-list li::before { color: #c78b07; }
+
+/* ── Sheet Footer ── */
+.sheet-footer {
+  padding: 8px 26px 12px;
+  border-top: 1px solid #ecf2f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  background: #fafcfd;
+}
+
+.page-pill {
+  background: var(--navy);
+  color: #fff;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 10.5px;
+}
+
+/* Search Highlight */
+mark.search-hl {
+  background: #ffe066;
+  color: #04232e;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.no-results {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-size: 15px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px dashed #b9cbd1;
+}
+
+/* ── Responsive ── */
+@media (max-width: 820px) {
+  .top-grid, .bottom-grid, .p7-mid-grid, .split-2 {
+    grid-template-columns: 1fr;
+  }
+  .split-2 .col-divider {
+    border-right: none;
+    border-top: 1px solid var(--border);
+    padding-right: 0;
+    padding-top: 12px;
+  }
+  .sheet-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .sheet-meta {
+    text-align: right;
+  }
+  .search-box {
+    width: 150px;
+  }
+}
+
+/* ── Print Styles (Clean 7-Page PDF Export) ── */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 7mm;
+  }
+  body {
+    background: #fff;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .toolbar, .copy-btn {
+    display: none !important;
+  }
+  .sheets-wrap {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+  }
+  .sheet {
+    display: block !important;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .sheet-header {
+    padding: 12px 18px;
+  }
+  .sheet-title-group h1 {
+    font-size: 20px;
+  }
+  .sheet-body {
+    padding: 10px 14px;
+    gap: 9px;
+  }
+  .card-body {
+    padding: 8px 10px;
+    font-size: 10.5px;
+  }
+  .cmd-table, .file-table, .tip-list li {
+    font-size: 10.2px;
+  }
+  .cmd-box {
+    padding: 5px 8px;
+    font-size: 9.8px;
+  }
+  code, kbd {
+    font-size: 9.8px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Interactive Navigation Toolbar -->
+<nav class="toolbar" aria-label="ناوبری صفحات جزوه">
+  <div class="toolbar-inner">
+    <div class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-target="all">همه (۷ صفحه)</button>
+      <button class="tab-btn" data-target="page-1">۱. Claude Code</button>
+      <button class="tab-btn" data-target="page-2">۲. Copilot CLI</button>
+      <button class="tab-btn" data-target="page-3">۳. Codex CLI</button>
+      <button class="tab-btn" data-target="page-4">۴. Cursor CLI</button>
+      <button class="tab-btn" data-target="page-5">۵. OpenCode</button>
+      <button class="tab-btn" data-target="page-6">۶. Pi</button>
+      <button class="tab-btn" data-target="page-7">۷. Gemini و Antigravity</button>
+    </div>
+    <div class="toolbar-actions">
+      <input type="search" id="searchInput" class="search-box" placeholder="جستجوی دستور، فایل یا ابزار...">
+      <button class="print-btn" onclick="window.print()">🖨️ چاپ / PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main class="sheets-wrap" id="sheetsContainer">
+  <div class="no-results" id="noResults">موردی با این عبارت در هیچ‌یک از ۷ صفحه پیدا نشد.</div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PAGE 1: CLAUDE CODE
+       ═══════════════════════════════════════════════════════════ -->
+  <article class="sheet" id="page-1" data-title="Claude Code کلود کد">
+    <header class="sheet-header">
+      <div class="sheet-title-group">
+        <h1>Claude Code</h1>
+        <div class="sheet-subtitle">راهنمای مرجع تک‌صفحه‌ای</div>
+      </div>
+      <div class="sheet-meta">
+        <div>جزوه ایجنت‌های کدنویسی</div>
+        <div class="meta-course">AI SDLC: مهندس نرم‌افزار بومی هوش مصنوعی</div>
+      </div>
+    </header>
+
+    <div class="sheet-body">
+      <div class="top-grid">
+        <div class="left-stack">
+          <!-- Section 1 -->
+          <section class="card sec-mint">
+            <div class="card-header"><span class="card-badge">1</span> شروع به کار</div>
+            <div class="card-body prose">
+              <div class="cmd-label">مک (ترمینال)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+              <div class="cmd-label">ویندوز (PowerShell)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+              <p>دستور <code>claude</code> را در پوشه پروژه خود اجرا کنید و از طریق مرورگر وارد حساب شوید. دستور <code>/login</code> حساب کاربری را تغییر می‌دهد. برای استفاده به اشتراک Claude Pro یا بالاتر، یا اعتبار API کنسول کلود (Claude Console) نیاز دارید.</p>
+              <p>کلیدهای <kbd>Shift+Tab</kbd> بین حالت‌های <strong>Manual</strong> (دستی)، <strong>Accept edits</strong> (پذیرش ویرایش‌ها)، <strong>Plan</strong> (برنامه‌ریزی) و <strong>Auto</strong> (خودکار) جابه‌جا می‌شوند. پیشنهاد من حالت <strong>Auto</strong> (حالت پیش‌فرض) است: کلود بدون پرسش کار می‌کند و یک مدل در پس‌زمینه اقدامات آن را بررسی می‌کند.</p>
+            </div>
+          </section>
+
+          <!-- Section 2 -->
+          <section class="card sec-amber">
+            <div class="card-header"><span class="card-badge">2</span> دستورات اسلش پرکاربرد</div>
+            <div class="card-body">
+              <table class="cmd-table">
+                <tr><td class="cmd-col"><code>/model</code></td><td>انتخاب مدل (کلیدهای جهت چپ و راست میزان تلاش استدلالی را تنظیم می‌کنند)</td></tr>
+                <tr><td class="cmd-col"><code>/effort</code></td><td>تنظیم میزان تلاش استدلالی (reasoning effort)</td></tr>
+                <tr><td class="cmd-col"><code>/context</code></td><td>مشاهده مواردی که پنجره کانتکست را پر کرده‌اند</td></tr>
+                <tr><td class="cmd-col"><code>/compact</code></td><td>خلاصه‌سازی گفتگو برای آزاد کردن فضای کانتکست</td></tr>
+                <tr><td class="cmd-col"><code>/clear</code></td><td>شروع یک گفتگوی جدید با کانتکست خالی</td></tr>
+                <tr><td class="cmd-col"><code>/usage</code></td><td>هزینه نشست فعلی و سقف مصرف اشتراک شما</td></tr>
+                <tr><td class="cmd-col"><code>/skills</code></td><td>نمایش فهرست مهارت‌های (skills) شما</td></tr>
+                <tr><td class="cmd-col"><code>/mcp</code></td><td>بررسی سرورهای MCP و ورود به آن‌ها</td></tr>
+                <tr><td class="cmd-col"><code>/plugin</code></td><td>یافتن، نصب و مدیریت افزونه‌ها (plugins)</td></tr>
+                <tr><td class="cmd-col"><code>/permissions</code></td><td>تنظیم قوانین مجاز (allow)، پرسش (ask) و مسدودسازی (deny) برای ابزارها</td></tr>
+                <tr><td class="cmd-col"><code>/memory</code></td><td>ویرایش فایل‌های دستورالعمل و خاموش کردن حافظه خودکار</td></tr>
+                <tr><td class="cmd-col"><code>/rewind</code></td><td>بازگردانی (roll back) کد، گفتگو یا هر دو</td></tr>
+                <tr><td class="cmd-col"><code>/help</code></td><td>نمایش فهرست تمام دستورات</td></tr>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Section 3 -->
+        <section class="card sec-coral">
+          <div class="card-header"><span class="card-badge">3</span> فایل‌ها و پوشه‌ها</div>
+          <div class="card-body">
+            <span class="folder-heading">در مخزن پروژه (Repo)</span>
+            <table class="file-table">
+              <tr><td class="path-col"><code>AGENTS.md</code></td><td>دستورالعمل‌های پروژه؛ زمانی خوانده می‌شود که فایل <code>CLAUDE.md</code> وجود نداشته باشد</td></tr>
+              <tr><td class="path-col"><code>CLAUDE.md</code></td><td>اختیاری. نوشتن خط <code>@AGENTS.md</code> محتوای <code>AGENTS.md</code> را وارد می‌کند.</td></tr>
+              <tr><td class="path-col"><code>.mcp.json</code></td><td>سرورهای MCP پروژه</td></tr>
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">.claude/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>settings.json</code></td><td>مجوزها و افزونه‌های اشتراکی تیم</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>settings.local.json</code></td><td>تنظیمات شخصی شما (خارج از git)</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>skills/&lt;name&gt;/SKILL.md</code></td><td>مهارت‌های (skills) پروژه</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>agents/</code></td><td>زیرایجنت‌ها (Subagents)</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>commands/</code></td><td>دستورات اسلش اختصاصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>rules/</code></td><td>دستورالعمل‌های تکمیلی (به صورت اختیاری فقط برای مسیرهای خاص)</td></tr>
+            </table>
+
+            <span class="folder-heading">در پوشه خانگی شما (Home Folder)</span>
+            <table class="file-table">
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">~/.claude/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>CLAUDE.md</code></td><td>دستورالعمل‌های شما برای تمام پروژه‌ها</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>settings.json</code></td><td>تنظیمات شما برای تمام پروژه‌ها</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>skills/</code> <code>agents/</code></td><td>مهارت‌ها و زیرایجنت‌های شخصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>plugins/</code></td><td>افزونه‌ها و مارکت‌پلیس‌های نصب‌شده</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>projects/</code></td><td>متن گفتگوها (transcripts) و حافظه خودکار</td></tr>
+              <tr><td class="path-col"><code>~/.claude.json</code></td><td>حساب کاربری، پوشه‌های مورد اعتماد و سرورهای MCP شخصی شما</td></tr>
+            </table>
+
+            <div class="note-box">
+              در ویندوز، نماد <code>~</code> به پوشه کاربری شما (<code>$HOME</code> در PowerShell) اشاره دارد.<br>
+              هنگام تداخل دو فایل، اولویت با <code>settings.local.json</code> است، سپس <code>settings.json</code> پروژه و در نهایت فایل موجود در <code>~/.claude</code>.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Section 4 -->
+      <section class="card sec-ocean">
+        <div class="card-header"><span class="card-badge">4</span> سرورهای MCP، افزونه‌ها و مارکت‌پلیس‌ها</div>
+        <div class="card-body">
+          <div class="split-2">
+            <div class="prose">
+              <span class="sub-title">افزودن سرور MCP (در ترمینال)</span>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>claude mcp add -s project playwright -- npx @playwright/mcp@latest
+claude mcp add --transport http &lt;name&gt; &lt;url&gt;</pre></div>
+              <p>دستور اول یک سرور محلی اجرا می‌کند و دستور دوم به یک سرور از راه دور متصل می‌شود. پرچم <code>-s</code> محدوده (scope) را تعیین می‌کند: <code>local</code> (پیش‌فرض) فقط برای شما در این پروژه، <code>project</code> در <code>.mcp.json</code> برای کل تیم، و <code>user</code> برای شما در تمام پروژه‌ها. دستور <code>/mcp</code> وضعیت هر سرور را نمایش می‌دهد.</p>
+            </div>
+            <div class="col-divider prose">
+              <span class="sub-title">افزونه‌ها و مارکت‌پلیس‌ها (در Claude Code)</span>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>/plugin
+/plugin marketplace add &lt;owner&gt;/&lt;repo&gt;
+/plugin install &lt;plugin&gt;@&lt;marketplace&gt;</pre></div>
+              <p>یک افزونه (plugin) مجموعه‌ای از مهارت‌ها، زیرایجنت‌ها، هوک‌ها و سرورهای MCP را بسته‌بندی می‌کند. مارکت‌پلیس فهرستی از افزونه‌ها در یک مخزن گیت‌هاب است و مارکت‌پلیس Anthropic به صورت پیش‌فرض داخلی است. برای ثبت افزونه در <code>.claude/settings.json</code> جهت استفاده کل تیم، محدوده <code>project</code> را انتخاب کنید.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sections 5 & 6 -->
+      <div class="bottom-grid">
+        <section class="card sec-pink">
+          <div class="card-header"><span class="card-badge">5</span> نکات حرفه‌ای</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li><code>claude -c</code> آخرین گفتگوی شما را در همین مسیر ادامه می‌دهد. <code>/resume</code> یا <code>claude -r</code> گفتگوی قبلی دلخواه را انتخاب می‌کند.</li>
+              <li><code>/remote-control</code> (یا <code>/rc</code>) امکان ادامه همین نشست را از گوشی یا <code>claude.ai/code</code> در حالی که روی رایانه شما اجرا می‌شود فراهم می‌کند.</li>
+              <li>نماد <code>!</code> یک دستور شل را داخل نشست اجرا می‌کند و <code>@</code> یک فایل اضافه می‌کند.</li>
+              <li>کلید <kbd>Esc</kbd> کلود را متوقف می‌کند و دو بار <kbd>Esc</kbd> بخش بازگردانی (rewind) را باز می‌کند.</li>
+              <li><kbd>Ctrl+G</kbd> پرامپت شما را در ویرایشگر متن باز می‌کند.</li>
+              <li><code>/btw</code> یک سؤال حاشیه‌ای می‌پرسد که وارد تاریخچه گفتگو نمی‌شود.</li>
+              <li><code>claude -w &lt;name&gt;</code> به یک نشست موازی، <code>git worktree</code> اختصاصی خودش را می‌دهد.</li>
+              <li><code>claude -p "&lt;prompt&gt;"</code> یک بار اجرا شده و خارج می‌شود؛ مناسب برای اسکریپت‌ها و CI.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card sec-navy">
+          <div class="card-header"><span class="card-badge">6</span> در VS Code و اپلیکیشن دسکتاپ</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li>در درس‌ها از نسخه CLI در ترمینال VS Code استفاده شده است.</li>
+              <li>افزونه VS Code پنلی اضافه می‌کند که تنظیمات، سرورهای MCP، افزونه‌ها و تاریخچه شما را با CLI به اشتراک می‌گذارد.</li>
+              <li>حالت مجوز (permission mode) را در زیر کادر پرامپت انتخاب کنید. در حالت Manual، هر ویرایش به صورت diff برای تأیید یا رد باز می‌شود.</li>
+              <li>برخی دستورات به صورت دکمه در دسترس‌اند: برای بازگردانی (rewind) نشانگر را روی پیام ببرید یا برای ادامه نشست، بخش Session history را باز کنید.</li>
+              <li>همچنین می‌توانید Claude Code را از تب Code در اپلیکیشن دسکتاپ کلود یا به صورت ابری در <code>claude.ai/code</code> اجرا کنید.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>AI SDLC — راهنمای مرجع Claude Code</span>
+      <span class="page-pill">صفحه ۱ از ۷</span>
+    </footer>
+  </article>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PAGE 2: GITHUB COPILOT CLI
+       ═══════════════════════════════════════════════════════════ -->
+  <article class="sheet" id="page-2" data-title="GitHub Copilot CLI گیت هاب کوپایلوت">
+    <header class="sheet-header">
+      <div class="sheet-title-group">
+        <h1>GitHub Copilot CLI</h1>
+        <div class="sheet-subtitle">راهنمای مرجع تک‌صفحه‌ای</div>
+      </div>
+      <div class="sheet-meta">
+        <div>جزوه ایجنت‌های کدنویسی</div>
+        <div class="meta-course">AI SDLC: مهندس نرم‌افزار بومی هوش مصنوعی</div>
+      </div>
+    </header>
+
+    <div class="sheet-body">
+      <div class="top-grid">
+        <div class="left-stack">
+          <section class="card sec-mint">
+            <div class="card-header"><span class="card-badge">1</span> شروع به کار</div>
+            <div class="card-body prose">
+              <div class="cmd-label">مک (ترمینال)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>brew install --cask copilot-cli</pre></div>
+              <div class="cmd-label">ویندوز (PowerShell 7)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>winget install GitHub.Copilot</pre></div>
+              <p>دستور <code>copilot</code> را در پوشه پروژه اجرا کنید، پوشه را مورد اعتماد (trust) اعلام کنید و در صورت وارد نشدن، <code>/login</code> را بزنید. تمام پلن‌های Copilot شامل CLI هستند و Copilot Free مصرف محدود دارد. در ویندوز به PowerShell نسخه ۶ یا بالاتر نیاز است.</p>
+              <p>کلیدهای <kbd>Shift+Tab</kbd> بین حالت‌های <strong>standard</strong>، <strong>plan</strong> و <strong>autopilot</strong> جابه‌جا می‌شوند. دستور <code>/permissions assisted</code> نزدیک‌ترین گزینه به حالت Auto در Claude Code است: یک مدل درخواست‌های امن را تأیید می‌کند و درباره بقیه از شما می‌پرسد.</p>
+            </div>
+          </section>
+
+          <section class="card sec-amber">
+            <div class="card-header"><span class="card-badge">2</span> دستورات اسلش پرکاربرد</div>
+            <div class="card-body">
+              <table class="cmd-table">
+                <tr><td class="cmd-col"><code>/model</code></td><td>انتخاب مدل و میزان تلاش استدلالی</td></tr>
+                <tr><td class="cmd-col"><code>/usage</code></td><td>توکن‌های نشست، اعتبارها و مدت‌زمان</td></tr>
+                <tr><td class="cmd-col"><code>/context</code></td><td>مشاهده مواردی که پنجره کانتکست را پر کرده‌اند</td></tr>
+                <tr><td class="cmd-col"><code>/compact</code></td><td>خلاصه‌سازی تاریخچه برای آزاد کردن کانتکست</td></tr>
+                <tr><td class="cmd-col"><code>/clear</code></td><td>شروع یک گفتگوی جدید</td></tr>
+                <tr><td class="cmd-col"><code>/resume</code></td><td>جابه‌جایی به یک نشست قبلی</td></tr>
+                <tr><td class="cmd-col"><code>/undo</code></td><td>بازگردانی نوبت‌ها و در صورت انتخاب شما، تغییرات فایل‌ها</td></tr>
+                <tr><td class="cmd-col"><code>/permissions</code></td><td>تغییر حالت تأیید (approval mode)</td></tr>
+                <tr><td class="cmd-col"><code>/instructions</code></td><td>مشاهده و فعال/غیرفعال کردن فایل‌های دستورالعمل</td></tr>
+                <tr><td class="cmd-col"><code>/skills</code></td><td>فهرست کردن و مدیریت مهارت‌ها</td></tr>
+                <tr><td class="cmd-col"><code>/mcp</code></td><td>مدیریت سرورهای MCP</td></tr>
+                <tr><td class="cmd-col"><code>/plugin</code></td><td>مدیریت افزونه‌ها و مارکت‌پلیس‌ها</td></tr>
+                <tr><td class="cmd-col"><code>/help</code></td><td>فهرست دستورات و میانبرها</td></tr>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section class="card sec-coral">
+          <div class="card-header"><span class="card-badge">3</span> فایل‌ها و پوشه‌ها</div>
+          <div class="card-body">
+            <span class="folder-heading">در مخزن پروژه (Repo)</span>
+            <table class="file-table">
+              <tr><td class="path-col"><code>AGENTS.md</code></td><td>دستورالعمل‌ها (<code>CLAUDE.md</code> نیز کار می‌کند)</td></tr>
+              <tr><td class="path-col"><code>.mcp.json</code></td><td>سرورهای MCP پروژه</td></tr>
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">.github/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>copilot-instructions.md</code></td><td>دستورالعمل‌های بیشتر</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>instructions/</code></td><td>دستورالعمل‌های اختصاصی برای مسیرهای منطبق</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>skills/</code></td><td>مهارت‌های پروژه</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>agents/</code></td><td>ایجنت‌های سفارشی (<code>*.agent.md</code>)</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>hooks/</code></td><td>هوک‌ها</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>copilot/settings.json</code></td><td>تنظیمات اشتراکی مخزن</td></tr>
+            </table>
+
+            <span class="folder-heading">در پوشه خانگی شما (Home Folder)</span>
+            <table class="file-table">
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">~/.copilot/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>settings.json</code></td><td>تنظیمات شخصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>mcp-config.json</code></td><td>سرورهای MCP شخصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>copilot-instructions.md</code></td><td>دستورالعمل‌های شخصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>skills/</code> <code>agents/</code></td><td>مهارت‌ها و ایجنت‌های شخصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>session-state/</code></td><td>نشست‌های ذخیره‌شده</td></tr>
+            </table>
+
+            <div class="note-box">
+              کوپایلوت تمام فایل‌های دستورالعملی را که پیدا کند با هم ادغام می‌کند، بنابراین مراقب باشید با یکدیگر تناقض نداشته باشند. همچنین مهارت‌ها را از <code>.agents/skills/</code> و <code>.claude/skills/</code> می‌خواند.<br>
+              در ویندوز، <code>~</code> پوشه کاربری شما (<code>$HOME</code> در PowerShell) است.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card sec-ocean">
+        <div class="card-header"><span class="card-badge">4</span> سرورهای MCP، افزونه‌ها و مارکت‌پلیس‌ها</div>
+        <div class="card-body">
+          <div class="split-2">
+            <div class="prose">
+              <span class="sub-title">افزودن سرور MCP (در ترمینال)</span>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>copilot mcp add playwright -- npx @playwright/mcp@latest
+copilot mcp add --transport http &lt;name&gt; &lt;url&gt;</pre></div>
+              <p>دستور اول یک سرور محلی اجرا می‌کند و دستور دوم به سرور از راه دور وصل می‌شود. هر دو فقط برای شما در <code>~/.copilot/mcp-config.json</code> ذخیره می‌شوند. برای سطح پروژه، سرور را در <code>.mcp.json</code> قرار دهید. سرور MCP گیت‌هاب به صورت داخلی وجود دارد و <code>/mcp</code> همه را نمایش می‌دهد.</p>
+            </div>
+            <div class="col-divider prose">
+              <span class="sub-title">افزونه‌ها و مارکت‌پلیس‌ها (در Copilot)</span>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>/plugin
+/plugin marketplace add &lt;owner&gt;/&lt;repo&gt;
+/plugin install &lt;plugin&gt;@&lt;marketplace&gt;</pre></div>
+              <p>مارکت‌پلیس <code>awesome-copilot</code> به صورت پیش‌فرض داخلی است و می‌توانید مارکت‌پلیس‌های Claude Code را نیز اضافه کنید.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-grid">
+        <section class="card sec-pink">
+          <div class="card-header"><span class="card-badge">5</span> نکات حرفه‌ای</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li><code>copilot --continue</code> آخرین نشست شما را ادامه می‌دهد. <code>/resume</code> نشست دیگری را انتخاب می‌کند.</li>
+              <li><code>!git status</code> دستوری را بدون دخالت مدل اجرا می‌کند. <code>@</code> یک فایل و <code>#123</code> یک Issue یا PR اضافه می‌کند.</li>
+              <li><code>/delegate &lt;task&gt;</code> وظیفه را به ایجنت ابری می‌سپارد که یک پیش‌نویس PR (draft PR) باز می‌کند.</li>
+              <li>دو بار <kbd>Esc</kbd> نوبت در حال اجرا را متوقف می‌کند. <kbd>Ctrl+G</kbd> پرامپت را در ویرایشگر متن باز می‌کند.</li>
+              <li><code>/fleet &lt;task&gt;</code> زیرایجنت‌ها را به صورت موازی اجرا می‌کند. <code>copilot -w</code> در <code>git worktree</code> اختصاصی خود کار می‌کند.</li>
+              <li><code>/ask</code> یک سؤال حاشیه‌ای می‌پرسد که در تاریخچه ثبت نمی‌شود.</li>
+              <li><code>copilot -p "&lt;prompt&gt;" --allow-all-tools</code> یک بار اجرا می‌شود؛ مناسب برای اسکریپت‌ها و CI.</li>
+              <li><code>/share</code> نشست را به صورت فایل، صفحه وب یا Gist ذخیره می‌کند.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card sec-navy">
+          <div class="card-header"><span class="card-badge">6</span> در VS Code</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li>کوپایلوت به صورت داخلی در VS Code تعبیه شده است. ورود بدون اشتراک، نسخه Copilot Free را فعال می‌کند.</li>
+              <li>Copilot Chat همان فایل‌های <code>AGENTS.md</code> و دستورالعمل‌های پوشه <code>.github</code> را می‌خواند.</li>
+              <li>فایل MCP در VS Code مسیر <code>.vscode/mcp.json</code> است که نسخه CLI آن را نمی‌خواند.</li>
+              <li>فایل‌های پرامپت (<code>.github/prompts/</code>) در VS Code کار می‌کنند اما در CLI پشتیبانی نمی‌شوند.</li>
+              <li>دستور <code>/ide</code> نسخه CLI را به VS Code متصل می‌کند تا ویرایش‌های پیشنهادی آن به صورت diff در ادیتور باز شوند.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>AI SDLC — راهنمای مرجع GitHub Copilot CLI</span>
+      <span class="page-pill">صفحه ۲ از ۷</span>
+    </footer>
+  </article>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PAGE 3: CODEX CLI
+       ═══════════════════════════════════════════════════════════ -->
+  <article class="sheet" id="page-3" data-title="Codex CLI کدکس چت جی پی تی">
+    <header class="sheet-header">
+      <div class="sheet-title-group">
+        <h1>Codex CLI</h1>
+        <div class="sheet-subtitle">راهنمای مرجع تک‌صفحه‌ای</div>
+      </div>
+      <div class="sheet-meta">
+        <div>جزوه ایجنت‌های کدنویسی</div>
+        <div class="meta-course">AI SDLC: مهندس نرم‌افزار بومی هوش مصنوعی</div>
+      </div>
+    </header>
+
+    <div class="sheet-body">
+      <div class="top-grid">
+        <div class="left-stack">
+          <section class="card sec-mint">
+            <div class="card-header"><span class="card-badge">1</span> شروع به کار</div>
+            <div class="card-body prose">
+              <div class="cmd-label">مک (ترمینال)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>curl -fsSL https://chatgpt.com/codex/install.sh | sh</pre></div>
+              <div class="cmd-label">ویندوز (PowerShell)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</pre></div>
+              <p>دستور <code>codex</code> را در پوشه پروژه اجرا کنید و گزینه Sign in with ChatGPT را بزنید. به اشتراک ChatGPT Plus یا بالاتر یا کلید API اوپن‌ای‌آی نیاز دارید. وقتی Codex درباره اعتماد به پوشه پرسید، بله بزنید تا پوشه <code>.codex/</code> بارگذاری شود.</p>
+              <p><code>/permissions</code> بین <strong>Auto</strong> (پیش‌فرض در مخزن git) و <strong>Read Only</strong> جابه‌جا می‌شود. حالت Auto داخل پروژه کار می‌کند و قبل از خروج از آن یا استفاده از شبکه اجازه می‌گیرد. دستور <code>codex --approve-for-me</code> از یک مدل بازبین برای تأیید خودکار اقدامات استفاده می‌کند (مشابه حالت Auto در Claude Code).</p>
+            </div>
+          </section>
+
+          <section class="card sec-amber">
+            <div class="card-header"><span class="card-badge">2</span> دستورات اسلش پرکاربرد</div>
+            <div class="card-body">
+              <table class="cmd-table">
+                <tr><td class="cmd-col"><code>/model</code></td><td>انتخاب مدل و میزان تلاش استدلالی</td></tr>
+                <tr><td class="cmd-col"><code>/permissions</code></td><td>تعیین کارهایی که Codex می‌تواند بدون پرسش انجام دهد</td></tr>
+                <tr><td class="cmd-col"><code>/status</code></td><td>مشاهده مدل، مجوزها و فضای باقی‌مانده کانتکست</td></tr>
+                <tr><td class="cmd-col"><code>/usage</code></td><td>مصرف توکن و سقف اشتراک</td></tr>
+                <tr><td class="cmd-col"><code>/compact</code></td><td>خلاصه‌سازی گفتگو برای آزاد کردن کانتکست</td></tr>
+                <tr><td class="cmd-col"><code>/new</code></td><td>شروع یک گفتگوی جدید</td></tr>
+                <tr><td class="cmd-col"><code>/resume</code></td><td>باز کردن دوباره یک گفتگوی ذخیره‌شده</td></tr>
+                <tr><td class="cmd-col"><code>/init</code></td><td>ایجاد فایل <code>AGENTS.md</code> برای این مخزن</td></tr>
+                <tr><td class="cmd-col"><code>/diff</code></td><td>نمایش <code>git diff</code> شامل فایل‌های جدید</td></tr>
+                <tr><td class="cmd-col"><code>/review</code></td><td>بررسی تغییرات شما و فهرست کردن یافته‌ها</td></tr>
+                <tr><td class="cmd-col"><code>/skills</code></td><td>مرور و استفاده از مهارت‌ها</td></tr>
+                <tr><td class="cmd-col"><code>/mcp</code></td><td>فهرست سرورهای MCP و ابزارهای آن‌ها</td></tr>
+                <tr><td class="cmd-col"><code>/plugins</code></td><td>مرور، نصب و فعال‌سازی افزونه‌ها</td></tr>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section class="card sec-coral">
+          <div class="card-header"><span class="card-badge">3</span> فایل‌ها و پوشه‌ها</div>
+          <div class="card-body">
+            <span class="folder-heading">در مخزن پروژه (Repo)</span>
+            <table class="file-table">
+              <tr><td class="path-col"><code>AGENTS.md</code></td><td>دستورالعمل‌ها؛ از ریشه مخزن به سمت زیرپوشه‌ها خوانده می‌شود</td></tr>
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">.codex/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>config.toml</code></td><td>تنظیمات پروژه و سرورهای MCP</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>agents/</code></td><td>زیرایجنت‌ها، هرکدام در یک فایل <code>.toml</code></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>hooks.json</code></td><td>هوک‌ها</td></tr>
+              <tr><td class="path-col"><code>.agents/skills/</code></td><td>مهارت‌های پروژه؛ با <code>$name</code> فراخوانی می‌شوند</td></tr>
+            </table>
+
+            <span class="folder-heading">در پوشه خانگی شما (Home Folder)</span>
+            <table class="file-table">
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">~/.codex/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>config.toml</code></td><td>تنظیمات و سرورهای MCP شخصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>AGENTS.md</code></td><td>دستورالعمل‌های شما برای تمام پروژه‌ها</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>auth.json</code></td><td>اطلاعات ورود به حساب شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>sessions/</code></td><td>گفتگوهای ذخیره‌شده</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>rules/</code></td><td>دستوراتی که همیشه مجاز اعلام کرده‌اید</td></tr>
+              <tr><td class="path-col"><code>~/.agents/skills/</code></td><td>مهارت‌های شخصی شما</td></tr>
+            </table>
+
+            <div class="note-box">
+              کدکس فقط در صورتی <code>CLAUDE.md</code> را می‌خواند که آن را به کلید <code>project_doc_fallback_filenames</code> در <code>config.toml</code> اضافه کنید.<br>
+              در ویندوز، <code>~</code> پوشه کاربری شما (<code>$HOME</code> در PowerShell) است.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card sec-ocean">
+        <div class="card-header"><span class="card-badge">4</span> سرورهای MCP، افزونه‌ها و مارکت‌پلیس‌ها</div>
+        <div class="card-body">
+          <div class="split-2">
+            <div class="prose">
+              <span class="sub-title">افزودن سرور MCP (در ترمینال)</span>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>codex mcp add playwright -- npx @playwright/mcp@latest
+codex mcp add &lt;name&gt; --url &lt;url&gt;</pre></div>
+              <p>هر دو دستور در <code>~/.codex/config.toml</code> برای شما در تمام پروژه‌ها ذخیره می‌شوند. برای سطح پروژه، خودتان یک جدول <code>[mcp_servers.playwright]</code> به <code>.codex/config.toml</code> اضافه کنید.</p>
+            </div>
+            <div class="col-divider prose">
+              <span class="sub-title">افزونه‌ها و مارکت‌پلیس‌ها</span>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>/plugins
+codex plugin add &lt;plugin&gt;@&lt;marketplace&gt;
+codex plugin marketplace add &lt;owner&gt;/&lt;repo&gt;</pre></div>
+              <p>یک افزونه می‌تواند مهارت‌ها، سرورهای MCP، اپلیکیشن‌ها و هوک‌ها را بسته‌بندی کند. پس از نصب هر افزونه، یک نشست جدید آغاز کنید.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-grid">
+        <section class="card sec-pink">
+          <div class="card-header"><span class="card-badge">5</span> نکات حرفه‌ای</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li><code>codex resume --last</code> آخرین گفتگوی شما را ادامه می‌دهد. <code>/resume</code> گفتگوی دیگری را انتخاب می‌کند.</li>
+              <li><code>!</code> دستور شل اجرا می‌کند. <code>@</code> فایل اضافه می‌کند و <code>$</code> به یک مهارت اشاره می‌کند.</li>
+              <li>کلید <kbd>Enter</kbd> حین کار، Codex را هدایت می‌کند و <kbd>Tab</kbd> پیام بعدی را در صف قرار می‌دهد.</li>
+              <li>دو بار <kbd>Esc</kbd> پیام قبلی شما را ویرایش کرده و گفتگو را از همان نقطه منشعب (fork) می‌کند.</li>
+              <li><kbd>Ctrl+G</kbd> پرامپت شما را در ویرایشگر متن باز می‌کند.</li>
+              <li><code>codex --worktree</code> به یک گفتگوی موازی، <code>git worktree</code> اختصاصی می‌دهد.</li>
+              <li><code>codex exec "&lt;task&gt;"</code> یک بار برای اسکریپت‌ها و CI اجرا می‌شود و حالت آن فقط‌خواندنی است مگر آنکه <code>--sandbox workspace-write</code> اضافه کنید.</li>
+              <li><code>/import</code> دستورالعمل‌ها، مهارت‌ها، سرورهای MCP و افزونه‌های Claude Code شما را منتقل می‌کند.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card sec-navy">
+          <div class="card-header"><span class="card-badge">6</span> در IDE و اپلیکیشن ChatGPT</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li>افزونه IDE (برای VS Code، Cursor و Windsurf) فایل <code>config.toml</code> و ورود حساب شما را با CLI به اشتراک می‌گذارد.</li>
+              <li>مجوزها از منوی زیر پرامپت تنظیم می‌شوند: <strong>Ask for approval</strong>، <strong>Approve for me</strong> یا <strong>Full access</strong>.</li>
+              <li>افزونه IDE از افزونه‌ها (plugins) پشتیبانی نمی‌کند.</li>
+              <li>اپلیکیشن دسکتاپ ChatGPT هر گفتگوی Codex را به صورت محلی، در worktree یا در فضای ابری اجرا می‌کند؛ دستور <code>codex app</code> آن را باز می‌کند.</li>
+              <li>Codex cloud روی مخازن گیت‌هاب شما در فضای کاری اختصاصی خود کار می‌کند و نیازمند ورود با حساب ChatGPT است.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>AI SDLC — راهنمای مرجع Codex CLI</span>
+      <span class="page-pill">صفحه ۳ از ۷</span>
+    </footer>
+  </article>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PAGE 4: CURSOR CLI
+       ═══════════════════════════════════════════════════════════ -->
+  <article class="sheet" id="page-4" data-title="Cursor CLI کرسر">
+    <header class="sheet-header">
+      <div class="sheet-title-group">
+        <h1>Cursor CLI</h1>
+        <div class="sheet-subtitle">راهنمای مرجع تک‌صفحه‌ای</div>
+      </div>
+      <div class="sheet-meta">
+        <div>جزوه ایجنت‌های کدنویسی</div>
+        <div class="meta-course">AI SDLC: مهندس نرم‌افزار بومی هوش مصنوعی</div>
+      </div>
+    </header>
+
+    <div class="sheet-body">
+      <div class="top-grid">
+        <div class="left-stack">
+          <section class="card sec-mint">
+            <div class="card-header"><span class="card-badge">1</span> شروع به کار</div>
+            <div class="card-body prose">
+              <div class="cmd-label">مک (ترمینال)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>curl https://cursor.com/install -fsS | bash</pre></div>
+              <div class="cmd-label">ویندوز (PowerShell)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>irm 'https://cursor.com/install?win32=true' | iex</pre></div>
+              <p>با <code>agent login</code> وارد حساب شوید، سپس <code>agent</code> را در پوشه پروژه اجرا کنید. نام قدیمی <code>cursor-agent</code> همچنان کار می‌کند. پلن Plus از مدل‌های خود Cursor استفاده می‌کند و مدل‌های Claude، GPT و Gemini از پلن Premium در دسترس‌اند.</p>
+              <p>کلیدهای <kbd>Shift+Tab</kbd> بین حالت‌های <strong>Agent</strong>، <strong>Plan</strong> و <strong>Ask</strong> جابه‌جا می‌شوند. برای تأییدها، <code>/auto-review</code> نزدیک‌ترین معادل به حالت Auto در Claude Code است: یک مدل اقداماتی را که در فهرست مجاز شما نیستند بررسی می‌کند.</p>
+            </div>
+          </section>
+
+          <section class="card sec-amber">
+            <div class="card-header"><span class="card-badge">2</span> دستورات اسلش پرکاربرد</div>
+            <div class="card-body">
+              <table class="cmd-table">
+                <tr><td class="cmd-col"><code>/model</code></td><td>انتخاب مدل (کلید <kbd>Tab</kbd> در پلن Premium میزان تلاش استدلالی را تنظیم می‌کند)</td></tr>
+                <tr><td class="cmd-col"><code>/usage</code></td><td>مصرف اشتراک، هزینه و تاریخ بازنشانی</td></tr>
+                <tr><td class="cmd-col"><code>/context</code></td><td>مشاهده مواردی که پنجره کانتکست را پر کرده‌اند</td></tr>
+                <tr><td class="cmd-col"><code>/compact</code></td><td>خلاصه‌سازی گفتگو برای آزاد کردن کانتکست</td></tr>
+                <tr><td class="cmd-col"><code>/clear</code></td><td>شروع یک گفتگوی جدید</td></tr>
+                <tr><td class="cmd-col"><code>/resume</code></td><td>انتخاب یکی از گفتگوهای اخیر برای ادامه</td></tr>
+                <tr><td class="cmd-col"><code>/skills</code></td><td>مرور مهارت‌های شما</td></tr>
+                <tr><td class="cmd-col"><code>/rules</code></td><td>مرور و ویرایش قوانین پروژه</td></tr>
+                <tr><td class="cmd-col"><code>/mcp</code></td><td>مدیریت سرورهای MCP و ورود به آن‌ها</td></tr>
+                <tr><td class="cmd-col"><code>/plugin</code></td><td>مدیریت افزونه‌ها و مارکت‌پلیس‌ها</td></tr>
+                <tr><td class="cmd-col"><code>/config</code></td><td>تنظیمات، شامل قوانین تأیید</td></tr>
+                <tr><td class="cmd-col"><code>/rewind</code></td><td>بازگردانی فایل‌ها و گفتگو به یک نوبت قبلی</td></tr>
+                <tr><td class="cmd-col"><code>/help</code></td><td>راهنمایی درباره هر دستور</td></tr>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section class="card sec-coral">
+          <div class="card-header"><span class="card-badge">3</span> فایل‌ها و پوشه‌ها</div>
+          <div class="card-body">
+            <span class="folder-heading">در مخزن پروژه (Repo)</span>
+            <table class="file-table">
+              <tr><td class="path-col"><code>AGENTS.md</code></td><td>دستورالعمل‌ها در ریشه و زیرپوشه‌ها</td></tr>
+              <tr><td class="path-col"><code>CLAUDE.md</code></td><td>در ریشه پروژه خوانده می‌شود</td></tr>
+              <tr><td class="path-col"><code>.cursorignore</code></td><td>فایل‌هایی که ابزارهای فایل ایجنت از آن‌ها چشم‌پوشی می‌کنند</td></tr>
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">.cursor/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>rules/*.mdc</code></td><td>قوانین پروژه (فایل‌های <code>.md</code> ساده نادیده گرفته می‌شوند)</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>mcp.json</code></td><td>سرورهای MCP پروژه</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>cli.json</code></td><td>مجوزهای CLI برای پروژه</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>skills/</code></td><td>مهارت‌های پروژه</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>agents/</code></td><td>زیرایجنت‌ها</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>hooks.json</code></td><td>هوک‌ها</td></tr>
+            </table>
+
+            <span class="folder-heading">در پوشه خانگی شما (Home Folder)</span>
+            <table class="file-table">
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">~/.cursor/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>cli-config.json</code></td><td>تنظیمات CLI شامل تأییدها</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>mcp.json</code></td><td>سرورهای MCP شخصی شما برای تمام پروژه‌ها</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>skills/</code> <code>agents/</code></td><td>مهارت‌ها و زیرایجنت‌های شخصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>rules/</code></td><td>فایل‌های قوانین شخصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>worktrees/</code></td><td>worktreeهای ساخته‌شده با <code>agent -w</code></td></tr>
+            </table>
+
+            <div class="note-box">
+              کرسر همچنین مهارت‌ها را از <code>.agents/skills/</code> و مهارت‌ها و زیرایجنت‌ها را از <code>.claude/</code> و <code>.codex/</code> می‌خواند.<br>
+              در ویندوز، <code>~</code> پوشه کاربری شما (<code>$HOME</code> در PowerShell) است.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card sec-ocean">
+        <div class="card-header"><span class="card-badge">4</span> سرورهای MCP، افزونه‌ها و مارکت‌پلیس‌ها</div>
+        <div class="card-body">
+          <div class="split-2">
+            <div class="prose">
+              <span class="sub-title">افزودن سرور MCP (در فایل .cursor/mcp.json)</span>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>{ "mcpServers": {
+    "playwright": { "command": "npx",
+                    "args": ["@playwright/mcp@latest"] },
+    "&lt;name&gt;": { "url": "&lt;url&gt;" } } }</pre></div>
+              <p>دستور <code>add</code> وجود ندارد؛ بنابراین فایل را مستقیم ویرایش کنید. فایل <code>~/.cursor/mcp.json</code> سرورهای شخصی شما برای همه پروژه‌ها را نگه می‌دارد و ویرایشگر و CLI هر دو را به اشتراک می‌گذارند. سرور پروژه را با <code>agent mcp enable playwright</code> تأیید کرده و با <code>agent mcp list</code> بررسی کنید.</p>
+            </div>
+            <div class="col-divider prose">
+              <span class="sub-title">افزونه‌ها و مارکت‌پلیس‌ها (در داخل ایجنت)</span>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>/plugin
+/plugin marketplace add &lt;git-url&gt;</pre></div>
+              <p>دستور <code>/plugin</code> مارکت‌پلیس کرسر (<code>cursor.com/marketplace</code>) را مرور کرده و افزونه را برای شما یا پروژه نصب می‌کند. هر افزونه می‌تواند مهارت‌ها، دستورات، زیرایجنت‌ها و سرورهای MCP را بسته‌بندی کند. افزونه‌های واردشده از Claude Code در همان فهرست ظاهر می‌شوند.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-grid">
+        <section class="card sec-pink">
+          <div class="card-header"><span class="card-badge">5</span> نکات حرفه‌ای</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li><code>agent --continue</code> آخرین گفتگوی شما را ادامه می‌دهد. <code>/resume</code> گفتگوهای قبلی را فهرست می‌کند.</li>
+              <li>پیام را با <code>&amp;</code> شروع کنید تا به Cloud Agent سپرده شود (پلن Premium و بالاتر).</li>
+              <li><code>!</code> برای اجرای دستورات سریع وارد حالت شل می‌شود. <code>@</code> یک فایل یا پوشه اضافه می‌کند.</li>
+              <li><kbd>Enter</kbd> حین کار ایجنت را هدایت می‌کند و <kbd>Ctrl+C</kbd> آن را لغو می‌کند.</li>
+              <li><kbd>Ctrl+R</kbd> تغییرات را مرور می‌کند. <kbd>Ctrl+G</kbd> پرامپت را در ویرایشگر متن باز می‌کند.</li>
+              <li><code>/btw</code> یک سؤال حاشیه‌ای می‌پرسد که خارج از تاریخچه گفتگو می‌ماند.</li>
+              <li><code>agent -w &lt;name&gt;</code> به یک گفتگوی موازی <code>git worktree</code> اختصاصی می‌دهد.</li>
+              <li><code>agent -p "&lt;prompt&gt;"</code> یک بار برای اسکریپت‌ها و CI اجرا می‌شود (برای اعمال ویرایش‌ها <code>--force</code> اضافه کنید).</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card sec-navy">
+          <div class="card-header"><span class="card-badge">6</span> در ویرایشگر Cursor</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li>ویرایشگر و CLI قوانین، <code>AGENTS.md</code>، سرورهای MCP، مهارت‌ها، زیرایجنت‌ها، هوک‌ها و افزونه‌ها را به اشتراک می‌گذارند.</li>
+              <li>تنظیمات تأیید در بخش Settings زیر Agents قرار دارد و Auto-review به صورت پیش‌فرض فعال است.</li>
+              <li>حالت Plan برنامه‌ای قابل ویرایش همراه با دکمه Build باز می‌کند.</li>
+              <li>گزینه Restore Checkpoint در چت فقط فایل‌ها را برمی‌گرداند، اما <code>/rewind</code> در CLI گفتگو را نیز بازگردانی می‌کند.</li>
+              <li>تکمیل خودکار Tab، ابزار مرورگر و حالت Design Mode فقط در ویرایشگر در دسترس هستند.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>AI SDLC — راهنمای مرجع Cursor CLI</span>
+      <span class="page-pill">صفحه ۴ از ۷</span>
+    </footer>
+  </article>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PAGE 5: OPENCODE
+       ═══════════════════════════════════════════════════════════ -->
+  <article class="sheet" id="page-5" data-title="OpenCode اپن کد">
+    <header class="sheet-header">
+      <div class="sheet-title-group">
+        <h1>OpenCode</h1>
+        <div class="sheet-subtitle">راهنمای مرجع تک‌صفحه‌ای</div>
+      </div>
+      <div class="sheet-meta">
+        <div>جزوه ایجنت‌های کدنویسی</div>
+        <div class="meta-course">AI SDLC: مهندس نرم‌افزار بومی هوش مصنوعی</div>
+      </div>
+    </header>
+
+    <div class="sheet-body">
+      <div class="top-grid">
+        <div class="left-stack">
+          <section class="card sec-mint">
+            <div class="card-header"><span class="card-badge">1</span> شروع به کار</div>
+            <div class="card-body prose">
+              <div class="cmd-label">مک (ترمینال)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>curl -fsSL https://opencode.ai/v2/install | bash</pre></div>
+              <div class="cmd-label">ویندوز (PowerShell)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>npm install -g @opencode/cli</pre></div>
+              <p>دستور <code>opencode</code> را در پوشه پروژه اجرا کنید. بررسی کنید که خروجی <code>opencode --version</code> با ۲ شروع شود؛ چون لینک بدون <code>v2</code> نسخه ۱ را نصب می‌کند. برای مدل‌های رایگان، گزینه‌ای از گروه Free در <code>/models</code> انتخاب کنید.</p>
+              <p>کلیدهای <kbd>Shift+Tab</kbd> بین ایجنت‌های <strong>build</strong> و <strong>plan</strong> جابه‌جا می‌شوند. به طور پیش‌فرض <code>build</code> ابزارها را بدون پرسش اجرا می‌کند، مگر هنگام خواندن فایل‌های <code>.env</code>. قوانین خود را زیر کلید <code>permissions</code> در <code>opencode.json</code> اضافه کنید.</p>
+            </div>
+          </section>
+
+          <section class="card sec-amber">
+            <div class="card-header"><span class="card-badge">2</span> دستورات اسلش پرکاربرد</div>
+            <div class="card-body">
+              <table class="cmd-table">
+                <tr><td class="cmd-col"><code>/connect</code></td><td>ورود به یک ارائه‌دهنده یا سرویس OpenCode Go</td></tr>
+                <tr><td class="cmd-col"><code>/models</code></td><td>انتخاب مدل (مدل‌های رایگان در یک گروه مجزا هستند)</td></tr>
+                <tr><td class="cmd-col"><code>/variants</code></td><td>تنظیم میزان تلاش استدلالی</td></tr>
+                <tr><td class="cmd-col"><code>/usage</code></td><td>سقف مصرف اشتراک (<code>/stats</code> برای توکن و هزینه)</td></tr>
+                <tr><td class="cmd-col"><code>/compact</code></td><td>خلاصه‌سازی نشست برای آزاد کردن کانتکست</td></tr>
+                <tr><td class="cmd-col"><code>/new</code></td><td>شروع یک نشست جدید</td></tr>
+                <tr><td class="cmd-col"><code>/sessions</code></td><td>جابه‌جایی به یک نشست قبلی</td></tr>
+                <tr><td class="cmd-col"><code>/skills</code></td><td>انتخاب یک مهارت</td></tr>
+                <tr><td class="cmd-col"><code>/mcps</code></td><td>اتصال و ورود به سرورهای MCP</td></tr>
+                <tr><td class="cmd-col"><code>/plugins</code></td><td>باز کردن مدیر افزونه‌ها</td></tr>
+                <tr><td class="cmd-col"><code>/undo</code></td><td>بازگردانی آخرین پیام و ویرایش‌های آن</td></tr>
+                <tr><td class="cmd-col"><code>/editor</code></td><td>نوشتن پرامپت در ویرایشگر متن شما</td></tr>
+                <tr><td class="cmd-col"><code>/help</code></td><td>فهرست دستورات</td></tr>
+              </table>
+              <div class="note-box">برای مشاهده میزان مصرف کانتکست، نوار کناری را با <kbd>Ctrl+X</kbd> و سپس <kbd>B</kbd> باز کنید.</div>
+            </div>
+          </section>
+        </div>
+
+        <section class="card sec-coral">
+          <div class="card-header"><span class="card-badge">3</span> فایل‌ها و پوشه‌ها</div>
+          <div class="card-body">
+            <span class="folder-heading">در مخزن پروژه (Repo)</span>
+            <table class="file-table">
+              <tr><td class="path-col"><code>AGENTS.md</code></td><td>دستورالعمل‌ها (OpenCode 2 فایل <code>CLAUDE.md</code> را نمی‌خواند)</td></tr>
+              <tr><td class="path-col"><code>opencode.json(c)</code></td><td>پیکربندی پروژه: مدل‌ها، مجوزها، MCP و افزونه‌ها</td></tr>
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">.opencode/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>agents/</code></td><td>ایجنت‌های سفارشی</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>commands/</code></td><td>دستورات اسلش اختصاصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>skills/&lt;id&gt;/SKILL.md</code></td><td>مهارت‌های پروژه</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>plugins/</code></td><td>افزونه‌های محلی</td></tr>
+            </table>
+
+            <span class="folder-heading">در پوشه خانگی شما (Home Folder)</span>
+            <table class="file-table">
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">~/.config/opencode/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>opencode.json</code></td><td>پیکربندی شما برای تمام پروژه‌ها</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>AGENTS.md</code></td><td>دستورالعمل‌های شما برای تمام پروژه‌ها</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>skills/</code> <code>agents/</code></td><td>مهارت‌ها و ایجنت‌های شخصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>cli.json</code></td><td>تنظیمات ترمینال، کلیدها و پوسته (تم)</td></tr>
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">~/.local/share/opencode/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>opencode.db</code></td><td>اطلاعات ورودها و نشست‌ها</td></tr>
+            </table>
+
+            <div class="note-box">
+              OpenCode مهارت‌ها را از <code>.claude/skills/</code> و <code>.agents/skills/</code> نیز می‌خواند. دستور <code>opencode debug paths</code> تمام مسیرها را چاپ می‌کند.<br>
+              در ویندوز، <code>~</code> پوشه کاربری شما (<code>$HOME</code> در PowerShell) است.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card sec-ocean">
+        <div class="card-header"><span class="card-badge">4</span> سرورهای MCP و افزونه‌ها</div>
+        <div class="card-body">
+          <div class="split-2">
+            <div class="prose">
+              <span class="sub-title">افزودن سرور MCP (در ترمینال)</span>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>opencode mcp add playwright -- npx @playwright/mcp@latest
+opencode mcp add &lt;name&gt; --url &lt;url&gt;</pre></div>
+              <p>دستور اول سرور محلی اجرا می‌کند و دستور دوم به سرور از راه دور متصل می‌شود. هر دو در فایل <code>opencode.json</code> (یا <code>.jsonc</code>) پروژه زیر <code>mcp.servers</code> ذخیره می‌شوند. برای ذخیره در پیکربندی شخصی خود، <code>--global</code> اضافه کنید. <code>/mcps</code> آن‌ها را متصل و وارد می‌کند.</p>
+            </div>
+            <div class="col-divider prose">
+              <span class="sub-title">افزونه‌ها (در ترمینال)</span>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>opencode plugin add &lt;npm-package&gt;
+opencode plugin list</pre></div>
+              <p>افزونه‌ها بسته‌های npm ثبت‌شده زیر کلید <code>plugins</code> در <code>opencode.json</code> یا فایل‌های داخل <code>.opencode/plugins/</code> هستند. افزونه‌های نوشته‌شده برای OpenCode 1 در OpenCode 2 اجرا نمی‌شوند.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-grid">
+        <section class="card sec-pink">
+          <div class="card-header"><span class="card-badge">5</span> نکات حرفه‌ای</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li>OpenCode Console (سابقاً OpenCode Zen) درگاه مدل OpenCode با مدل‌های رایگان و اعتبار پرداخت‌به‌ازای‌مصرف است. OpenCode Go یک اشتراک ماهانه برای مدل‌های باز است.</li>
+              <li><code>opencode -c</code> آخرین نشست را ادامه می‌دهد. <code>/sessions</code> نشست‌های قبلی را فهرست می‌کند.</li>
+              <li><code>!</code> دستور شل اجرا می‌کند. <code>@</code> یک فایل، مهارت یا ایجنت اضافه می‌کند.</li>
+              <li><kbd>Ctrl+X</kbd> آغازگر بیشتر میانبرها است. <kbd>Ctrl+P</kbd> پالت دستورات را باز می‌کند.</li>
+              <li><code>/undo</code> آخرین پرامپت شما را به کادر ورودی برمی‌گرداند تا آن را ویرایش و دوباره ارسال کنید.</li>
+              <li><code>/btw</code> یک سؤال حاشیه‌ای می‌پرسد که خارج از گفتگو می‌ماند.</li>
+              <li><code>opencode pair</code> اجازه می‌دهد کار را از مرورگر یا گوشی خود ادامه دهید.</li>
+              <li><code>opencode run "&lt;prompt&gt;"</code> یک بار اجرا می‌شود؛ مناسب برای اسکریپت‌ها و CI.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card sec-navy">
+          <div class="card-header"><span class="card-badge">6</span> دسکتاپ، IDE و وب</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li>ترمینال، اپلیکیشن دسکتاپ، رابط وب و گوشی همگی به یک سرور پس‌زمینه واحد متصل می‌شوند، بنابراین نشست‌ها و پیکربندی را به اشتراک می‌گذارند.</li>
+              <li>اپلیکیشن دسکتاپ (در نسخه بتا) تب‌های نشست، بررسی diff همراه با کامنت خطی، مرورگر و worktreeها را اضافه می‌کند.</li>
+              <li>افزونه VS Code ابزار OpenCode را با کلیدهای <kbd>Cmd+Esc</kbd> (در ویندوز <kbd>Ctrl+Esc</kbd>) در یک ترمینال دوتکه (split) باز می‌کند.</li>
+              <li><code>opencode acp</code> به Zed و دیگر ویرایشگرهای سازگار با ACP متصل می‌شود.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>AI SDLC — راهنمای مرجع OpenCode</span>
+      <span class="page-pill">صفحه ۵ از ۷</span>
+    </footer>
+  </article>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PAGE 6: PI
+       ═══════════════════════════════════════════════════════════ -->
+  <article class="sheet" id="page-6" data-title="Pi پای Oh My Pi">
+    <header class="sheet-header">
+      <div class="sheet-title-group">
+        <h1>Pi</h1>
+        <div class="sheet-subtitle">راهنمای مرجع تک‌صفحه‌ای</div>
+      </div>
+      <div class="sheet-meta">
+        <div>جزوه ایجنت‌های کدنویسی</div>
+        <div class="meta-course">AI SDLC: مهندس نرم‌افزار بومی هوش مصنوعی</div>
+      </div>
+    </header>
+
+    <div class="sheet-body">
+      <div class="top-grid">
+        <div class="left-stack">
+          <section class="card sec-mint">
+            <div class="card-header"><span class="card-badge">1</span> شروع به کار</div>
+            <div class="card-body prose">
+              <div class="cmd-label">مک (ترمینال)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>curl -fsSL https://pi.dev/install.sh | sh</pre></div>
+              <div class="cmd-label">ویندوز (PowerShell)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>powershell -c "irm https://pi.dev/install.ps1 | iex"</pre></div>
+              <p>دستور <code>pi</code> را در پوشه پروژه اجرا کنید. Pi رایگان است. برای مدل‌های رایگان، دستور <code>/login openrouter</code> را با یک کلید API از OpenRouter اجرا کرده و سپس مدلی با پسوند <code>:free</code> انتخاب کنید.</p>
+              <p>Pi ابزارها را بدون پرسش اجرا می‌کند و حالت plan یا سندباکس ندارد. کلیدهای <kbd>Shift+Tab</kbd> سطح تفکر (thinking level) را تغییر می‌دهند. در ویندوز، Pi دستورات را در Git Bash (از بسته Git for Windows) اجرا می‌کند.</p>
+            </div>
+          </section>
+
+          <section class="card sec-amber">
+            <div class="card-header"><span class="card-badge">2</span> دستورات اسلش پرکاربرد</div>
+            <div class="card-body">
+              <table class="cmd-table">
+                <tr><td class="cmd-col"><code>/model</code></td><td>انتخاب مدل</td></tr>
+                <tr><td class="cmd-col"><code>/thinking</code></td><td>تنظیم سطح تفکر (thinking level)</td></tr>
+                <tr><td class="cmd-col"><code>/session</code></td><td>توکن‌های مصرف‌شده و هزینه (پاورقی میزان کانتکست را نشان می‌دهد)</td></tr>
+                <tr><td class="cmd-col"><code>/compact</code></td><td>خلاصه‌سازی تاریخچه قدیمی‌تر برای آزاد کردن کانتکست</td></tr>
+                <tr><td class="cmd-col"><code>/new</code></td><td>شروع یک نشست جدید</td></tr>
+                <tr><td class="cmd-col"><code>/resume</code></td><td>انتخاب یک نشست ذخیره‌شده برای ادامه</td></tr>
+                <tr><td class="cmd-col"><code>/tree</code></td><td>بازگشت به یک پیام قبلی و ایجاد شاخه (branch) جدید</td></tr>
+                <tr><td class="cmd-col"><code>/skill:name</code></td><td>اجرای یک مهارت (<code>/skill:</code> آن‌ها را فهرست می‌کند)</td></tr>
+                <tr><td class="cmd-col"><code>/mcp</code></td><td>ورود و اتصال مجدد به سرورهای MCP</td></tr>
+                <tr><td class="cmd-col"><code>/reload</code></td><td>بارگذاری مجدد اکستنشن‌ها، مهارت‌ها و فایل‌های کانتکست</td></tr>
+                <tr><td class="cmd-col"><code>/login</code></td><td>ورود به یک ارائه‌دهنده یا افزودن کلید API</td></tr>
+                <tr><td class="cmd-col"><code>/</code></td><td>جستجوی تمام دستورات (دستور <code>/help</code> وجود ندارد)</td></tr>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section class="card sec-coral">
+          <div class="card-header"><span class="card-badge">3</span> فایل‌ها و پوشه‌ها</div>
+          <div class="card-body">
+            <span class="folder-heading">در مخزن پروژه (Repo)</span>
+            <table class="file-table">
+              <tr><td class="path-col"><code>AGENTS.md</code></td><td>دستورالعمل‌ها از این پوشه و پوشه‌های بالادستی</td></tr>
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">.pi/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>settings.json</code></td><td>تنظیمات و بسته‌های پروژه</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>mcp.json</code></td><td>سرورهای MCP پروژه</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>skills/</code></td><td>مهارت‌های پروژه</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>extensions/</code></td><td>اکستنشن‌های پروژه</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>prompts/</code></td><td>قالب‌های پرامپت</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>SYSTEM.md</code></td><td>جایگزین پرامپت سیستمی (system prompt) می‌شود</td></tr>
+            </table>
+
+            <div class="note-box" style="margin-bottom: 8px;">Pi همچنین فایل <code>CLAUDE.md</code> و مهارت‌های موجود در <code>.agents/skills/</code> را می‌خواند.</div>
+
+            <span class="folder-heading">در پوشه خانگی شما (Home Folder)</span>
+            <table class="file-table">
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">~/.pi/agent/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>AGENTS.md</code></td><td>دستورالعمل‌های شما برای تمام پروژه‌ها</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>settings.json</code></td><td>تنظیمات و بسته‌های نصب‌شده شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>mcp.json</code></td><td>سرورهای MCP شخصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>skills/</code> <code>extensions/</code></td><td>مهارت‌ها و اکستنشن‌های شخصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>sessions/</code></td><td>نشست‌های ذخیره‌شده، دسته‌بندی‌شده بر اساس پوشه</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>auth.json</code></td><td>ورود ارائه‌دهندگان و کلیدهای API</td></tr>
+            </table>
+
+            <div class="note-box">
+              Pi قبل از بارگذاری <code>.pi/</code> یا <code>.agents/skills/</code> درباره اعتماد به پروژه می‌پرسد و <code>/trust</code> پاسخ شما را ذخیره می‌کند.<br>
+              در ویندوز، <code>~</code> پوشه کاربری شما (<code>$HOME</code> در PowerShell) است.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card sec-ocean">
+        <div class="card-header"><span class="card-badge">4</span> سرورهای MCP و بسته‌ها (Packages)</div>
+        <div class="card-body">
+          <div class="split-2">
+            <div class="prose">
+              <span class="sub-title">افزودن سرور MCP (در ترمینال)</span>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>pi mcp add -l playwright -- npx @playwright/mcp@latest
+pi mcp add &lt;name&gt; --url &lt;url&gt;</pre></div>
+              <p>پشتیبانی از MCP داخلی است. دستور اول سرور محلی و دومی سرور از راه دور را متصل می‌کند. پرچم <code>-l</code> سرور را در <code>.pi/mcp.json</code> برای پروژه ذخیره می‌کند؛ بدون آن فقط برای شما در <code>~/.pi/agent/mcp.json</code> ذخیره می‌شود. <code>pi mcp list</code> سرورهای شما را نشان می‌دهد.</p>
+            </div>
+            <div class="col-divider prose">
+              <span class="sub-title">بسته‌ها / Packages (در ترمینال)</span>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>pi install npm:&lt;package&gt;
+pi list
+pi update --extensions</pre></div>
+              <p>بسته‌ها همان افزونه‌های Pi هستند: اکستنشن‌ها، مهارت‌ها، قالب‌های پرامپت و پوسته‌ها از npm یا git. برای نصب فقط در سطح پروژه، <code>-l</code> اضافه کنید. دستور <code>pi remove</code> بسته را حذف می‌کند.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-grid">
+        <section class="card sec-pink">
+          <div class="card-header"><span class="card-badge">5</span> نکات حرفه‌ای</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li>اکستنشن‌ها را در <code>pi.dev/packages</code> مرور کنید. <code>pi -e npm:&lt;package&gt;</code> یک بسته را پیش از نصب، برای یک اجرا امتحان می‌کند.</li>
+              <li>Oh My Pi (<code>omp</code>) فورک ساختارمندتر Pi است که زیرایجنت‌ها، حالت plan، حالت‌های تأیید و ابزارهای متعدد داخلی دارد؛ از <code>omp.sh</code> نصب کنید.</li>
+              <li><code>pi -c</code> آخرین نشست شما را در همین مسیر ادامه می‌دهد. <code>pi -r</code> یا <code>/resume</code> نشست قبلی دلخواه را باز می‌کند.</li>
+              <li><code>!cmd</code> دستوری را اجرا کرده و خروجی را برای مدل می‌فرستد. <code>!!cmd</code> خروجی را ارسال نمی‌کند.</li>
+              <li>حین کار Pi، کلید <kbd>Enter</kbd> آن را هدایت می‌کند و <kbd>Alt+Enter</kbd> (در ویندوز <kbd>Ctrl+Q</kbd>) دستور بعدی را در صف می‌گذارد. <kbd>Esc</kbd> آن را متوقف می‌کند.</li>
+              <li><kbd>Ctrl+P</kbd> بین مدل‌ها جابه‌جا می‌شود. <kbd>Ctrl+G</kbd> پرامپت را در ویرایشگر متن باز می‌کند.</li>
+              <li><code>pi -p "&lt;prompt&gt;"</code> یک بار اجرا شده و خارج می‌شود؛ مناسب برای اسکریپت‌ها و CI.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card sec-navy">
+          <div class="card-header"><span class="card-badge">6</span> نسخه‌های IDE و دسکتاپ</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li>Pi فقط در ترمینال اجرا می‌شود و افزونه رسمی IDE، اپلیکیشن دسکتاپ یا نسخه وب ندارد.</li>
+              <li>در ترمینال VS Code کار می‌کند. نسخه 1.109.5 یا بالاتر نیازی به تنظیم ندارد، اما نسخه‌های قدیمی‌تر به تعریف کلید میانبر برای <kbd>Shift+Enter</kbd> نیاز دارند.</li>
+              <li>در ویندوز، مستندات استفاده از Windows Terminal را توصیه می‌کنند؛ ترمینال VS Code نیز کار می‌کند.</li>
+              <li>Oh My Pi می‌تواند به عنوان سرور ACP (<code>omp acp</code>) برای ویرایشگرهایی مانند Zed اجرا شود.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>AI SDLC — راهنمای مرجع Pi</span>
+      <span class="page-pill">صفحه ۶ از ۷</span>
+    </footer>
+  </article>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PAGE 7: GEMINI CLI AND ANTIGRAVITY
+       ═══════════════════════════════════════════════════════════ -->
+  <article class="sheet" id="page-7" data-title="Gemini CLI Antigravity جمینی آنتی گرویتی">
+    <header class="sheet-header">
+      <div class="sheet-title-group">
+        <h1>Gemini CLI و Antigravity</h1>
+        <div class="sheet-subtitle">راهنمای مرجع تک‌صفحه‌ای</div>
+      </div>
+      <div class="sheet-meta">
+        <div>جزوه ایجنت‌های کدنویسی</div>
+        <div class="meta-course">AI SDLC: مهندس نرم‌افزار بومی هوش مصنوعی</div>
+      </div>
+    </header>
+
+    <div class="sheet-body">
+      <!-- PART A: ANTIGRAVITY CLI -->
+      <div class="sub-banner">
+        <h2>Antigravity CLI</h2>
+        <span>ایجنت ترمینالی گوگل. از ۱۸ ژوئن ۲۰۲۶ جایگزین Gemini CLI برای حساب‌های شخصی گوگل شد.</span>
+      </div>
+
+      <!-- Section 1 (Full Width) -->
+      <section class="card sec-mint">
+        <div class="card-header"><span class="card-badge">1</span> شروع به کار</div>
+        <div class="card-body prose">
+          <div class="split-2">
+            <div>
+              <div class="cmd-label">مک (ترمینال)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>curl -fsSL https://antigravity.google/cli/install.sh | bash</pre></div>
+            </div>
+            <div>
+              <div class="cmd-label">ویندوز (PowerShell)</div>
+              <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>irm https://antigravity.google/cli/install.ps1 | iex</pre></div>
+            </div>
+          </div>
+          <p>دستور <code>agy</code> را در پوشه پروژه اجرا کنید و از طریق مرورگر وارد شوید. حساب شخصی گوگل در تمام پلن‌ها (از جمله رایگان) کار می‌کند و کلید API جمینی نیز پشتیبانی می‌شود. کلیدهای <kbd>Shift+Tab</kbd> بین حالت‌های <strong>default</strong>، <strong>accept-edits</strong>، <strong>auto</strong> و <strong>plan</strong> جابه‌جا می‌شوند. حالت Auto به سندباکس ترمینال و حساب شخصی نیاز دارد.</p>
+        </div>
+      </section>
+
+      <!-- Sections 2 & 3 -->
+      <div class="p7-mid-grid">
+        <section class="card sec-amber">
+          <div class="card-header"><span class="card-badge">2</span> دستورات اسلش پرکاربرد</div>
+          <div class="card-body">
+            <table class="cmd-table">
+              <tr><td class="cmd-col"><code>/model</code></td><td>انتخاب مدل</td></tr>
+              <tr><td class="cmd-col"><code>/effort</code></td><td>تنظیم میزان تلاش استدلالی</td></tr>
+              <tr><td class="cmd-col"><code>/usage</code></td><td>سهمیه و میزان مصرف شما</td></tr>
+              <tr><td class="cmd-col"><code>/context</code></td><td>مشاهده مواردی که پنجره کانتکست را پر کرده‌اند</td></tr>
+              <tr><td class="cmd-col"><code>/compact</code></td><td>خلاصه‌سازی برای آزاد کردن کانتکست</td></tr>
+              <tr><td class="cmd-col"><code>/clear</code></td><td>شروع یک گفتگوی جدید</td></tr>
+              <tr><td class="cmd-col"><code>/resume</code></td><td>ادامه یک نشست قبلی</td></tr>
+              <tr><td class="cmd-col"><code>/rewind</code></td><td>بازگردانی به یک نوبت قبلی</td></tr>
+              <tr><td class="cmd-col"><code>/skills</code></td><td>فهرست مهارت‌های شما</td></tr>
+              <tr><td class="cmd-col"><code>/mcp</code></td><td>مدیریت سرورهای MCP</td></tr>
+              <tr><td class="cmd-col"><code>/plugin</code></td><td>مدیریت افزونه‌ها</td></tr>
+              <tr><td class="cmd-col"><code>/help</code></td><td>فهرست دستورات</td></tr>
+            </table>
+          </div>
+        </section>
+
+        <section class="card sec-coral">
+          <div class="card-header"><span class="card-badge">3</span> فایل‌ها و پوشه‌ها</div>
+          <div class="card-body">
+            <span class="folder-heading">در مخزن پروژه (Repo)</span>
+            <table class="file-table">
+              <tr><td class="path-col"><code>AGENTS.md</code></td><td>دستورالعمل‌ها (<code>GEMINI.md</code> نیز کار می‌کند)</td></tr>
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">.agents/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>rules/</code></td><td>قوانین تکمیلی، هر کدام دارای تریگر (trigger)</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>skills/</code></td><td>مهارت‌های پروژه</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>mcp_config.json</code></td><td>سرورهای MCP پروژه</td></tr>
+            </table>
+
+            <span class="folder-heading">در پوشه خانگی شما (Home Folder)</span>
+            <table class="file-table">
+              <tr class="dir-row"><td colspan="2"><span class="dir-tag">~/.gemini/</span></td></tr>
+              <tr class="sub-row"><td class="path-col"><code>AGENTS.md</code></td><td>دستورالعمل‌های شما برای تمام پروژه‌ها</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>config/skills/</code></td><td>مهارت‌های شخصی شما</td></tr>
+              <tr class="sub-row"><td class="path-col"><code>config/mcp_config.json</code></td><td>سرورهای MCP شخصی شما</td></tr>
+            </table>
+
+            <div class="note-box">
+              CLI و IDE این فایل‌ها را به اشتراک می‌گذارند. در ویندوز، <code>~</code> پوشه کاربری شما (<code>$HOME</code> در PowerShell) است.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sections 4 & 5 -->
+      <div class="bottom-grid">
+        <section class="card sec-ocean">
+          <div class="card-header"><span class="card-badge">4</span> سرورهای MCP و افزونه‌ها</div>
+          <div class="card-body prose">
+            <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>agy mcp add playwright npx @playwright/mcp@latest
+agy mcp add &lt;name&gt; &lt;url&gt;</pre></div>
+            <p>هر دو فقط برای شما در <code>~/.gemini/config/mcp_config.json</code> ذخیره می‌شوند. برای سطح پروژه، سرور را خودتان در <code>.agents/mcp_config.json</code> قرار دهید.</p>
+            <div class="cmd-label">نصب افزونه در ترمینال</div>
+            <div class="cmd-box"><button class="copy-btn" onclick="copyCmd(this)">کپی</button><pre>agy plugin install &lt;name&gt;@antigravity-plugins-official</pre></div>
+          </div>
+        </section>
+
+        <section class="card sec-pink">
+          <div class="card-header"><span class="card-badge">5</span> نکات حرفه‌ای</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li><code>agy -c</code> آخرین نشست شما را ادامه می‌دهد. <code>agy -p "&lt;prompt&gt;"</code> یک بار اجرا می‌شود؛ مناسب برای اسکریپت‌ها و CI.</li>
+              <li><code>!</code> دستور شل اجرا می‌کند و <code>@</code> یک فایل اضافه می‌کند. <kbd>Ctrl+R</kbd> بخش Artifact Review را باز می‌کند.</li>
+              <li><code>agy plugin import gemini</code> اکستنشن‌های Gemini CLI را تبدیل و وارد می‌کند.</li>
+              <li>ابزار Gemini CLI (<code>gemini</code>) اکنون در اختیار شرکت‌های دارای Gemini Code Assist Standard یا Enterprise و کلیدهای API پولی قرار دارد.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- PART B: ANTIGRAVITY IDE -->
+      <div class="sub-banner ide-banner">
+        <h2>Antigravity IDE</h2>
+        <span>محیط توسعه ایجنت‌محور گوگل؛ دارای پنل ایجنت، آرتیفکت‌های قابل بازبینی و ایجنت مرورگر</span>
+      </div>
+
+      <div class="bottom-grid">
+        <section class="card sec-mint">
+          <div class="card-header"><span class="card-badge">1</span> شروع به کار</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li>IDE را برای مک یا ویندوز از <code>antigravity.google/download</code> دانلود کرده و با حساب گوگل خود وارد شوید.</li>
+              <li>تمام پلن‌ها از جمله رایگان کار می‌کنند. پلن‌های Pro و Ultra سهمیه بیشتر، مدل Gemini 4 Argon و مدل‌های Claude Sonnet و Opus 5.5 را اضافه می‌کنند.</li>
+              <li>مدل و سطح تفکر را زیر کادر پرامپت انتخاب کنید. IDE همان <code>AGENTS.md</code>، قوانین، مهارت‌ها و <code>mcp_config.json</code> نسخه CLI را می‌خواند.</li>
+              <li>از VS Code یا JetBrains استفاده می‌کنید؟ افزونه Antigravity همان ایجنت را به ویرایشگر شما می‌آورد.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card sec-amber">
+          <div class="card-header"><span class="card-badge">2</span> کار با ایجنت</div>
+          <div class="card-body">
+            <ul class="tip-list">
+              <li><kbd>Cmd+L</kbd> (<kbd>Ctrl+L</kbd>) پنل ایجنت را همراه با خطوط انتخاب‌شده باز می‌کند. در پنل، <code>@</code> به فایل‌ها اشاره می‌کند و <code>/</code> اکشن‌ها را اجرا می‌کند.</li>
+              <li>ایجنت آرتیفکت‌هایی برای بازبینی می‌نویسد: فهرست وظایف (task list)، برنامه‌ای که پیش از کلیک روی Proceed می‌توانید رویش نظر بگذارید، و راهنمای گام‌به‌گام (walkthrough).</li>
+              <li>تغییر را با <kbd>Alt+Enter</kbd> (در مک <kbd>Option+Enter</kbd>) بپذیرید و با <kbd>Alt+Shift+Enter</kbd> رد کنید.</li>
+              <li>تنظیمات مشخص می‌کنند دستورات ترمینال نیازمند بازبینی شما باشند (Request Review) یا همیشه ادامه دهند (Always Proceed)، همراه با فهرست مجاز و مسدود.</li>
+              <li>سرورهای MCP را از MCP Store در منوی بالای پنل ایجنت اضافه کنید. دستور <code>/browser</code> به ایجنت امکان کنترل کروم را می‌دهد.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>AI SDLC — راهنمای مرجع Gemini CLI و Antigravity</span>
+      <span class="page-pill">صفحه ۷ از ۷</span>
+    </footer>
+  </article>
+</main>
+
+<script>
+// ── Copy Command Helper ──
+function copyCmd(btn) {
+  var pre = btn.parentElement.querySelector('pre');
+  if (!pre) return;
+  var text = pre.textContent.trim();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      showCopied(btn);
+    });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showCopied(btn);
+  }
+}
+
+function showCopied(btn) {
+  var orig = btn.textContent;
+  btn.textContent = 'کپی شد ✓';
+  btn.classList.add('copied');
+  setTimeout(function() {
+    btn.textContent = orig;
+    btn.classList.remove('copied');
+  }, 1400);
+}
+
+// ── Tab Filtering ──
+var activeTarget = 'all';
+var tabBtns = document.querySelectorAll('.tab-btn');
+var sheets = document.querySelectorAll('.sheet');
+var searchInput = document.getElementById('searchInput');
+var noResults = document.getElementById('noResults');
+
+tabBtns.forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    tabBtns.forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    activeTarget = btn.getAttribute('data-target');
+    applyView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+searchInput.addEventListener('input', function() {
+  applyView();
+});
+
+function applyView() {
+  var q = searchInput.value.trim().toLowerCase();
+  var visibleCount = 0;
+
+  sheets.forEach(function(sheet) {
+    var matchesTab = (activeTarget === 'all' || sheet.id === activeTarget);
+    var text = (sheet.textContent + ' ' + (sheet.getAttribute('data-title') || '')).toLowerCase();
+    var matchesSearch = (!q || text.indexOf(q) !== -1);
+
+    if (matchesTab && matchesSearch) {
+      sheet.classList.remove('hidden-sheet');
+      visibleCount++;
+    } else {
+      sheet.classList.add('hidden-sheet');
+    }
+  });
+
+  noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+}
+</script>
+</body>
+</html>

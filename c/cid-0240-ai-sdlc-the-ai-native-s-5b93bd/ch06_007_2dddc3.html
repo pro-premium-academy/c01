@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جزوه چرخه‌های حیات AI SDLC — مهندس نرم‌افزار بومیِ هوش مصنوعی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #04232e;
+      --teal: #073b4c;
+      --surface: #f0f4f5;
+      --border: #dce4e6;
+      --muted: #5e6e73;
+      --subtitle: #cdd8db;
+      --white: #ffffff;
+      --ink: #073b4c;
+      --ink-dark: #04232e;
+
+      --mint: #06d6a0;
+      --mint-label: #007052;
+      --amber: #ffc145;
+      --amber-label: #976100;
+      --coral: #f78c6b;
+      --coral-label: #904236;
+      --blue: #118ab2;
+      --blue-label: #26708c;
+      --rose: #ef476f;
+      --rose-label: #962542;
+      --petrol: #073b4c;
+      --petrol-label: #073b4c;
+      --ochre: #ca8a02;
+      --ochre-label: #8a5e00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Vazirmatn", "IRANSans", Tahoma, system-ui, -apple-system, sans-serif;
+      background: #dfe7ea;
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+    }
+
+    /* Sticky Toolbar (Hidden in Print) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(4, 35, 46, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--white);
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .toolbar-badge {
+      background: var(--mint);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-nav a {
+      color: var(--subtitle);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toolbar-nav a:hover,
+    .toolbar-nav a.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-print {
+      background: var(--amber);
+      color: var(--navy);
+      border: none;
+      border-radius: 6px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-print:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Pages Wrapper */
+    .pages-container {
+      max-width: 860px;
+      margin: 26px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Individual Page Sheet (Letter Aspect Ratio ~ 612x792pt -> 832px wide) */
+    .page {
+      background: var(--white);
+      width: 100%;
+      min-height: 1076px;
+      box-shadow: 0 12px 32px rgba(4, 35, 46, 0.14), 0 2px 6px rgba(4, 35, 46, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      scroll-margin-top: 66px;
+    }
+
+    /* Top Dark Navy Header Banner */
+    .page-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 20px 38px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 94px;
+    }
+
+    .header-main h1 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--white);
+    }
+
+    .header-main .subtitle {
+      font-size: 13px;
+      color: var(--subtitle);
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    .header-meta {
+      text-align: left;
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+
+    .header-meta .eyebrow {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .header-meta .course-name {
+      font-size: 11px;
+      color: var(--subtitle);
+      margin-top: 3px;
+    }
+
+    /* Page Body */
+    .page-body {
+      padding: 18px 38px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Page Footer */
+    .page-footer {
+      padding: 8px 38px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+      gap: 12px;
+    }
+
+    .page-footer a {
+      color: var(--muted);
+      text-decoration: none;
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+
+    .page-footer a:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    .page-num {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Inline Code Pills */
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87em;
+      background: #e1eaed;
+      color: var(--navy);
+      padding: 1px 5px;
+      border-radius: 3px;
+      direction: ltr;
+      unicode-bidi: embed;
+      display: inline-block;
+      line-height: 1.35;
+      font-weight: 600;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: embed;
+      display: inline-block;
+    }
+
+    /* ==================== PAGE 1: COMPARISON ==================== */
+    .intro-copy {
+      font-size: 12.2px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .intro-copy p + p {
+      margin-top: 6px;
+    }
+
+    .comp-panel {
+      background: var(--surface);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .comp-panel-header {
+      background: var(--teal);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+    }
+
+    .comp-content {
+      padding: 12px 14px 14px;
+    }
+
+    /* Comparison Grid 1: Anthropic | Google | OpenAI */
+    .comp-grid-1 {
+      display: grid;
+      grid-template-columns: 112px 1.08fr 1.25fr;
+      column-gap: 20px;
+      row-gap: 14px;
+      align-items: stretch;
+    }
+
+    /* Comparison Grid 2: Anthropic | Atlassian | AWS AI-DLC v2 */
+    .comp-grid-2 {
+      display: grid;
+      grid-template-columns: 112px 148px 1fr;
+      column-gap: 20px;
+      row-gap: 14px;
+      align-items: stretch;
+    }
+
+    .comp-col-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      padding-bottom: 2px;
+    }
+
+    .comp-col-title.mint-text {
+      color: var(--mint-label);
+    }
+
+    .stage-pill-anth {
+      background: var(--mint);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 11.8px;
+      border-radius: 4px;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px 8px;
+    }
+
+    .stage-pill-dark {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 11.5px;
+      border-radius: 4px;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5px 8px;
+      line-height: 1.3;
+    }
+
+    .stage-pill-dark.span-2 {
+      grid-row: span 2;
+      height: 100%;
+    }
+
+    .paired-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      position: relative;
+      padding-bottom: 8px;
+    }
+
+    .paired-group.triple {
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Connector bracket underneath grouped boxes (faithful to PDF #5e6e73 connectors) */
+    .paired-group::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 22%;
+      left: 22%;
+      height: 7px;
+      border-bottom: 1.5px solid var(--muted);
+      border-right: 1.5px solid var(--muted);
+      border-left: 1.5px solid var(--muted);
+      border-radius: 0 0 3px 3px;
+    }
+
+    .paired-group.triple::after {
+      right: 15%;
+      left: 15%;
+    }
+
+    .single-slot {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .single-slot.triple-align {
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .single-slot.aws-align {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* ==================== HOW IT WORKS BOX ==================== */
+    .how-box {
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 11px 14px 13px;
+      border: 1px solid var(--border);
+    }
+
+    .section-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .how-text {
+      font-size: 11.4px;
+      color: var(--ink);
+      line-height: 1.62;
+      margin-bottom: 11px;
+    }
+
+    /* Pipeline Flowchart */
+    .flow-track {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .flow-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .flow-pill {
+      width: 100%;
+      min-height: 30px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 5px;
+      line-height: 1.28;
+    }
+
+    .flow-pill.tall {
+      min-height: 38px;
+    }
+
+    .flow-sub {
+      margin-top: 4px;
+      font-size: 9.6px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      padding: 0 2px;
+      align-self: flex-start;
+      height: 30px;
+    }
+
+    .flow-arrow.tall {
+      height: 38px;
+    }
+
+    /* Feedback Loop Arc */
+    .feedback-loop {
+      margin: 6px 6% 0;
+      position: relative;
+      padding-top: 6px;
+    }
+
+    .feedback-bar {
+      border-bottom: 1.6px solid var(--muted);
+      border-left: 1.6px solid var(--muted);
+      border-right: 1.6px solid var(--muted);
+      height: 10px;
+      border-radius: 0 0 6px 6px;
+      position: relative;
+    }
+
+    /* Upward arrowhead on the right side (pointing back to Stage 1 in RTL) */
+    .feedback-bar::after {
+      content: "";
+      position: absolute;
+      right: -4.5px;
+      top: -5px;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 6px solid var(--muted);
+    }
+
+    .feedback-loop.aws-loop {
+      margin-right: 26%;
+      margin-left: 8%;
+    }
+
+    .feedback-label {
+      text-align: center;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    /* Stage Color Classes */
+    .bg-mint   { background: var(--mint);   color: var(--navy); }
+    .bg-amber  { background: var(--amber);  color: var(--navy); }
+    .bg-coral  { background: var(--coral);  color: var(--navy); }
+    .bg-blue   { background: var(--blue);   color: var(--white); }
+    .bg-rose   { background: var(--rose);   color: var(--white); }
+    .bg-petrol { background: var(--petrol); color: var(--white); }
+    .bg-ochre  { background: var(--ochre);  color: var(--white); }
+    .bg-navy   { background: var(--navy);   color: var(--white); }
+
+    .lbl-mint   { color: var(--mint-label); }
+    .lbl-amber  { color: var(--amber-label); }
+    .lbl-coral  { color: var(--coral-label); }
+    .lbl-blue   { color: var(--blue-label); }
+    .lbl-rose   { color: var(--rose-label); }
+    .lbl-petrol { color: var(--petrol-label); }
+    .lbl-ochre  { color: var(--ochre-label); }
+    .lbl-navy   { color: var(--ink-dark); }
+
+    /* ==================== STAGE CARDS GRID ==================== */
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .cards-grid-aws-bottom {
+      display: grid;
+      grid-template-columns: 1.95fr 1fr;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-card-head {
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .stage-card-head .num {
+      font-weight: 800;
+      opacity: 0.92;
+    }
+
+    .stage-card-body {
+      padding: 9px 12px 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 10.9px;
+      line-height: 1.56;
+      color: var(--ink);
+    }
+
+    .stage-card-body.compact {
+      font-size: 10.4px;
+      line-height: 1.52;
+      padding: 8px 10px 9px;
+      gap: 6px;
+    }
+
+    .sub-heading {
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 3px;
+      letter-spacing: 0.01em;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-right: 12px;
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      right: 1px;
+      top: 0;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .bullet-list.accent-mint li::before   { color: var(--mint-label); }
+    .bullet-list.accent-amber li::before  { color: var(--amber-label); }
+    .bullet-list.accent-coral li::before  { color: var(--coral-label); }
+    .bullet-list.accent-blue li::before   { color: var(--blue-label); }
+    .bullet-list.accent-rose li::before   { color: var(--rose-label); }
+    .bullet-list.accent-petrol li::before { color: var(--petrol-label); }
+    .bullet-list.accent-ochre li::before  { color: var(--ochre-label); }
+
+    .signoff {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 10.5px;
+      color: var(--ink-dark);
+      line-height: 1.48;
+    }
+
+    .signoff strong {
+      font-weight: 800;
+    }
+
+    .note-box {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 10px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .lead-line {
+      font-size: 10.8px;
+      color: var(--ink);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .page {
+        min-height: auto;
+      }
+      .page-header {
+        padding: 16px 20px;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .header-meta {
+        text-align: right;
+      }
+      .page-body {
+        padding: 14px 18px;
+      }
+      .page-footer {
+        padding: 10px 18px 14px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cards-grid-2,
+      .cards-grid-3,
+      .cards-grid-aws-bottom {
+        grid-template-columns: 1fr;
+      }
+      .flow-track {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .flow-step {
+        flex: 1 1 110px;
+      }
+      .flow-arrow {
+        display: none;
+      }
+      .comp-grid-1,
+      .comp-grid-2 {
+        grid-template-columns: 82px 1fr 1fr;
+        column-gap: 8px;
+      }
+      .paired-group,
+      .paired-group.triple,
+      .single-slot,
+      .single-slot.triple-align {
+        grid-template-columns: 1fr;
+      }
+      .paired-group::after {
+        display: none;
+      }
+    }
+
+    /* Print Styles (Exact 6-Page PDF Reproduction) */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: var(--white);
+        padding: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .pages-container {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+      }
+      .page {
+        box-shadow: none;
+        border-radius: 0;
+        width: 8.5in;
+        height: 11in;
+        min-height: 11in;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Navigation Toolbar (hidden when printing) -->
+  <header class="toolbar">
+    <div class="toolbar-brand">
+      <span class="toolbar-badge">نسخه فارسی</span>
+      <span>جزوه چرخه‌های حیات AI SDLC</span>
+    </div>
+    <nav class="toolbar-nav" aria-label="ناوبری صفحات">
+      <a href="#page-1">۱. مقایسه کلی</a>
+      <a href="#page-2">۲. Anthropic</a>
+      <a href="#page-3">۳. AWS AI-DLC</a>
+      <a href="#page-4">۴. Google</a>
+      <a href="#page-5">۵. OpenAI</a>
+      <a href="#page-6">۶. Atlassian</a>
+    </nav>
+    <div class="toolbar-actions">
+      <button class="btn-print" onclick="window.print()" type="button">
+        <span>🖨️</span>
+        <span>چاپ / ذخیره PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="pages-container">
+
+    <!-- ================================================================== -->
+    <!-- PAGE 1: THE SIX STAGES COMPARED -->
+    <!-- ================================================================== -->
+    <section class="page" id="page-1">
+      <div class="page-header">
+        <div class="header-main">
+          <h1>مقایسه شش مرحله</h1>
+          <p class="subtitle">پنج چرخه حیات هوش مصنوعی در کنار هم</p>
+        </div>
+        <div class="header-meta">
+          <div class="eyebrow">جزوه چرخه‌های حیات</div>
+          <div class="course-name">AI SDLC: مهندس نرم‌افزار بومیِ هوش مصنوعی</div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="intro-copy">
+          <p>این دوره از شش مرحله آنتروپیک (Anthropic) پیروی می‌کند. چهار چرخه حیات دیگر مراحل مشابهی با نام‌های متفاوت دارند. هر ردیف در ادامه، مراحلی را نشان می‌دهد که با یکی از مراحل آنتروپیک متناظر است. جعبه‌ای که دو ردیف را در بر می‌گیرد، هر دو مرحله را پوشش می‌دهد.</p>
+          <p>صفحات بعدی هر چرخه حیات را مرحله به مرحله، از جمله نحوه همکاری اعضای تیم با یکدیگر، شرح می‌دهند.</p>
+        </div>
+
+        <!-- Comparison Panel 1: Anthropic, Google, OpenAI -->
+        <div class="comp-panel">
+          <div class="comp-panel-header">گوگل (Google) و اوپن‌ای‌آی (OpenAI) هم‌راستایی نزدیکی با شش مرحله آنتروپیک دارند</div>
+          <div class="comp-content">
+            <div class="comp-grid-1">
+              <!-- Headers -->
+              <div class="comp-col-title mint-text">Anthropic</div>
+              <div class="comp-col-title">Google</div>
+              <div class="comp-col-title">OpenAI</div>
+
+              <!-- Row 1: Plan -->
+              <div class="stage-pill-anth">برنامه‌ریزی</div>
+              <div class="paired-group">
+                <div class="stage-pill-dark">نیازمندی‌ها</div>
+                <div class="stage-pill-dark">برنامه‌ریزی</div>
+              </div>
+              <div class="single-slot triple-align">
+                <div class="stage-pill-dark">برنامه‌ریزی</div>
+              </div>
+
+              <!-- Row 2: Design -->
+              <div class="stage-pill-anth">طراحی</div>
+              <div class="paired-group">
+                <div class="stage-pill-dark">طراحی</div>
+                <div class="stage-pill-dark">معماری</div>
+              </div>
+              <div class="single-slot triple-align">
+                <div class="stage-pill-dark">طراحی</div>
+              </div>
+
+              <!-- Row 3: Build -->
+              <div class="stage-pill-anth">ساخت</div>
+              <div class="single-slot">
+                <div class="stage-pill-dark">پیاده‌سازی</div>
+              </div>
+              <div class="single-slot triple-align">
+                <div class="stage-pill-dark">ساخت</div>
+              </div>
+
+              <!-- Row 4: Test -->
+              <div class="stage-pill-anth">تست</div>
+              <div class="paired-group">
+                <div class="stage-pill-dark">تست</div>
+                <div class="stage-pill-dark">تضمین کیفیت</div>
+              </div>
+              <div class="single-slot triple-align">
+                <div class="stage-pill-dark">تست</div>
+              </div>
+
+              <!-- Row 5: Deploy -->
+              <div class="stage-pill-anth">استقرار</div>
+              <div class="paired-group">
+                <div class="stage-pill-dark">بازبینی کد</div>
+                <div class="stage-pill-dark">استقرار</div>
+              </div>
+              <div class="paired-group triple">
+                <div class="stage-pill-dark">بازبینی</div>
+                <div class="stage-pill-dark">مستندسازی</div>
+                <div class="stage-pill-dark">استقرار</div>
+              </div>
+
+              <!-- Row 6: Maintain -->
+              <div class="stage-pill-anth">نگهداری</div>
+              <div class="paired-group">
+                <div class="stage-pill-dark">نگهداری</div>
+                <div class="stage-pill-dark">تکامل</div>
+              </div>
+              <div class="single-slot triple-align">
+                <div class="stage-pill-dark">نگهداری</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Panel 2: Anthropic, Atlassian, AWS -->
+        <div class="comp-panel">
+          <div class="comp-panel-header">آتلاسیان (Atlassian) و AWS هر دو مراحل «ساخت» و «تست» را با هم ترکیب می‌کنند</div>
+          <div class="comp-content">
+            <div class="comp-grid-2">
+              <!-- Headers -->
+              <div class="comp-col-title mint-text">Anthropic</div>
+              <div class="comp-col-title">Atlassian</div>
+              <div class="comp-col-title">AWS AI-DLC v2</div>
+
+              <!-- Row 1: Plan -->
+              <div class="stage-pill-anth">برنامه‌ریزی</div>
+              <div class="stage-pill-dark">برنامه‌ریزی</div>
+              <div class="paired-group">
+                <div class="stage-pill-dark">۰ آماده‌سازی</div>
+                <div class="stage-pill-dark">۱ ایده‌پردازی</div>
+              </div>
+
+              <!-- Row 2: Design -->
+              <div class="stage-pill-anth">طراحی</div>
+              <div class="stage-pill-dark">طراحی</div>
+              <div class="single-slot aws-align">
+                <div class="stage-pill-dark">۲ آغازین (Inception)</div>
+              </div>
+
+              <!-- Row 3 & 4: Build & Test (Spanned) -->
+              <div class="stage-pill-anth">ساخت</div>
+              <div class="stage-pill-dark span-2">توسعه</div>
+              <div class="single-slot aws-align" style="grid-row: span 2;">
+                <div class="stage-pill-dark" style="height: 100%;">۳ ساخت‌وساز</div>
+              </div>
+
+              <div class="stage-pill-anth">تست</div>
+
+              <!-- Row 5 & 6: Deploy & Maintain (AWS spans both) -->
+              <div class="stage-pill-anth">استقرار</div>
+              <div class="stage-pill-dark">بازبینی</div>
+              <div class="single-slot aws-align" style="grid-row: span 2;">
+                <div class="stage-pill-dark" style="height: 100%;">۴ عملیات</div>
+              </div>
+
+              <div class="stage-pill-anth">نگهداری</div>
+              <div class="stage-pill-dark">نگهداری</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>نام مراحل هر چرخه حیات برگرفته از راهنمای منتشرشده همان شرکت است</span>
+        <span class="page-num">۱ از ۶</span>
+      </footer>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PAGE 2: ANTHROPIC -->
+    <!-- ================================================================== -->
+    <section class="page" id="page-2">
+      <div class="page-header">
+        <div class="header-main">
+          <h1>آنتروپیک (Anthropic)</h1>
+          <p class="subtitle">کتابچه راهنمای SDLC بومیِ هوش مصنوعی</p>
+        </div>
+        <div class="header-meta">
+          <div class="eyebrow">جزوه چرخه‌های حیات</div>
+          <div class="course-name">AI SDLC: مهندس نرم‌افزار بومیِ هوش مصنوعی</div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="how-box">
+          <div class="section-kicker">نحوه عملکرد</div>
+          <p class="how-text">
+            ایجنت‌های هوش مصنوعی اکنون می‌توانند در عرض چند ساعت کد بنویسند، اما برنامه‌ریزی، بازبینی، تست و انتشار همچنان به اندازه قبل زمان می‌برند. این کتابچه نشان می‌دهد چگونه در هر یک از شش مرحله از هوش مصنوعی استفاده شود. هر مرحله با ثبت (Commit) یک فایل در Git به پایان می‌رسد و مرحله بعدی از همان فایل آغاز می‌شود. تاریخچه Git این فایل‌ها، سابقه ممیزی (Audit Trail) پروژه را می‌سازد.
+          </p>
+          <div class="flow-track">
+            <div class="flow-step">
+              <div class="flow-pill bg-mint">۱ برنامه‌ریزی</div>
+              <div class="flow-sub"><code>intent.md</code></div>
+            </div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-step">
+              <div class="flow-pill bg-amber">۲ طراحی</div>
+              <div class="flow-sub"><code>spec.md</code></div>
+            </div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-step">
+              <div class="flow-pill bg-coral">۳ ساخت</div>
+              <div class="flow-sub"><code>plan.md</code> و کد</div>
+            </div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-step">
+              <div class="flow-pill bg-blue">۴ تست</div>
+              <div class="flow-sub">نتایج تست</div>
+            </div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-step">
+              <div class="flow-pill bg-rose">۵ استقرار</div>
+              <div class="flow-sub">PR بازبینی‌شده</div>
+            </div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-step">
+              <div class="flow-pill bg-petrol">۶ نگهداری</div>
+              <div class="flow-sub">گزارش رخداد</div>
+            </div>
+          </div>
+          <div class="feedback-loop">
+            <div class="feedback-bar"></div>
+            <div class="feedback-label">یک مشکل در محیط عملیاتی به فایل <code>intent.md</code> بعدی تبدیل می‌شود</div>
+          </div>
+        </div>
+
+        <div class="cards-grid-2">
+          <!-- Stage 1 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-mint"><span class="num">۱</span><span>برنامه‌ریزی (Plan)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-mint">فعالیت‌ها</div>
+                <ul class="bullet-list accent-mint">
+                  <li>هر کسی که ایده‌ای دارد می‌تواند آن را با زبان خودش برای کلود (Claude) توضیح دهد.</li>
+                  <li>کلود مانند یک تحلیل‌گر، پرسش‌های تکمیلی می‌پرسد.</li>
+                  <li>سپس کلود ایده را با استفاده از قالب تیم در فایل <code>intent.md</code> می‌نویسد.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-mint">در تیم</div>
+                <ul class="bullet-list accent-mint">
+                  <li>ایده می‌تواند از هر کسی در شرکت مطرح شود. اگر از Git استفاده نمی‌کنند، کلود فایل <code>intent.md</code> را برایشان کامیت می‌کند.</li>
+                  <li>این فایل‌ها در یک پوشه مشترک، معمولاً <code>intent/</code> در مخزن محصول، قرار می‌گیرند و مالک محصول آن را برای ایده‌های جدید بررسی می‌کند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> مالک محصول با ادغام (Merge) فایل <code>intent.md</code> آن را تأیید یا رد می‌کند.</div>
+            </div>
+          </article>
+
+          <!-- Stage 2 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-amber"><span class="num">۲</span><span>طراحی (Design)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-amber">فعالیت‌ها</div>
+                <ul class="bullet-list accent-amber">
+                  <li>کلود فایل <code>intent.md</code> را می‌خواند و <code>spec.md</code> را می‌نویسد؛ این سند هم نیازمندی‌ها و هم طراحی را پوشش می‌دهد.</li>
+                  <li>کلود از مهارت‌ها (Skills) و استانداردهای تیم برای برند، امنیت، انطباق و UX پیروی می‌کند و هرگونه نگرانی (مانند تعارض دو سیاست) را فهرست می‌کند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-amber">در تیم</div>
+                <ul class="bullet-list accent-amber">
+                  <li>مالک محصول به جای نوشتن سند مشخصات، آن را بازبینی می‌کند و هر نگرانی را با فرد مسئول آن سیاست حل‌وفصل می‌نماید.</li>
+                  <li>برای تغییرات پرریسک‌تر، مالک محصول با راهبر فنی (Tech Lead) نیز مشورت می‌کند. بعدها تیم می‌تواند این گام را هنگام ادغام <code>intent.md</code> خودکار کند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> مالک محصول پیش از شروع مرحله ساخت، فایل <code>spec.md</code> را تأیید می‌کند.</div>
+            </div>
+          </article>
+
+          <!-- Stage 3 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-coral"><span class="num">۳</span><span>ساخت (Build)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-coral">فعالیت‌ها</div>
+                <ul class="bullet-list accent-coral">
+                  <li>در حالت برنامه‌ریزی (Plan Mode)، کلود طرحی شامل فایل‌های نیازمند تغییر و تست‌های جدید می‌نویسد. مهندس آن را با کلود بازبینی می‌کند تا مهندس دیگری نیز بتواند از آن پیروی کند.</li>
+                  <li>طرح تأییدشده به عنوان <code>plan.md</code> کامیت می‌شود و سپس کلود کد را می‌نویسد. (در این دوره، در حالت Auto فایل <code>plan.md</code> را درخواست می‌کنید.)</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-coral">در تیم</div>
+                <ul class="bullet-list accent-coral">
+                  <li>کل تیم فایل <code>CLAUDE.md</code> (در این دوره <code>AGENTS.md</code>)، مهارت‌ها، زیر-ایجنت‌ها و هوک‌ها (Hooks) را از طریق Git به اشتراک می‌گذارد. اگر کلود اشتباهی را دو بار تکرار کند، اصلاحیه به <code>CLAUDE.md</code> افزوده می‌شود.</li>
+                  <li>هوک‌ها قوانین سخت‌گیرانه (مانند جلوگیری از ویرایش کد تولیدشده) را اعمال می‌کنند. هر مهندس می‌تواند هم‌زمان دو یا سه نشست را در <code>git worktree</code> مجزا اجرا کند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> مهندس طرح را تأیید می‌کند، یا برای تغییرات پرریسک‌تر، راهبر فنی.</div>
+            </div>
+          </article>
+
+          <!-- Stage 4 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-blue"><span class="num">۴</span><span>تست (Test)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-blue">فعالیت‌ها</div>
+                <ul class="bullet-list accent-blue">
+                  <li>پیش از آنکه کسی کار را بازبینی کند، کلود با یک دستور تست‌ها را اجرا و خطاها را برطرف می‌کند.</li>
+                  <li>برای رفع باگ، کلود ابتدا یک تست ناموفق (Failing Test) کامیت می‌کند. یک هوک مانع تغییر تست‌ها هنگام رفع باگ توسط کلود می‌شود.</li>
+                  <li>برای تغییرات رابط کاربری (UI)، کلود اسکرین‌شات خروجی را با طرح اولیه (Mock) مقایسه می‌کند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-blue">در تیم</div>
+                <ul class="bullet-list accent-blue">
+                  <li>ارزیابی‌ها (Evals) شامل ۲۰ تا ۵۰ وظیفه واقعی با نتایج مطلوب مشخص هستند. پایپ‌لاین CI آن‌ها را طبق زمان‌بندی و هر زمان که <code>CLAUDE.md</code>، مهارت‌ها یا هوک‌ها تغییر کنند اجرا می‌کند.</li>
+                  <li>پس از هر رخداد (Incident)، تیم مسئول آن یک ارزیابی جدید می‌نویسد.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> مالک کد (Code Owner) که پول ریکوئست را بازبینی می‌کند.</div>
+            </div>
+          </article>
+
+          <!-- Stage 5 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-rose"><span class="num">۵</span><span>استقرار (Deploy)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-rose">فعالیت‌ها</div>
+                <ul class="bullet-list accent-rose">
+                  <li>کلود هر پول ریکوئست را بر اساس قوانین یکسان بازبینی می‌کند. با منشن کردن <code>@claude</code> در کامنت بازبینی، کلود مشکل را برطرف می‌کند.</li>
+                  <li>کلود در پایپ‌لاین CI نیز اجرا می‌شود (مثلاً برای کشف علت شکست بیلد)، اما هیچ دسترسی به محیط عملیاتی (Production) ندارد.</li>
+                  <li>کلود می‌تواند به‌تنهایی در محیط توسعه مستقر کند؛ برای محیط عملیاتی، یک هوک تا زمان تأیید فرد مشخص‌شده انتشار را متوقف می‌کند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-rose">در تیم</div>
+                <ul class="bullet-list accent-rose">
+                  <li>راهبر فنی قوانین بازبینی هوش مصنوعی را در <code>REVIEW.md</code> می‌نویسد. مدیران مهندسی گام‌های نیازمند تأیید انسانی را مشخص می‌کنند و مهندس پلتفرم برای آن‌ها هوک می‌گذارد.</li>
+                  <li>کلود نمی‌تواند پول ریکوئستی را که خودش نوشته تأیید کند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> مالک کد برای ادغام، و سپس مدیر انتشار (Release Manager).</div>
+            </div>
+          </article>
+
+          <!-- Stage 6 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-petrol"><span class="num">۶</span><span>نگهداری (Maintain)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-petrol">فعالیت‌ها</div>
+                <ul class="bullet-list accent-petrol">
+                  <li>یک اسکریپت بدون هوش مصنوعی شاخصی مانند نرخ خطا پس از استقرار را پایش می‌کند.</li>
+                  <li>اگر شاخص از بازه عادی خارج شود، اسکریپت کلود را برای یافتن علت فرا می‌خواند. اگر وضعیت بدتر شود، کلود می‌تواند پول ریکوئست باز کند یا بازگشت به نسخه قبل (Rollback) از پیش تأییدشده را اجرا نماید.</li>
+                  <li>کلود یافته‌های خود را در یک <code>intent.md</code> جدید ثبت می‌کند و فرآیند دوباره از برنامه‌ریزی آغاز می‌شود.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-petrol">در تیم</div>
+                <ul class="bullet-list accent-petrol">
+                  <li>مهندس کشیک (On-call) یافته‌های کلود را بررسی و اولویت رفع مشکل را تعیین می‌کند. پرسش‌های محصولی به مالک محصول ارجاع می‌شود.</li>
+                  <li>با قابلیت Claude Tag (نسخه بتا)، کلود به کانال رخداد در Slack می‌پیوندد و هر عضو کانال می‌تواند به آن دستور دهد.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> اصلاحات کلود از مسیر عادی بازبینی پول ریکوئست عبور می‌کنند.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>منبع: <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noopener">https://claude.com/resources/articles/the-ai-native-sdlc-playbook</a></span>
+        <span class="page-num">۲ از ۶</span>
+      </footer>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PAGE 3: AWS AI-DLC v2 -->
+    <!-- ================================================================== -->
+    <section class="page" id="page-3">
+      <div class="page-header">
+        <div class="header-main">
+          <h1>AWS AI-DLC v2</h1>
+          <p class="subtitle">چرخه حیات توسعه مبتنی بر هوش مصنوعی، نسخه ۲</p>
+        </div>
+        <div class="header-meta">
+          <div class="eyebrow">جزوه چرخه‌های حیات</div>
+          <div class="course-name">AI SDLC: مهندس نرم‌افزار بومیِ هوش مصنوعی</div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="how-box">
+          <div class="section-kicker">نحوه عملکرد</div>
+          <p class="how-text">
+            روش AI-DLC v2 یک چارچوب متن‌باز از AWS است که درون ایجنت کدنویسی شما (مانند Claude Code، Codex یا Cursor) اجرا می‌شود. دستور <code>/aidlc</code> را همراه با درخواست خود به زبان ساده تایپ می‌کنید و موتور آن تصمیم می‌گیرد کدام‌یک از ۳۳ مرحله خود را اجرا کند. ایجنت‌هایی با نقش‌هایی مثل محصول، معمار و توسعه‌دهنده کار را انجام می‌دهند. پس از هر مرحله از ایده‌پردازی به بعد، یک انسان کار را تأیید کرده یا درخواست تغییر می‌دهد. این مدل بیشترین جزئیات درباره کار تیمی را در میان پنج چرخه حیات دارد.
+          </p>
+          <div class="flow-track">
+            <div class="flow-step">
+              <div class="flow-pill bg-mint">۰ آماده‌سازی</div>
+            </div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-step">
+              <div class="flow-pill bg-mint">۱ ایده‌پردازی</div>
+            </div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-step">
+              <div class="flow-pill bg-amber">۲ آغازین</div>
+            </div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-step">
+              <div class="flow-pill bg-coral">۳ ساخت‌وساز</div>
+            </div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-step">
+              <div class="flow-pill bg-blue">۴ عملیات</div>
+            </div>
+          </div>
+          <div class="feedback-loop aws-loop">
+            <div class="feedback-bar"></div>
+            <div class="feedback-label">یافته‌های مرحله عملیات به ایده‌پردازی بازمی‌گردند</div>
+          </div>
+        </div>
+
+        <div class="cards-grid-2">
+          <!-- Stage 1 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-mint"><span class="num">۱</span><span>ایده‌پردازی (Ideation)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-mint">فعالیت‌ها</div>
+                <ul class="bullet-list accent-mint">
+                  <li>فاز ۰ (آماده‌سازی / Initialization) ابتدا اجرا می‌شود و یک پوشه ثبت سوابق برای کار می‌سازد؛ این فاز نیازی به تأیید ندارد.</li>
+                  <li>ایجنت محصول پرسش‌های هر مرحله را در یک فایل می‌نویسد و شما در چت یا درون فایل به آن‌ها پاسخ می‌دهید.</li>
+                  <li>مراحل شامل هدف، امکان‌سنجی، دامنه و طرح‌های اولیه (Rough Mockups) است و به یک خلاصه تصمیم «اجرا یا عدم اجرا» (Go / No-go) ختم می‌شود.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-mint">در تیم</div>
+                <ul class="bullet-list accent-mint">
+                  <li>هر پرسش با نقش مرتبط به آن (مانند مالک محصول یا توسعه‌دهنده) برچسب‌گذاری می‌شود، اما هر کسی می‌تواند به آن پاسخ دهد.</li>
+                  <li>برای کارهای بزرگ‌تر، مرحله «تشکیل تیم» (Team Formation) می‌پرسد چه کسانی در دسترس هستند و تصمیم‌گیرنده کیست.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> یک انسان هر مرحله را تأیید می‌کند.</div>
+            </div>
+          </article>
+
+          <!-- Stage 2 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-amber"><span class="num">۲</span><span>آغازین (Inception)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-amber">فعالیت‌ها</div>
+                <ul class="bullet-list accent-amber">
+                  <li>ایجنت‌ها نیازمندی‌ها و داستان‌های کاربری (User Stories) را می‌نویسند و سپس معماری را طراحی می‌کنند.</li>
+                  <li>کار به واحدهایی (Units) تقسیم می‌شود که به‌صورت مستقل قابل ساخت هستند، همراه با نقشه‌ای که وابستگی هر واحد به واحد دیگر را نشان می‌دهد.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-amber">در تیم</div>
+                <ul class="bullet-list accent-amber">
+                  <li>در حالت تیمی، راهبر یکپارچه‌سازی (Integration Lead) مرحله Inception را روی شاخه <code>main</code>، اغلب همراه با کل گروه، اجرا می‌کند.</li>
+                  <li>ایجنت‌ها پیش‌نویس شیوه‌های کاری تیم را می‌نویسند؛ یک انسان هر انتخاب را نهایی می‌کند و نتیجه در <code>team.md</code> و <code>project.md</code> ذخیره می‌شود.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> یک انسان هر مرحله را تأیید می‌کند. ایجنت بازبین طراحی را بررسی می‌کند اما صرفاً مشاوره می‌دهد.</div>
+            </div>
+          </article>
+
+          <!-- Stage 3 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-coral"><span class="num">۳</span><span>ساخت‌وساز (Construction)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-coral">فعالیت‌ها</div>
+                <ul class="bullet-list accent-coral">
+                  <li>هر واحد (Unit) مراحل طراحی اختصاصی خود و سپس تولید کد را طی می‌کند.</li>
+                  <li>سپس ساخت و تست (Build &amp; Test) یک بار برای کل تغییر اجرا می‌شود؛ هر خطایی همیشه روند کار را متوقف می‌کند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-coral">در تیم</div>
+                <ul class="bullet-list accent-coral">
+                  <li>در حالت تیمی، هر تیم یک واحد را بر عهده می‌گیرد و آن را در کلون (Clone) اختصاصی خود هم‌زمان با سایر تیم‌ها می‌سازد.</li>
+                  <li>یک تیم تا زمانی که واحدهای پیش‌نیاز ادغام (Merge) نشده‌اند، نمی‌تواند واحد وابسته را تصاحب کند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> یک انسان طرح هر واحد را پیش از کدنویسی و خود واحد را پس از اتمام تأیید می‌کند.</div>
+            </div>
+          </article>
+
+          <!-- Stage 4 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-blue"><span class="num">۴</span><span>عملیات (Operation)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-blue">فعالیت‌ها</div>
+                <ul class="bullet-list accent-blue">
+                  <li>ایجنت‌ها پایپ‌لاین و محیط‌ها را راه‌اندازی، برنامه را مستقر و پایش و هشدارها (Alarms) را اضافه می‌کنند.</li>
+                  <li>مرحله پایانی درباره سطوح سرویس و هزینه گزارش می‌دهد و یافته‌های آن به مرحله ایده‌پردازی بازمی‌گردد.</li>
+                  <li>دامنه‌های کوچک مانند نمونه اثبات مفهوم (PoC) از این فاز عبور می‌کنند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-blue">در تیم</div>
+                <ul class="bullet-list accent-blue">
+                  <li>طبق قوانین پیش‌فرض، استقرار در محیط عملیاتی نیازمند تأیید دستی جداگانه است؛ معمولاً توسط راهبر فنی و مالک محصول.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> یک انسان هر مرحله را تأیید می‌کند.</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bottom 2 Special Panels (Team mode + Shared setup) -->
+        <div class="cards-grid-aws-bottom">
+          <article class="stage-card">
+            <div class="stage-card-head bg-navy">حالت تیمی (Team mode)</div>
+            <div class="stage-card-body">
+              <p class="lead-line">وقتی مرحله Inception دو یا چند واحد (Unit) تولید کند، نسخه ۲ می‌پرسد چه کسی آن‌ها را می‌سازد: فقط شما یا چند تیم.</p>
+              <div>
+                <div class="sub-heading lbl-navy">سه نقش کلیدی</div>
+                <ul class="bullet-list">
+                  <li><strong>راهبر یکپارچه‌سازی (Integration lead):</strong> مرحله Inception را روی <code>main</code> اجرا می‌کند و پس از تأیید، هر واحد تکمیل‌شده را ادغام می‌کند.</li>
+                  <li><strong>تیم واحد (Unit team):</strong> یک واحد را تصاحب می‌کند، می‌سازد و نتیجه را منتشر می‌کند.</li>
+                  <li><strong>گروه بازبینی (Review group):</strong> مراحل تیم و ادغام نهایی را تأیید می‌کند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-navy">از تصاحب تا ادغام (From Claim to Merge)</div>
+                <ul class="bullet-list">
+                  <li>تیم یک واحد را با دستور <code>aidlc unit claim</code> تصاحب می‌کند. هر واحد فقط در اختیار یک تیم است.</li>
+                  <li>تیم واحد را با <code>/aidlc</code> در کلون خود می‌سازد و به عنوان کامیت نامزد (Candidate Commit) منتشر می‌کند؛ انتشار به معنای ادغام نیست.</li>
+                  <li>روی شاخه <code>main</code>، راهبر دقیقاً همان کامیت را برای بازبینی پین می‌کند. یک انسان در دروازه ادغام آن را تأیید می‌کند و سپس راهبر ادغام را انجام می‌دهد.</li>
+                  <li>تیم‌ها هرگز خودشان مستقیم به <code>main</code> پوش نمی‌کنند. اگر دو واحد تعارض (Conflict) داشته باشند، ادغام متوقف و فایل‌ها فهرست می‌شوند.</li>
+                </ul>
+              </div>
+              <div class="note-box">نکته: حالت تیمی طراحی AWS است. ما هنوز گزارش منتشرشده‌ای از تیم‌هایی که از آن استفاده کرده باشند نیافته‌ایم.</div>
+            </div>
+          </article>
+
+          <article class="stage-card">
+            <div class="stage-card-head bg-navy">تنظیمات مشترک (The shared setup)</div>
+            <div class="stage-card-body">
+              <ul class="bullet-list" style="gap: 8px;">
+                <li><strong>قوانین (Rules):</strong> دستورالعمل‌هایی برای ایجنت‌ها در فایل‌های <code>org.md</code>، <code>team.md</code> و <code>project.md</code>. هر لایه به لایه بالاتر خود اضافه می‌شود.</li>
+                <li><strong>حلقه یادگیری (Learning loop):</strong> وقتی یک ایجنت را اصلاح می‌کنید، پیشنهاد می‌دهد آن اصلاح را به عنوان یک قانون برای پروژه یا تیم ذخیره کند.</li>
+                <li><strong>سنسورها (Sensors):</strong> بررسی‌هایی که به‌صورت خودکار روی خروجی ایجنت‌ها اجرا می‌شوند. تیم می‌تواند یک سنسور مسدودکننده (Blocking Sensor) اضافه کند تا دروازه تا زمان موفقیت آن یا لغو دستی توسط انسان بسته بماند.</li>
+                <li><strong>فضاها (Spaces):</strong> هر تیم می‌تواند فضای اختصاصی (Space) خود را با قوانین و سوابق مجزا داشته باشد.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>منبع: <a href="https://github.com/awslabs/aidlc-workflows" target="_blank" rel="noopener">https://github.com/awslabs/aidlc-workflows</a></span>
+        <span class="page-num">۳ از ۶</span>
+      </footer>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PAGE 4: GOOGLE -->
+    <!-- ================================================================== -->
+    <section class="page" id="page-4">
+      <div class="page-header">
+        <div class="header-main">
+          <h1>گوگل (Google)</h1>
+          <p class="subtitle">چرخه حیات جدید توسعه نرم‌افزار با وایب کدینگ (Vibe Coding)</p>
+        </div>
+        <div class="header-meta">
+          <div class="eyebrow">جزوه چرخه‌های حیات</div>
+          <div class="course-name">AI SDLC: مهندس نرم‌افزار بومیِ هوش مصنوعی</div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="how-box">
+          <div class="section-kicker">نحوه عملکرد</div>
+          <p class="how-text">
+            مقاله گوگل بیان می‌کند هوش مصنوعی پیاده‌سازی را سریع کرده است، در حالی که نیازمندی‌ها، معماری و اعتبارسنجی همچنان به زمان انسانی نیاز دارند. خروجی اصلی توسعه‌دهنده اکنون سیستمی است که کد را تولید می‌کند: مشخصات (Specs)، ایجنت‌ها، تست‌ها و حفاظ‌های کنترلی (Guardrails). مقاله این سیستم را «هارنس» (Harness) می‌نامد. این سند شش فاز را شرح می‌دهد اما نقش‌های کمی نام می‌برد؛ بیشتر توصیه‌های تیمی زیر از مقاله مکمل آن درباره توسعه مبتنی بر مشخصات (Spec-Driven Development) برگرفته شده است.
+          </p>
+          <div class="flow-track">
+            <div class="flow-step">
+              <div class="flow-pill tall bg-mint">نیازمندی‌ها و<br />برنامه‌ریزی</div>
+            </div>
+            <div class="flow-arrow tall">←</div>
+            <div class="flow-step">
+              <div class="flow-pill tall bg-amber">طراحی و<br />معماری</div>
+            </div>
+            <div class="flow-arrow tall">←</div>
+            <div class="flow-step">
+              <div class="flow-pill tall bg-coral">پیاده‌سازی</div>
+            </div>
+            <div class="flow-arrow tall">←</div>
+            <div class="flow-step">
+              <div class="flow-pill tall bg-blue">تست و<br />تضمین کیفیت</div>
+            </div>
+            <div class="flow-arrow tall">←</div>
+            <div class="flow-step">
+              <div class="flow-pill tall bg-rose">بازبینی کد و<br />استقرار</div>
+            </div>
+            <div class="flow-arrow tall">←</div>
+            <div class="flow-step">
+              <div class="flow-pill tall bg-petrol">نگهداری و<br />تکامل</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid-2">
+          <!-- Stage 1 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-mint"><span class="num">۱</span><span>نیازمندی‌ها و برنامه‌ریزی</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-mint">فعالیت‌ها</div>
+                <ul class="bullet-list accent-mint">
+                  <li>هوش مصنوعی از روی خلاصه محصول، داستان‌های کاربری و اسکیمای API را پیش‌نویس می‌کند و حالات مرزی (Edge Cases) را که ممکن است از چشم انسان دور بماند گوشزد می‌نماید.</li>
+                  <li>پیش از نوشتن هر خط کدی، توسعه‌دهنده ابزارها و قوانین ایجنت را در فایل <code>AGENTS.md</code> تنظیم می‌کند.</li>
+                  <li>مقاله مکمل توصیه می‌کند سند مشخصات در مخزن کد (مثلاً در پوشه <code>specs/</code>) نگهداری شود.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-mint">در تیم</div>
+                <ul class="bullet-list accent-mint">
+                  <li>نیازمندی‌ها دیگر سندی نیستند که از یک تیم به تیم دیگر پاس داده شوند؛ افراد آن‌ها را در گفتگو با هوش مصنوعی شکل می‌دهند.</li>
+                  <li>تیم فایل <code>AGENTS.md</code>، پرامپت‌ها، ارزیابی‌ها و مهارت‌ها را مانند کد در پول ریکوئست بازبینی می‌کند و هر یک مالک مشخصی دارد.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> مقاله فرد مشخصی را نام نمی‌برد.</div>
+            </div>
+          </article>
+
+          <!-- Stage 2 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-amber"><span class="num">۲</span><span>طراحی و معماری</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-amber">فعالیت‌ها</div>
+                <ul class="bullet-list accent-amber">
+                  <li>مقاله، معماری را «انسانی‌ترین بخش» چرخه حیات می‌داند. انسان‌ها تصمیم‌های ساختاری را می‌گیرند و مکتوب می‌کنند.</li>
+                  <li>با داشتن یک سند معماری شفاف، ایجنت‌ها می‌توانند ساختار برنامه را پیاده‌سازی کنند و الگوها را در سراسر ماژول‌ها یکپارچه نگه دارند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-amber">در تیم</div>
+                <ul class="bullet-list accent-amber">
+                  <li>نویسنده مقاله مکمل از چندین همکار می‌خواهد طراحی را پیش از تولید هرگونه کدی بازبینی کنند.</li>
+                  <li>طراحی بازبینی‌شده سپس به صورت Markdown در پوشه <code>specs/</code> ذخیره می‌شود.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> برای یک پروژه جدید، توسعه‌دهنده ساختار پوشه‌ها و استک فناوری پیشنهادی ایجنت را تأیید می‌کند.</div>
+            </div>
+          </article>
+
+          <!-- Stage 3 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-coral"><span class="num">۳</span><span>پیاده‌سازی (Implementation)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-coral">فعالیت‌ها</div>
+                <ul class="bullet-list accent-coral">
+                  <li>ایجنت‌ها کل ویژگی‌ها را از روی توضیحات می‌سازند و هم‌زمان چندین فایل را تغییر می‌دهند (اغلب در قالب یک پول ریکوئست).</li>
+                  <li>توسعه‌دهنده زمان کمتری صرف کدنویسی و زمان بیشتری صرف بازبینی و هدایت ایجنت می‌کند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-coral">در تیم</div>
+                <ul class="bullet-list accent-coral">
+                  <li>چندین ایجنت می‌توانند به‌طور موازی روی بخش‌های مختلف کدبیس کار کنند و توسعه‌دهنده هر از گاهی آن‌ها را بررسی و اصلاح می‌کند.</li>
+                  <li>توسعه‌دهنده وظایف بزرگ را به قطعات مناسب برای ایجنت می‌شکند. زمانی که ایجنت چند فایل را ویرایش کند، مقاله مکمل بررسی دستی تغییرات (Diff) را توصیه می‌کند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> توسعه‌دهنده هر پول ریکوئست را بازبینی و سپس آن را تأیید یا اصلاح می‌کند.</div>
+            </div>
+          </article>
+
+          <!-- Stage 4 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-blue"><span class="num">۴</span><span>تست و تضمین کیفیت (QA)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-blue">فعالیت‌ها</div>
+                <ul class="bullet-list accent-blue">
+                  <li>ایجنت‌ها تست‌ها، از جمله تست‌های حالات مرزی، را می‌نویسند.</li>
+                  <li>هنگام شکست یک تست، پیام خطا برای رفع مشکل به خود ایجنت بازگردانده می‌شود.</li>
+                  <li>ارزیابی‌ها (Evals) هم نتیجه نهایی و هم گام‌هایی را که ایجنت طی کرده بررسی می‌کنند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-blue">در تیم</div>
+                <ul class="bullet-list accent-blue">
+                  <li>مقاله توصیه می‌کند تست‌ها و ارزیابی‌ها پیش از نوشتن کد، به عنوان «قرارداد با هوش مصنوعی»، نوشته شوند.</li>
+                  <li>مجموعه ارزیابی‌ها نیز مانند <code>AGENTS.md</code> در پول ریکوئست بازبینی شده و دارای مالک مشخص است.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> مقاله فرد مشخصی را نام نمی‌برد؛ بازبین‌ها به موفقیت تست‌های خودکار تکیه می‌کنند.</div>
+            </div>
+          </article>
+
+          <!-- Stage 5 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-rose"><span class="num">۵</span><span>بازبینی کد و استقرار</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-rose">فعالیت‌ها</div>
+                <ul class="bullet-list accent-rose">
+                  <li>ابتدا هوش مصنوعی هر تغییر را بازبینی می‌کند و سپس یک انسان آن را بررسی می‌نماید.</li>
+                  <li>مقاله مکمل پیشنهاد می‌دهد خلاصه‌ای از تغییرات و ریسک‌ها به تولید هوش مصنوعی به هر PR اضافه شود.</li>
+                  <li>پس از انتشار، ایجنت‌ها سلامت نسخه را پایش کرده و در صورت بروز مشکل آن را بازگردانی (Rollback) می‌کنند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-rose">در تیم</div>
+                <ul class="bullet-list accent-rose">
+                  <li>برای جلوگیری از تعارض ادغام، کارها طوری تقسیم می‌شوند که افراد به‌ندرت فایل‌های مشترک را ویرایش کنند (مثلاً یک نفر مسئول APIها و دیگری مسئول UI). در نقاط هم‌پوشانی، یک مالک مشخص تغییرات را ترکیب می‌کند.</li>
+                  <li>در تیم‌های چندمنطقه‌ای، بازبین می‌تواند PR را مشروط به پاس شدن تست‌ها تأیید کند تا خودکار ادغام شود.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> بازبین انسانی ادغام را تأیید می‌کند؛ گام‌های پرریسک مثل استقرار عملیاتی یا تغییر پایگاه داده نیازمند تأیید دستی است.</div>
+            </div>
+          </article>
+
+          <!-- Stage 6 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-petrol"><span class="num">۶</span><span>نگهداری و تکامل</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-petrol">فعالیت‌ها</div>
+                <ul class="bullet-list accent-petrol">
+                  <li>ایجنت‌ها فایل‌های متأثر از یک تغییر را شناسایی کرده و آن‌ها را در چارچوب معماری موجود به‌روزرسانی می‌کنند.</li>
+                  <li>ایجنت‌ها می‌توانند کد را به فریم‌ورک جدید منتقل کرده و APIهای منسوخ را جایگزین کنند.</li>
+                  <li>سیستم‌های پایش، هزینه ایجنت‌ها و احتمال انحراف رفتاری (Behavior Drift) آن‌ها را رصد می‌کنند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-petrol">در تیم</div>
+                <ul class="bullet-list accent-petrol">
+                  <li>اعضای جدید تیم می‌توانند با کمک یک ایجنت به‌سرعت مسیر خود را در کدهای قدیمی پیدا کنند.</li>
+                  <li>لاگ‌ها به مهندسان نشان می‌دهند چرا یک ایجنت تصمیم خاصی (مثلاً یک تصمیم استقرار) گرفته است.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> مقاله فرد مشخصی را نام نمی‌برد.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>منبع: <a href="https://www.kaggle.com/whitepaper-the-new-SDLC-with-vibe-coding" target="_blank" rel="noopener">https://www.kaggle.com/whitepaper-the-new-SDLC-with-vibe-coding</a></span>
+        <span class="page-num">۴ از ۶</span>
+      </footer>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PAGE 5: OPENAI -->
+    <!-- ================================================================== -->
+    <section class="page" id="page-5">
+      <div class="page-header">
+        <div class="header-main">
+          <h1>اوپن‌ای‌آی (OpenAI)</h1>
+          <p class="subtitle">ساخت یک تیم مهندسی بومیِ هوش مصنوعی</p>
+        </div>
+        <div class="header-meta">
+          <div class="eyebrow">جزوه چرخه‌های حیات</div>
+          <div class="course-name">AI SDLC: مهندس نرم‌افزار بومیِ هوش مصنوعی</div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="how-box">
+          <div class="section-kicker">نحوه عملکرد</div>
+          <p class="how-text">
+            راهنمای اوپن‌ای‌آی بیان می‌کند ایجنت‌های کدنویسی اکنون می‌توانند وظایف طولانی‌مدتی را بر عهده بگیرند و در تمام فازها کمک کنند: ایجنت نسخه اول را می‌نویسد و مهندس آن را بازبینی می‌کند. این راهنما برای هر یک از هفت فاز خود توضیح می‌دهد چه چیزهایی به ایجنت واگذار شود، مهندسان چه چیزی را بازبینی کنند و چه مسئولیت‌هایی نزد مهندسان باقی بماند؛ اما جزئیات کمی درباره کار هم‌زمان چند مهندس روی یک کد ارائه می‌دهد.
+          </p>
+          <div class="flow-track">
+            <div class="flow-step"><div class="flow-pill tall bg-mint">برنامه‌ریزی</div></div>
+            <div class="flow-arrow tall">←</div>
+            <div class="flow-step"><div class="flow-pill tall bg-amber">طراحی</div></div>
+            <div class="flow-arrow tall">←</div>
+            <div class="flow-step"><div class="flow-pill tall bg-coral">ساخت</div></div>
+            <div class="flow-arrow tall">←</div>
+            <div class="flow-step"><div class="flow-pill tall bg-blue">تست</div></div>
+            <div class="flow-arrow tall">←</div>
+            <div class="flow-step"><div class="flow-pill tall bg-rose">بازبینی</div></div>
+            <div class="flow-arrow tall">←</div>
+            <div class="flow-step"><div class="flow-pill tall bg-petrol">مستندسازی</div></div>
+            <div class="flow-arrow tall">←</div>
+            <div class="flow-step" style="flex: 1.25;"><div class="flow-pill tall bg-ochre">استقرار و<br />نگهداری</div></div>
+          </div>
+        </div>
+
+        <!-- Rows 1 & 2: 2-Column Grid (Stages 1-4) -->
+        <div class="cards-grid-2">
+          <!-- Stage 1 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-mint"><span class="num">۱</span><span>برنامه‌ریزی (Plan)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-mint">فعالیت‌ها</div>
+                <ul class="bullet-list accent-mint">
+                  <li>ایجنت مشخصات ویژگی را از سیستم مدیریت تسک (Issue Tracker) می‌خواند و با کدبیس تطبیق می‌دهد؛ نقاط مبهم را علامت‌گذاری و کار را به وظایف کوچک‌تر تقسیم می‌کند.</li>
+                  <li>می‌تواند نشان دهد یک ویژگی کدام سرویس‌ها را تحت تأثیر قرار می‌دهد.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-mint">در تیم</div>
+                <ul class="bullet-list accent-mint">
+                  <li>سایر تیم‌ها اغلب منتظر نظر مهندسان درباره امکان‌سنجی می‌مانند؛ تحلیل اولیه ایجنت باعث کاهش تعداد جلسات می‌شود.</li>
+                  <li>تیم یافته‌ها و برآوردهای ایجنت را بررسی می‌کند؛ امتیازدهی (Story Points) و ریسک‌های پنهان همچنان نیازمند قضاوت انسانی است.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> انسان‌ها درباره اولویت‌ها و مصالحه‌ها (Trade-offs) تصمیم می‌گیرند؛ راهنما نقش خاصی نام نمی‌برد.</div>
+            </div>
+          </article>
+
+          <!-- Stage 2 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-amber"><span class="num">۲</span><span>طراحی (Design)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-amber">فعالیت‌ها</div>
+                <ul class="bullet-list accent-amber">
+                  <li>ایجنت پروژه‌ها را راه‌اندازی می‌کند، کدهای پایه (Boilerplate) را می‌نویسد و طرح‌ها (Mockups) را به کامپوننت‌های منطبق با دیزاین سیستم تبدیل می‌کند.</li>
+                  <li>تیم‌ها می‌توانند به جای چند روز، در عرض چند ساعت چندین پروتوتایپ را امتحان کنند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-amber">در تیم</div>
+                <ul class="bullet-list accent-amber">
+                  <li>مهندسان یک ویژگی یا چیدمان را به زبان ساده توصیف می‌کنند و طراحان زمان بیشتری را صرف جریان کاربری (User Flows) و ایده‌های جدید می‌کنند.</li>
+                  <li>تیم کامپوننت‌های ایجنت را از نظر انطباق با قواعد طراحی و استانداردهای دسترس‌پذیری بررسی می‌کند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> تیم مالک دیزاین سیستم، الگوهای UX و تصمیم‌های معماری است.</div>
+            </div>
+          </article>
+
+          <!-- Stage 3 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-coral"><span class="num">۳</span><span>ساخت (Build)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-coral">فعالیت‌ها</div>
+                <ul class="bullet-list accent-coral">
+                  <li>ایجنت از روی یک سند مشخصات مکتوب، کل ویژگی را در چندین فایل، همراه با تست‌ها، پیاده‌سازی می‌کند و خطاهای بیلد را حین بروز برطرف می‌سازد.</li>
+                  <li>راهنما پیشنهاد می‌کند فایل <code>PLAN.md</code> در کدبیس کامیت شود. فایل <code>AGENTS.md</code> نحوه اجرای تست‌ها و لینترها را به ایجنت می‌گوید.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-coral">در تیم</div>
+                <ul class="bullet-list accent-coral">
+                  <li>مهندسان انتخاب‌های طراحی، کارایی (Performance) و امنیت ایجنت را بررسی کرده و موارد جاافتاده را اصلاح می‌کنند.</li>
+                  <li>مهندسان با مدیران محصول و طراحان درباره کارکرد دقیق هر ویژگی همکاری می‌کنند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> مهندسان مالکیت انتزاع‌های جدید (Abstractions)، تغییرات معماری و نیازمندی‌های مبهم را حفظ می‌کنند.</div>
+            </div>
+          </article>
+
+          <!-- Stage 4 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-blue"><span class="num">۴</span><span>تست (Test)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-blue">فعالیت‌ها</div>
+                <ul class="bullet-list accent-blue">
+                  <li>ایجنت بر اساس نیازمندی‌ها و کد، سناریوهای تست پیشنهاد می‌دهد و تست‌ها را به‌روز نگه می‌دارد.</li>
+                  <li>راهنما پیشنهاد می‌کند ابتدا تست‌ها نوشته شوند و پیش از ساخت ویژگی، در یک نشست جداگانه از کدنویسی ویژگی، از ناموفق بودن (Fail) آن‌ها اطمینان حاصل شود.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-blue">در تیم</div>
+                <ul class="bullet-list accent-blue">
+                  <li>مهندسان تست‌های ایجنت را بررسی می‌کنند تا میان‌بُر (Shortcut) یا تست‌های صوری و خالی ننوشته باشد.</li>
+                  <li>تیم دستورالعمل‌های پوشش تست (Test Coverage) خود را در <code>AGENTS.md</code> تعیین می‌کند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> مهندسان مسئولیت پوشش تست در برابر سند مشخصات را بر عهده دارند.</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Row 3: 3-Column Grid (Stages 5, 6, 7 — faithful to PDF!) -->
+        <div class="cards-grid-3" style="flex: 1;">
+          <!-- Stage 5 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-rose"><span class="num">۵</span><span>بازبینی (Review)</span></div>
+            <div class="stage-card-body compact">
+              <div>
+                <div class="sub-heading lbl-rose">فعالیت‌ها</div>
+                <ul class="bullet-list accent-rose">
+                  <li>هوش مصنوعی هر پول ریکوئست را پیش از آنکه نویسنده از هم‌تیمی‌اش بخواهد، گاهی چند بار، بازبینی می‌کند.</li>
+                  <li>بازبین هوش مصنوعی می‌تواند بخش‌هایی از کد را اجرا و منطق را در میان سرویس‌ها ردیابی کند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-rose">در تیم</div>
+                <ul class="bullet-list accent-rose">
+                  <li>نویسنده ابتدا یافته‌های هوش مصنوعی را رفع می‌کند؛ سپس هم‌تیمی با تمرکز بیشتر بر تناسب تغییر با معماری، آن را بازبینی می‌نماید.</li>
+                  <li>تیم می‌تواند کامنت‌های خوب و بد هوش مصنوعی را با واکنش (Reaction) نشانه‌گذاری کند تا کیفیت بازبینی سنجیده شود.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> مهندسان مالک بازبینی نهایی و ادغام هستند.</div>
+            </div>
+          </article>
+
+          <!-- Stage 6 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-petrol"><span class="num">۶</span><span>مستندسازی (Document)</span></div>
+            <div class="stage-card-body compact">
+              <div>
+                <div class="sub-heading lbl-petrol">فعالیت‌ها</div>
+                <ul class="bullet-list accent-petrol">
+                  <li>ایجنت خلاصه کد، نمودارها و یادداشت‌های انتشار (Release Notes) را می‌نویسد.</li>
+                  <li>فایل <code>AGENTS.md</code> می‌تواند به ایجنت دستور دهد با هر تغییر، مستندات را نیز به‌روزرسانی کند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-petrol">در تیم</div>
+                <ul class="bullet-list accent-petrol">
+                  <li>مهندسان مستندات مهم (مانند مستندات API و راهنماهای عملیاتی / Runbooks) را پیش از انتشار بازبینی می‌کنند.</li>
+                  <li>مهندسان قالب‌هایی را که ایجنت باید دنبال کند تعیین می‌کنند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> مهندسان مالک مستنداتی هستند که ریسک حقوقی، ایمنی یا برندی دارند.</div>
+            </div>
+          </article>
+
+          <!-- Stage 7 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-ochre"><span class="num">۷</span><span>استقرار و نگهداری</span></div>
+            <div class="stage-card-body compact">
+              <div>
+                <div class="sub-heading lbl-ochre">فعالیت‌ها</div>
+                <ul class="bullet-list accent-ochre">
+                  <li>ایجنت لاگ‌ها و متریک‌ها را از طریق <code>MCP</code> می‌خواند، تغییرات کدی که ممکن است عامل مشکل باشند را می‌یابد و می‌تواند یک اصلاح فوری (Hotfix) پیشنهاد دهد.</li>
+                  <li>این راهنما بیشتر بر مدیریت رخدادها (Incidents) تمرکز دارد تا فرآیند انتشار.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-ochre">در تیم</div>
+                <ul class="bullet-list accent-ochre">
+                  <li>مهندسان تشخیص ایجنت را بررسی و راه‌حل را تأیید می‌کنند.</li>
+                  <li>تیم می‌تواند با اجرای مانورهای رخداد تمرینی، کارکرد این سیستم را آزمایش کند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> مهندسان تصمیم نهایی را می‌گیرند، به‌ویژه در انواع جدید رخدادها.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>منبع: <a href="https://cdn.openai.com/business-guides-and-resources/building-an-ai-native-engineering-team.pdf" target="_blank" rel="noopener">https://cdn.openai.com/business-guides-and-resources/building-an-ai-native-engineering-team.pdf</a></span>
+        <span class="page-num">۵ از ۶</span>
+      </footer>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PAGE 6: ATLASSIAN -->
+    <!-- ================================================================== -->
+    <section class="page" id="page-6">
+      <div class="page-header">
+        <div class="header-main">
+          <h1>آتلاسیان (Atlassian)</h1>
+          <p class="subtitle">کتابچه راهنمای تحول AI SDLC</p>
+        </div>
+        <div class="header-meta">
+          <div class="eyebrow">جزوه چرخه‌های حیات</div>
+          <div class="course-name">AI SDLC: مهندس نرم‌افزار بومیِ هوش مصنوعی</div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="how-box">
+          <div class="section-kicker">نحوه عملکرد</div>
+          <p class="how-text">
+            کتابچه راهنمای آتلاسیان می‌گوید کدنویسی از انجام یک کار در هر زمان، به اجرای هم‌زمان چندین کار با ایجنت‌ها تغییر کرده است و اکنون برنامه‌ریزی، طراحی، بازبینی، نگهداری و کار تیمی بخش‌های کُند ماجرا هستند. این سند پنج تحول جریان کار را شرح می‌دهد که به دو سرمایه‌گذاری پلتفرمی وابسته‌اند: «بستر مشترک» و «اندازه‌گیری». توصیه آن به مدیران این است: «انسان‌ها را به‌وضوح مسئول قضاوت، کیفیت و حکمرانی نگه دارید.» رویکرد خود آتلاسیان در تمام مراحل از محصولات همین شرکت استفاده می‌کند.
+          </p>
+          <div class="flow-track">
+            <div class="flow-step"><div class="flow-pill bg-mint">برنامه‌ریزی</div></div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-step"><div class="flow-pill bg-amber">طراحی</div></div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-step"><div class="flow-pill bg-coral">توسعه</div></div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-step"><div class="flow-pill bg-blue">بازبینی</div></div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-step"><div class="flow-pill bg-rose">نگهداری</div></div>
+          </div>
+          <div class="feedback-loop">
+            <div class="feedback-bar"></div>
+            <div class="feedback-label">ایجنت‌ها کارهای مرتبط را از مرحله نگهداری به برنامه‌ریزی بازمی‌گردانند</div>
+          </div>
+        </div>
+
+        <div class="cards-grid-2" style="flex: 1;">
+          <!-- Stage 1 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-mint"><span class="num">۱</span><span>برنامه‌ریزی (Planning)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-mint">فعالیت‌ها</div>
+                <ul class="bullet-list accent-mint">
+                  <li>ایجنت‌ها نیازهای مشتری و بستر سازمانی (Company Context) را به نیازمندی‌ها و مشخصات تبدیل می‌کنند.</li>
+                  <li>انسان‌ها پیش از آغاز کار مهندسی، برنامه را پالایش کرده و تصمیم‌ها را نهایی می‌کنند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-mint">در تیم</div>
+                <ul class="bullet-list accent-mint">
+                  <li>مدیران محصول و تحلیل‌گران دیگر هفته‌ها صرف نوشتن نیازمندی‌ها از صفر نمی‌کنند.</li>
+                  <li>برنامه‌ها از طریق بستر مشترک، فعالیت سایر تیم‌ها را نیز لحاظ می‌کنند. تیم‌ها مشخصات را با هم در Jira می‌نویسند و برنامه نهایی به تسک‌های قابل پیگیری تبدیل می‌شود.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> کتابچه فرد مشخصی را نام نمی‌برد.</div>
+            </div>
+          </article>
+
+          <!-- Stage 2 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-amber"><span class="num">۲</span><span>طراحی (Design)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-amber">فعالیت‌ها</div>
+                <ul class="bullet-list accent-amber">
+                  <li>طراحان خودشان پروتوتایپ‌های کارا می‌سازند، کد UI تولید می‌کنند و رفع باگ‌ها را کامیت می‌نمایند.</li>
+                  <li>ایجنت‌ها از استانداردهای طراحی که همراه با کد ذخیره شده‌اند پیروی می‌کنند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-amber">در تیم</div>
+                <ul class="bullet-list accent-amber">
+                  <li>تغییرات بصری کوچک دیگر نیازی به توسعه‌دهنده ندارند؛ طراحان و مدیران محصول با کمک ایجنت‌ها در Jira اصلاحات UI را انجام می‌دهند.</li>
+                  <li>بازخوردهای ضبط‌شده در ویدیوهای Loom به عنوان پرامپت برای نسخه بعدی در اختیار هوش مصنوعی قرار می‌گیرند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> نام برده نشده است، حتی برای اصلاحاتی که طراحان کامیت می‌کنند.</div>
+            </div>
+          </article>
+
+          <!-- Stage 3 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-coral"><span class="num">۳</span><span>توسعه (Development)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-coral">فعالیت‌ها</div>
+                <ul class="bullet-list accent-coral">
+                  <li>توسعه‌دهندگان با همکاری ایجنت‌ها کد را برنامه‌ریزی، پیاده‌سازی و تست می‌کنند؛ مرحله تست جداگانه‌ای وجود ندارد.</li>
+                  <li>این کتابچه معتقد است کیفیت کد اکنون بیش از مهارت توسعه‌دهنده، به کیفیت بستر و اطلاعات (Context) ارائه‌شده به هوش مصنوعی بستگی دارد.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-coral">در تیم</div>
+                <ul class="bullet-list accent-coral">
+                  <li>مهندسان چندین ایجنت را که در کنارشان کار می‌کنند هماهنگ می‌نمایند.</li>
+                  <li>ایجنت‌های کدنویسی به بستر مشترک شرکت متصل هستند و تصمیم‌های هر نشست به آن بازگردانده می‌شود تا سایر تیم‌ها بتوانند آن‌ها را بیابند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> کتابچه فرد مشخصی را نام نمی‌برد.</div>
+            </div>
+          </article>
+
+          <!-- Stage 4 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-blue"><span class="num">۴</span><span>بازبینی (Review)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-blue">فعالیت‌ها</div>
+                <ul class="bullet-list accent-blue">
+                  <li>ابتدا هوش مصنوعی هر تغییر را بر اساس استانداردهای مشترک بازبینی می‌کند؛ پول ریکوئست‌ها به جای چند روز در چند دقیقه پیش می‌روند.</li>
+                  <li>هوش مصنوعی شکاف بین آنچه درخواست شده و آنچه ساخته شده را شناسایی می‌کند.</li>
+                  <li>این کتابچه هیچ گام مجزایی برای انتشار یا استقرار پس از بازبینی ندارد.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-blue">در تیم</div>
+                <ul class="bullet-list accent-blue">
+                  <li>راهبران پلتفرم استانداردهای مهندسی را برای کل شرکت تعیین کرده و پایبندی تیم‌ها به آن‌ها را پایش می‌کنند.</li>
+                  <li>هر تغییر در برابر سرویس‌های وابسته سایر تیم‌ها بررسی می‌شود.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> بازبین‌های انسانی پس از رفع بازخوردهای روتین، تصمیم نهایی را می‌گیرند.</div>
+            </div>
+          </article>
+
+          <!-- Stage 5 -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-rose"><span class="num">۵</span><span>نگهداری (Maintenance)</span></div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-rose">فعالیت‌ها</div>
+                <ul class="bullet-list accent-rose">
+                  <li>ایجنت‌ها خطاهای ورودی را دسته‌بندی کرده و پیش از دخالت انسان، تحلیل علت ریشه‌ای (Root Cause Analysis) می‌نویسند.</li>
+                  <li>ایجنت‌ها نگهداری‌های روتین مانند به‌روزرسانی وابستگی‌ها و رفع خطاهای تکراری را بر عهده می‌گیرند.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="sub-heading lbl-rose">در تیم</div>
+                <ul class="bullet-list accent-rose">
+                  <li>ایجنت‌ها اثر یک مشکل را در سراسر تیم‌ها ردیابی کرده و کارهای مرتبط را به برنامه‌ریزی بازمی‌گردانند.</li>
+                  <li>ایجنت‌ها در Jira آیتم‌های خوش‌تعریف بک‌لاگ را برداشته و برایشان PR باز می‌کنند. یک سابقه ممیزی ثبت می‌کند که ایجنت‌ها چه کاری و به چه دلیلی انجام داده‌اند.</li>
+                </ul>
+              </div>
+              <div class="signoff"><strong>تأیید نهایی:</strong> نام برده نشده است؛ ایجنت‌ها در صورت نیاز مشکل را به انسان‌ها ارجاع می‌دهند.</div>
+            </div>
+          </article>
+
+          <!-- Special Card: Two Platform Investments -->
+          <article class="stage-card">
+            <div class="stage-card-head bg-navy">دو سرمایه‌گذاری پلتفرمی</div>
+            <div class="stage-card-body">
+              <div>
+                <div class="sub-heading lbl-navy">بستر مشترک (SHARED CONTEXT)</div>
+                <ul class="bullet-list">
+                  <li>ایجنت‌ها برای هر وظیفه به همان بستری نیاز دارند که انسان‌ها دارند: از کد و تسک‌ها گرفته تا مستندات، جلسات و چت‌ها.</li>
+                  <li>دسترسی‌ها از سطح مجوزها پیروی می‌کنند؛ یک ایجنت فقط می‌تواند بر اساس اطلاعاتی اقدام کند که کاربرِ استفاده‌کننده مجاز به دیدن آن است.</li>
+                  <li>نسخه آتلاسیان از این مفهوم، <strong>Teamwork Graph</strong> است که بر پایه Jira، Confluence و Loom ساخته شده است.</li>
+                </ul>
+              </div>
+              <div style="margin-top: 6px;">
+                <div class="sub-heading lbl-navy">اندازه‌گیری (MEASUREMENT)</div>
+                <ul class="bullet-list">
+                  <li>تیم‌ها تأثیر ابزارهای هوش مصنوعی بر هزینه و بهره‌وری را همراه با بازخورد توسعه‌دهندگان رصد می‌کنند. آتلاسیان برای این کار از ابزاری به نام <strong>DX</strong> استفاده می‌کند.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>منبع: <a href="https://www.atlassian.com/blog/ai-at-work/ai-sdlc-transformation-playbook" target="_blank" rel="noopener">https://www.atlassian.com/blog/ai-at-work/ai-sdlc-transformation-playbook</a></span>
+        <span class="page-num">۶ از ۶</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    // Highlight active page link in sticky toolbar on scroll
+    const sections = document.querySelectorAll('section.page');
+    const navLinks = document.querySelectorAll('.toolbar-nav a');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
+</body>
+</html>
