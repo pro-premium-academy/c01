@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آزمون و مرور بخش ۲: مبانی | مدرسه ویدیوی هوش مصنوعی (AIVS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent: #0ea5e9;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --error-border: #fca5a5;
+      --warning-bg: #fef9c3;
+      --warning-border: #fde047;
+      --warning-text: #854d0e;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+
+    /* Header / Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
+      color: #ffffff;
+      padding: 40px 20px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.18), transparent 45%),
+                  radial-gradient(circle at 80% 70%, rgba(129, 140, 248, 0.22), transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e0e7ff;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      max-width: 720px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 900px;
+      margin: -28px auto 0;
+      padding: 0 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Sticky Control Bar */
+    .control-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+    }
+
+    .progress-wrap {
+      flex: 1 1 220px;
+      min-width: 200px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: #e0e7ff;
+    }
+
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: #e2e8f0;
+    }
+
+    /* Section Navigation */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .section-pill {
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .section-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Score Summary Card */
+    .score-card {
+      display: none;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+      border: 2px solid #c7d2fe;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 26px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .score-card.visible {
+      display: block;
+    }
+
+    .score-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .score-main h2 {
+      font-size: 1.25rem;
+      color: #1e1b4b;
+      margin-bottom: 6px;
+    }
+
+    .score-main p {
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .score-metrics {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .metric-box {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 12px 18px;
+      text-align: center;
+      min-width: 115px;
+    }
+
+    .metric-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Section Header */
+    .quiz-section {
+      margin-bottom: 34px;
+      scroll-margin-top: 96px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .section-title-group h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-title-group span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .q-card.state-correct {
+      border-color: var(--success-border);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.12);
+    }
+
+    .q-card.state-wrong {
+      border-color: var(--error-border);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.12);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .q-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .q-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-left: 8px;
+    }
+
+    .q-type-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Options */
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .options-list.tf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+
+    .option-item:hover {
+      border-color: #a5b4fc;
+      background: #f5f7ff;
+    }
+
+    .option-item input[type="radio"] {
+      margin-top: 6px;
+      accent-color: var(--primary);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-item.is-correct {
+      border-color: var(--success-border) !important;
+      background: var(--success-bg) !important;
+      color: #14532d;
+    }
+
+    .option-item.is-wrong {
+      border-color: var(--error-border) !important;
+      background: var(--error-bg) !important;
+      color: #7f1d1d;
+    }
+
+    .option-letter {
+      font-weight: 800;
+      color: var(--primary);
+      min-width: 22px;
+    }
+
+    .option-item.is-correct .option-letter {
+      color: var(--success);
+    }
+
+    .option-item.is-wrong .option-letter {
+      color: var(--error);
+    }
+
+    .option-text {
+      flex: 1;
+      font-size: 0.95rem;
+    }
+
+    .en-inline {
+      direction: ltr;
+      unicode-bidi: embed;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 0.88em;
+      color: #475569;
+    }
+
+    /* Short Answer */
+    .short-answer-input {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      resize: vertical;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .short-answer-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    /* Card Footer & Answer Box */
+    .q-actions {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-reveal {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-reveal:hover {
+      background: var(--primary-soft);
+    }
+
+    .status-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .status-pill.correct {
+      display: inline-block;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-pill.wrong {
+      display: inline-block;
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .status-pill.info {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .answer-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #f0fdf4;
+      border: 1px solid var(--success-border);
+      border-right: 4px solid var(--success);
+      font-size: 0.92rem;
+      color: #14532d;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .answer-box.visible {
+      display: block;
+    }
+
+    .answer-box-title {
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .self-check {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #86efac;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #166534;
+      cursor: pointer;
+    }
+
+    .self-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    /* Info Note */
+    .course-note {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-right: 4px solid #eab308;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      color: var(--warning-text);
+      font-size: 0.93rem;
+      margin-top: 28px;
+    }
+
+    .course-note strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    /* Bottom Submit Row */
+    .bottom-actions {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .bottom-actions .btn {
+      padding: 12px 24px;
+      font-size: 0.96rem;
+    }
+
+    /* Footer */
+    .footer {
+      max-width: 900px;
+      margin: 40px auto 0;
+      padding: 20px 18px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .control-bar {
+        position: static;
+      }
+      .options-list.tf-grid {
+        grid-template-columns: 1fr;
+      }
+      .q-card {
+        padding: 18px 16px;
+      }
+      .q-header {
+        flex-direction: column;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding-bottom: 0;
+      }
+      .control-bar,
+      .section-nav,
+      .btn-reveal,
+      .bottom-actions {
+        display: none !important;
+      }
+      .hero {
+        background: #1e1b4b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 24px 20px;
+      }
+      .container {
+        margin-top: 16px;
+      }
+      .q-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+      .answer-box {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge-row">
+        <span class="brand-badge">مدرسه ویدیوی هوش مصنوعی (AIVS)</span>
+        <span class="brand-badge">بخش ۲ — مبانی (Fundamentals)</span>
+        <span class="brand-badge">۱۵ پرسش + پاسخ‌نامه رسمی دوره</span>
+      </div>
+      <h1>آزمون و مرور بخش دوم: مبانی تولید ویدیوی هوش مصنوعی</h1>
+      <p>این آزمون تعاملی شامل سه محور پرامپت‌نویسی هوش مصنوعی، اخلاق در هوش مصنوعی و سبک‌های بصری است. به پرسش‌ها پاسخ دهید و سپس با یک کلیک نمره و پاسخ‌نامه رسمی دوره را مشاهده کنید.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Sticky Control Bar -->
+    <div class="control-bar">
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span>پیشرفت پاسخ‌گویی</span>
+          <span id="progress-text">۰ از ۱۵ پرسش</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-primary" onclick="gradeQuiz()">بررسی و نمره‌دهی</button>
+        <button type="button" class="btn btn-secondary" id="toggle-all-btn" onclick="toggleAllAnswers()">نمایش همه پاسخ‌ها</button>
+        <button type="button" class="btn btn-ghost" onclick="resetQuiz()">شروع مجدد</button>
+        <button type="button" class="btn btn-ghost" onclick="window.print()">چاپ / PDF</button>
+      </div>
+    </div>
+
+    <!-- Section Navigation -->
+    <nav class="section-nav" aria-label="بخش‌های آزمون">
+      <a class="section-pill" href="#sec-prompting">۱. پرامپت‌نویسی هوش مصنوعی (۱ تا ۵)</a>
+      <a class="section-pill" href="#sec-ethics">۲. اخلاق در هوش مصنوعی (۶ تا ۱۰)</a>
+      <a class="section-pill" href="#sec-styles">۳. سبک‌ها در تولید ویدیو (۱۱ تا ۱۵)</a>
+    </nav>
+
+    <!-- Score Summary Card -->
+    <section class="score-card" id="score-card" aria-live="polite">
+      <div class="score-grid">
+        <div class="score-main">
+          <h2 id="score-heading">نتیجه آزمون شما آماده است</h2>
+          <p id="score-message"></p>
+        </div>
+        <div class="score-metrics">
+          <div class="metric-box">
+            <div class="metric-value" id="metric-auto">۰ / ۱۲</div>
+            <div class="metric-label">پرسش‌های تستی و صحیح/غلط</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-value" id="metric-short">۰ / ۳</div>
+            <div class="metric-label">خودارزیابی پاسخ کوتاه</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-value" id="metric-percent">۰٪</div>
+            <div class="metric-label">درصد کل</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <form id="quiz-form" onsubmit="return false;">
+
+      <!-- ================= SECTION 1 ================= -->
+      <section class="quiz-section" id="sec-prompting">
+        <div class="section-header">
+          <div class="section-num">۱</div>
+          <div class="section-title-group">
+            <h2>پرامپت‌نویسی هوش مصنوعی</h2>
+            <span>AI Prompting</span>
+          </div>
+        </div>
+
+        <!-- Q1 -->
+        <article class="q-card" data-qid="q1" data-type="mcq" data-answer="b">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۱</span>کدام‌یک از گزینه‌های زیر مؤثرترین روش برای نوشتن یک پرامپت دقیق در هوش مصنوعی است؟</div>
+            <span class="q-type-tag">چهارگزینه‌ای</span>
+          </div>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q1" value="a" /><span class="option-letter">الف)</span><span class="option-text">استفاده از عبارات کلی و پرهیز از جزئیات.</span></label>
+            <label class="option-item"><input type="radio" name="q1" value="b" /><span class="option-letter">ب)</span><span class="option-text">استفاده از جزئیات شفاف و مشخص، از جمله توصیف رنگ، محیط (فضا) و حال‌وهوا.</span></label>
+            <label class="option-item"><input type="radio" name="q1" value="c" /><span class="option-letter">ج)</span><span class="option-text">تا حد امکان کوتاه نگه داشتن پرامپت.</span></label>
+            <label class="option-item"><input type="radio" name="q1" value="d" /><span class="option-letter">د)</span><span class="option-text">ذکر کردن تنها نتیجه نهایی که مایل به دیدن آن هستید.</span></label>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q1')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q1"></span>
+          </div>
+          <div class="answer-box" id="ans-q1">
+            <div class="answer-box-title">پاسخ صحیح: گزینه ب</div>
+            <p>استفاده از جزئیات شفاف و مشخص، از جمله توصیف رنگ، محیط (فضا) و حال‌وهوا.</p>
+          </div>
+        </article>
+
+        <!-- Q2 -->
+        <article class="q-card" data-qid="q2" data-type="mcq" data-answer="b">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۲</span>هدف اصلی استفاده از پرامپت‌نویسی هوش مصنوعی در تولید ویدیو چیست؟</div>
+            <span class="q-type-tag">چهارگزینه‌ای</span>
+          </div>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q2" value="a" /><span class="option-letter">الف)</span><span class="option-text">فراهم کردن دسترسی مستقیم به ابزارهای تدوین.</span></label>
+            <label class="option-item"><input type="radio" name="q2" value="b" /><span class="option-letter">ب)</span><span class="option-text">ارتقای خلاقیت و افزایش کنترل بر خروجی‌های بصری.</span></label>
+            <label class="option-item"><input type="radio" name="q2" value="c" /><span class="option-letter">ج)</span><span class="option-text">از بین بردن نیاز به مهارت‌های داستان‌سرایی.</span></label>
+            <label class="option-item"><input type="radio" name="q2" value="d" /><span class="option-letter">د)</span><span class="option-text">جایگزینی کامل خلاقیت انسانی.</span></label>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q2')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q2"></span>
+          </div>
+          <div class="answer-box" id="ans-q2">
+            <div class="answer-box-title">پاسخ صحیح: گزینه ب</div>
+            <p>ارتقای خلاقیت و افزایش کنترل بر خروجی‌های بصری.</p>
+          </div>
+        </article>
+
+        <!-- Q3 -->
+        <article class="q-card" data-qid="q3" data-type="tf" data-answer="true">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۳</span>افزودن توصیف‌گرهای احساسی مانند «مرموز» <span class="en-inline">(mysterious)</span>، «شاد» <span class="en-inline">(joyful)</span> یا «دلهره‌آور» <span class="en-inline">(eerie)</span> در پرامپت هوش مصنوعی می‌تواند بر حال‌وهوای تصاویر تولیدشده تأثیر بگذارد.</div>
+            <span class="q-type-tag">صحیح یا غلط</span>
+          </div>
+          <div class="options-list tf-grid">
+            <label class="option-item"><input type="radio" name="q3" value="true" /><span class="option-letter">✓</span><span class="option-text">صحیح</span></label>
+            <label class="option-item"><input type="radio" name="q3" value="false" /><span class="option-letter">✕</span><span class="option-text">غلط</span></label>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q3')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q3"></span>
+          </div>
+          <div class="answer-box" id="ans-q3">
+            <div class="answer-box-title">پاسخ صحیح: صحیح</div>
+            <p>واژه‌های احساسی در پرامپت‌ها حال‌وهوای هوش مصنوعی را هدایت می‌کنند و بر ظاهر و حس‌وحال صحنه‌ها تأثیر می‌گذارند.</p>
+          </div>
+        </article>
+
+        <!-- Q4 -->
+        <article class="q-card" data-qid="q4" data-type="mcq" data-answer="b">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۴</span>کدام‌یک از عبارات زیر برای هدایت هوش مصنوعی جهت ساخت یک انیمیشن واقع‌گرایانه مؤثرتر است؟</div>
+            <span class="q-type-tag">چهارگزینه‌ای</span>
+          </div>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q4" value="a" /><span class="option-letter">الف)</span><span class="option-text">«یک مرد را در حال راه رفتن بساز.» <span class="en-inline">("Make a man walk.")</span></span></label>
+            <label class="option-item"><input type="radio" name="q4" value="b" /><span class="option-letter">ب)</span><span class="option-text">«مردی قدبلند به‌آرامی در شبی مه‌آلود از کوچه‌ای کم‌نور عبور می‌کند.» <span class="en-inline">("A tall man walks slowly through a foggy, dimly lit alley at night.")</span></span></label>
+            <label class="option-item"><input type="radio" name="q4" value="c" /><span class="option-letter">ج)</span><span class="option-text">«انیمیشنی با یک مرد.» <span class="en-inline">("Animation with a man.")</span></span></label>
+            <label class="option-item"><input type="radio" name="q4" value="d" /><span class="option-letter">د)</span><span class="option-text">«مردی که در جاده حرکت می‌کند.» <span class="en-inline">("Man moving on a road.")</span></span></label>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q4')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q4"></span>
+          </div>
+          <div class="answer-box" id="ans-q4">
+            <div class="answer-box-title">پاسخ صحیح: گزینه ب</div>
+            <p>«مردی قدبلند به‌آرامی در شبی مه‌آلود از کوچه‌ای کم‌نور عبور می‌کند.» <span class="en-inline">("A tall man walks slowly through a foggy, dimly lit alley at night.")</span></p>
+          </div>
+        </article>
+
+        <!-- Q5 -->
+        <article class="q-card" data-qid="q5" data-type="short">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۵</span>دو عنصر کلیدی را که برای دستیابی به نتایج باکیفیت باید در پرامپت تولید ویدیوی هوش مصنوعی گنجانده شوند، نام ببرید.</div>
+            <span class="q-type-tag">پاسخ کوتاه</span>
+          </div>
+          <textarea class="short-answer-input" name="q5" placeholder="پاسخ خود را اینجا بنویسید..."></textarea>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q5')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q5"></span>
+          </div>
+          <div class="answer-box" id="ans-q5">
+            <div class="answer-box-title">پاسخ رسمی دوره</div>
+            <p>دو عنصر کلیدی که باید در پرامپت گنجانده شوند عبارت‌اند از <strong>توصیف‌های بصری دقیق <span class="en-inline">(specific visual descriptions)</span></strong> (مانند نورپردازی، زوایای دوربین، رنگ‌ها و محیط صحنه) و <strong>عبارات احساسی یا مبتنی بر حال‌وهوا <span class="en-inline">(emotional or mood-based terms)</span></strong> (مانند «پرتنش»، «آرام» یا «رؤیاگونه»). این جزئیات به هوش مصنوعی کمک می‌کنند محتوایی از نظر بصری غنی و هماهنگ با حس یا داستان مورد نظر تولید کند.</p>
+            <label class="self-check">
+              <input type="checkbox" class="self-check-input" data-qid="q5" onchange="updateSelfScore()" />
+              پاسخ من با پاسخ رسمی همخوانی دارد (محاسبه در نمره کل)
+            </label>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= SECTION 2 ================= -->
+      <section class="quiz-section" id="sec-ethics">
+        <div class="section-header">
+          <div class="section-num">۲</div>
+          <div class="section-title-group">
+            <h2>اخلاق در هوش مصنوعی</h2>
+            <span>AI Ethics</span>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <article class="q-card" data-qid="q6" data-type="mcq" data-answer="b">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۶</span>مهم‌ترین دغدغه اخلاقی در استفاده از محتوای تولیدشده با هوش مصنوعی چیست؟</div>
+            <span class="q-type-tag">چهارگزینه‌ای</span>
+          </div>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q6" value="a" /><span class="option-letter">الف)</span><span class="option-text">سرعت پایین مدل‌های هوش مصنوعی.</span></label>
+            <label class="option-item"><input type="radio" name="q6" value="b" /><span class="option-letter">ب)</span><span class="option-text">نقض سبک‌های هنری یا استفاده از چهره و شباهت افراد بدون رضایت آن‌ها.</span></label>
+            <label class="option-item"><input type="radio" name="q6" value="c" /><span class="option-letter">ج)</span><span class="option-text">دشواری در تولید تصاویر شبیه به واقعیت.</span></label>
+            <label class="option-item"><input type="radio" name="q6" value="d" /><span class="option-letter">د)</span><span class="option-text">هزینه بالای ابزارهای هوش مصنوعی.</span></label>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q6')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q6"></span>
+          </div>
+          <div class="answer-box" id="ans-q6">
+            <div class="answer-box-title">پاسخ صحیح: گزینه ب</div>
+            <p>نقض سبک‌های هنری یا استفاده از چهره و شباهت افراد بدون رضایت آن‌ها.</p>
+          </div>
+        </article>
+
+        <!-- Q7 -->
+        <article class="q-card" data-qid="q7" data-type="tf" data-answer="false">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۷</span>استفاده از هوش مصنوعی برای تقلید سبک یک هنرمند بدون ذکر منبع یا کسب رضایت، تا زمانی که با هدف غیرانتفاعی انجام شود، اخلاقی محسوب می‌شود.</div>
+            <span class="q-type-tag">صحیح یا غلط</span>
+          </div>
+          <div class="options-list tf-grid">
+            <label class="option-item"><input type="radio" name="q7" value="true" /><span class="option-letter">✓</span><span class="option-text">صحیح</span></label>
+            <label class="option-item"><input type="radio" name="q7" value="false" /><span class="option-letter">✕</span><span class="option-text">غلط</span></label>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q7')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q7"></span>
+          </div>
+          <div class="answer-box" id="ans-q7">
+            <div class="answer-box-title">پاسخ صحیح: غلط</div>
+            <p>تقلید سبک یک هنرمند بدون اجازه او به‌طور کلی غیراخلاقی محسوب می‌شود؛ حتی اگر مدل‌های هوش مصنوعی از نظر فنی توانایی انجام آن را داشته باشند.</p>
+          </div>
+        </article>
+
+        <!-- Q8 -->
+        <article class="q-card" data-qid="q8" data-type="mcq" data-answer="c">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۸</span>کدام اصل به‌بهترین شکل عبارت «اطمینان از اینکه محتوای تولیدشده با هوش مصنوعی باعث ترویج اطلاعات نادرست یا روایت‌های آسیب‌زا نمی‌شود» را توصیف می‌کند؟</div>
+            <span class="q-type-tag">چهارگزینه‌ای</span>
+          </div>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q8" value="a" /><span class="option-letter">الف)</span><span class="option-text">شفافیت <span class="en-inline">(Transparency)</span>.</span></label>
+            <label class="option-item"><input type="radio" name="q8" value="b" /><span class="option-letter">ب)</span><span class="option-text">کاهش سوگیری <span class="en-inline">(Bias reduction)</span>.</span></label>
+            <label class="option-item"><input type="radio" name="q8" value="c" /><span class="option-letter">ج)</span><span class="option-text">مسئولیت‌پذیری در استفاده <span class="en-inline">(Responsibility in use)</span>.</span></label>
+            <label class="option-item"><input type="radio" name="q8" value="d" /><span class="option-letter">د)</span><span class="option-text">حفاظت از داده‌ها <span class="en-inline">(Data protection)</span>.</span></label>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q8')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q8"></span>
+          </div>
+          <div class="answer-box" id="ans-q8">
+            <div class="answer-box-title">پاسخ صحیح: گزینه ج</div>
+            <p>مسئولیت‌پذیری در استفاده <span class="en-inline">(Responsibility in use)</span>.</p>
+          </div>
+        </article>
+
+        <!-- Q9 -->
+        <article class="q-card" data-qid="q9" data-type="mcq" data-answer="b">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۹</span>مسئولانه‌ترین رویکرد هنگام استفاده از چهره‌های تولیدشده با هوش مصنوعیِ افراد واقعی در ویدیوها را انتخاب کنید:</div>
+            <span class="q-type-tag">چهارگزینه‌ای</span>
+          </div>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q9" value="a" /><span class="option-letter">الف)</span><span class="option-text">استفاده آزادانه از چهره‌های هوش مصنوعی، به شرطی که مدل هوش مصنوعی آن‌ها را تولید کرده باشد.</span></label>
+            <label class="option-item"><input type="radio" name="q9" value="b" /><span class="option-letter">ب)</span><span class="option-text">پرهیز از استفاده از شباهت‌های قابل‌شناسایی افراد واقعی بدون رضایت صریح آن‌ها.</span></label>
+            <label class="option-item"><input type="radio" name="q9" value="c" /><span class="option-letter">ج)</span><span class="option-text">هرگز تولید نکردن چهره افراد واقعی با هوش مصنوعی تحت هیچ شرایطی.</span></label>
+            <label class="option-item"><input type="radio" name="q9" value="d" /><span class="option-letter">د)</span><span class="option-text">تولید هر چهره‌ای برای اهداف هنری کاملاً پذیرفتنی است.</span></label>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q9')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q9"></span>
+          </div>
+          <div class="answer-box" id="ans-q9">
+            <div class="answer-box-title">پاسخ صحیح: گزینه ب</div>
+            <p>پرهیز از استفاده از شباهت‌های قابل‌شناسایی افراد واقعی بدون رضایت صریح آن‌ها.</p>
+          </div>
+        </article>
+
+        <!-- Q10 -->
+        <article class="q-card" data-qid="q10" data-type="short">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۱۰</span>اصطلاح مربوط به اصل اخلاقی که بر به حداقل رساندن آسیب، تضمین انصاف (عدالت) و ترویج شفافیت در آثار تولیدشده با هوش مصنوعی تمرکز دارد چیست؟</div>
+            <span class="q-type-tag">پاسخ کوتاه</span>
+          </div>
+          <textarea class="short-answer-input" name="q10" placeholder="پاسخ خود را اینجا بنویسید..."></textarea>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q10')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q10"></span>
+          </div>
+          <div class="answer-box" id="ans-q10">
+            <div class="answer-box-title">پاسخ رسمی دوره</div>
+            <p>اصطلاح مورد نظر <strong>هوش مصنوعی مسئولانه <span class="en-inline">(Responsible AI)</span></strong> یا <strong>اخلاق هوش مصنوعی <span class="en-inline">(AI ethics)</span></strong> است. این اصل تضمین می‌کند که آثار تولیدشده با هوش مصنوعی آسیب را به حداقل برسانند، منصفانه باقی بمانند، درباره منشأ خود شفاف باشند و به حقوق انسانی از جمله رضایت و بازنمایی احترام بگذارند.</p>
+            <label class="self-check">
+              <input type="checkbox" class="self-check-input" data-qid="q10" onchange="updateSelfScore()" />
+              پاسخ من با پاسخ رسمی همخوانی دارد (محاسبه در نمره کل)
+            </label>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= SECTION 3 ================= -->
+      <section class="quiz-section" id="sec-styles">
+        <div class="section-header">
+          <div class="section-num">۳</div>
+          <div class="section-title-group">
+            <h2>سبک‌ها در تولید ویدیوی هوش مصنوعی</h2>
+            <span>Styles for AI Video Generation</span>
+          </div>
+        </div>
+
+        <!-- Q11 -->
+        <article class="q-card" data-qid="q11" data-type="mcq" data-answer="b">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۱۱</span>کدام‌یک از سبک‌های زیر برای ساخت جلوه‌های بصری علمی‌تخیلی و آینده‌نگرانه با هوش مصنوعی مناسب‌تر است؟</div>
+            <span class="q-type-tag">چهارگزینه‌ای</span>
+          </div>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q11" value="a" /><span class="option-letter">الف)</span><span class="option-text">باروک <span class="en-inline">(Baroque)</span>.</span></label>
+            <label class="option-item"><input type="radio" name="q11" value="b" /><span class="option-letter">ب)</span><span class="option-text">سایبرپانک <span class="en-inline">(Cyberpunk)</span>.</span></label>
+            <label class="option-item"><input type="radio" name="q11" value="c" /><span class="option-letter">ج)</span><span class="option-text">امپرسیونیسم <span class="en-inline">(Impressionist)</span>.</span></label>
+            <label class="option-item"><input type="radio" name="q11" value="d" /><span class="option-letter">د)</span><span class="option-text">سوررئالیسم <span class="en-inline">(Surrealism)</span>.</span></label>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q11')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q11"></span>
+          </div>
+          <div class="answer-box" id="ans-q11">
+            <div class="answer-box-title">پاسخ صحیح: گزینه ب</div>
+            <p>سایبرپانک <span class="en-inline">(Cyberpunk)</span>.</p>
+          </div>
+        </article>
+
+        <!-- Q12 -->
+        <article class="q-card" data-qid="q12" data-type="tf" data-answer="false">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۱۲</span>مولدهای ویدیوی هوش مصنوعی فقط می‌توانند از سبک‌های بصری موجود پیش از قرن بیست‌ویکم تقلید کنند.</div>
+            <span class="q-type-tag">صحیح یا غلط</span>
+          </div>
+          <div class="options-list tf-grid">
+            <label class="option-item"><input type="radio" name="q12" value="true" /><span class="option-letter">✓</span><span class="option-text">صحیح</span></label>
+            <label class="option-item"><input type="radio" name="q12" value="false" /><span class="option-letter">✕</span><span class="option-text">غلط</span></label>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q12')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q12"></span>
+          </div>
+          <div class="answer-box" id="ans-q12">
+            <div class="answer-box-title">پاسخ صحیح: غلط</div>
+            <p>مولدهای ویدیوی هوش مصنوعی می‌توانند سبک‌های جدیدی نیز خلق کنند؛ از جمله سبک‌های آینده‌نگرانه و تجربی فراتر از جنبش‌های هنری تاریخی.</p>
+          </div>
+        </article>
+
+        <!-- Q13 -->
+        <article class="q-card" data-qid="q13" data-type="mcq" data-answer="b">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۱۳</span>اگر بخواهید یک صحنه شهری مدرن و واقع‌گرایانه بسازید، از کدام سبک بصری باید پرهیز کنید؟</div>
+            <span class="q-type-tag">چهارگزینه‌ای</span>
+          </div>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q13" value="a" /><span class="option-letter">الف)</span><span class="option-text">فتورئالیستیک / واقع‌گرایی عکاسانه <span class="en-inline">(Photorealistic)</span>.</span></label>
+            <label class="option-item"><input type="radio" name="q13" value="b" /><span class="option-letter">ب)</span><span class="option-text">انتزاعی <span class="en-inline">(Abstract)</span>.</span></label>
+            <label class="option-item"><input type="radio" name="q13" value="c" /><span class="option-letter">ج)</span><span class="option-text">رئالیسم / واقع‌گرایی <span class="en-inline">(Realism)</span>.</span></label>
+            <label class="option-item"><input type="radio" name="q13" value="d" /><span class="option-letter">د)</span><span class="option-text">هایپررئالیستیک / فراواقع‌گرا <span class="en-inline">(Hyper-realistic)</span>.</span></label>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q13')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q13"></span>
+          </div>
+          <div class="answer-box" id="ans-q13">
+            <div class="answer-box-title">پاسخ صحیح: گزینه ب</div>
+            <p>انتزاعی <span class="en-inline">(Abstract)</span>.</p>
+          </div>
+        </article>
+
+        <!-- Q14 -->
+        <article class="q-card" data-qid="q14" data-type="mcq" data-answer="c">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۱۴</span>هنگام تلاش برای ایجاد ارتباط عاطفی با مخاطب در یک ویدیوی تولیدشده با هوش مصنوعی، در سبک بصری باید بر کدام عناصر تأکید بیشتری شود؟</div>
+            <span class="q-type-tag">چهارگزینه‌ای</span>
+          </div>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q14" value="a" /><span class="option-letter">الف)</span><span class="option-text">وضوح بالا و تیزی تصویر <span class="en-inline">(Sharpness and clarity)</span>.</span></label>
+            <label class="option-item"><input type="radio" name="q14" value="b" /><span class="option-letter">ب)</span><span class="option-text">رنگ‌ها و نورپردازی با کنتراست بالا.</span></label>
+            <label class="option-item"><input type="radio" name="q14" value="c" /><span class="option-letter">ج)</span><span class="option-text">درجه‌بندی رنگ <span class="en-inline">(Color grading)</span> و حالات چهره <span class="en-inline">(Facial expressions)</span>.</span></label>
+            <label class="option-item"><input type="radio" name="q14" value="d" /><span class="option-letter">د)</span><span class="option-text">اشکال و الگوهای هندسی.</span></label>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q14')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q14"></span>
+          </div>
+          <div class="answer-box" id="ans-q14">
+            <div class="answer-box-title">پاسخ صحیح: گزینه ج</div>
+            <p>درجه‌بندی رنگ <span class="en-inline">(Color grading)</span> و حالات چهره <span class="en-inline">(Facial expressions)</span>.</p>
+          </div>
+        </article>
+
+        <!-- Q15 -->
+        <article class="q-card" data-qid="q15" data-type="short">
+          <div class="q-header">
+            <div class="q-title"><span class="q-number">۱۵</span>مثالی از یک سبک یا جنبش هنری ارائه دهید که بتواند به‌طور مؤثر سکانس‌های فراواقعی یا رؤیاگونه را در تولید ویدیوی هوش مصنوعی منتقل کند.</div>
+            <span class="q-type-tag">پاسخ کوتاه</span>
+          </div>
+          <textarea class="short-answer-input" name="q15" placeholder="پاسخ خود را اینجا بنویسید..."></textarea>
+          <div class="q-actions">
+            <button type="button" class="btn-reveal" onclick="toggleAnswer('q15')">نمایش پاسخ رسمی</button>
+            <span class="status-pill" id="status-q15"></span>
+          </div>
+          <div class="answer-box" id="ans-q15">
+            <div class="answer-box-title">پاسخ رسمی دوره</div>
+            <p>یک سبک مؤثر برای سکانس‌های فراواقعی یا رؤیاگونه، <strong>سوررئالیسم <span class="en-inline">(Surrealism)</span></strong> است که بر تصویرپردازی رؤیایی، همنشینی‌های غیرمنتظره و صحنه‌های غیرمنطقی تمرکز دارد. مثال‌های دیگر می‌توانند <strong>دادائیسم <span class="en-inline">(Dadaism)</span></strong> یا <strong>دریم‌کور <span class="en-inline">(Dreamcore)</span></strong> باشند که حس‌های عجیب و ماورایی ایده‌آلی برای جلوه‌های بصری سوررئال منتقل می‌کنند.</p>
+            <label class="self-check">
+              <input type="checkbox" class="self-check-input" data-qid="q15" onchange="updateSelfScore()" />
+              پاسخ من با پاسخ رسمی همخوانی دارد (محاسبه در نمره کل)
+            </label>
+          </div>
+        </article>
+      </section>
+
+      <!-- Note from original PDF -->
+      <aside class="course-note">
+        <strong>نکته آموزشی:</strong>
+        ممکن است اصطلاحات دقیق تمام پرسش‌ها به‌طور مستقیم در ویدیوهای دوره پوشش داده نشده باشند. هدف از این کار، تشویق شما به جست‌وجو، کشف و مطالعه گسترده‌تر پیرامون مفاهیم پایه‌ای است که تا این بخش از دوره آموخته‌اید.
+      </aside>
+
+      <!-- Bottom Action Buttons -->
+      <div class="bottom-actions">
+        <button type="button" class="btn btn-primary" onclick="gradeQuiz()">بررسی پاسخ‌ها و محاسبه نمره</button>
+        <button type="button" class="btn btn-secondary" onclick="toggleAllAnswers()">نمایش / مخفی کردن پاسخ‌نامه</button>
+        <button type="button" class="btn btn-ghost" onclick="resetQuiz()">پاک کردن و شروع مجدد</button>
+      </div>
+
+    </form>
+  </main>
+
+  <footer class="footer">
+    <p>منبع اصلی: AI Video School (AIVS) — بخش ۲: آزمون و مرور مبانی</p>
+    <p style="margin-top: 6px;">بومی‌سازی و ترجمه: <a href="https://maktabkhooneh.org/teacher/pro-premium-academy/" target="_blank" rel="noopener noreferrer">آکادمی پر پرمیوم | PRO PREMIUM ACADEMY</a></p>
+  </footer>
+
+  <script>
+    const toPersianDigits = (num) => String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+    let allAnswersVisible = false;
+    let isGraded = false;
+
+    document.querySelectorAll('.option-item input[type="radio"]').forEach(input => {
+      input.addEventListener('change', (e) => {
+        const card = e.target.closest('.q-card');
+        card.querySelectorAll('.option-item').forEach(opt => opt.classList.remove('selected'));
+        e.target.closest('.option-item').classList.add('selected');
+        updateProgress();
+      });
+    });
+
+    document.querySelectorAll('.short-answer-input').forEach(textarea => {
+      textarea.addEventListener('input', updateProgress);
+    });
+
+    function updateProgress() {
+      const cards = document.querySelectorAll('.q-card');
+      let answered = 0;
+
+      cards.forEach(card => {
+        const type = card.dataset.type;
+        if (type === 'short') {
+          const val = card.querySelector('.short-answer-input').value.trim();
+          if (val.length > 0) answered++;
+        } else {
+          if (card.querySelector('input[type="radio"]:checked')) answered++;
+        }
+      });
+
+      const pct = Math.round((answered / cards.length) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = `${toPersianDigits(answered)} از ${toPersianDigits(cards.length)} پرسش`;
+    }
+
+    function toggleAnswer(qid) {
+      const box = document.getElementById('ans-' + qid);
+      const card = document.querySelector(`.q-card[data-qid="${qid}"]`);
+      const btn = card.querySelector('.btn-reveal');
+      const isShort = card.dataset.type === 'short';
+
+      box.classList.toggle('visible');
+      const shown = box.classList.contains('visible');
+      btn.textContent = shown ? 'مخفی کردن پاسخ رسمی' : 'نمایش پاسخ رسمی';
+
+      if (!isShort) {
+        const correctVal = card.dataset.answer;
+        const correctInput = card.querySelector(`input[value="${correctVal}"]`);
+        if (shown && correctInput) {
+          correctInput.closest('.option-item').classList.add('is-correct');
+        } else if (!isGraded && correctInput) {
+          correctInput.closest('.option-item').classList.remove('is-correct');
+        }
+      }
+    }
+
+    function toggleAllAnswers() {
+      allAnswersVisible = !allAnswersVisible;
+      const cards = document.querySelectorAll('.q-card');
+
+      cards.forEach(card => {
+        const qid = card.dataset.qid;
+        const isShort = card.dataset.type === 'short';
+        const box = document.getElementById('ans-' + qid);
+        const btn = card.querySelector('.btn-reveal');
+
+        if (allAnswersVisible) {
+          box.classList.add('visible');
+          btn.textContent = 'مخفی کردن پاسخ رسمی';
+          if (!isShort) {
+            const correctInput = card.querySelector(`input[value="${card.dataset.answer}"]`);
+            if (correctInput) correctInput.closest('.option-item').classList.add('is-correct');
+          }
+        } else {
+          box.classList.remove('visible');
+          btn.textContent = 'نمایش پاسخ رسمی';
+          if (!isShort && !isGraded) {
+            card.querySelectorAll('.option-item').forEach(opt => opt.classList.remove('is-correct', 'is-wrong'));
+          }
+        }
+      });
+
+      document.getElementById('toggle-all-btn').textContent = allAnswersVisible ? 'مخفی کردن همه پاسخ‌ها' : 'نمایش همه پاسخ‌ها';
+    }
+
+    function gradeQuiz() {
+      isGraded = true;
+      allAnswersVisible = true;
+      document.getElementById('toggle-all-btn').textContent = 'مخفی کردن همه پاسخ‌ها';
+
+      const cards = document.querySelectorAll('.q-card');
+      let autoCorrect = 0;
+
+      cards.forEach(card => {
+        const qid = card.dataset.qid;
+        const type = card.dataset.type;
+        const statusEl = document.getElementById('status-' + qid);
+        const ansBox = document.getElementById('ans-' + qid);
+        const btn = card.querySelector('.btn-reveal');
+
+        card.classList.remove('state-correct', 'state-wrong');
+        statusEl.className = 'status-pill';
+        ansBox.classList.add('visible');
+        btn.textContent = 'مخفی کردن پاسخ رسمی';
+
+        if (type === 'short') {
+          const textVal = card.querySelector('.short-answer-input').value.trim();
+          statusEl.classList.add('info');
+          statusEl.textContent = textVal ? 'پاسخ ثبت شد — با پاسخ رسمی مقایسه کنید' : 'بدون پاسخ — پاسخ رسمی را مطالعه کنید';
+        } else {
+          card.querySelectorAll('.option-item').forEach(opt => opt.classList.remove('is-correct', 'is-wrong'));
+
+          const correctVal = card.dataset.answer;
+          const correctInput = card.querySelector(`input[value="${correctVal}"]`);
+          const selectedInput = card.querySelector('input[type="radio"]:checked');
+
+          if (correctInput) {
+            correctInput.closest('.option-item').classList.add('is-correct');
+          }
+
+          if (selectedInput && selectedInput.value === correctVal) {
+            autoCorrect++;
+            card.classList.add('state-correct');
+            statusEl.classList.add('correct');
+            statusEl.textContent = 'پاسخ صحیح ✓';
+          } else if (selectedInput) {
+            selectedInput.closest('.option-item').classList.add('is-wrong');
+            card.classList.add('state-wrong');
+            statusEl.classList.add('wrong');
+            statusEl.textContent = 'پاسخ نادرست ✕';
+          } else {
+            card.classList.add('state-wrong');
+            statusEl.classList.add('wrong');
+            statusEl.textContent = 'پاسخ داده نشده';
+          }
+        }
+      });
+
+      renderScore(autoCorrect);
+      document.getElementById('score-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function updateSelfScore() {
+      if (!isGraded) return;
+      let autoCorrect = 0;
+      document.querySelectorAll('.q-card[data-type="mcq"], .q-card[data-type="tf"]').forEach(card => {
+        const selected = card.querySelector('input[type="radio"]:checked');
+        if (selected && selected.value === card.dataset.answer) autoCorrect++;
+      });
+      renderScore(autoCorrect);
+    }
+
+    function renderScore(autoCorrect) {
+      let shortCorrect = 0;
+      document.querySelectorAll('.self-check-input:checked').forEach(() => shortCorrect++);
+
+      const totalCorrect = autoCorrect + shortCorrect;
+      const totalPercent = Math.round((totalCorrect / 15) * 100);
+
+      document.getElementById('metric-auto').textContent = `${toPersianDigits(autoCorrect)} / ۱۲`;
+      document.getElementById('metric-short').textContent = `${toPersianDigits(shortCorrect)} / ۳`;
+      document.getElementById('metric-percent').textContent = `${toPersianDigits(totalPercent)}٪`;
+
+      let msg = '';
+      if (totalPercent >= 85) {
+        msg = 'عالی است! تسلط بسیار خوبی بر مبانی پرامپت‌نویسی، اخلاق و سبک‌های تولید ویدیوی هوش مصنوعی دارید.';
+      } else if (totalPercent >= 60) {
+        msg = 'عملکرد خوبی داشتید. با مرور پاسخ‌های رسمی سؤالات نادرست و مقایسه پاسخ‌های کوتاه، تسلط خود را کامل کنید.';
+      } else {
+        msg = 'نقطه شروع خوبی است! پیشنهاد می‌شود پاسخ‌نامه رسمی را با دقت مطالعه کرده و یک بار دیگر در آزمون شرکت کنید.';
+      }
+
+      document.getElementById('score-message').textContent = msg + ' (برای احتساب ۳ سؤال پاسخ کوتاه در درصد کل، پس از مقایسه با پاسخ رسمی تیک خودارزیابی آن‌ها را بزنید.)';
+      document.getElementById('score-card').classList.add('visible');
+    }
+
+    function resetQuiz() {
+      isGraded = false;
+      allAnswersVisible = false;
+      document.getElementById('quiz-form').reset();
+      document.getElementById('score-card').classList.remove('visible');
+      document.getElementById('toggle-all-btn').textContent = 'نمایش همه پاسخ‌ها';
+
+      document.querySelectorAll('.q-card').forEach(card => {
+        card.classList.remove('state-correct', 'state-wrong');
+        card.querySelectorAll('.option-item').forEach(opt => opt.classList.remove('selected', 'is-correct', 'is-wrong'));
+        const qid = card.dataset.qid;
+        document.getElementById('ans-' + qid).classList.remove('visible');
+        const statusEl = document.getElementById('status-' + qid);
+        statusEl.className = 'status-pill';
+        statusEl.textContent = '';
+        card.querySelector('.btn-reveal').textContent = 'نمایش پاسخ رسمی';
+      });
+
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    updateProgress();
+  </script>
+</body>
+</html>
