@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-purple: #5534D2;
+            --brand-purple-glow: rgba(85, 52, 210, 0.28);
+            --brand-purple-soft: #f0edff;
+            --brand-gradient: linear-gradient(135deg, #5534D2 0%, #7c3aed 100%);
+            --bg-body: #f1f5f9;
+            --bg-mesh: radial-gradient(at 0% 0%, rgba(85, 52, 210, 0.06) 0px, transparent 50%),
+                       radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+            --bg-card: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            --bg-subtle: #f8fafc;
+            --bg-header: #ffffff;
+            --text-main: #1e293b;
+            --text-heading: #0f172a;
+            --text-subheading: #4324b5;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+            --link-color: #4f46e5;
+            --inline-code-bg: #eef2ff;
+            --inline-code-text: #be123c;
+            --inline-code-border: #e0e7ff;
+            --success-border: #10b981;
+            --success-bg: #ecfdf5;
+            --success-text: #065f46;
+            --danger-border: #ef4444;
+            --danger-bg: #fef2f2;
+            --danger-text: #991b1b;
+            --warning-border: #f59e0b;
+            --warning-bg: #fffbeb;
+            --warning-text: #92400e;
+            --font-scale: 1;
+            --spring-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --smooth-easing: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html[data-theme="dark"] {
+            --brand-purple: #8b5cf6;
+            --brand-purple-glow: rgba(139, 92, 246, 0.35);
+            --brand-purple-soft: rgba(139, 92, 246, 0.16);
+            --brand-gradient: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+            --bg-body: #090d16;
+            --bg-mesh: radial-gradient(at 0% 0%, rgba(109, 40, 217, 0.14) 0px, transparent 50%),
+                       radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+            --bg-card: #131b2e;
+            --bg-glass: rgba(19, 27, 46, 0.82);
+            --bg-subtle: #0f172a;
+            --bg-header: #131b2e;
+            --text-main: #e2e8f0;
+            --text-heading: #f8fafc;
+            --text-subheading: #c4b5fd;
+            --text-muted: #94a3b8;
+            --border-color: #26334d;
+            --card-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.45);
+            --link-color: #818cf8;
+            --inline-code-bg: #1e293b;
+            --inline-code-text: #fda4af;
+            --inline-code-border: #334155;
+            --success-border: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.14);
+            --success-text: #6ee7b7;
+            --danger-border: #ef4444;
+            --danger-bg: rgba(239, 68, 68, 0.14);
+            --danger-text: #fca5a5;
+            --warning-border: #f59e0b;
+            --warning-bg: rgba(245, 158, 11, 0.14);
+            --warning-text: #fde68a;
+        }
+
+        @keyframes fadeUpIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        html, body {
+            max-width: 100vw !important;
+            overflow-x: hidden !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: block !important;
+            background-color: var(--bg-body) !important;
+            background-image: var(--bg-mesh) !important;
+            background-attachment: fixed !important;
+            font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+            direction: rtl !important;
+            text-align: right !important;
+            color: var(--text-main) !important;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        * { box-sizing: border-box !important; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+
+        #pro-reading-progress {
+            position: fixed !important;
+            top: 0 !important;
+            right: 0 !important;
+            height: 4px !important;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981, #5534D2, #ec4899) !important;
+            box-shadow: 0 0 10px rgba(85, 52, 210, 0.6) !important;
+            z-index: 99999 !important;
+            transition: width 0.12s ease-out !important;
+        }
+
+        .content-wrapper, .content-wrapper p, .content-wrapper li, .content-wrapper div:not(.code-toolbar):not(.pro-feedback-footer) {
+            font-size: calc(clamp(14px, 3.8vw, 16px) * var(--font-scale)) !important;
+            line-height: 1.95 !important;
+            word-wrap: break-word !important;
+            color: var(--text-main);
+        }
+        h1 { font-size: calc(clamp(19px, 5vw, 24px) * var(--font-scale)) !important; line-height: 1.45 !important; margin: 14px 0 !important; color: var(--text-heading) !important; font-weight: 800 !important; letter-spacing: -0.3px; }
+        h2 { font-size: calc(clamp(17px, 4.5vw, 21px) * var(--font-scale)) !important; line-height: 1.45 !important; margin: 22px 0 12px 0 !important; color: var(--text-subheading) !important; font-weight: 800 !important; border-bottom: 2px solid var(--border-color); padding-bottom: 8px; }
+        h3, h4, h5 { font-size: calc(clamp(15px, 4.1vw, 18px) * var(--font-scale)) !important; line-height: 1.45 !important; margin: 16px 0 8px 0 !important; color: var(--text-heading) !important; font-weight: 700 !important; }
+
+        /* ۱. لینک‌های درون‌متنی (در میان توضیحات فارسی) */
+        a { color: var(--link-color) !important; text-decoration: none !important; font-weight: 700 !important; transition: color 0.2s ease; }
+        a:hover { text-decoration: underline !important; }
+        a.pro-inline-link {
+            display: inline !important;
+            unicode-bidi: embed !important;
+        }
+
+        /* ۲. لینک‌های تک‌خطی (تنها در یک خط -> کاملاً چپ‌چین و LTR) */
+        .pro-standalone-link-container {
+            direction: ltr !important;
+            text-align: left !important;
+            margin: 10px 0 !important;
+        }
+        a.pro-standalone-link {
+            display: block !important;
+            direction: ltr !important;
+            text-align: left !important;
+            unicode-bidi: isolate !important;
+            word-break: break-all !important;
+            margin: 8px 0 !important;
+            padding: 8px 14px !important;
+            background-color: var(--bg-subtle) !important;
+            border: 1px solid var(--border-color) !important;
+            border-left: 4px solid var(--brand-purple) !important;
+            border-radius: 8px !important;
+            font-family: Consolas, Monaco, monospace, 'Vazirmatn' !important;
+            font-size: calc(clamp(13px, 3.5vw, 14.5px) * var(--font-scale)) !important;
+            line-height: 1.6 !important;
+        }
+
+        /* هدر رسمی آکادمی پرو پرمیوم با لوگوی کلیک‌خور */
+        .pro-premium-header {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-align: center !important;
+            padding: 16px 22px !important;
+            border-bottom: 1px solid var(--border-color) !important;
+            background-color: var(--bg-header) !important;
+            direction: rtl !important;
+            width: 100% !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+            animation: fadeUpIn 0.5s var(--smooth-easing) both;
+        }
+        a.pro-logo-link {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin-left: 15px !important;
+            flex-shrink: 0 !important;
+            text-decoration: none !important;
+            border-radius: 50% !important;
+        }
+        .pro-premium-header img.pro-brand-logo {
+            width: 74px !important;
+            height: 74px !important;
+            border-radius: 50% !important;
+            overflow: hidden !important;
+            object-fit: cover !important;
+            border: 3px solid #5534D2 !important;
+            flex-shrink: 0 !important;
+            background-color: #fff !important;
+            box-shadow: 0 4px 14px var(--brand-purple-glow) !important;
+            transition: transform 0.4s var(--spring-easing), box-shadow 0.4s ease !important;
+            display: block !important;
+        }
+        a.pro-logo-link:hover img.pro-brand-logo {
+            transform: scale(1.08) rotate(-4deg) !important;
+        }
+        .pro-premium-header h1 {
+            font-size: clamp(17px, 4.5vw, 22px) !important;
+            background: var(--brand-gradient) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            color: var(--brand-purple) !important;
+            margin: 0 !important;
+            font-weight: 900 !important;
+            border: none !important;
+        }
+
+        /* نوار ابزار شیشه‌ای (Glassmorphism Sticky Utility Bar) */
+        .pro-utility-bar {
+            position: sticky !important;
+            top: 10px !important;
+            z-index: 1000 !important;
+            width: 92% !important;
+            max-width: 840px !important;
+            margin: 14px auto 0 auto !important;
+            padding: 9px 14px !important;
+            background: var(--bg-glass) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px !important;
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 10px !important;
+            box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.08) !important;
+            animation: fadeUpIn 0.6s var(--smooth-easing) 0.06s both;
+        }
+        .pro-meta-badges {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            flex-wrap: wrap !important;
+        }
+        .pro-badge {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            background-color: var(--brand-purple-soft) !important;
+            color: var(--brand-purple) !important;
+            padding: 5px 11px !important;
+            border-radius: 10px !important;
+            font-size: 12.5px !important;
+            font-weight: 700 !important;
+        }
+        .pro-badge svg {
+            width: 15px !important;
+            height: 15px !important;
+            stroke: currentColor !important;
+            flex-shrink: 0 !important;
+        }
+        .pro-controls-group {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+        }
+
+        /* کپسول مدرن تغییر سایز فونت (+A | ۱۰۰٪ | -A) */
+        .pro-font-segmented-pill {
+            display: inline-flex !important;
+            align-items: center !important;
+            background-color: var(--bg-subtle) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 12px !important;
+            padding: 3px !important;
+            height: 38px !important;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+            direction: ltr !important;
+        }
+        .pro-font-step-btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 2px !important;
+            height: 30px !important;
+            padding: 0 10px !important;
+            border: none !important;
+            border-radius: 9px !important;
+            background: transparent !important;
+            color: var(--text-main) !important;
+            font-weight: 800 !important;
+            font-size: 13px !important;
+            cursor: pointer !important;
+            transition: all 0.22s var(--spring-easing) !important;
+        }
+        .pro-font-step-btn:hover {
+            background-color: var(--brand-purple-soft) !important;
+            color: var(--brand-purple) !important;
+            transform: scale(1.06) !important;
+        }
+        .pro-font-step-btn:active { transform: scale(0.92) !important; }
+        .pro-font-step-btn svg { width: 14px !important; height: 14px !important; stroke: currentColor !important; }
+        .pro-font-reset-badge {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            height: 28px !important;
+            min-width: 48px !important;
+            padding: 0 8px !important;
+            margin: 0 2px !important;
+            border: none !important;
+            border-radius: 8px !important;
+            background-color: var(--brand-purple-soft) !important;
+            color: var(--brand-purple) !important;
+            font-size: 12px !important;
+            font-weight: 800 !important;
+            cursor: pointer !important;
+            transition: all 0.2s ease !important;
+        }
+        .pro-font-reset-badge:hover { background: var(--brand-gradient) !important; color: #ffffff !important; }
+
+        .pro-icon-btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 6px !important;
+            background-color: var(--bg-subtle) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border-color) !important;
+            height: 38px !important;
+            padding: 0 12px !important;
+            border-radius: 12px !important;
+            font-size: 12.5px !important;
+            font-weight: 700 !important;
+            cursor: pointer !important;
+            transition: transform 0.25s var(--spring-easing), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+        }
+        .pro-icon-btn:hover {
+            transform: translateY(-2px) !important;
+            border-color: var(--brand-purple) !important;
+            color: var(--brand-purple) !important;
+            box-shadow: 0 4px 12px var(--brand-purple-glow) !important;
+        }
+        .pro-icon-btn:active { transform: scale(0.94) !important; }
+
+        .theme-toggle-vector-btn {
+            width: 38px !important;
+            height: 38px !important;
+            padding: 0 !important;
+            position: relative !important;
+            overflow: hidden !important;
+            border-radius: 12px !important;
+        }
+        .theme-toggle-vector-btn svg {
+            width: 19px !important;
+            height: 19px !important;
+            position: absolute !important;
+            transition: transform 0.55s var(--spring-easing), opacity 0.35s ease !important;
+        }
+        html:not([data-theme="dark"]) .theme-toggle-vector-btn .icon-sun { opacity: 1 !important; transform: rotate(0deg) scale(1) !important; color: #f59e0b !important; }
+        html:not([data-theme="dark"]) .theme-toggle-vector-btn .icon-moon { opacity: 0 !important; transform: rotate(-90deg) scale(0.3) !important; color: #818cf8 !important; }
+        html[data-theme="dark"] .theme-toggle-vector-btn .icon-sun { opacity: 0 !important; transform: rotate(90deg) scale(0.3) !important; color: #f59e0b !important; }
+        html[data-theme="dark"] .theme-toggle-vector-btn .icon-moon { opacity: 1 !important; transform: rotate(0deg) scale(1) !important; color: #38bdf8 !important; }
+
+        .pro-pdf-vector-btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 7px !important;
+            background: var(--brand-gradient) !important;
+            color: #ffffff !important;
+            border: none !important;
+            height: 38px !important;
+            padding: 0 15px !important;
+            border-radius: 12px !important;
+            font-size: 12.5px !important;
+            font-weight: 800 !important;
+            cursor: pointer !important;
+            box-shadow: 0 4px 12px var(--brand-purple-glow) !important;
+            transition: transform 0.25s var(--spring-easing), box-shadow 0.25s ease, filter 0.2s ease !important;
+        }
+        .pro-pdf-vector-btn:hover {
+            transform: translateY(-2px) scale(1.02) !important;
+            box-shadow: 0 6px 18px var(--brand-purple-glow) !important;
+            filter: brightness(1.08) !important;
+        }
+        .pro-pdf-vector-btn:active { transform: scale(0.95) !important; }
+        .pro-pdf-vector-btn svg { width: 16px !important; height: 16px !important; stroke: #ffffff !important; }
+        .pro-pdf-vector-btn span { color: #ffffff !important; }
+
+        /* کارت اصلی محتوا */
+        .content-wrapper {
+            width: 92% !important;
+            max-width: 840px !important;
+            margin: 16px auto 48px auto !important;
+            padding: 28px !important;
+            background-color: var(--bg-card) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 18px !important;
+            box-shadow: var(--card-shadow) !important;
+            display: block !important;
+            animation: fadeUpIn 0.65s var(--smooth-easing) 0.12s both;
+        }
+
+        /* استایل تصاویر توکارشده (Embedded Local Images) */
+        img.pro-embedded-figure, .content-wrapper img:not(.pro-brand-logo) {
+            max-width: 100% !important;
+            height: auto !important;
+            display: block !important;
+            margin: 18px auto !important;
+            border-radius: 12px !important;
+            border: 1px solid var(--border-color) !important;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08) !important;
+        }
+        .pro-recovered-image-box {
+            margin: 20px 0 !important;
+            text-align: center !important;
+        }
+
+        /* فهرست خودکار سرفصل‌ها (Auto TOC) */
+        .pro-toc-box {
+            background-color: var(--bg-subtle) !important;
+            border: 1px solid var(--border-color) !important;
+            border-right: 4px solid var(--brand-purple) !important;
+            border-radius: 12px !important;
+            padding: 14px 18px !important;
+            margin-bottom: 24px !important;
+        }
+        .pro-toc-title {
+            font-weight: 800 !important;
+            color: var(--text-subheading) !important;
+            cursor: pointer !important;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            user-select: none !important;
+        }
+        .pro-toc-list {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 10px 0 0 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 6px !important;
+        }
+        .pro-toc-list li a {
+            color: var(--text-main) !important;
+            font-weight: 600 !important;
+            font-size: 14px !important;
+            display: block !important;
+            padding: 5px 10px !important;
+            border-radius: 8px !important;
+            transition: transform 0.2s ease, background-color 0.2s ease !important;
+        }
+        .pro-toc-list li a:hover {
+            background-color: var(--brand-purple-soft) !important;
+            color: var(--brand-purple) !important;
+            transform: translateX(-4px) !important;
+            text-decoration: none !important;
+        }
+
+        .callout, blockquote {
+            background-color: var(--bg-subtle) !important;
+            border: 1px solid var(--border-color) !important;
+            border-right: 4px solid var(--brand-purple) !important;
+            border-radius: 12px !important;
+            padding: 16px 20px !important;
+            margin: 18px 0 !important;
+        }
+        .callout-tip { background-color: var(--brand-purple-soft) !important; border-right-color: var(--brand-purple) !important; }
+        .callout-warning { background-color: var(--warning-bg) !important; border-right-color: var(--warning-border) !important; color: var(--warning-text) !important; }
+        .callout-best { background-color: var(--success-bg) !important; border-right-color: var(--success-border) !important; color: var(--success-text) !important; }
+
+        table {
+            width: 100% !important;
+            border-collapse: collapse !important;
+            margin: 16px 0 !important;
+            overflow-x: auto !important;
+            display: block !important;
+        }
+        th, td { border: 1px solid var(--border-color) !important; padding: 10px 12px !important; text-align: right !important; }
+        th { background-color: var(--bg-subtle) !important; font-weight: 700 !important; }
+
+        a.pro-cta-btn, a.pro-btn, a.btn, a.button, button.button, .pro-submit-btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            background: var(--brand-gradient) !important;
+            color: #ffffff !important;
+            height: 46px !important;
+            padding: 0 26px !important;
+            border-radius: 12px !important;
+            border: none !important;
+            margin: 10px 0 !important;
+            text-align: center !important;
+            box-shadow: 0 6px 16px var(--brand-purple-glow) !important;
+            text-decoration: none !important;
+            font-weight: 800 !important;
+            font-size: 14.5px !important;
+            cursor: pointer !important;
+            transition: transform 0.25s var(--spring-easing), box-shadow 0.25s ease !important;
+        }
+        a.pro-cta-btn:hover, button.button:hover, .pro-submit-btn:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 10px 22px var(--brand-purple-glow) !important;
+            text-decoration: none !important;
+        }
+        a.pro-cta-btn *, a.pro-btn *, button.button *, .pro-submit-btn * { color: #ffffff !important; }
+
+        ul, ol { padding-right: 22px !important; margin-bottom: 16px !important; }
+        li { margin-bottom: 8px !important; }
+
+        /* باکس‌های کد مدرن (macOS Dots + Copy Button) */
+        .pro-code-wrapper {
+            margin: 18px 0 !important;
+            border-radius: 12px !important;
+            overflow: hidden !important;
+            border: 1px solid #2d3748 !important;
+            background-color: #0d1117 !important;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22) !important;
+            direction: ltr !important;
+            text-align: left !important;
+        }
+        .code-toolbar {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            background-color: #161b22 !important;
+            padding: 9px 14px !important;
+            border-bottom: 1px solid #30363d !important;
+            direction: ltr !important;
+        }
+        .code-window-dots { display: flex !important; align-items: center !important; gap: 7px !important; }
+        .win-dot { width: 11px !important; height: 11px !important; border-radius: 50% !important; display: inline-block !important; }
+        .win-dot.red { background-color: #ff5f56 !important; }
+        .win-dot.yellow { background-color: #ffbd2e !important; }
+        .win-dot.green { background-color: #27c93f !important; }
+        .code-lang-label { color: #8b949e !important; font-size: 11.5px !important; font-family: Consolas, Monaco, monospace !important; font-weight: 700 !important; margin-left: 8px !important; }
+        .code-copy-btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 5px !important;
+            background-color: #21262d !important;
+            color: #c9d1d9 !important;
+            border: 1px solid #30363d !important;
+            border-radius: 7px !important;
+            padding: 4px 11px !important;
+            font-size: 12px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: all 0.2s ease !important;
+        }
+        .code-copy-btn:hover { background-color: #30363d !important; color: #ffffff !important; }
+        .code-copy-btn.copied { background-color: #059669 !important; border-color: #10b981 !important; color: #ffffff !important; }
+
+        pre, code.code-block {
+            display: block !important;
+            white-space: pre-wrap !important;
+            word-wrap: break-word !important;
+            max-width: 100% !important;
+            font-size: clamp(12.5px, 3.4vw, 14px) !important;
+            overflow-x: auto !important;
+            direction: ltr !important;
+            text-align: left !important;
+            background-color: #0d1117 !important;
+            color: #e6edf3 !important;
+            padding: 16px !important;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            font-family: Consolas, Monaco, monospace !important;
+            line-height: 1.65 !important;
+        }
+        code.code-block pre, pre code {
+            padding: 0 !important;
+            margin: 0 !important;
+            background-color: transparent !important;
+            border: none !important;
+            color: inherit !important;
+            font-family: Consolas, Monaco, monospace !important;
+        }
+        .tok-kw { color: #ff7b72 !important; font-weight: bold; }
+        .tok-str { color: #a5d6ff !important; }
+        .tok-num { color: #79c0ff !important; }
+        .tok-com { color: #8b949e !important; font-style: italic; }
+
+        :not(pre) > code:not(.code-block) {
+            display: inline-block !important;
+            padding: 1px 7px !important;
+            margin: 0 2px !important;
+            font-size: 0.9em !important;
+            direction: ltr !important;
+            background-color: var(--inline-code-bg) !important;
+            color: var(--inline-code-text) !important;
+            border: 1px solid var(--inline-code-border) !important;
+            border-radius: 6px !important;
+            font-family: Consolas, Monaco, monospace !important;
+            line-height: 1.4 !important;
+        }
+
+        /* استایل‌های آزمون چندگزینه‌ای (Quiz Studio 2.0) */
+        #quiz-meta-container {
+            background: linear-gradient(135deg, var(--brand-purple-soft) 0%, var(--bg-subtle) 100%) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 14px !important;
+            padding: 18px 20px !important;
+            margin-bottom: 18px !important;
+            text-align: center !important;
+        }
+        #quiz-title { color: var(--text-subheading) !important; margin: 0 0 6px 0 !important; text-align: center !important; border: none !important; }
+        #score-stats-container {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 10px !important;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%) !important;
+            color: #ffffff !important;
+            padding: 14px 20px !important;
+            border-radius: 14px !important;
+            margin-bottom: 16px !important;
+            box-shadow: 0 8px 20px rgba(30, 27, 75, 0.22) !important;
+        }
+        #score-stats-container div, #score-stats-container span { color: #ffffff !important; font-weight: 700 !important; font-size: clamp(13px, 3.5vw, 15px) !important; }
+        .stat-badge-ok { color: #34d399 !important; }
+        .stat-badge-err { color: #f87171 !important; }
+        .quiz-actions-bar { display: flex !important; flex-wrap: wrap !important; gap: 10px !important; margin-bottom: 20px !important; justify-content: flex-end !important; }
+        #quiz-container { display: flex !important; flex-direction: column !important; gap: 22px !important; }
+        .single-question-container {
+            background-color: var(--bg-card) !important;
+            border: 1.5px solid var(--border-color) !important;
+            border-radius: 14px !important;
+            padding: 20px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 12px !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03) !important;
+        }
+        .question-header-row { display: flex !important; justify-content: space-between !important; align-items: center !important; border-bottom: 1px solid var(--border-color) !important; padding-bottom: 10px !important; gap: 10px !important; }
+        .question-number-badge { background-color: var(--brand-purple-soft) !important; color: var(--brand-purple) !important; padding: 4px 14px !important; border-radius: 20px !important; font-weight: 800 !important; font-size: 14px !important; }
+        button.explanation-btn { background-color: var(--bg-subtle) !important; color: var(--text-main) !important; border: 1px solid var(--border-color) !important; padding: 6px 13px !important; border-radius: 9px !important; font-size: 13px !important; font-weight: 700 !important; cursor: pointer !important; }
+        .question-body-text p { margin: 4px 0 !important; font-weight: 700 !important; color: var(--text-heading) !important; }
+        .options-container { display: flex !important; flex-direction: column !important; gap: 10px !important; margin: 6px 0 !important; }
+        .question-lable {
+            display: flex !important;
+            align-items: flex-start !important;
+            gap: 10px !important;
+            padding: 13px 15px !important;
+            border: 1.5px solid var(--border-color) !important;
+            border-radius: 12px !important;
+            background-color: var(--bg-subtle) !important;
+            cursor: pointer !important;
+        }
+        .question-lable input[type="radio"] { width: 20px !important; height: 20px !important; margin-top: 4px !important; accent-color: #5534D2 !important; flex-shrink: 0 !important; cursor: pointer !important; }
+        .question-lable label { flex: 1 !important; cursor: pointer !important; color: var(--text-main) !important; font-weight: 500 !important; }
+        .question-lable label p { margin: 0 !important; display: inline !important; }
+        .question-lable.correct-answer { border: 2px solid var(--success-border) !important; background-color: var(--success-bg) !important; }
+        .question-lable.correct-answer label, .question-lable.correct-answer label * { color: var(--success-text) !important; font-weight: 700 !important; }
+        .question-lable.incorrect-answer { border: 2px solid var(--danger-border) !important; background-color: var(--danger-bg) !important; }
+        .question-lable.incorrect-answer label, .question-lable.incorrect-answer label * { color: var(--danger-text) !important; font-weight: 700 !important; }
+
+        .inline-feedback-box { display: none; padding: 13px 16px !important; border-radius: 10px !important; margin-top: 6px !important; font-size: 14px !important; line-height: 1.75 !important; }
+        .inline-feedback-box.show-correct { display: block !important; background-color: var(--success-bg) !important; border-right: 4px solid var(--success-border) !important; color: var(--success-text) !important; }
+        .inline-feedback-box.show-incorrect { display: block !important; background-color: var(--danger-bg) !important; border-right: 4px solid var(--danger-border) !important; color: var(--danger-text) !important; }
+
+        dialog#modal {
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px !important;
+            padding: 0 !important;
+            width: 92vw !important;
+            max-width: 600px !important;
+            background-color: var(--bg-card) !important;
+            color: var(--text-main) !important;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4) !important;
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            margin: 0 !important;
+        }
+        dialog#modal::backdrop { background: rgba(15, 23, 42, 0.65) !important; backdrop-filter: blur(4px) !important; }
+        #modal-content { padding: 22px !important; direction: rtl !important; text-align: right !important; }
+        .modal-header-bar { display: flex !important; justify-content: space-between !important; align-items: center !important; border-bottom: 1px solid var(--border-color) !important; padding-bottom: 10px !important; margin-bottom: 14px !important; }
+        .modal-close-btn { background-color: #ef4444 !important; color: #ffffff !important; border: none !important; border-radius: 8px !important; padding: 5px 12px !important; font-weight: 700 !important; cursor: pointer !important; }
+
+        .section-card { background-color: var(--bg-subtle) !important; border: 1px solid var(--border-color) !important; border-radius: 14px !important; padding: 18px !important; margin-bottom: 18px !important; }
+        .spoiler-toggle-btn { background-color: var(--brand-purple-soft) !important; color: var(--brand-purple) !important; border: 1.5px dashed var(--brand-purple) !important; padding: 11px 18px !important; border-radius: 12px !important; font-weight: 800 !important; cursor: pointer !important; width: 100% !important; text-align: center !important; margin-bottom: 10px !important; }
+
+        /* کارت هوشمند لینک (.url) */
+        .pro-url-card {
+            background: linear-gradient(135deg, var(--bg-subtle) 0%, var(--brand-purple-soft) 100%) !important;
+            border: 1.5px solid var(--border-color) !important;
+            border-radius: 16px !important;
+            padding: 26px !important;
+            text-align: center !important;
+            margin: 15px 0 !important;
+        }
+        .pro-domain-pill { display: inline-block !important; background-color: #0f172a !important; color: #38bdf8 !important; padding: 5px 16px !important; border-radius: 20px !important; font-family: Consolas, monospace !important; font-size: 13.5px !important; direction: ltr !important; margin: 8px 0 14px 0 !important; }
+        .pro-url-box { background-color: var(--bg-card) !important; border: 1px solid var(--border-color) !important; border-radius: 12px !important; padding: 13px 16px !important; direction: ltr !important; text-align: left !important; font-family: Consolas, monospace !important; font-size: 13.5px !important; color: var(--text-muted) !important; word-break: break-all !important; margin: 14px 0 20px 0 !important; }
+        .pro-url-actions { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; gap: 12px !important; flex-wrap: wrap !important; margin-top: 18px !important; }
+        .pro-url-actions .pro-cta-btn, .pro-url-actions .pro-copy-link-btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            height: 46px !important;
+            min-height: 46px !important;
+            padding: 0 24px !important;
+            margin: 0 !important;
+            border-radius: 12px !important;
+            font-size: 14px !important;
+            font-weight: 800 !important;
+            cursor: pointer !important;
+        }
+        .pro-url-actions .pro-copy-link-btn { background-color: var(--bg-card) !important; color: var(--text-main) !important; border: 1.5px solid var(--border-color) !important; }
+        .pro-url-actions .pro-copy-link-btn svg { width: 16px !important; height: 16px !important; stroke: currentColor !important; }
+
+        /* ۳. فوتر کوتاه دعوت به ثبت امتیاز و نظر + دکمه «دوره‌های ما در مکتب‌خونه» */
+        .pro-feedback-footer {
+            margin-top: 34px !important;
+            padding: 18px 20px !important;
+            border-top: 1.5px dashed var(--border-color) !important;
+            background: linear-gradient(135deg, var(--bg-subtle) 0%, var(--brand-purple-soft) 100%) !important;
+            border-radius: 14px !important;
+            text-align: center !important;
+            direction: rtl !important;
+        }
+        .pro-feedback-footer p {
+            margin: 0 0 12px 0 !important;
+            font-size: calc(clamp(13px, 3.6vw, 14.5px) * var(--font-scale)) !important;
+            color: var(--text-main) !important;
+            font-weight: 600 !important;
+            line-height: 1.8 !important;
+        }
+        a.pro-footer-courses-link {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 7px !important;
+            background: var(--brand-gradient) !important;
+            color: #ffffff !important;
+            padding: 8px 22px !important;
+            border-radius: 10px !important;
+            font-size: 13.5px !important;
+            font-weight: 800 !important;
+            text-decoration: none !important;
+            box-shadow: 0 4px 12px var(--brand-purple-glow) !important;
+            transition: transform 0.25s var(--spring-easing), box-shadow 0.25s ease !important;
+        }
+        a.pro-footer-courses-link:hover {
+            transform: translateY(-2px) scale(1.02) !important;
+            box-shadow: 0 6px 16px var(--brand-purple-glow) !important;
+            text-decoration: none !important;
+        }
+        a.pro-footer-courses-link * { color: #ffffff !important; }
+
+        @media (max-width: 600px) {
+            .pro-premium-header { flex-direction: column !important; padding: 14px 10px !important; }
+            a.pro-logo-link { margin-left: 0 !important; margin-bottom: 8px !important; }
+            .pro-premium-header img.pro-brand-logo { width: 64px !important; height: 64px !important; }
+            .pro-utility-bar { width: 95% !important; padding: 8px 10px !important; top: 6px !important; }
+            .content-wrapper { width: 95% !important; padding: 18px 13px !important; margin: 12px auto 32px auto !important; border-radius: 14px !important; }
+            .single-question-container { padding: 14px 12px !important; }
+            .pro-url-actions { flex-direction: column !important; width: 100% !important; }
+            .pro-url-actions .pro-cta-btn, .pro-url-actions .pro-copy-link-btn { width: 100% !important; }
+        }
+
+        @media print {
+            #pro-reading-progress, .pro-utility-bar, .code-copy-btn, .quiz-actions-bar, .spoiler-toggle-btn, .pro-feedback-footer {
+                display: none !important;
+            }
+            html, body { background: #ffffff !important; color: #000000 !important; }
+            .content-wrapper { width: 100% !important; max-width: 100% !important; box-shadow: none !important; border: none !important; margin: 0 !important; padding: 10px !important; }
+            #coding-solutions { display: block !important; }
+        }
+    </style>
+    
+</head>
+<body>
+
+    <div id="pro-reading-progress"></div>
+
+    <!-- PRO PREMIUM ACADEMY Branding Header -->
+    <header class="pro-premium-header">
+        <a href="https://maktabkhooneh.org/teacher/pro-premium-academy/" target="_blank" rel="noopener noreferrer" class="pro-logo-link" title="مشاهده صفحه مدرس و دیگر دوره‌های آکادمی پرو پرمیوم"><img data-pro-asset="1" src="../../_assets/c7ca1312f7f67c3a.jpg" alt="آکادمی پرو پرمیوم" class="pro-brand-logo"></a>
+        <h1>آکادمی پرو پرمیوم | PRO PREMIUM ACADEMY</h1>
+    </header>
+
+    <!-- Glassmorphism Sticky Student Utility Bar with Animated Vector Icons -->
+    <nav class="pro-utility-bar" aria-label="ابزارهای مطالعه">
+        <div class="pro-meta-badges">
+            <span class="pro-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                جزوه و راهنمای جلسه
+            </span>
+            <span class="pro-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                ۱۶ دقیقه (۲۵۱۵ واژه)
+            </span>
+        </div>
+
+        <div class="pro-controls-group">
+            <div class="pro-font-segmented-pill" role="group" aria-label="تنظیم اندازه متن">
+                <button type="button" class="pro-font-step-btn" onclick="proAdjustFont(-0.08)" title="کوچک‌نمایی متن">
+                    <span>A</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+                <button type="button" class="pro-font-reset-badge" id="pro-font-percent-badge" onclick="proAdjustFont(0)" title="بازگشت به اندازه پیش‌فرض (۱۰۰٪)">
+                    ۱۰۰٪
+                </button>
+                <button type="button" class="pro-font-step-btn" onclick="proAdjustFont(0.08)" title="بزرگ‌نمایی متن">
+                    <span>A</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+            </div>
+
+            <button type="button" class="pro-icon-btn theme-toggle-vector-btn" id="pro-theme-btn" onclick="proToggleTheme()" title="تغییر حالت روز / شب" aria-label="تغییر تم">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+
+            <button type="button" class="pro-pdf-vector-btn" onclick="window.print()" title="چاپ یا ذخیره جزوه به صورت PDF">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>چاپ / PDF</span>
+            </button>
+        </div>
+    </nav>
+    
+    <div class="content-wrapper">
+<div class="container">
+        <h1 class="article-title">یک مجموعه داده جدید</h1>
+        <div class="content">
+            <p>سلام! ویدیوهای بعدی قرار است از یک مجموعه داده جدید استفاده کنند که یک برنامه تجارت الکترونیک (<bdi>E-Commerce</bdi>) را شبیه‌سازی می‌کند!</p>
+            <ol>
+                <li><p><strong>برای استفاده از این مجموعه داده، ابتدا روی دکمه </strong><code><strong>Reset Db</strong></code><strong> در سایت <bdi>pg-sql.com</bdi> کلیک کنید.</strong></p></li>
+                <li><p><strong>سپس می‌توانید تمام کدهای <bdi>SQL</bdi> زیر را کپی کرده و اجرا نمایید. همین کدهای <bdi>SQL</bdi> در فایلی به نام </strong><code><strong>001 - sql - data.sql</strong></code><strong> ضمیمه این جلسه شده است، در صورتی که بخواهید مجموعه داده را دانلود کنید. اگر فایل را دانلود کنید، کپی کردن همه این موارد آسان‌تر خواهد بود :)</strong></p></li>
+            </ol>
+            <pre class="prettyprint linenums">CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  first_name VARCHAR,
+  last_name VARCHAR
+);
+CREATE TABLE products (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR,
+  department VARCHAR,
+  price INTEGER,
+  weight INTEGER
+);
+CREATE TABLE orders (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id),
+  product_id INTEGER REFERENCES products(id),
+  paid BOOLEAN
+);
+
+
+INSERT INTO users (first_name, last_name) 
+VALUES 
+  ('Iva', 'Lindgren'),
+  ('Ignatius', 'Johns'),
+  ('Jannie', 'Boehm'),
+  ('Neal', 'Wehner'),
+  ('Mikayla', 'Casper'),
+  ('Patience', 'Stracke'),
+  ('Josianne', 'Gerhold'),
+  ('Kailee', 'Jacobson'),
+  ('Marlen', 'Hickle'),
+  ('Pansy', 'Daugherty'),
+  ('Vinnie', 'Feest'),
+  ('Cierra', 'Johns'),
+  ('Violette', 'Heathcote'),
+  ('Stan', 'Rath'),
+  ('Neha', 'Hyatt'),
+  ('Kaylah', 'Gleason'),
+  ('Jacky', 'Hegmann'),
+  ('Duane', 'Lockman'),
+  ('Sonya', 'Marquardt'),
+  ('Brenden', 'Streich'),
+  ('Laurianne', 'Douglas'),
+  ('Orlando', 'Kerluke'),
+  ('Irma', 'Wintheiser'),
+  ('Cletus', 'Schultz'),
+  ('Jermaine', 'Langosh'),
+  ('Alexanne', 'Dickens'),
+  ('Garret', 'Williamson'),
+  ('Max', 'Goodwin'),
+  ('Tad', 'Wilderman'),
+  ('Lindsay', 'Yost'),
+  ('Elliot', 'Oberbrunner'),
+  ('Brendan', 'Thompson'),
+  ('Brennan', 'Auer'),
+  ('Luigi', 'Johnston'),
+  ('Garth', 'McLaughlin'),
+  ('Ressie', 'Nikolaus'),
+  ('Ruby', 'Turner'),
+  ('Caden', 'Turcotte'),
+  ('Armand', 'Kshlerin'),
+  ('Albertha', 'Yundt'),
+  ('Kathryn', 'Mueller'),
+  ('Arely', 'McGlynn'),
+  ('Lawrence', 'Casper'),
+  ('Johathan', 'Kirlin'),
+  ('Clara', 'Gerhold'),
+  ('Miller', 'Feil'),
+  ('Rosendo', 'Sawayn'),
+  ('Sally', 'Mann'),
+  ('Kennith', 'Hettinger'),
+  ('Mathilde', 'Eichmann');
+
+
+INSERT INTO products (name, department, price, weight)
+VALUES
+  ('Practical Fresh Shirt', 'Toys', 876.00, 3),
+  ('Gorgeous Steel Towels', 'Outdoors', 412.00, 16),
+  ('Rustic Plastic Bacon', 'Movies', 10.00, 6),
+  ('Tasty Wooden Ball', 'Industrial', 796.00, 23),
+  ('Fantastic Soft Fish', 'Tools', 10.00, 10),
+  ('Gorgeous Concrete Towels', 'Grocery', 328.00, 11),
+  ('Incredible Granite Mouse', 'Home', 989.00, 2),
+  ('Gorgeous Rubber Ball', 'Books', 801.00, 4),
+  ('Generic Fresh Computer', 'Toys', 926.00, 11),
+  ('Unbranded Cotton Shoes', 'Sports', 298.00, 29),
+  ('Fantastic Metal Chair', 'Home', 887.00, 9),
+  ('Ergonomic Metal Pizza', 'Jewelery', 463.00, 16),
+  ('Ergonomic Steel Car', 'Outdoors', 53.00, 20),
+  ('Licensed Steel Car', 'Movies', 664.00, 10),
+  ('Tasty Metal Cheese', 'Beauty', 650.00, 17),
+  ('Handcrafted Rubber Towels', 'Baby', 945.00, 6),
+  ('Intelligent Metal Mouse', 'Music', 509.00, 7),
+  ('Awesome Cotton Salad', 'Shoes', 211.00, 16),
+  ('Unbranded Plastic Pizza', 'Industrial', 72.00, 9),
+  ('Practical Concrete Sausages', 'Industrial', 408.00, 9),
+  ('Handcrafted Frozen Chair', 'Garden', 411.00, 16),
+  ('Generic Cotton Pizza', 'Home', 555.00, 4),
+  ('Intelligent Cotton Chips', 'Books', 280.00, 21),
+  ('Small Plastic Soap', 'Beauty', 345.00, 1),
+  ('Small Wooden Pizza', 'Garden', 307.00, 7),
+  ('Rustic Rubber Soap', 'Beauty', 127.00, 2),
+  ('Handmade Plastic Gloves', 'Sports', 301.00, 10),
+  ('Unbranded Cotton Tuna', 'Jewelery', 633.00, 10),
+  ('Practical Plastic Towels', 'Games', 379.00, 20),
+  ('Practical Wooden Shoes', 'Computers', 112.00, 20),
+  ('Sleek Granite Towels', 'Toys', 797.00, 30),
+  ('Practical Rubber Mouse', 'Garden', 948.00, 15),
+  ('Handcrafted Concrete Bike', 'Toys', 748.00, 10),
+  ('Rustic Granite Chair', 'Electronics', 76.00, 8),
+  ('Unbranded Wooden Ball', 'Sports', 384.00, 2),
+  ('Licensed Frozen Chair', 'Books', 417.00, 9),
+  ('Handmade Rubber Chicken', 'Movies', 959.00, 22),
+  ('Awesome Fresh Keyboard', 'Home', 982.00, 30),
+  ('Generic Fresh Hat', 'Baby', 791.00, 25),
+  ('Licensed Plastic Keyboard', 'Garden', 433.00, 17),
+  ('Fantastic Steel Chicken', 'Computers', 472.00, 17),
+  ('Tasty Rubber Soap', 'Tools', 823.00, 6),
+  ('Refined Wooden Mouse', 'Music', 842.00, 15),
+  ('Gorgeous Steel Cheese', 'Movies', 548.00, 9),
+  ('Fantastic Fresh Sausages', 'Industrial', 360.00, 26),
+  ('Incredible Granite Bacon', 'Music', 982.00, 9),
+  ('Handcrafted Fresh Sausages', 'Games', 231.00, 21),
+  ('Intelligent Fresh Ball', 'Home', 619.00, 9),
+  ('Handmade Plastic Fish', 'Games', 312.00, 23),
+  ('Handcrafted Cotton Bacon', 'Kids', 480.00, 12),
+  ('Sleek Rubber Shoes', 'Jewelery', 597.00, 6),
+  ('Handmade Granite Fish', 'Electronics', 166.00, 14),
+  ('Practical Wooden Chips', 'Toys', 707.00, 4),
+  ('Handmade Rubber Salad', 'Outdoors', 232.00, 13),
+  ('Unbranded Granite Shirt', 'Music', 519.00, 13),
+  ('Gorgeous Plastic Sausages', 'Movies', 556.00, 2),
+  ('Awesome Steel Mouse', 'Clothing', 175.00, 5),
+  ('Licensed Steel Towels', 'Industrial', 939.00, 23),
+  ('Handcrafted Fresh Bacon', 'Sports', 387.00, 29),
+  ('Fantastic Cotton Shirt', 'Health', 496.00, 24),
+  ('Licensed Cotton Sausages', 'Sports', 751.00, 27),
+  ('Ergonomic Fresh Pants', 'Baby', 638.00, 30),
+  ('Handcrafted Frozen Shoes', 'Sports', 84.00, 1),
+  ('Small Concrete Pants', 'Health', 487.00, 19),
+  ('Intelligent Plastic Car', 'Shoes', 628.00, 13),
+  ('Intelligent Cotton Chips', 'Baby', 521.00, 22),
+  ('Licensed Steel Towels', 'Health', 132.00, 11),
+  ('Sleek Soft Computer', 'Movies', 619.00, 7),
+  ('Fantastic Fresh Shirt', 'Tools', 643.00, 17),
+  ('Generic Fresh Shoes', 'Kids', 628.00, 29),
+  ('Sleek Fresh Gloves', 'Clothing', 919.00, 15),
+  ('Gorgeous Rubber Keyboard', 'Baby', 32.00, 8),
+  ('Handcrafted Soft Chicken', 'Kids', 720.00, 8),
+  ('Small Metal Mouse', 'Baby', 60.00, 6),
+  ('Fantastic Fresh Chips', 'Home', 966.00, 14),
+  ('Awesome Metal Pants', 'Shoes', 460.00, 8),
+  ('Handcrafted Frozen Chips', 'Shoes', 564.00, 19),
+  ('Gorgeous Plastic Gloves', 'Movies', 341.00, 14),
+  ('Rustic Metal Salad', 'Health', 240.00, 12),
+  ('Small Fresh Gloves', 'Garden', 991.00, 8),
+  ('Small Fresh Bacon', 'Baby', 473.00, 10),
+  ('Refined Rubber Tuna', 'Garden', 1.00, 21),
+  ('Small Metal Chips', 'Home', 161.00, 27),
+  ('Unbranded Fresh Tuna', 'Home', 657.00, 9),
+  ('Refined Metal Hat', 'Industrial', 309.00, 21),
+  ('Refined Concrete Pants', 'Sports', 724.00, 2),
+  ('Licensed Plastic Salad', 'Beauty', 834.00, 5),
+  ('Licensed Soft Chicken', 'Toys', 425.00, 13),
+  ('Fantastic Granite Soap', 'Home', 666.00, 29),
+  ('Awesome Steel Towels', 'Baby', 552.00, 10),
+  ('Ergonomic Wooden Tuna', 'Garden', 778.00, 29),
+  ('Fantastic Wooden Chair', 'Jewelery', 145.00, 26),
+  ('Tasty Granite Chips', 'Home', 37.00, 9),
+  ('Tasty Rubber Table', 'Computers', 525.00, 29),
+  ('Ergonomic Granite Shoes', 'Beauty', 48.00, 12),
+  ('Refined Metal Tuna', 'Jewelery', 708.00, 23),
+  ('Intelligent Rubber Chicken', 'Industrial', 1.00, 11),
+  ('Practical Steel Shoes', 'Toys', 947.00, 14),
+  ('Handcrafted Rubber Shoes', 'Sports', 275.00, 6),
+  ('Intelligent Cotton Gloves', 'Home', 447.00, 29);
+
+
+INSERT INTO orders (user_id, product_id, paid)
+VALUES
+  (41, 100, true),
+  (27, 99, false),
+  (50, 72, false),
+  (24, 81, true),
+  (24, 54, true),
+  (1, 6, true),
+  (17, 25, false),
+  (8, 5, true),
+  (34, 3, true),
+  (41, 19, true),
+  (15, 23, true),
+  (23, 60, true),
+  (31, 44, true),
+  (46, 34, false),
+  (11, 76, false),
+  (44, 74, true),
+  (18, 58, true),
+  (40, 1, false),
+  (41, 22, true),
+  (10, 20, false),
+  (50, 49, false),
+  (14, 30, true),
+  (4, 38, false),
+  (42, 34, true),
+  (22, 16, false),
+  (4, 89, true),
+  (49, 18, true),
+  (35, 30, true),
+  (7, 59, false),
+  (31, 25, true),
+  (43, 16, false),
+  (18, 27, false),
+  (47, 91, true),
+  (32, 22, false),
+  (5, 11, false),
+  (14, 68, false),
+  (19, 8, false),
+  (43, 74, true),
+  (29, 1, false),
+  (7, 6, true),
+  (16, 3, true),
+  (29, 15, false),
+  (25, 80, true),
+  (5, 15, true),
+  (23, 9, true),
+  (20, 28, false),
+  (18, 21, true),
+  (34, 27, false),
+  (33, 44, true),
+  (26, 18, false),
+  (10, 42, false),
+  (49, 47, true),
+  (4, 87, true),
+  (8, 82, true),
+  (32, 96, true),
+  (3, 88, true),
+  (2, 8, true),
+  (49, 25, false),
+  (3, 34, true),
+  (38, 81, false),
+  (41, 69, true),
+  (50, 19, true),
+  (44, 44, false),
+  (20, 52, false),
+  (16, 44, false),
+  (50, 62, false),
+  (47, 4, false),
+  (4, 2, true),
+  (36, 56, true),
+  (49, 18, true),
+  (20, 63, true),
+  (18, 44, true),
+  (30, 69, true),
+  (33, 52, true),
+  (18, 1, true),
+  (39, 94, true),
+  (39, 53, true),
+  (31, 75, true),
+  (39, 64, false),
+  (33, 46, false),
+  (16, 43, false),
+  (41, 41, false),
+  (33, 77, true),
+  (8, 95, false),
+  (16, 75, false),
+  (4, 12, false),
+  (14, 4, true),
+  (31, 90, true),
+  (30, 77, true),
+  (44, 53, false),
+  (34, 70, true),
+  (23, 76, false),
+  (22, 87, false),
+  (45, 15, true),
+  (14, 15, true),
+  (6, 11, true),
+  (3, 84, false),
+  (25, 89, true),
+  (5, 66, true),
+  (40, 70, false),
+  (10, 95, true),
+  (22, 39, true),
+  (13, 13, false),
+  (12, 46, false),
+  (28, 77, false),
+  (14, 67, false),
+  (11, 52, false),
+  (11, 6, false),
+  (32, 17, true),
+  (40, 79, true),
+  (5, 84, true),
+  (38, 67, false),
+  (45, 8, false),
+  (21, 90, true),
+  (38, 9, true),
+  (23, 33, false),
+  (14, 32, false),
+  (47, 71, false),
+  (15, 63, true),
+  (12, 13, true),
+  (32, 76, true),
+  (17, 23, true),
+  (48, 20, false),
+  (25, 29, true),
+  (20, 18, true),
+  (49, 6, true),
+  (28, 97, false),
+  (2, 29, true),
+  (36, 96, false),
+  (13, 99, false),
+  (36, 70, false),
+  (34, 38, true),
+  (15, 11, false),
+  (19, 17, false),
+  (32, 73, true),
+  (45, 27, true),
+  (34, 86, false),
+  (27, 68, true),
+  (49, 90, false),
+  (10, 60, true),
+  (31, 84, false),
+  (35, 83, false),
+  (28, 43, false),
+  (39, 95, false),
+  (11, 53, true),
+  (8, 89, true),
+  (23, 7, true),
+  (39, 42, false),
+  (41, 60, false),
+  (25, 18, true),
+  (38, 88, false),
+  (47, 69, true),
+  (15, 13, true),
+  (37, 35, false),
+  (37, 52, true),
+  (12, 80, false),
+  (39, 40, true),
+  (28, 23, false),
+  (3, 58, false),
+  (33, 92, false),
+  (38, 51, true),
+  (18, 15, false),
+  (25, 57, false),
+  (46, 28, false),
+  (42, 49, true),
+  (31, 5, true),
+  (37, 29, false),
+  (4, 64, true),
+  (23, 12, false),
+  (37, 93, true),
+  (13, 46, true),
+  (4, 95, false),
+  (44, 59, true),
+  (39, 72, false),
+  (28, 44, true),
+  (3, 55, false),
+  (17, 36, false),
+  (7, 40, false),
+  (4, 69, true),
+  (39, 22, true),
+  (25, 2, false),
+  (21, 88, false),
+  (13, 1, true),
+  (34, 76, false),
+  (9, 19, true),
+  (43, 95, false),
+  (42, 16, false),
+  (50, 35, false),
+  (7, 61, false),
+  (16, 17, true),
+  (45, 25, true),
+  (36, 53, true),
+  (5, 85, false),
+  (1, 27, true),
+  (29, 29, true),
+  (14, 41, true),
+  (1, 95, true),
+  (2, 1, true),
+  (43, 63, true),
+  (6, 36, true),
+  (34, 26, true),
+  (35, 52, false),
+  (14, 92, true),
+  (18, 100, true),
+  (13, 17, true),
+  (25, 69, false),
+  (45, 3, false),
+  (37, 85, false),
+  (44, 87, false),
+  (36, 1, true),
+  (15, 68, false),
+  (12, 30, true),
+  (22, 41, false),
+  (16, 26, true),
+  (34, 46, false),
+  (33, 33, false),
+  (31, 31, false),
+  (41, 75, true),
+  (32, 66, false),
+  (11, 30, true),
+  (29, 20, false),
+  (16, 13, false),
+  (39, 79, false),
+  (45, 94, false),
+  (9, 96, false),
+  (36, 47, false),
+  (2, 34, true),
+  (43, 38, true),
+  (27, 6, true),
+  (19, 55, true),
+  (29, 48, false),
+  (45, 85, false),
+  (18, 38, false),
+  (1, 15, true),
+  (13, 25, false),
+  (14, 10, false),
+  (31, 28, false),
+  (20, 85, false),
+  (18, 88, true),
+  (8, 8, false),
+  (24, 58, false),
+  (24, 48, true),
+  (24, 68, false),
+  (29, 87, true),
+  (6, 36, true),
+  (46, 51, true),
+  (20, 21, false),
+  (18, 40, true),
+  (36, 12, false),
+  (22, 54, true),
+  (22, 10, true),
+  (20, 13, false),
+  (2, 33, true),
+  (20, 46, true),
+  (48, 37, true),
+  (41, 2, false),
+  (2, 53, true),
+  (45, 87, false),
+  (5, 35, false),
+  (28, 46, false),
+  (42, 79, true),
+  (27, 45, false),
+  (11, 21, false),
+  (36, 96, false),
+  (35, 59, true),
+  (30, 92, true),
+  (17, 28, false),
+  (28, 28, true),
+  (23, 43, true),
+  (44, 24, false),
+  (26, 98, false),
+  (36, 51, false),
+  (1, 66, false),
+  (47, 92, false),
+  (1, 36, false),
+  (9, 8, false),
+  (42, 97, true),
+  (32, 38, false),
+  (17, 60, true),
+  (14, 24, true),
+  (43, 14, true),
+  (47, 21, true),
+  (38, 46, true),
+  (22, 75, false),
+  (19, 47, true),
+  (10, 37, true),
+  (9, 11, true),
+  (44, 56, true),
+  (50, 6, true),
+  (21, 99, false),
+  (34, 4, true),
+  (5, 37, false),
+  (8, 11, false),
+  (12, 66, false),
+  (21, 74, true),
+  (38, 53, false),
+  (24, 54, false),
+  (33, 85, true),
+  (9, 57, false),
+  (20, 71, true),
+  (21, 4, false),
+  (38, 96, false),
+  (35, 50, false),
+  (16, 89, false),
+  (45, 95, true),
+  (33, 92, false),
+  (41, 87, false),
+  (25, 15, false),
+  (42, 86, false),
+  (2, 68, false),
+  (5, 85, true),
+  (42, 43, false),
+  (15, 8, true),
+  (13, 3, true),
+  (24, 86, false),
+  (34, 66, false),
+  (35, 98, false),
+  (48, 90, false),
+  (34, 97, false),
+  (48, 36, true),
+  (21, 31, false),
+  (40, 93, false),
+  (26, 89, true),
+  (47, 15, true),
+  (27, 24, true),
+  (30, 34, false),
+  (44, 23, true),
+  (17, 54, true),
+  (31, 42, false),
+  (42, 32, false),
+  (20, 55, true),
+  (2, 80, true),
+  (30, 70, true),
+  (24, 18, true),
+  (5, 96, false),
+  (50, 31, false),
+  (35, 98, true),
+  (41, 30, false),
+  (48, 22, true),
+  (19, 31, false),
+  (34, 33, false),
+  (19, 58, false),
+  (26, 72, false),
+  (34, 59, true),
+  (8, 39, true),
+  (40, 73, false),
+  (44, 56, false),
+  (36, 91, true),
+  (33, 56, false),
+  (36, 90, true),
+  (28, 22, false),
+  (49, 70, true),
+  (19, 14, true),
+  (39, 59, false),
+  (17, 39, false),
+  (40, 72, true),
+  (21, 96, false),
+  (3, 66, true),
+  (23, 6, true),
+  (6, 6, false),
+  (18, 52, true),
+  (48, 87, true),
+  (40, 83, true),
+  (23, 10, true),
+  (21, 6, false),
+  (24, 63, true),
+  (18, 67, false),
+  (35, 47, false),
+  (26, 62, false),
+  (14, 37, false),
+  (9, 51, false),
+  (1, 51, true),
+  (35, 29, false),
+  (49, 66, true),
+  (45, 47, false),
+  (26, 52, false),
+  (31, 60, false),
+  (4, 89, false),
+  (43, 46, true),
+  (16, 23, false),
+  (37, 97, true),
+  (47, 70, false),
+  (22, 88, false),
+  (21, 45, true),
+  (46, 25, true),
+  (36, 80, true),
+  (42, 20, true),
+  (14, 5, false),
+  (10, 65, false),
+  (14, 30, false),
+  (1, 37, false),
+  (2, 22, true),
+  (41, 3, true),
+  (47, 17, true),
+  (34, 50, true),
+  (23, 60, false),
+  (13, 29, true),
+  (18, 16, true),
+  (23, 91, true),
+  (46, 68, false),
+  (3, 87, false),
+  (31, 52, false),
+  (49, 23, false),
+  (50, 75, true),
+  (20, 43, true),
+  (13, 100, false),
+  (14, 6, false),
+  (19, 99, true),
+  (45, 82, true),
+  (41, 66, true),
+  (9, 39, true),
+  (18, 41, true),
+  (47, 17, false),
+  (25, 100, true),
+  (49, 57, false),
+  (41, 15, false),
+  (22, 41, false),
+  (15, 1, true),
+  (29, 96, true),
+  (2, 78, true),
+  (4, 87, true),
+  (22, 99, true),
+  (41, 7, false),
+  (6, 98, true),
+  (41, 20, false),
+  (25, 17, false),
+  (21, 54, true),
+  (48, 64, true),
+  (4, 29, false),
+  (46, 98, true),
+  (23, 66, true),
+  (35, 64, true),
+  (37, 98, false),
+  (30, 84, false),
+  (8, 24, false),
+  (12, 56, true),
+  (7, 23, true),
+  (25, 31, true),
+  (25, 46, false),
+  (49, 80, false),
+  (29, 97, false),
+  (30, 60, true),
+  (50, 37, true),
+  (42, 48, false),
+  (44, 24, true),
+  (34, 93, true),
+  (7, 44, true),
+  (34, 13, true),
+  (37, 47, false),
+  (40, 12, false),
+  (43, 76, true),
+  (41, 2, false),
+  (12, 22, true),
+  (2, 75, true),
+  (19, 18, false),
+  (31, 39, true),
+  (20, 72, true),
+  (25, 15, false),
+  (42, 34, false),
+  (33, 13, false),
+  (40, 8, true),
+  (5, 33, true),
+  (44, 28, true),
+  (29, 5, true),
+  (37, 88, false),
+  (44, 61, false),
+  (1, 57, false),
+  (39, 28, true),
+  (25, 88, false),
+  (47, 52, false),
+  (1, 42, false),
+  (26, 97, true),
+  (29, 24, false),
+  (19, 48, true),
+  (5, 60, true),
+  (45, 74, true),
+  (25, 97, true),
+  (37, 71, false),
+  (30, 18, false),
+  (7, 6, true),
+  (38, 9, true),
+  (36, 56, true),
+  (34, 17, true),
+  (19, 90, true),
+  (7, 16, true),
+  (6, 43, true),
+  (15, 22, false),
+  (1, 60, true),
+  (9, 65, true),
+  (35, 21, true),
+  (18, 62, false),
+  (1, 36, false),
+  (30, 26, false),
+  (12, 82, false),
+  (34, 30, false),
+  (18, 86, true),
+  (12, 77, true),
+  (12, 37, false),
+  (31, 12, false),
+  (6, 28, false),
+  (13, 68, false),
+  (41, 81, true),
+  (6, 87, false),
+  (21, 10, false),
+  (28, 53, true),
+  (30, 22, false),
+  (47, 24, false),
+  (22, 84, false),
+  (21, 88, false),
+  (39, 81, true),
+  (42, 15, false),
+  (25, 31, true),
+  (1, 6, false),
+  (11, 82, true),
+  (8, 64, false),
+  (50, 16, true),
+  (17, 9, false),
+  (41, 36, true),
+  (23, 18, true),
+  (32, 64, true),
+  (2, 73, true),
+  (24, 52, true),
+  (22, 12, true),
+  (17, 32, true),
+  (32, 76, true),
+  (20, 95, false),
+  (36, 33, true),
+  (18, 52, false),
+  (24, 34, true),
+  (21, 48, false),
+  (9, 65, false),
+  (7, 67, true),
+  (22, 54, false),
+  (18, 40, false),
+  (6, 11, true),
+  (29, 34, true),
+  (39, 11, true),
+  (16, 60, false),
+  (19, 11, false),
+  (31, 38, false),
+  (18, 58, true),
+  (7, 16, false),
+  (12, 85, false),
+  (32, 95, false),
+  (24, 45, false),
+  (50, 80, false),
+  (5, 66, true),
+  (27, 56, false),
+  (36, 95, false),
+  (3, 32, true);</pre>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const content = document.querySelector('.content');
+            const links = content.querySelectorAll('a');
+            links.forEach(link => {
+                if(link.innerText.toLowerCase().includes('download') || link.innerText.toLowerCase().includes('تأیید')) {
+                    link.style.fontWeight = 'bold';
+                    link.style.textDecoration = 'underline';
+                }
+            });
+        });
+    </script>
+
+    <!-- PRO PREMIUM ACADEMY Course Review & Other Courses Footer -->
+    <footer class="pro-feedback-footer">
+        <p>اگر این آموزش برایتان مفید بود، لطفاً با امتیاز دادن به دوره و ثبت نظرتان ما را همراهی کنید.</p>
+        <a href="https://maktabkhooneh.org/teacher/pro-premium-academy/" target="_blank" rel="noopener noreferrer" class="pro-footer-courses-link">
+            <span>دوره‌های ما در مکتب‌خونه</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </a>
+    </footer>
+    
+    </div>
+
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('pro_premium_theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+
+        function proToggleTheme() {
+            const htmlEl = document.documentElement;
+            const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+            const nextTheme = isDark ? 'light' : 'dark';
+            htmlEl.setAttribute('data-theme', nextTheme);
+            localStorage.setItem('pro_premium_theme', nextTheme);
+        }
+
+        function toPersianDigitsStr(val) {
+            const fa = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+            return String(val).replace(/[0-9]/g, w => fa[+w]);
+        }
+
+        let currentFontScale = 1.0;
+        function proAdjustFont(delta) {
+            if (delta === 0) {
+                currentFontScale = 1.0;
+            } else {
+                currentFontScale = Math.min(1.4, Math.max(0.84, currentFontScale + delta));
+            }
+            document.documentElement.style.setProperty('--font-scale', currentFontScale.toFixed(2));
+            const badge = document.getElementById('pro-font-percent-badge');
+            if (badge) {
+                const pct = Math.round(currentFontScale * 100);
+                badge.textContent = toPersianDigitsStr(pct) + '٪';
+            }
+        }
+
+        window.addEventListener('scroll', function() {
+            const bar = document.getElementById('pro-reading-progress');
+            if (!bar) return;
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            bar.style.width = scrolled + '%';
+        });
+
+        function highlightCodeSyntaxSafe(rawCode) {
+            const escaped = rawCode
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|interface|type)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+                if (com) return '<span class="tok-com">' + com + '</span>';
+                if (str) return '<span class="tok-str">' + str + '</span>';
+                if (kw)  return '<span class="tok-kw">' + kw + '</span>';
+                if (num) return '<span class="tok-num">' + num + '</span>';
+                return match;
+            });
+        }
+
+        const COPY_SVG_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>کپی کد</span>';
+        const CHECK_SVG_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>کپی شد</span>';
+
+        function enhanceAllCodeBlocks() {
+            const preList = document.querySelectorAll('.content-wrapper pre');
+            preList.forEach((pre, index) => {
+                if (pre.closest('.pro-code-wrapper')) return;
+                const rawText = pre.textContent || '';
+                if (!rawText.trim()) return;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'pro-code-wrapper';
+
+                const toolbar = document.createElement('div');
+                toolbar.className = 'code-toolbar';
+
+                const leftGroup = document.createElement('div');
+                leftGroup.className = 'code-window-dots';
+                leftGroup.innerHTML = '<span class="win-dot red"></span><span class="win-dot yellow"></span><span class="win-dot green"></span><span class="code-lang-label">CODE #' + (index + 1) + '</span>';
+
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'code-copy-btn';
+                copyBtn.innerHTML = COPY_SVG_ICON;
+                copyBtn.onclick = function() {
+                    navigator.clipboard.writeText(rawText).then(() => {
+                        copyBtn.innerHTML = CHECK_SVG_ICON;
+                        copyBtn.classList.add('copied');
+                        setTimeout(() => {
+                            copyBtn.innerHTML = COPY_SVG_ICON;
+                            copyBtn.classList.remove('copied');
+                        }, 2000);
+                    });
+                };
+
+                toolbar.appendChild(leftGroup);
+                toolbar.appendChild(copyBtn);
+
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(toolbar);
+                wrapper.appendChild(pre);
+
+                const codeChild = pre.querySelector('code') || pre;
+                codeChild.innerHTML = highlightCodeSyntaxSafe(rawText);
+            });
+        }
+
+        function buildAutoTableOfContents() {
+            if (document.getElementById('quiz-container') || document.getElementById('coding-instructions')) return;
+            const wrapper = document.querySelector('.content-wrapper');
+            if (!wrapper) return;
+            const headings = wrapper.querySelectorAll('h2, h3');
+            if (headings.length < 3) return;
+
+            const tocBox = document.createElement('div');
+            tocBox.className = 'pro-toc-box';
+
+            const tocTitle = document.createElement('div');
+            tocTitle.className = 'pro-toc-title';
+            tocTitle.innerHTML = '<span>فهرست سریع سرفصل‌های این جلسه</span><span style="font-size:12px;">▼</span>';
+
+            const tocList = document.createElement('ul');
+            tocList.className = 'pro-toc-list';
+
+            headings.forEach((h, idx) => {
+                if (!h.id) h.id = 'pro-sec-' + (idx + 1);
+                const li = document.createElement('li');
+                if (h.tagName.toLowerCase() === 'h3') li.style.paddingRight = '14px';
+                const a = document.createElement('a');
+                a.href = '#' + h.id;
+                a.textContent = h.textContent;
+                a.onclick = function(ev) {
+                    ev.preventDefault();
+                    document.getElementById(h.id).scrollIntoView({ behavior: 'smooth' });
+                };
+                li.appendChild(a);
+                tocList.appendChild(li);
+            });
+
+            tocTitle.onclick = function() {
+                tocList.style.display = tocList.style.display === 'none' ? 'flex' : 'none';
+            };
+
+            tocBox.appendChild(tocTitle);
+            tocBox.appendChild(tocList);
+            wrapper.insertBefore(tocBox, wrapper.firstChild);
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            if (typeof main === 'function') {
+                var t1 = document.getElementById('coding-title');
+                var q1 = document.getElementById('quiz-container');
+                if ((t1 && !t1.innerHTML.trim()) || (q1 && !q1.innerHTML.trim())) {
+                    try { main(); } catch (e) { console.error(e); }
+                }
+            }
+            buildAutoTableOfContents();
+            enhanceAllCodeBlocks();
+        });
+    </script>
+    
+</body>
+</html>
