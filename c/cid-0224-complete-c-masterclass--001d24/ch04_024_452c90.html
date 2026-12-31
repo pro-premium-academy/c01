@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "تمرین پیشرفته: محاسبه میانگین دما", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/p><p>تمرین‌هایی که با برچسب «پیشرفته» مشخص شده‌اند، چالش‌برانگیز هستند و برای کسانی در نظر گرفته شده‌اند که می‌خواهند دانش خود را به طور واقعی محک بزنند. تکمیل پیوسته آن‌ها به طور استثنایی دشوار است، بنابراین اگر دیدید که گیر کرده‌اید و در ادامه دادن سردرگم هستید، نگران نباشید! در اینجا ۲ گزینه پیش رو دارید:<\/p><ul><li><p>یا ۳ بار تلاش ناموفق داشته باشید تا بخش توضیح راه‌حل باز شود؛ در آنجا راه‌حل ما برای تمرین را خواهید دید که می‌توانید آن را کپی و پیست کنید تا تمرین کامل شود.<\/p><\/li><li><p>یا تمرین را تکمیل‌نشده رها کنید و بعداً در طول دوره، زمانی که خود را به اندازه کافی پیشرفته دانستید، دوباره آن را امتحان کنید.<\/p><\/li><\/ul><p>علاوة بر این، برای انجام این تمرین آرزوی موفقیت داریم!<\/p><p>#########################################<br>پیاده‌سازی <bdi class=\"ltr-token nowrap\">Method<\/bdi>ها و استفاده از <bdi class=\"ltr-token nowrap\">Parameter<\/bdi>ها<\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن سورس کد داده‌شده برای تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستور داده نشده است، چیزی را ویرایش نکنید!<\/p><p>#########################################<\/p><p>یک برنامة ساده در <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که میانگین دما را از یک <bdi class=\"ltr-token nowrap\">Array<\/bdi> از دماها محاسبه کند. این برنامه باید کارهای زیر را انجام دهد:<\/p><ol><li><p>یک <bdi class=\"ltr-token nowrap\">Method<\/bdi> به نام <code>CalculateAverage<\/code> تعریف کنید که یک <bdi class=\"ltr-token nowrap\">Array<\/bdi> از اعداد اعشاری (<bdi class=\"ltr-token nowrap\">double<\/bdi>) را به عنوان یک <bdi class=\"ltr-token nowrap\">Parameter<\/bdi> دریافت کند.<\/p><\/li><li><p><bdi class=\"ltr-token nowrap\">Method<\/bdi> را به گونه‌ای پیاده‌سازی کنید که میانگین دماهای موجود در <bdi class=\"ltr-token nowrap\">Array<\/bdi> را محاسبه کند.<\/p><\/li><li><p>یک <bdi class=\"ltr-token nowrap\">Method<\/bdi> به نام <code>PrintAverage<\/code> تعریف کنید که یک <bdi class=\"ltr-token nowrap\">Array<\/bdi> از اعداد اعشاری را به عنوان یک <bdi class=\"ltr-token nowrap\">Parameter<\/bdi> دریافت کند.<\/p><\/li><li><p><bdi class=\"ltr-token nowrap\">Method<\/bdi> را به گونه‌ای پیاده‌سازی کنید که <code>CalculateAverage<\/code> را فراخوانی کرده و نتیجه را در کنسول چاپ کند.<\/p><\/li><\/ol><p>هشدار!<\/p><p>نتیجة اجرای برنامه برای رشتة پیش‌فرض باید به صورت زیر باشد:<\/p><p>\"<bdi class=\"ltr-token\">The average temperature is<\/bdi>: 23.5\"<br><br>تب «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، ابتدا سعی کنید خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم<\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class TemperatureTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPrintAverage()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n            double[] temperatures = { 20.0, 25.0, 22.0, 27.0 };\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the PrintAverage method which prints the average temperature to the console.\r\n                exercise.PrintAverage(temperatures);\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"The average temperature is: 23.5\\n\".\r\n                Assert.That(sw.ToString().Trim(), Is.EqualTo(\"The average temperature is: 23.5\"), \"The output should be exactly 'The average temperature is: 23.5'.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    public class Exercise // Defining the Exercise class\r\n    {\r\n        public void PrintAverage(double[] temperatures) // Method to print the average of an array of temperatures\r\n        {\r\n            // Calculate the average temperature by calling the CalculateAverage method\r\n            double average = CalculateAverage(temperatures); \r\n            // Print the average temperature to the console\r\n            Console.WriteLine($\"The average temperature is: {average}\");\r\n        }\r\n\r\n        public double CalculateAverage(double[] temperatures) // Method to calculate the average of an array of temperatures\r\n        {\r\n            double sum = 0; // Initialize the sum variable\r\n            \r\n            // Loop through each temperature in the array\r\n            for (int i = 0; i < temperatures.Length; i++) \r\n            {\r\n                sum += temperatures[i]; // Add the temperature to the sum\r\n            }\r\n            \r\n            // Calculate and return the average\r\n            return sum / temperatures.Length; \r\n        }\r\n    }\r\n}\r\n"}]};
+            const quizData = {"title": "تمرین پیشرفته: محاسبه میانگین دما", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/p><p>تمرین‌هایی که با عنوان «پیشرفته» مشخص شده‌اند، تمرین‌هایی چالش‌برانگیز برای کسانی هستند که می‌خواهند دانش خود را به طور جدی به آزمایش بگذارند. حل پیوسته آن‌ها بسیار دشوار است؛ بنابراین اگر دیدید که گیر کرده‌اید و در ادامه دادن سردرگم هستید، اصلاً نگران نباشید! در اینجا ۲ انتخاب دارید:<\/p><ul><li><p>یا ۳ بار تلاش ناموفق داشته باشید تا بخش «توضیح راه‌حل» باز شود؛ در آنجا می‌توانید راه‌حل ما را کپی/پیست کنید تا تمرین کامل شود.<\/p><\/li><li><p>یا تمرین را تکمیل‌نشده رها کنید و بعداً در طول دوره، زمانی که احساس کردید به اندازه کافی برای حل آن پیشرفته شده‌اید، دوباره آن را امتحان کنید.<\/p><\/li><\/ul><p>به هر حال، در این تمرین موفق باشید!<\/p><p>#########################################<br>پیاده‌سازی متدها و استفاده از پارامترها<\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع اولیه تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستور داده نشده است، چیزی را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که میانگین دما را از یک <bdi class=\"ltr-token nowrap\">Array<\/bdi> از دماها محاسبه کند. این برنامه باید کارهای زیر را انجام دهد:<\/p><ol><li><p>یک <bdi class=\"ltr-token nowrap\">Method<\/bdi> به نام <code>CalculateAverage<\/code> تعریف کنید که یک <bdi class=\"ltr-token nowrap\">Array<\/bdi> از اعداد اعشاری به عنوان <bdi class=\"ltr-token nowrap\">Parameter<\/bdi> دریافت می‌کند.<\/p><\/li><li><p>این <bdi class=\"ltr-token nowrap\">Method<\/bdi> را به گونه‌ای پیاده‌سازی کنید که میانگین دماهای موجود در <bdi class=\"ltr-token nowrap\">Array<\/bdi> را محاسبه کند.<\/p><\/li><li><p>یک <bdi class=\"ltr-token nowrap\">Method<\/bdi> به نام <code>PrintAverage<\/code> تعریف کنید که یک <bdi class=\"ltr-token nowrap\">Array<\/bdi> از اعداد اعشاری به عنوان <bdi class=\"ltr-token nowrap\">Parameter<\/bdi> دریافت می‌کند.<\/p><\/li><li><p>این <bdi class=\"ltr-token nowrap\">Method<\/bdi> را پیاده‌سازی کنید تا <code>CalculateAverage<\/code> را فراخوانی کرده و نتیجه را در <bdi class=\"ltr-token nowrap\">Console<\/bdi> چاپ کند.<\/p><\/li><\/ol><p>هشدار!<\/p><p>نتیجه اجرا برای رشته پیش‌فرض باید به صورت زیر باشد:<\/p><p>\"<bdi class=\"ltr-token\">The average temperature is<\/bdi>: 23.5\"<br><br>تب «توضیح راه‌حل» در بالای صفحه پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما برای این تمرین را پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم <\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class TemperatureTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPrintAverage()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n            double[] temperatures = { 20.0, 25.0, 22.0, 27.0 };\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the PrintAverage method which prints the average temperature to the console.\r\n                exercise.PrintAverage(temperatures);\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"The average temperature is: 23.5\\n\".\r\n                Assert.That(sw.ToString().Trim(), Is.EqualTo(\"The average temperature is: 23.5\"), \"The output should be exactly 'The average temperature is: 23.5'.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    public class Exercise // Defining the Exercise class\r\n    {\r\n        public void PrintAverage(double[] temperatures) // Method to print the average of an array of temperatures\r\n        {\r\n            // Calculate the average temperature by calling the CalculateAverage method\r\n            double average = CalculateAverage(temperatures); \r\n            // Print the average temperature to the console\r\n            Console.WriteLine($\"The average temperature is: {average}\");\r\n        }\r\n\r\n        public double CalculateAverage(double[] temperatures) // Method to calculate the average of an array of temperatures\r\n        {\r\n            double sum = 0; // Initialize the sum variable\r\n            \r\n            // Loop through each temperature in the array\r\n            for (int i = 0; i < temperatures.Length; i++) \r\n            {\r\n                sum += temperatures[i]; // Add the temperature to the sum\r\n            }\r\n            \r\n            // Calculate and return the average\r\n            return sum / temperatures.Length; \r\n        }\r\n    }\r\n}\r\n"}], "quiz_title": "ADVANCED EXERCISE: Calculating Average Temperature"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

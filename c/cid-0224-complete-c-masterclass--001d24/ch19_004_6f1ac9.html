@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "مجموع دو عدد", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>###################################################<\/p><p>لطفاً از تغییرات غیرضروری در کد منبع تمرین خودداری کنید!<\/p><p>###################################################<\/p><p><br><\/p><p>این بار باید متدی بنویسید که دو <bdi class=\"ltr-token nowrap\">آرگومان<\/bdi> را دریافت کند: یک لیست از اعداد صحیح به نام <code>nums<\/code> و یک عدد صحیح به نام <code>SumToFind<\/code>. این <bdi class=\"ltr-token nowrap\">متد<\/bdi> تعداد جفت‌های <bdi class=\"ltr-token nowrap\">UNIQUE<\/bdi> (یکتا) ممکن ساخته شده از این لیست را برمی‌گرداند که مجموع آن‌ها برابر با <code>SumToFind<\/code> باشد.<\/p><p><br><\/p><p>مثال:<\/p><pre class=\"prettyprint linenums\">SumOfTwo([1, 1, 1, 2, 3, 4, 5, 2], 2)\n\nباید مقدار زیر را برگرداند: 1\nتوضیح: تنها یک جفت وجود دارد که مجموع آن‌ها برابر با 2 است (1,1)<\/pre><p><br><\/p><p><br><\/p><p>توجه: ترفند اصلی این تمرین این است که مرتبطه زمانی آن باید خطی باشد. این یعنی نباید هیچ‌گونه حلقه‌ دودویی/سه‌تایی تو در تو یا <bdi class=\"ltr-token nowrap\">بازگشت<\/bdi> عمیق داشته باشید.<\/p><p><br><\/p><p><br><\/p><p>در فایل‌های پیوستنی می‌توانید فایل <bdi class=\"ltr-token nowrap\">OurSolution.txt<\/bdi> را پیدا کنید. پیش از باز کردن آن، سعی کنید خودتان تمرین را حل کنید.<\/p><p>ما به شما ایمان داریم<\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using Coding.Exercise;\nusing NUnit.Framework;\n\nnamespace Coding.Exercise.UnitTests\n{\n    [TestFixture]\n    public class FirstTestSuite\n    {\n        \n        \n        [Test]\n        public void Test1()\n        {\n            int[] test1 = {1, 2, 3, 4, 5};\n            Assert.That(Exercise.SumOfTwo(test1, 2),\n                        Is.EqualTo(0),\n                        \"Arguments: [1, 2, 3, 4, 5,], 2. Retun should be 0.\");\n        }\n        \n        [Test]\n        public void Test2()\n        {\n            int[] test1 = {1, 1, 2, 3, 4, 5};\n            Assert.That(Exercise.SumOfTwo(test1, 2),\n                        Is.EqualTo(1),\n                        \"Arguments: [1, 1, 2, 3, 4, 5], 2. Retun should be 1.\");\n        }\n        \n        [Test]\n        public void Test3()\n        {\n            int[] test1 = {1, 1, 2, 3, 4, 5, 1};\n            Assert.That(Exercise.SumOfTwo(test1, 2),\n                        Is.EqualTo(1),\n                        \"Arguments: [1, 1, 2, 3, 4, 5, 1], 2. Retun should be 1.\");\n        }\n        \n        [Test]\n        public void Test4()\n        {\n            int[] test1 = {1, 1, 2, 3, 4, 5, 1, 3, 0};\n            Assert.That(Exercise.SumOfTwo(test1, 3),\n                        Is.EqualTo(2),\n                        \"Arguments: [1, 1, 2, 3, 4, 5, 1, 3, 0], 2. Retun should be 2.\");\n        }\n    }\n}\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System;\nusing System.Collections.Generic;\n\nnamespace Coding.Exercise\n{\n    public class Exercise\n    {\n        public static int SumOfTwo(int[] nums, int SumToFind)\n        {\n            Dictionary<int, int> dic = new Dictionary<int, int>();\n            int result = 0;\n\n            foreach (int value in nums)\n            {\n                if (dic.ContainsKey(SumToFind - value) && dic[SumToFind - value]>0)\n                {\n                    \n                    dic[SumToFind - value] -= 1;\n\n                    result++;\n                    continue;\n                }\n                if (dic.ContainsKey(value))\n                {\n                    dic[value] += 1;\n                }\n                else { \n                    dic.Add(value, 1);\n                }\n            }\n            return result;\n        }\n    }\n}\n"}, {"file_name": "OurSolution.txt", "content": "using System;\nusing System.Collections.Generic;\n\nnamespace Coding.Exercise\n{\n    public class Exercise\n    {\n        public static int SumOfTwo(int[] nums, int SumToFind)\n        {\n            Dictionary<int, int> dic = new Dictionary<int, int>();\n            int result = 0;\n\n            foreach (int value in nums)\n            {\n                if (dic.ContainsKey(SumToFind - value) && dic[SumToFind - value]>0)\n                {\n                    \n                    dic[SumToFind - value] -= 1;\n\n                    result++;\n                    continue;\n                }\n                if (dic.ContainsKey(value))\n                {\n                    dic[value] += 1;\n                }\n                else { \n                    dic.Add(value, 1);\n                }\n            }\n            return result;\n        }\n    }\n}"}]};
+            const quizData = {"title": "مجموع دو عدد", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>###################################################<\/p><p>لطفاً از تغییرات غیرضروری در کد منبع تمرین خودداری کنید!<\/p><p>###################################################<\/p><p><br><\/p><p>این بار شما باید متدی بنویسید که دو <bdi class=\"ltr-token nowrap\">Argument<\/bdi> دریافت کند: یک لیست از اعداد صحیح به نام <code>nums<\/code> و یک عدد صحیح به نام <code>SumToFind<\/code>. و تعداد جفت‌های <strong>منحصربه‌فرد<\/strong> (<bdi class=\"ltr-token nowrap\">UNIQUE<\/bdi>) ممکن ساخته شده از این لیست را که مجموع آن‌ها برابر با <code>SumToFind<\/code> است، برمی‌گرداند.<\/p><p><br><\/p><p>مثال:<\/p><pre class=\"prettyprint linenums\">SumOfTwo([1, 1, 1, 2, 3, 4, 5, 2], 2)\n\nخروجی مورد انتظار: 1\nتوضیح: تنها یک جفت وجود دارد که مجموع آن‌ها برابر با 2 است (1,1)<\/pre><p><br><\/p><p><br><\/p><p>توجه: ترفند اصلی این تمرین این است که مرتبه زمانی (<bdi class=\"ltr-token nowrap\">Time Complexity<\/bdi>) آن باید خطی باشد. این یعنی نباید هیچ حلقه دوگانه یا سه‌گانه‌ای در درون آن یا بازگشت عمیق (<bdi class=\"ltr-token nowrap\">Recursion<\/bdi>) وجود داشته باشد.<\/p><p><br><\/p><p><br><\/p><p>در بخش پیوست، می‌توانید فایل <bdi class=\"ltr-token nowrap\">OurSolution.txt<\/bdi> را پیدا کنید. پیش از باز کردن آن، سعی کنید خودتان تمرین را حل کنید.<\/p><p>ما به شما ایمان داریم<\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using Coding.Exercise;\nusing NUnit.Framework;\n\nnamespace Coding.Exercise.UnitTests\n{\n    [TestFixture]\n    public class FirstTestSuite\n    {\n        \n        \n        [Test]\n        public void Test1()\n        {\n            int[] test1 = {1, 2, 3, 4, 5};\n            Assert.That(Exercise.SumOfTwo(test1, 2),\n                        Is.EqualTo(0),\n                        \"Arguments: [1, 2, 3, 4, 5,], 2. Retun should be 0.\");\n        }\n        \n        [Test]\n        public void Test2()\n        {\n            int[] test1 = {1, 1, 2, 3, 4, 5};\n            Assert.That(Exercise.SumOfTwo(test1, 2),\n                        Is.EqualTo(1),\n                        \"Arguments: [1, 1, 2, 3, 4, 5], 2. Retun should be 1.\");\n        }\n        \n        [Test]\n        public void Test3()\n        {\n            int[] test1 = {1, 1, 2, 3, 4, 5, 1};\n            Assert.That(Exercise.SumOfTwo(test1, 2),\n                        Is.EqualTo(1),\n                        \"Arguments: [1, 1, 2, 3, 4, 5, 1], 2. Retun should be 1.\");\n        }\n        \n        [Test]\n        public void Test4()\n        {\n            int[] test1 = {1, 1, 2, 3, 4, 5, 1, 3, 0};\n            Assert.That(Exercise.SumOfTwo(test1, 3),\n                        Is.EqualTo(2),\n                        \"Arguments: [1, 1, 2, 3, 4, 5, 1, 3, 0], 2. Retun should be 2.\");\n        }\n    }\n}\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System;\nusing System.Collections.Generic;\n\nnamespace Coding.Exercise\n{\n    public class Exercise\n    {\n        public static int SumOfTwo(int[] nums, int SumToFind)\n        {\n            Dictionary<int, int> dic = new Dictionary<int, int>();\n            int result = 0;\n\n            foreach (int value in nums)\n            {\n                if (dic.ContainsKey(SumToFind - value) && dic[SumToFind - value]>0)\n                {\n                    \n                    dic[SumToFind - value] -= 1;\n\n                    result++;\n                    continue;\n                }\n                if (dic.ContainsKey(value))\n                {\n                    dic[value] += 1;\n                }\n                else { \n                    dic.Add(value, 1);\n                }\n            }\n            return result;\n        }\n    }\n}\n"}, {"file_name": "OurSolution.txt", "content": "using System;\nusing System.Collections.Generic;\n\nnamespace Coding.Exercise\n{\n    public class Exercise\n    {\n        public static int SumOfTwo(int[] nums, int SumToFind)\n        {\n            Dictionary<int, int> dic = new Dictionary<int, int>();\n            int result = 0;\n\n            foreach (int value in nums)\n            {\n                if (dic.ContainsKey(SumToFind - value) && dic[SumToFind - value]>0)\n                {\n                    \n                    dic[SumToFind - value] -= 1;\n\n                    result++;\n                    continue;\n                }\n                if (dic.ContainsKey(value))\n                {\n                    dic[value] += 1;\n                }\n                else { \n                    dic.Add(value, 1);\n                }\n            }\n            return result;\n        }\n    }\n}"}], "quiz_title": "Sum of two"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

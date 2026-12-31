@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="14.20 Constructor Inheritance-farsi.html">
-    <title>وراثت سازنده (Constructor Inheritance) | آکادمی پرو پرمیوم</title>
+    <title>وراثت سازنده‌ها در C# | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "وراثت سازنده (<bdi class=\"ltr-token nowrap\">Constructor Inheritance<\/bdi>)", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>تمرین وراثت سازنده (<bdi class=\"ltr-token nowrap\">Constructor Inheritance<\/bdi>)<\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع اولیه برای این تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستور داده نشده، چیزی را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که وراثت سازنده را نشان دهد. یک کلاس پایه (<bdi class=\"ltr-token nowrap\">Base Class<\/bdi>) به نام <code><strong>Person<\/strong><\/code> با یک سازنده که یک نام را دریافت می‌کند و پیامی را چاپ می‌کند، تعریف کنید. سپس، یک کلاس مشتق‌شده (<bdi class=\"ltr-token nowrap\">Derived Class<\/bdi>) به نام <code><strong>Employee<\/strong><\/code> ایجاد کنید که سازنده کلاس پایه را فراخوانی کرده و قابلیت‌های اضافی را اضافه می‌کند. پیام‌ها را در <bdi class=\"ltr-token nowrap\">Console<\/bdi> چاپ کنید.<\/p><p>هشدار!<\/p><p>نتیجه اجرا باید به شکل زیر باشد:<\/p><p>\"<bdi class=\"ltr-token nowrap\">Person constructor<\/bdi>: <bdi class=\"ltr-token nowrap\">John Doe<\/bdi>\" \"<bdi class=\"ltr-token nowrap\">Employee constructor<\/bdi>: <bdi class=\"ltr-token nowrap\">John Doe<\/bdi>, <bdi class=\"ltr-token nowrap\">ID<\/bdi>: 123\"<\/p><p>تب «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، ابتدا سعی کنید خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم<\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "\r\nusing System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class ConstructorInheritanceTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPrintMessages()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the PrintMessages method which prints the messages to the console.\r\n                exercise.PrintMessages();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"Person constructor: John Doe\\nEmployee constructor: John Doe, ID: 123\\n\"\r\n                Assert.That(sw.ToString(), Is.EqualTo(\"Person constructor: John Doe\\nEmployee constructor: John Doe, ID: 123\\n\"), \"The output should be 'Person constructor: John Doe' followed by 'Employee constructor: John Doe, ID: 123' each on a new line.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "\r\nusing System;\r\n\r\nnamespace Coding.Exercise\r\n{\r\n    public class Person\r\n    {\r\n        public Person(string name)\r\n        {\r\n            Console.WriteLine($\"Person constructor: {name}\");\r\n        }\r\n    }\r\n\r\n    public class Employee : Person\r\n    {\r\n        public Employee(string name, int id) : base(name)\r\n        {\r\n            Console.WriteLine($\"Employee constructor: {name}, ID: {id}\");\r\n        }\r\n    }\r\n\r\n    public class Exercise\r\n    {\r\n        public void PrintMessages()\r\n        {\r\n            var employee = new Employee(\"John Doe\", 123);\r\n        }\r\n    }\r\n}\r\n\r\n"}]};
+            const quizData = {"title": "وراثت سازنده‌ها در <bdi class=\"ltr-token nowrap\">C#<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>تمرین وراثت سازنده‌ها<\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع داده‌شده برای این تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستوری داده نشده است، چیزی را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که وراثت سازنده‌ها را نشان دهد. یک کلاس پایه <code><strong>Person<\/strong><\/code> با یک سازنده تعریف کنید که یک نام را دریافت کرده و پیامی را چاپ کند. سپس یک کلاس مشتق <code><strong>Employee<\/strong><\/code> ایجاد کنید که سازنده کلاس پایه را فراخوانی کرده و قابلیت‌های اضافی را اضافه می‌کند. پیام‌ها را در کنسول چاپ کنید.<\/p><p>هشدار!<\/p><p>نتیجه اجرا باید به صورت زیر باشد:<\/p><p>\"<bdi class=\"ltr-token nowrap\">Person constructor<\/bdi>: <bdi class=\"ltr-token nowrap\">John Doe<\/bdi>\" \"<bdi class=\"ltr-token nowrap\">Employee constructor<\/bdi>: <bdi class=\"ltr-token nowrap\">John Doe<\/bdi>, <bdi class=\"ltr-token nowrap\">ID<\/bdi>: 123\"<\/p><p>تب «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم <\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "\r\nusing System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class ConstructorInheritanceTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPrintMessages()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the PrintMessages method which prints the messages to the console.\r\n                exercise.PrintMessages();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"Person constructor: John Doe\\nEmployee constructor: John Doe, ID: 123\\n\"\r\n                Assert.That(sw.ToString(), Is.EqualTo(\"Person constructor: John Doe\\nEmployee constructor: John Doe, ID: 123\\n\"), \"The output should be 'Person constructor: John Doe' followed by 'Employee constructor: John Doe, ID: 123' each on a new line.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "\r\nusing System;\r\n\r\nnamespace Coding.Exercise\r\n{\r\n    public class Person\r\n    {\r\n        public Person(string name)\r\n        {\r\n            Console.WriteLine($\"Person constructor: {name}\");\r\n        }\r\n    }\r\n\r\n    public class Employee : Person\r\n    {\r\n        public Employee(string name, int id) : base(name)\r\n        {\r\n            Console.WriteLine($\"Employee constructor: {name}, ID: {id}\");\r\n        }\r\n    }\r\n\r\n    public class Exercise\r\n    {\r\n        public void PrintMessages()\r\n        {\r\n            var employee = new Employee(\"John Doe\", 123);\r\n        }\r\n    }\r\n}\r\n\r\n"}], "quiz_title": "Constructor Inheritance"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

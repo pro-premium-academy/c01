@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "تمرین پیشرفته: چندریختی (<bdi class=\"ltr-token nowrap\">Polymorphism<\/bdi>) با اینترفیس‌ها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/p><p>تمرین‌هایی که با برچسب «پیشرفته» مشخص شده‌اند، تمرین‌های چالشی برای کسانی هستند که می‌خواهند دانش خود را به طور جدی آزمایش کنند. حل کردن پیوسته آن‌ها به طور استثنایی سخت است، بنابراین اگر دیدید گیر کرده‌اید و در نحوه ادامه دادن سردرگم هستید، اصلاً نگران نباشید! در اینجا ۲ گزینه پیش رو دارید:<\/p><ul><li><p>یا ۳ بار تلاش ناموفق داشته باشید تا بخش توضیح راه حل باز شود؛ در آنجا می‌توانید راه حل ما برای تمرین را پیدا کنید که می‌توانید آن را کپی/پیست کنید تا تمرین کامل شود.<\/p><\/li><li><p>یا تمرین را ناقص رها کنید و بعداً در طول دوره، زمانی که خود را به اندازه کافی پیشرفته دانستید، دوباره آن را امتحان کنید.<\/p><\/li><\/ul><p>علاوه بر این، برای این تمرین آرزوی موفقیت داریم!<\/p><p>#########################################<br>چندریختی (<bdi class=\"ltr-token nowrap\">Polymorphism<\/bdi>) با اینترفیس‌ها<\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن سورس کد داده شده برای تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستور داده نشده است، چیزی را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که چندریختی (<bdi class=\"ltr-token nowrap\">Polymorphism<\/bdi>) را با استفاده از اینترفیس‌ها نشان دهد. این برنامه باید کارهای زیر را انجام دهد:<\/p><ol><li><p>یک اینترفیس به نام <bdi class=\"ltr-token nowrap\">IShape<\/bdi> با یک متد <bdi class=\"ltr-token nowrap\">double GetArea()<\/bdi> تعریف کنید.<\/p><\/li><li><p>دو کلاس <bdi class=\"ltr-token nowrap\">Circle<\/bdi> و <bdi class=\"ltr-token nowrap\">Rectangle<\/bdi> ایجاد کنید که اینترفیس <bdi class=\"ltr-token nowrap\">IShape<\/bdi> را پیاده‌سازی کنند.<\/p><\/li><li><p>کلاس <bdi class=\"ltr-token nowrap\">Circle<\/bdi> باید یک سازنده داشته باشد که یک <bdi class=\"ltr-token nowrap\">radius<\/bdi> را دریافت کند و متد <bdi class=\"ltr-token nowrap\">GetArea<\/bdi> را برای بازگرداندن مساحت دایره پیاده‌سازی کند.<\/p><\/li><li><p>کلاس <bdi class=\"ltr-token nowrap\">Rectangle<\/bdi> باید یک سازنده داشته باشد که <bdi class=\"ltr-token nowrap\">width<\/bdi> و <bdi class=\"ltr-token nowrap\">height<\/bdi> را دریافت کند، و متد <bdi class=\"ltr-token nowrap\">GetArea<\/bdi> را برای بازگرداندن مساحت مستطیل پیاده‌سازی کند.<\/p><\/li><li><p>در متد <bdi class=\"ltr-token nowrap\">PrintAreas<\/bdi>، یک آرایه از <bdi class=\"ltr-token nowrap\">IShape<\/bdi> حاوی نمونه‌هایی از <bdi class=\"ltr-token nowrap\">Circle<\/bdi> و <bdi class=\"ltr-token nowrap\">Rectangle<\/bdi> ایجاد کنید و مساحت هر شکل را در کنسول چاپ کنید.<\/p><\/li><\/ol><p>هشدار!<\/p><p>نتیجه اجرا باید مساحت هر شکل باشد که در کنسول چاپ می‌شود.<\/p><p>مثال:<\/p><p>برای یک دایره با شعاع ۵ و یک مستطیل با عرض ۴ و ارتفاع ۶، خروجی باید به شکل زیر باشد:<\/p><pre class=\"prettyprint linenums\">Area: 78.53981633974483\\nArea: 24\\n<\/pre><p><br>تب «توضیح راه حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه حل ما برای این تمرین را پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم<\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class PolymorphismTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPrintAreas()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the PrintAreas method which prints the areas to the console.\r\n                exercise.PrintAreas();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output is as expected.\r\n                string expectedOutput = $\"Area: {Math.PI * 5 * 5}\\nArea: {4 * 6}\\n\";\r\n                Assert.That(sw.ToString(), Is.EqualTo(expectedOutput), \"The output should be the areas of the circle and rectangle.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    public interface IShape // Defining the IShape interface\r\n    {\r\n        double GetArea(); // Method signature for calculating the area\r\n    }\r\n\r\n    public class Circle : IShape // Defining the Circle class that implements IShape\r\n    {\r\n        private double radius; // Private field to store the radius\r\n\r\n        public Circle(double radius) // Constructor to initialize the radius\r\n        {\r\n            this.radius = radius;\r\n        }\r\n\r\n        public double GetArea() // Implementation of the GetArea method for Circle\r\n        {\r\n            // Calculate and return the area of the circle\r\n            return Math.PI * radius * radius;\r\n        }\r\n    }\r\n\r\n    public class Rectangle : IShape // Defining the Rectangle class that implements IShape\r\n    {\r\n        private double width; // Private field to store the width\r\n        private double height; // Private field to store the height\r\n\r\n        public Rectangle(double width, double height) // Constructor to initialize width and height\r\n        {\r\n            this.width = width;\r\n            this.height = height;\r\n        }\r\n\r\n        public double GetArea() // Implementation of the GetArea method for Rectangle\r\n        {\r\n            // Calculate and return the area of the rectangle\r\n            return width * height;\r\n        }\r\n    }\r\n\r\n    public class Exercise // Defining the Exercise class\r\n    {\r\n        public void PrintAreas() // Method to print the areas of shapes\r\n        {\r\n            // Create an array of IShape objects and initialize it with Circle and Rectangle instances\r\n            IShape[] shapes = new IShape[]\r\n            {\r\n                new Circle(5), // Circle with radius 5\r\n                new Rectangle(4, 6) // Rectangle with width 4 and height 6\r\n            };\r\n\r\n            // Iterate through each shape in the array\r\n            foreach (IShape shape in shapes)\r\n            {\r\n                // Print the area of the current shape\r\n                Console.WriteLine($\"Area: {shape.GetArea()}\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}]};
+            const quizData = {"title": "تمرین پیشرفته: چندریختی (<bdi class=\"ltr-token nowrap\">Polymorphism<\/bdi>) با اینترفیس‌ها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/p><p>تمرین‌هایی که به عنوان «پیشرفته» مشخص شده‌اند، چالش‌برانگیز هستند و برای کسانی طراحی شده‌اند که می‌خواهند دانش خود را به طور واقعی آزمایش کنند. حل کردن آن‌ها به صورت پیوسته ممکن است بسیار دشوار باشد، بنابراین اگر دیدید در جایی گیر کرده‌اید و نمی‌دانید چگونه ادامه دهید، نگران نباشید! در اینجا ۲ گزینه پیش رو دارید:<\/p><ul><li><p>یا ۳ بار تلاش ناموفق داشته باشید تا بخش توضیح راه‌حل باز شود؛ در آنجا می‌توانید راه‌حل ما را پیدا کرده و برای تکمیل تمرین کپی/پیست کنید.<\/p><\/li><li><p>یا تمرین را ناتمام بگذارید و بعداً در طول دوره، زمانی که احساس کردید به اندازه کافی پیشرفت کرده‌اید، دوباره آن را امتحان کنید.<\/p><\/li><\/ul><p>با این اوصاف، برای این تمرین موفق باشید!<\/p><p>#########################################<br>چندریختی (<bdi class=\"ltr-token nowrap\">Polymorphism<\/bdi>) با اینترفیس‌ها<\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن سورس‌کد اولیه تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و چیزی را تغییر ندهید مگر اینکه صراحتاً خواسته شده باشد!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که چندریختی (<bdi class=\"ltr-token nowrap\">Polymorphism<\/bdi>) را با استفاده از اینترفیس‌ها نشان دهد. این برنامه باید کارهای زیر را انجام دهد:<\/p><ol><li><p>یک اینترفیس به نام <code>IShape<\/code> با متد <code>double GetArea()<\/code> تعریف کنید.<\/p><\/li><li><p>دو کلاس به نام‌های <code>Circle<\/code> و <code>Rectangle<\/code> ایجاد کنید که اینترفیس <code>IShape<\/code> را پیاده‌سازی کنند.<\/p><\/li><li><p>کلاس <code>Circle<\/code> باید یک سازنده داشته باشد که <code>radius<\/code> را دریافت می‌کند و متد <code>GetArea<\/code> را برای بازگرداندن مساحت دایره پیاده‌سازی کند.<\/p><\/li><li><p>کلاس <code>Rectangle<\/code> باید یک سازنده داشته باشد که <code>width<\/code> و <code>height<\/code> را دریافت می‌کند و متد <code>GetArea<\/code> را برای بازگرداندن مساحت مستطیل پیاده‌سازی کند.<\/p><\/li><li><p>در متد <code>PrintAreas<\/code>، یک آرایه از نوع <code>IShape<\/code> شامل نمونه‌هایی از <code>Circle<\/code> و <code>Rectangle<\/code> ایجاد کنید و مساحت هر شکل را در کنسول چاپ کنید.<\/p><\/li><\/ol><p>هشدار!<\/p><p>نتیجه اجرا باید مساحت هر شکل باشد که در کنسول چاپ می‌شود.<\/p><p>مثال:<\/p><p>برای یک دایره با شعاع ۵ و یک مستطیل با عرض ۴ و ارتفاع ۶، خروجی باید به شکل زیر باشد:<\/p><pre class=\"prettyprint linenums\">Area: 78.53981633974483\\nArea: 24\\n<\/pre><p><br>تب «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم <\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class PolymorphismTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPrintAreas()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the PrintAreas method which prints the areas to the console.\r\n                exercise.PrintAreas();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output is as expected.\r\n                string expectedOutput = $\"Area: {Math.PI * 5 * 5}\\nArea: {4 * 6}\\n\";\r\n                Assert.That(sw.ToString(), Is.EqualTo(expectedOutput), \"The output should be the areas of the circle and rectangle.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    public interface IShape // Defining the IShape interface\r\n    {\r\n        double GetArea(); // Method signature for calculating the area\r\n    }\r\n\r\n    public class Circle : IShape // Defining the Circle class that implements IShape\r\n    {\r\n        private double radius; // Private field to store the radius\r\n\r\n        public Circle(double radius) // Constructor to initialize the radius\r\n        {\r\n            this.radius = radius;\r\n        }\r\n\r\n        public double GetArea() // Implementation of the GetArea method for Circle\r\n        {\r\n            // Calculate and return the area of the circle\r\n            return Math.PI * radius * radius;\r\n        }\r\n    }\r\n\r\n    public class Rectangle : IShape // Defining the Rectangle class that implements IShape\r\n    {\r\n        private double width; // Private field to store the width\r\n        private double height; // Private field to store the height\r\n\r\n        public Rectangle(double width, double height) // Constructor to initialize width and height\r\n        {\r\n            this.width = width;\r\n            this.height = height;\r\n        }\r\n\r\n        public double GetArea() // Implementation of the GetArea method for Rectangle\r\n        {\r\n            // Calculate and return the area of the rectangle\r\n            return width * height;\r\n        }\r\n    }\r\n\r\n    public class Exercise // Defining the Exercise class\r\n    {\r\n        public void PrintAreas() // Method to print the areas of shapes\r\n        {\r\n            // Create an array of IShape objects and initialize it with Circle and Rectangle instances\r\n            IShape[] shapes = new IShape[]\r\n            {\r\n                new Circle(5), // Circle with radius 5\r\n                new Rectangle(4, 6) // Rectangle with width 4 and height 6\r\n            };\r\n\r\n            // Iterate through each shape in the array\r\n            foreach (IShape shape in shapes)\r\n            {\r\n                // Print the area of the current shape\r\n                Console.WriteLine($\"Area: {shape.GetArea()}\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "quiz_title": "ADVANCED EXERCISE: Polymorphism with Interfaces"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

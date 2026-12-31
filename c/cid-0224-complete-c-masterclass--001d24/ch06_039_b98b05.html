@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="27.16 ADVANCED EXERCISE Advanced Dictionary Operations-farsi.html">
-    <title>تمرین پیشرفته: عملیات پیشرفته روی Dictionary | آکادمی پرو پرمیوم</title>
+    <title>تمرین پیشرفته: عملیات‌های پیشرفته روی Dictionary | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "تمرین پیشرفته: عملیات پیشرفته روی <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/strong><\/p><p>تمرین‌هایی که با عنوان «پیشرفته» مشخص شده‌اند، تمرین‌های چالشی برای کسانی هستند که می‌خواهند دانش خود را به طور واقعی به آزمون بگذارند. به پایان رساندن آن‌ها به صورت پیوسته بسیار دشوار است، بنابراین اگر متوجه شدید گیر کرده‌اید و در ادامه دادن سردرگم هستید، نگران نباشید! در اینجا ۲ گزینه دارید:<\/p><p>یا ۳ بار تلاش ناموفق داشته باشید تا بخش توضیح راه‌حل باز شود؛ در آنجا می‌توانید راه‌حل ما برای تمرین را پیدا کنید که می‌توانید آن را کپی/پیست کنید تا تمرین کامل شود.<\/p><p>یا تمرین را ناقص بگذارید و بعداً در طول دوره، هنگامی که خود را به اندازه کافی پیشرفته دانستید، دوباره آن را امتحان کنید.<\/p><p>به هر حال، برای این تمرین موفق باشید!<\/p><p>####################################### عملیات پیشرفته روی <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi><\/p><p>لطفاً از تغییر دادن کد منبع داده‌شده برای تمرین خودداری کنید!<\/p><p>فقط کد اضافه کنید و مگر اینکه دستور داده شده باشد، چیزی را تغییر ندهید.<\/p><p>وظیفه (<bdi class=\"ltr-token nowrap\">Task<\/bdi>)<\/p><p>یک برنامه <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که یک <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi> را اعلام کند که در آن کلید از نوع <code>string<\/code> و مقدار آن یک شیء سفارشی است. این برنامه باید کارهای زیر را انجام دهد:<\/p><ol><li><p>یک کلاس <code>Student<\/code> با پراپرتی‌های <code>Id<\/code>، <code>Name<\/code> و <code>Grade<\/code> تعریف کنید.<\/p><ul><li><p>برای اینکه در برابر سیستم‌های ارزیابی که هشدارها را به عنوان خطا در نظر می‌گیرند مقاوم باشد، <strong><bdi class=\"ltr-token nowrap\">Name<\/bdi> را روی <code>string.Empty<\/code> مقداردهی اولیه کنید<\/strong> (یعنی <code>public string Name { get; set; } = string.Empty;<\/code>).<\/p><\/li><\/ul><\/li><li><p>یک <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi> با کلیدهایی به عنوان نام دانش‌آموز و مقادیری به عنوان اشیاء <code>Student<\/code> مقداردهی اولیه کنید.<\/p><\/li><li><p>حداقل سه شیء <code>Student<\/code> به <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi> اضافه کنید.<\/p><\/li><li><p>در <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi> حلقه بزنید <strong>و جزئیات هر دانش‌آموز را از روی شیء چاپ کنید<\/strong> (از <code>student.Name<\/code> استفاده کنید، نه کلید <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi>).<\/p><\/li><li><p><strong>دقیقاً<\/strong> سه خط زیر را به همین ترتیب چاپ کنید:<\/p><\/li><\/ol><pre class=\"prettyprint linenums\">Name: John, Id: 1, Grade: 85\nName: Alice, Id: 2, Grade: 90\nName: Bob, Id: 3, Grade: 78\n<\/pre><p><strong>نکات:<\/strong><br>• از <code>Console.WriteLine<\/code> استفاده کنید و مطمئن شوید که <code>Name<\/code>، <code>Id<\/code> و <code>Grade<\/code> را از <strong>شیء <code>Student<\/code><\/strong> چاپ می‌کنید تا خروجی دقیقاً با خطوط مورد انتظار مطابقت داشته باشد.<br>• تست واحد ارائه شده، خروجی کنسول را ضبط کرده و آن را به طور دقیق (از جمله شکست خطوط) مقایسه می‌کند.<\/p><p>تب «توضیح راه‌حل» در بالای صفحه پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما برای این تمرین را پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم <\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class AdvancedTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPrintStudents()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the PrintStudents method which prints the student details to the console.\r\n                exercise.PrintStudents();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Expected output\r\n                string expectedOutput = \"Name: John, Id: 1, Grade: 85\\nName: Alice, Id: 2, Grade: 90\\nName: Bob, Id: 3, Grade: 78\\n\";\r\n\r\n                // Assert that the output was as expected.\r\n                Assert.That(sw.ToString(), Is.EqualTo(expectedOutput), \"The output should be exactly as specified.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\nusing System.Collections.Generic; // Importing the System.Collections.Generic namespace for using generic collections\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    public class Exercise // Defining the Exercise class\r\n    {\r\n        public class Student // Defining the Student class\r\n        {\r\n            public int Id { get; set; } // Property to store the student ID\r\n            public string Name { get; set; } = string.Empty; // Initialize to avoid nullability issues in strict builds\r\n            public int Grade { get; set; } // Property to store the student grade\r\n\r\n            // Optional: keeping parameterless constructor implicit; the object initializer below sets all properties.\r\n        }\r\n\r\n        public void PrintStudents() // Method to print student details\r\n        {\r\n            // Initialize the dictionary to store student objects with string keys (names)\r\n            Dictionary<string, Student> students = new Dictionary<string, Student>();\r\n\r\n            // Add Student objects to the dictionary in the required order\r\n            students.Add(\"John\",  new Student { Id = 1, Name = \"John\",  Grade = 85 });\r\n            students.Add(\"Alice\", new Student { Id = 2, Name = \"Alice\", Grade = 90 });\r\n            students.Add(\"Bob\",   new Student { Id = 3, Name = \"Bob\",   Grade = 78 });\r\n\r\n            // Iterate through the dictionary and print each student's details from the object (not from the key)\r\n            foreach (var student in students.Values)\r\n            {\r\n                Console.WriteLine($\"Name: {student.Name}, Id: {student.Id}, Grade: {student.Grade}\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}]};
+            const quizData = {"title": "تمرین پیشرفته: عملیات‌های پیشرفته روی <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/strong><\/p><p>تمرین‌هایی که با عنوان «پیشرفته» مشخص شده‌اند، چالش‌برانگیز هستند و برای کسانی در نظر گرفته شده‌اند که می‌خواهند دانش خود را به طور جدی محک بزنند. حل مداوم آن‌ها بسیار دشوار است، بنابراین اگر متوجه شدید که گیر کرده‌اید و نمی‌دانید چگونه ادامه دهید، نگران نباشید! در اینجا ۲ گزینه پیش رو دارید:<\/p><p>یا ۳ بار تلاش ناموفق داشته باشید تا بخش توضیح راه‌حل باز شود؛ در آنجا می‌توانید راه‌حل ما را کپی/پست کنید تا تمرین کامل شود.<\/p><p>یا اینکه تمرین را نیمه‌کاره رها کنید و بعداً در طول دوره، زمانی که احساس کردید به سطح کافی برای حل آن رسیده‌اید، دوباره به سراغش بیایید.<\/p><p>در هر صورت، برای این تمرین آرزوی موفقیت داریم!<\/p><p>####################################### عملیات‌های پیشرفته روی <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi><\/p><p>لطفاً از تغییر دادن کد منبع اولیه تمرین خودداری کنید!<\/p><p>فقط کد اضافه کنید و مگر در صورت دستور صریح، چیزی را تغییر ندهید.<\/p><p>وظیفه<\/p><p>یک برنامه <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که در آن یک <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi> تعریف شود که کلید آن از نوع <code class=\"prettyprint\">string<\/code> و مقدار آن یک شیء سفارشی باشد. این برنامه باید کارهای زیر را انجام دهد:<\/p><ol><li><p>یک کلاس به نام <code class=\"prettyprint\">Student<\/code> با پراپرتی‌های <code class=\"prettyprint\">Id<\/code>، <code class=\"prettyprint\">Name<\/code> و <code class=\"prettyprint\">Grade<\/code> تعریف کنید.<\/p><ul><li><p>برای سازگاری با سیستم‌های ارزیابی که هشدارها را به عنوان خطا در نظر می‌گیرند، <strong>مقدار اولیه<\/strong> <code class=\"prettyprint\">Name<\/code> <strong>را برابر با<\/strong> <code class=\"prettyprint\">string.Empty<\/code> قرار دهید (یعنی <code class=\"prettyprint\">public string Name { get; set; } = string.Empty;<\/code>).<\/p><\/li><\/ul><\/li><li><p>یک <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi> را مقداردهی اولیه کنید که کلیدهای آن نام دانشجویان و مقادیر آن اشیاء <code class=\"prettyprint\">Student<\/code> باشند.<\/p><\/li><li><p>حداقل سه شیء <code class=\"prettyprint\">Student<\/code> به <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi> اضافه کنید.<\/p><\/li><li><p>روی <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi> حلقه بزنید <strong>و جزئیات هر دانشجو را از خود شیء چاپ کنید<\/strong> (از <code class=\"prettyprint\">student.Name<\/code> استفاده کنید، نه از کلید <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi>).<\/p><\/li><li><p><strong>دقیقا<\/strong> سه خط زیر را به همین ترتیب چاپ کنید:<\/p><\/li><\/ol><pre class=\"prettyprint linenums\">Name: John, Id: 1, Grade: 85\nName: Alice, Id: 2, Grade: 90\nName: Bob, Id: 3, Grade: 78\n<\/pre><p><strong>نکات:<\/strong><br>• از <code class=\"prettyprint\">Console.WriteLine<\/code> استفاده کنید و مطمئن شوید که <code class=\"prettyprint\">Name<\/code>، <code class=\"prettyprint\">Id<\/code> و <code class=\"prettyprint\">Grade<\/code> را از روی <strong>شیء <code class=\"prettyprint\">Student<\/code><\/strong> چاپ می‌کنید تا خروجی دقیقاً با خطوط مورد انتظار مطابقت داشته باشد.<br>• تست واحد ارائه‌شده، خروجی کنسول را ثبت کرده و آن را به صورت دقیق (از جمله شکست خطوط) مقایسه می‌کند.<\/p><p>تب «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، ابتدا سعی کنید خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم <\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class AdvancedTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPrintStudents()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the PrintStudents method which prints the student details to the console.\r\n                exercise.PrintStudents();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Expected output\r\n                string expectedOutput = \"Name: John, Id: 1, Grade: 85\\nName: Alice, Id: 2, Grade: 90\\nName: Bob, Id: 3, Grade: 78\\n\";\r\n\r\n                // Assert that the output was as expected.\r\n                Assert.That(sw.ToString(), Is.EqualTo(expectedOutput), \"The output should be exactly as specified.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\nusing System.Collections.Generic; // Importing the System.Collections.Generic namespace for using generic collections\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    public class Exercise // Defining the Exercise class\r\n    {\r\n        public class Student // Defining the Student class\r\n        {\r\n            public int Id { get; set; } // Property to store the student ID\r\n            public string Name { get; set; } = string.Empty; // Initialize to avoid nullability issues in strict builds\r\n            public int Grade { get; set; } // Property to store the student grade\r\n\r\n            // Optional: keeping parameterless constructor implicit; the object initializer below sets all properties.\r\n        }\r\n\r\n        public void PrintStudents() // Method to print student details\r\n        {\r\n            // Initialize the dictionary to store student objects with string keys (names)\r\n            Dictionary<string, Student> students = new Dictionary<string, Student>();\r\n\r\n            // Add Student objects to the dictionary in the required order\r\n            students.Add(\"John\",  new Student { Id = 1, Name = \"John\",  Grade = 85 });\r\n            students.Add(\"Alice\", new Student { Id = 2, Name = \"Alice\", Grade = 90 });\r\n            students.Add(\"Bob\",   new Student { Id = 3, Name = \"Bob\",   Grade = 78 });\r\n\r\n            // Iterate through the dictionary and print each student's details from the object (not from the key)\r\n            foreach (var student in students.Values)\r\n            {\r\n                Console.WriteLine($\"Name: {student.Name}, Id: {student.Id}, Grade: {student.Grade}\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "quiz_title": "ADVANCED EXERCISE: Advanced Dictionary Operations"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

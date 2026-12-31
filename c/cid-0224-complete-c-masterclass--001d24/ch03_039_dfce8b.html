@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="24.8 ADVANCED EXERCISE Working with Two-Dimensional Arrays and Loops-farsi.html">
-    <title>تمرین پیشرفته: کار با آرایه‌های دوبعدی و حلقه‌ها | آکادمی پرو پرمیوم</title>
+    <title>تمرین پیشرفته: کار با آرایه دوبعدی و حلقه‌ها | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "تمرین پیشرفته: کار با آرایه‌های دوبعدی و حلقه‌ها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/p><p>تمرین‌هایی که به عنوان «پیشرفته» برچسب‌گذاری شده‌اند، برای به چالش کشیدن واقعی دانش شما طراحی شده‌اند. حل آن‌ها به صورت پیوسته بسیار دشوار است، بنابراین اگر متوجه شدید که گیر کرده‌اید و در ادامه دادن سردرگم هستید، نگران نباشید! در اینجا ۲ گزینه دارید:<\/p><ul><li><p>یا ۳ بار تلاش ناموفق داشته باشید تا بخش توضیح راه‌حل باز شود؛ در آنجا می‌توانید راه‌حل ما را کپی/پیست کنید تا تمرین تکمیل شود.<\/p><\/li><li><p>یا تمرین را ناقص بگذارید و بعداً در طول دوره، زمانی که خود را به اندازه کافی پیشرفته دانستید، دوباره آن را امتحان کنید.<\/p><\/li><\/ul><p>علاوه بر این، برای این تمرین آرزوی موفقیت داریم!<\/p><p>#########################################<br>کار با <bdi class=\"ltr-token nowrap\">Two-Dimensional Arrays<\/bdi> و حلقه‌ها<\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع اولیه تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستور داده نشده، چیزی را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که یک <bdi class=\"ltr-token nowrap\">Two-Dimensional Array<\/bdi> سه در سه را با اعداد صحیح مقداردهی اولیه کند، مجموع هر سطر را محاسبه کند و مجموع‌ها را در <bdi class=\"ltr-token nowrap\">Console<\/bdi> چاپ کند.<\/p><p>این برنامه باید کارهای زیر را انجام دهد:<\/p><ol><li><p>یک <bdi class=\"ltr-token nowrap\">Two-Dimensional Array<\/bdi> سه در سه با مقادیر زیر اعلام و مقداردهی اولیه کند:<\/p><pre class=\"prettyprint linenums\">1 2 3\n4 5 6\n7 8 9\n<\/pre><\/li><li><p>مجموع هر سطر را در آرایه محاسبه کند.<\/p><\/li><li><p>مجموع هر سطر را در <bdi class=\"ltr-token nowrap\">Console<\/bdi> چاپ کند.<\/p><\/li><\/ol><p>هشدار!<\/p><p>نتیجه اجرای برنامه برای رشته پیش‌فرض باید به صورت زیر باشد:<\/p><pre class=\"prettyprint linenums\">6\n15\n24<\/pre><p><br><\/p><p>تب «توضیح راه‌حل» در بالای صفحه پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم<\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class AdvancedTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPrintRowSums()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n            \r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the PrintRowSums method which prints the sums to the console.\r\n                exercise.PrintRowSums();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"6\\n15\\n24\\n\".\r\n                Assert.That(sw.ToString(), Is.EqualTo(\"6\\n15\\n24\\n\"), \"The output should be exactly '6', '15', '24' each followed by a newline.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    public class Exercise // Defining the Exercise class\r\n    {\r\n        public void PrintRowSums() // Method to print the sum of each row in a 2D array\r\n        {\r\n            // Initializing a 2D array with three rows and three columns\r\n            int[,] array = new int[,]\r\n            {\r\n                { 1, 2, 3 },\r\n                { 4, 5, 6 },\r\n                { 7, 8, 9 }\r\n            };\r\n\r\n            // Loop through each row in the array\r\n            for (int i = 0; i < 3; i++) \r\n            {\r\n                int sum = 0; // Initialize the sum variable for the current row\r\n                \r\n                // Loop through each column in the current row\r\n                for (int j = 0; j < 3; j++) \r\n                {\r\n                    sum += array[i, j]; // Add the element to the sum\r\n                }\r\n                \r\n                // Print the sum of the current row\r\n                Console.WriteLine(sum); \r\n            }\r\n        }\r\n    }\r\n}\r\n\r\n"}]};
+            const quizData = {"title": "تمرین پیشرفته: کار با آرایه دوبعدی و حلقه‌ها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/p><p>تمرین‌هایی که با عنوان «پیشرفته» مشخص شده‌اند، برای به چالش کشیدن کسانی طراحی شده‌اند که می‌خواهند دانش خود را به طور واقعی آزمایش کنند. حل پیوسته آن‌ها بسیار دشوار است، بنابراین اگر دیدید در جایی گیر کرده‌اید و نمی‌دانید چگونه ادامه دهید، نگران نباشید! در اینجا ۲ گزینه پیش رو دارید:<\/p><ul><li><p>یا ۳ بار تلاش ناموفق داشته باشید تا بخش توضیح راه‌حل باز شود؛ در آنجا می‌توانید راه‌حل ما را کپی/پیست کنید تا تمرین تکمیل شود.<\/p><\/li><li><p>یا تمرین را تکمیل‌نشده رها کنید و بعداً در طول دوره، زمانی که حس کردید به اندازه کافی پیشرفته شده‌ید، دوباره آن را امتحان کنید.<\/p><\/li><\/ul><p>در هر صورت، در این تمرین برای شما آرزوی موفقیت داریم!<\/p><p>#########################################<br>کار با آرایه دوبعدی و حلقه‌ها<\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع اولیه تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستور داده نشده، چیزی را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که یک <bdi class=\"ltr-token nowrap\">Two-Dimensional Array<\/bdi> سه در سه با اعداد صحیح مقداردهی اولیه کند، مجموع هر سطر را محاسبه نموده و نتایج را در <bdi class=\"ltr-token nowrap\">Console<\/bdi> چاپ کند.<\/p><p>این برنامه باید:<\/p><ol><li><p>یک <bdi class=\"ltr-token nowrap\">Two-Dimensional Array<\/bdi> سه در سه با مقادیر زیر اعلام و مقداردهی اولیه کند:<\/p><pre class=\"prettyprint linenums\">1 2 3\n4 5 6\n7 8 9\n<\/pre><\/li><li><p>مجموع هر سطر را در آرایه محاسبه کند.<\/p><\/li><li><p>مجموع هر سطر را در <bdi class=\"ltr-token nowrap\">Console<\/bdi> چاپ کند.<\/p><\/li><\/ol><p>هشدار!<\/p><p>نتیجه اجرای برنامه برای رشته پیش‌فرض باید به صورت زیر باشد:<\/p><pre class=\"prettyprint linenums\">6\n15\n24<\/pre><p><br><\/p><p>برگه «توضیح راه‌حل» در بالای صفحه پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، ابتدا سعی کنید خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم <\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class AdvancedTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPrintRowSums()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n            \r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the PrintRowSums method which prints the sums to the console.\r\n                exercise.PrintRowSums();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"6\\n15\\n24\\n\".\r\n                Assert.That(sw.ToString(), Is.EqualTo(\"6\\n15\\n24\\n\"), \"The output should be exactly '6', '15', '24' each followed by a newline.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    public class Exercise // Defining the Exercise class\r\n    {\r\n        public void PrintRowSums() // Method to print the sum of each row in a 2D array\r\n        {\r\n            // Initializing a 2D array with three rows and three columns\r\n            int[,] array = new int[,]\r\n            {\r\n                { 1, 2, 3 },\r\n                { 4, 5, 6 },\r\n                { 7, 8, 9 }\r\n            };\r\n\r\n            // Loop through each row in the array\r\n            for (int i = 0; i < 3; i++) \r\n            {\r\n                int sum = 0; // Initialize the sum variable for the current row\r\n                \r\n                // Loop through each column in the current row\r\n                for (int j = 0; j < 3; j++) \r\n                {\r\n                    sum += array[i, j]; // Add the element to the sum\r\n                }\r\n                \r\n                // Print the sum of the current row\r\n                Console.WriteLine(sum); \r\n            }\r\n        }\r\n    }\r\n}\r\n\r\n"}], "quiz_title": "ADVANCED EXERCISE: Working with Two-Dimensional Arrays and Loops"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

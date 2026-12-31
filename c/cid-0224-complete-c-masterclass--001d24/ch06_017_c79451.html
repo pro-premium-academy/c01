@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "استفاده از متد <bdi class=\"ltr-token nowrap\">Any<\/bdi> روی یک لیست", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>استفاده از متد <bdi class=\"ltr-token nowrap\">Any<\/bdi> روی یک لیست<\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع داده‌شده برای این تمرین خودداری کنید! بنابرین فقط کد اضافه کنید و تا زمانی که دستوری داده نشده، چیزی را تغییر ندهید!<\/p><p>#########################################<\/p><p><strong>یک لیست از اعداد صحیح با مقادیر <\/strong><code><strong>{ 1, 6, 3 }<\/strong><\/code> <strong>ایجاد کنید<\/strong>. از متد <bdi class=\"ltr-token nowrap\">Any<\/bdi> برای بررسی اینکه آیا عنصری در لیست بزرگ‌تر از ۵ است استفاده کنید و بر اساس نتیجه، عبارت \"<bdi class=\"ltr-token nowrap\">True<\/bdi>\" یا \"<bdi class=\"ltr-token nowrap\">False<\/bdi>\" را چاپ کنید.<\/p><p><strong>نکته<\/strong>: لیست <code>{ 1, 6, 3 }<\/code> لیست پیش‌فرضی است که باید برای این تمرین از آن استفاده کنید. نیازی به تغییر ساختار اولیه کد نیست—فقط تعریف لیست و منطق بررسی و چاپ نتیجه را اضافه کنید.<\/p><p>هشدار!<\/p><p>نتیجه اجرای کد برای لیست پیش‌فرض باید به شکل زیر باشد:<\/p><p>\"<bdi class=\"ltr-token nowrap\">True<\/bdi>\"<\/p><p>تب «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم<\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "\r\nusing System;\r\nusing System.IO;\r\nusing System.Collections.Generic;\r\nusing System.Linq;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class ThirdTestSuite\r\n    {\r\n        [Test]\r\n        public void TestCheckAny()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the CheckAny method which checks the condition and prints the result to the console.\r\n                exercise.CheckAny();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"True\" followed by a newline (depends on environment).\r\n                Assert.That(sw.ToString(), Is.EqualTo(\"True\\n\"), \"The output should be exactly 'True' followed by a newline.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "\r\nusing System;\r\nusing System.Collections.Generic;\r\nusing System.Linq;\r\n\r\nnamespace Coding.Exercise\r\n{\r\n    public class Exercise\r\n    {\r\n        public void CheckAny()\r\n        {\r\n            List<int> myNumbers = new List<int> { 1, 6, 3 }; // Declare and initialize the list with values 1, 6, and 3\r\n            bool result = myNumbers.Any(number => number > 5); // Check if any element is greater than 5\r\n            Console.WriteLine(result); // Print the result to the console\r\n        }\r\n    }\r\n}\r\n\r\n"}]};
+            const quizData = {"title": "استفاده از متد <bdi class=\"ltr-token nowrap\">Any<\/bdi> روی یک لیست", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>استفاده از متد <bdi class=\"ltr-token nowrap\">Any<\/bdi> روی یک لیست<\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع اولیه تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستور داده نشده چیزی را ویرایش نکنید!<\/p><p>#########################################<\/p><p><strong>یک لیست از اعداد صحیح با مقادیر <\/strong><code><strong>{ 1, 6, 3 }<\/strong><\/code><strong> ایجاد کنید<\/strong>. از متد <bdi class=\"ltr-token nowrap\">Any<\/bdi> استفاده کنید تا بررسی کنید آیا عضوی در لیست بزرگ‌تر از ۵ است یا خیر، و بر اساس نتیجه، عبارت \"<bdi class=\"ltr-token nowrap\">True<\/bdi>\" یا \"<bdi class=\"ltr-token nowrap\">False<\/bdi>\" را چاپ کنید.<\/p><p><strong>نکته<\/strong>: لیست <code>{ 1, 6, 3 }<\/code> لیست پیش‌فرضی است که باید برای این تمرین استفاده کنید. نیازی به تغییر ساختار اولیه کد ندارید—فقط اعلان لیست و منطق بررسی و چاپ نتیجه را اضافه کنید.<\/p><p>هشدار!<\/p><p>نتیجه اجرای کد برای لیست پیش‌فرض باید به صورت زیر باشد:<\/p><p>\"<bdi class=\"ltr-token nowrap\">True<\/bdi>\"<\/p><p>برگه \"توضیح راه‌حل\" در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم <\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "\r\nusing System;\r\nusing System.IO;\r\nusing System.Collections.Generic;\r\nusing System.Linq;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class ThirdTestSuite\r\n    {\r\n        [Test]\r\n        public void TestCheckAny()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the CheckAny method which checks the condition and prints the result to the console.\r\n                exercise.CheckAny();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"True\" followed by a newline (depends on environment).\r\n                Assert.That(sw.ToString(), Is.EqualTo(\"True\\n\"), \"The output should be exactly 'True' followed by a newline.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "\r\nusing System;\r\nusing System.Collections.Generic;\r\nusing System.Linq;\r\n\r\nnamespace Coding.Exercise\r\n{\r\n    public class Exercise\r\n    {\r\n        public void CheckAny()\r\n        {\r\n            List<int> myNumbers = new List<int> { 1, 6, 3 }; // Declare and initialize the list with values 1, 6, and 3\r\n            bool result = myNumbers.Any(number => number > 5); // Check if any element is greater than 5\r\n            Console.WriteLine(result); // Print the result to the console\r\n        }\r\n    }\r\n}\r\n\r\n"}], "quiz_title": "Using the Any Method on a List"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "گربه‌ها و غذا", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>###################################################<\/p><p>لطفاً از انجام تغییرات غیرضروری در کد منبع تمرین خودداری کنید!<\/p><p>###################################################<\/p><p><br><\/p><p>«سؤالات مصاحبه» موضوعی بسیار جذاب است. به همین دلیل تصمیم گرفتیم با بچه‌گربه‌ها شروع کنیم.<\/p><p><br><\/p><p>بنابراین تصور کنید در آشپزخانه‌ای پر از گربه هستید. هر گربه گرسنه‌ای اگر مقداری غذا در دست داشته باشید، شما را دنبال خواهد کرد، درست است؟<\/p><p><br><\/p><p>هدف ما شمارش گربه‌هایی در آشپزخانه است که گرسنه <strong>نیستند<\/strong>.<\/p><p><br><\/p><p>حضور شما با غذا در آشپزخانه با <code>F<\/code> مشخص می‌شود.<\/p><p>هر گربه بسته به جهتش به صورت <code>~O یا O~<\/code> نمایش داده می‌شود.<\/p><p><br><\/p><p>مثال‌ها:<\/p><p><br><\/p><p>ورودی: <code>\"~O~O~O~O F\"<\/code><\/p><p>خروجی: 0 (همه گربه‌ها شما را دنبال می‌کنند)<\/p><p><br><\/p><p>ورودی: <code>\"O~~O~O~O F O~O~\"<\/code><\/p><p>خروجی: 1 (یک گربه شما را دنبال نمی‌کند)<\/p><p><br><\/p><p>در فایل‌های ضمیمه می‌توانید فایل <bdi class=\"ltr-token nowrap\">OurSolution.txt<\/bdi> را پیدا کنید. پیش از باز کردن آن، سعی کنید خودتان تمرین را حل کنید.<\/p><p>ما به شما ایمان داریم.<\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using Coding.Exercise;\nusing NUnit.Framework;\n\nnamespace Coding.Exercise.UnitTests\n{\n    [TestFixture]\n    public class FirstTestSuite\n    {\n         [Test]\n        public void Test1()\n        {\n            Assert.That(Exercise.NotHungryCats(\"~O~O~O~O F\"),\n                        Is.EqualTo(0),\n                        \"Your function must return: 0 for '~O~O~O~O F'\");\n        }\n        \n        [Test]\n        public void Test2()\n        {\n            Assert.That(Exercise.NotHungryCats(\"F O~ O~ ~O O~\"),\n                        Is.EqualTo(1),\n                        \"Your function must return: 1 for 'F O~ O~ ~O O~'\");\n        }\n        \n        [Test]\n        public void Test3()\n        {\n            Assert.That(Exercise.NotHungryCats(\"~O~O~O~OF~O~OO~\"),\n                        Is.EqualTo(2),\n                        \"Your function must return: 2 for '~O~O~O~OF~O~OO~'\");\n        }\n    }\n}\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System;\nusing System.Linq;\n\nnamespace Coding.Exercise\n{\n    public class Exercise\n    {\n        public static int NotHungryCats(string kitchen)\n        {\n            var cats = kitchen.Replace(\" \", \"\").Split('F');\n            var leftCount = cats[0].Where((x,i) => i % 2 == 1).Count(x => x == '~');     \n            var rightCount = cats[1].Where((x,i) => i % 2 == 0).Count(x =>x == '~');\n            return leftCount + rightCount;\n        }\n    }\n}\n"}, {"file_name": "OurSolution.txt", "content": ""}]};
+            const quizData = {"title": "گربه‌ها و غذا", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>###################################################<\/p><p>لطفاً از ایجاد تغییرات غیرضروری در کد منبع تمرین خودداری کنید!<\/p><p>###################################################<\/p><p><br><\/p><p>موضوع «سؤالات مصاحبه» یک موضوع داغ است. به همین دلیل تصمیم گرفتیم با بچه‌گربه‌ها شروع کنیم <\/p><p><br><\/p><p>بنابراین تصور کنید در آشپزخانه‌ای پر از گربه هستید. هر گربه گرسنه معمولی اگر مقداری غذا در دست داشته باشید به دنبال شما خواهد آمد، درست است؟<\/p><p><br><\/p><p>هدف ما شمارش گربه‌هایی در آشپزخانه است که گرسنه <strong>نیستند<\/strong>.<\/p><p><br><\/p><p>شما همراه با غذا در آشپزخانه با علامت <code>F<\/code> مشخص می‌شوید.<\/p><p>هر گربه بسته به جهت‌گیری به صورت <code>~O یا O~<\/code> نمایش داده می‌شود.<\/p><p><br><\/p><p>مثال‌ها:<\/p><p><br><\/p><p>ورودی: <code>\"~O~O~O~O F\"<\/code><\/p><p>خروجی: 0 (همه گربه‌ها به دنبال شما می‌آیند)<\/p><p><br><\/p><p>ورودی: <code>\"O~~O~O~O F O~O~\"<\/code><\/p><p>خروجی: 1 (یک گربه دنبال شما نمی‌آید)<\/p><p><br><\/p><p>در فایل‌های پیوست می‌توانید فایل <bdi class=\"ltr-token nowrap\">OurSolution.txt<\/bdi> را پیدا کنید. پیش از باز کردن آن، سعی کنید خودتان تمرین را حل کنید.<\/p><p>ما به شما ایمان داریم <\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using Coding.Exercise;\nusing NUnit.Framework;\n\nnamespace Coding.Exercise.UnitTests\n{\n    [TestFixture]\n    public class FirstTestSuite\n    {\n         [Test]\n        public void Test1()\n        {\n            Assert.That(Exercise.NotHungryCats(\"~O~O~O~O F\"),\n                        Is.EqualTo(0),\n                        \"Your function must return: 0 for '~O~O~O~O F'\");\n        }\n        \n        [Test]\n        public void Test2()\n        {\n            Assert.That(Exercise.NotHungryCats(\"F O~ O~ ~O O~\"),\n                        Is.EqualTo(1),\n                        \"Your function must return: 1 for 'F O~ O~ ~O O~'\");\n        }\n        \n        [Test]\n        public void Test3()\n        {\n            Assert.That(Exercise.NotHungryCats(\"~O~O~O~OF~O~OO~\"),\n                        Is.EqualTo(2),\n                        \"Your function must return: 2 for '~O~O~O~OF~O~OO~'\");\n        }\n    }\n}\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System;\nusing System.Linq;\n\nnamespace Coding.Exercise\n{\n    public class Exercise\n    {\n        public static int NotHungryCats(string kitchen)\n        {\n            var cats = kitchen.Replace(\" \", \"\").Split('F');\n            var leftCount = cats[0].Where((x,i) => i % 2 == 1).Count(x => x == '~');     \n            var rightCount = cats[1].Where((x,i) => i % 2 == 0).Count(x =>x == '~');\n            return leftCount + rightCount;\n        }\n    }\n}\n"}, {"file_name": "OurSolution.txt", "content": ""}], "quiz_title": "Cats and food"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

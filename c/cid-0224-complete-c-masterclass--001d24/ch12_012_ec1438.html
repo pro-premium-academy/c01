@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="11.28 ADVANCED EXERCISE Extracting Email Addresses with Regex-farsi.html">
-    <title>تمرین پیشرفته: استخراج آدرس‌های ایمیل با Regex | آکادمی پرو پرمیوم</title>
+    <title>تمرین پیشرفته: استخراج آدرس‌های ایمیل با استفاده از Regex | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "تمرین پیشرفته: استخراج آدرس‌های ایمیل با <bdi class=\"ltr-token nowrap\">Regex<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/p><p>تمرین‌هایی که با عنوان «پیشرفته» مشخص شده‌اند، تمرین‌های چالش‌برانگیزی هستند برای کسانی که می‌خواهند دانش خود را به طور واقعی محک بزنند. تکمیل پیوسته آن‌ها فوق‌العاده دشوار است، بنابراین اگر دیدید که گیر کرده‌اید و در ادامه دادن سردرگم هستید، اصلاً نگران نباشید! در اینجا ۲ گزینه دارید:<\/p><ul><li><p>یا ۳ بار تلاش ناموفق داشته باشید تا بخش توضیح راه‌حل باز شود؛ در آنجا راه‌حل ما برای تمرین را دریافت خواهید کرد که می‌توانید آن را کپی/پست کنید تا تمرین تکمیل شود.<\/p><\/li><li><p>یا تمرین را تکمیل‌نشده رها کنید و بعداً در طول دوره، زمانی که خود را به اندازه کافی پیشرفته دانستید، دوباره آن را امتحان کنید.<\/p><\/li><\/ul><p>با این اوصاف، برای تمرین موفق باشید!<\/p><p>#########################################<\/p><p>استخراج آدرس‌های ایمیل با <bdi class=\"ltr-token nowrap\">Regex<\/bdi><\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع داده‌شده برای تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستور داده نشده است، چیزی را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که استفاده از عبارات با قاعده (<bdi class=\"ltr-token nowrap\">regex<\/bdi>) را برای استخراج آدرس‌های ایمیل از یک رشته نشان دهد. این برنامه باید کارهای زیر را انجام دهد:<\/p><ol><li><p>یک <bdi class=\"ltr-token nowrap\">method<\/bdi> به نام <code>ExtractPatterns<\/code> در <bdi class=\"ltr-token nowrap\">class<\/bdi> به نام <code>Exercise<\/code> تعریف کنید.<\/p><\/li><li><p>متد <code>ExtractPatterns<\/code> باید یک رشته <code>input<\/code> را به عنوان یک <bdi class=\"ltr-token nowrap\">parameter<\/bdi> بپذیرد.<\/p><\/li><li><p>از یک عبارت با قاعده برای تطبیق تمام آدرس‌های ایمیل در رشته <code>input<\/code> استفاده کنید.<\/p><\/li><li><p>هر آدرس ایمیل تطبیق‌داده‌شده را در کنسول چاپ کنید.<\/p><\/li><\/ol><p>هشدار!<\/p><p>نتیجه اجرای برنامه باید آدرس‌های ایمیل استخراج‌شده از رشته ورودی را نشان دهد که در کنسول چاپ شده‌اند.<\/p><p>مثال:<\/p><p>برای یک رشته ورودی: \\\"<bdi class=\"ltr-token\">Contact us at support<\/bdi>@<bdi class=\"ltr-token nowrap\">example.com or sales<\/bdi>@<bdi class=\"ltr-token nowrap\">example.org<\/bdi>.\\\"، خروجی باید به شکل زیر باشد:<\/p><pre class=\"prettyprint linenums\">support@example.com\nsales@example.org\n<\/pre><p>تب «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم<\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class AdvancedRegexTestSuite\r\n    {\r\n        [Test]\r\n        public void TestExtractPatterns()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance\r\n                Console.SetOut(sw);\r\n\r\n                // Input string with email addresses\r\n                string input = \"Contact us at support@example.com or sales@example.org.\";\r\n\r\n                // Call the ExtractPatterns method which prints the matched patterns to the console\r\n                exercise.ExtractPatterns(input);\r\n\r\n                // Restore the original standard output\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output contains the expected email addresses\r\n                string[] expectedOutput = { \"support@example.com\", \"sales@example.org\" };\r\n                string[] actualOutput = sw.ToString().Trim().Split(Environment.NewLine);\r\n\r\n                Assert.That(actualOutput, Is.EqualTo(expectedOutput), \"The output should match the expected email addresses.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\nusing System.Text.RegularExpressions; // Importing the System.Text.RegularExpressions namespace\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    public class Exercise // Defining the Exercise class\r\n    {\r\n        // Method to extract and print email addresses from the input string\r\n        public void ExtractPatterns(string input)\r\n        {\r\n            // Define the regex pattern for matching email addresses\r\n            string pattern = @\"\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b\";\r\n            \r\n            // Find all matches of the regex pattern in the input string\r\n            MatchCollection matches = Regex.Matches(input, pattern);\r\n\r\n            // Iterate over the matches and print each matched email address\r\n            foreach (Match match in matches)\r\n            {\r\n                Console.WriteLine(match.Value);\r\n            }\r\n        }\r\n    }\r\n}\r\n"}]};
+            const quizData = {"title": "تمرین پیشرفته: استخراج آدرس‌های ایمیل با استفاده از <bdi class=\"ltr-token nowrap\">Regex<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/p><p>تمرین‌هایی که با عنوان «پیشرفته» مشخص شده‌اند، تمرین‌های چالش‌برانگیزی هستند برای کسانی که می‌خواهند دانش خود را واقعاً به چالش بکشند. حل مداوم آن‌ها به طور استثنایی سخت است، بنابراین اگر دیدید که گیر کرده‌اید و در نحوه ادامه دادن سردرگم هستید، نگران نباشید! در اینجا ۲ گزینه پیش رو دارید:<\/p><ul><li><p>یا ۳ بار تلاش ناموفق داشته باشید تا بخش توضیح راه‌حل باز شود؛ در آنجا می‌توانید راه‌حل ما برای تمرین را پیدا کنید که می‌توانید برای تکمیل تمرین آن را کپی/پیست کنید.<\/p><\/li><li><p>یا تمرین را ناقص رها کنید و بعداً در طول دوره، زمانی که خود را به اندازه کافی پیشرفته دانستید، دوباره آن را امتحان کنید.<\/p><\/li><\/ul><p>علاوه بر این، برای این تمرین آرزوی موفقیت داریم!<\/p><p>#########################################<\/p><p>استخراج آدرس‌های ایمیل با استفاده از <bdi class=\"ltr-token nowrap\">Regex<\/bdi><\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع داده‌شده برای تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستوری داده نشده است، آن را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که استفاده از عبارت منظم (<bdi class=\"ltr-token nowrap\">Regex<\/bdi>) را برای استخراج آدرس‌های ایمیل از یک رشته نشان دهد. این برنامه باید کارهای زیر را انجام دهد:<\/p><ol><li><p>یک متد <bdi class=\"ltr-token nowrap\">ExtractPatterns<\/bdi> در کلاس <bdi class=\"ltr-token nowrap\">Exercise<\/bdi> تعریف کنید.<\/p><\/li><li><p>متد <bdi class=\"ltr-token nowrap\">ExtractPatterns<\/bdi> باید یک رشته <bdi class=\"ltr-token nowrap\">input<\/bdi> را به عنوان پارامتر دریافت کند.<\/p><\/li><li><p>از یک عبارت منظم برای مطابقت دادن تمام آدرس‌های ایمیل در رشته <bdi class=\"ltr-token nowrap\">input<\/bdi> استفاده کنید.<\/p><\/li><li><p>هر آدرس ایمیل مطابقت‌داده‌شده را در کنسول چاپ کنید.<\/p><\/li><\/ol><p>هشدار!<\/p><p>نتیجه اجرا باید آدرس‌های ایمیل استخراج‌شده از رشته ورودی را نشان دهد که روی کنسول چاپ شده‌اند.<\/p><p>مثال:<\/p><p>برای رشته ورودی: \"<bdi class=\"ltr-token\">Contact us at support<\/bdi>@<bdi class=\"ltr-token nowrap\">example.com or sales<\/bdi>@<bdi class=\"ltr-token nowrap\">example.org<\/bdi>.\"، خروجی باید به صورت زیر باشد:<\/p><pre class=\"prettyprint linenums\">support@example.com\nsales@example.org\n<\/pre><p>تب «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم <\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class AdvancedRegexTestSuite\r\n    {\r\n        [Test]\r\n        public void TestExtractPatterns()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance\r\n                Console.SetOut(sw);\r\n\r\n                // Input string with email addresses\r\n                string input = \"Contact us at support@example.com or sales@example.org.\";\r\n\r\n                // Call the ExtractPatterns method which prints the matched patterns to the console\r\n                exercise.ExtractPatterns(input);\r\n\r\n                // Restore the original standard output\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output contains the expected email addresses\r\n                string[] expectedOutput = { \"support@example.com\", \"sales@example.org\" };\r\n                string[] actualOutput = sw.ToString().Trim().Split(Environment.NewLine);\r\n\r\n                Assert.That(actualOutput, Is.EqualTo(expectedOutput), \"The output should match the expected email addresses.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\nusing System.Text.RegularExpressions; // Importing the System.Text.RegularExpressions namespace\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    public class Exercise // Defining the Exercise class\r\n    {\r\n        // Method to extract and print email addresses from the input string\r\n        public void ExtractPatterns(string input)\r\n        {\r\n            // Define the regex pattern for matching email addresses\r\n            string pattern = @\"\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b\";\r\n            \r\n            // Find all matches of the regex pattern in the input string\r\n            MatchCollection matches = Regex.Matches(input, pattern);\r\n\r\n            // Iterate over the matches and print each matched email address\r\n            foreach (Match match in matches)\r\n            {\r\n                Console.WriteLine(match.Value);\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "quiz_title": "ADVANCED EXERCISE: Extracting Email Addresses with Regex"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

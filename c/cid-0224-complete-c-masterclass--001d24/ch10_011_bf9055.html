@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="8.26 ADVANCED EXERCISE Using Structs with DateTime and Math-farsi.html">
-    <title>تمرین پیشرفته: استفاده از استراکت‌ها با DateTime و ریاضیات | آکادمی پرو پرمیوم</title>
+    <title>تمرین پیشرفته: استفاده از استراکت‌ها با DateTime و Math | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "تمرین پیشرفته: استفاده از استراکت‌ها با <bdi class=\"ltr-token nowrap\">DateTime<\/bdi> و ریاضیات", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/p><p>تمرین‌هایی که با عنوان «پیشرفته» مشخص شده‌اند، تمرین‌های چالش‌برانگیزی هستند برای کسانی که می‌خواهند دانش خود را به طور واقعی آزمایش کنند. تکمیل پیوسته آن‌ها بسیار دشوار است، بنابراین اگر متوجه شدید که گیر کرده‌اید و در مورد نحوه ادامه کار سردرگم هستید، نگران نباشید! در اینجا ۲ گزینه دارید:<\/p><ul><li><p>یا ۳ بار تلاش ناموفق داشته باشید تا بخش توضیح راه‌حل باز شود؛ در آنجا می‌توانید راه‌حل ما برای تمرین را پیدا کنید که می‌توانید آن را کپی/پیست کنید تا تمرین کامل شود.<\/p><\/li><li><p>یا تمرین را تکمیل‌نشده رها کنید و بعداً در طول دوره، زمانی که خود را به اندازه کافی پیشرفته دانستید، دوباره آن‌ها را امتحان کنید.<\/p><\/li><\/ul><p>علاوه بر این، موفق باشید در انجام تمرین!<\/p><p>#########################################<\/p><p>استفاده از استراکت‌ها با <bdi class=\"ltr-token nowrap\">DateTime<\/bdi> و ریاضیات<\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع داده‌شده برای تمرین خودداری کنید! بنابراین فقط کد اضافه کنید، و مگر اینکه دستور دیگری داده شده باشد، چیزی را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> ایجاد کنید که استفاده از استراکت‌ها را با <bdi class=\"ltr-token nowrap\">DateTime<\/bdi> و عملیات ریاضی نشان دهد. این برنامه باید کارهای زیر را انجام دهد:<\/p><ol><li><p>یک استراکت با نام <code>Event<\/code> با اعضای زیر تعریف کنید:<\/p><ul><li><p>یک فیلد <code>DateTime<\/code> به نام <code>StartDate<\/code>.<\/p><\/li><li><p>یک فیلد <code>DateTime<\/code> به نام <code>EndDate<\/code>.<\/p><\/li><li><p>یک متد <code>double GetDuration()<\/code> که مدت زمان رویداد را بر حسب روز برمی‌گرداند.<\/p><\/li><li><p>یک متد <code>bool IsOverlapping(Event otherEvent)<\/code> که اگر رویداد با رویداد دیگری تداخل داشته باشد، مقدار <bdi class=\"ltr-token nowrap\">true<\/bdi> را برمی‌گرداند.<\/p><\/li><\/ul><\/li><li><p>در کلاس <code>Exercise<\/code>، یک متد <code>TestEvents()<\/code> ایجاد کنید که:<\/p><ul><li><p>دو نمونه از <code>Event<\/code> را با تاریخ‌های شروع و پایان متفاوت ایجاد می‌کند.<\/p><\/li><li><p>مدت زمان هر رویداد را چاپ می‌کند.<\/p><\/li><li><p>بررسی می‌کند و چاپ می‌کند که آیا این دو رویداد با یکدیگر تداخل دارند یا خیر.<\/p><\/li><\/ul><\/li><\/ol><p>هشدار!<\/p><p>نتیجه اجرا باید مدت زمان هر رویداد و اینکه آیا تداخل دارند یا خیر باشد که در کنسول چاپ می‌شود.<\/p><p>مثال:<\/p><p>برای یک رویداد که از تاریخ 2024-07-01 شروع شده و در 2024-07-10 به پایان می‌رسد، و رویداد دیگری که از تاریخ 2024-07-05 شروع شده و در 2024-07-15 به پایان می‌رسد، خروجی باید به شکل زیر باشد:<\/p><pre class=\"prettyprint linenums\">Event 1 Duration: 9 days\nEvent 2 Duration: 10 days\nEvents Overlap: True<\/pre><p>تب «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما برای این تمرین را پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم<\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class StructsWithDateTimeTestSuite\r\n    {\r\n        [Test]\r\n        public void TestEvents()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the TestEvents method which prints the event details to the console.\r\n                exercise.TestEvents();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output is as expected.\r\n                string expectedOutput = $\"Event 1 Duration: 9 days\\nEvent 2 Duration: 10 days\\nEvents Overlap: True\\n\";\r\n                Assert.That(sw.ToString(), Is.EqualTo(expectedOutput), \"The output should be the durations of the events and whether they overlap.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    // Define the Event struct with necessary fields and methods\r\n    public struct Event \r\n    {\r\n        public DateTime StartDate; // Public field to store the start date of the event\r\n        public DateTime EndDate; // Public field to store the end date of the event\r\n\r\n        // Constructor to initialize the fields\r\n        public Event(DateTime startDate, DateTime endDate)\r\n        {\r\n            // Throw an exception if the start date is not before the end date\r\n            if (startDate >= endDate)\r\n                throw new ArgumentException(\"StartDate must be before EndDate\");\r\n\r\n            StartDate = startDate;\r\n            EndDate = endDate;\r\n        }\r\n\r\n        // Method to get the duration of the event in days\r\n        public double GetDuration()\r\n        {\r\n            // Calculate the difference between EndDate and StartDate and return TotalDays\r\n            return (EndDate - StartDate).TotalDays;\r\n        }\r\n\r\n        // Method to check if this event overlaps with another event\r\n        public bool IsOverlapping(Event otherEvent)\r\n        {\r\n            // Two events overlap if one's start date is before the other's end date\r\n            // and one's end date is after the other's start date\r\n            return StartDate < otherEvent.EndDate && EndDate > otherEvent.StartDate;\r\n        }\r\n    }\r\n\r\n    public class Exercise // Defining the Exercise class\r\n    {\r\n        public void TestEvents() // Method to test the Event struct\r\n        {\r\n            // Create two Event instances with different dates\r\n            Event event1 = new Event(new DateTime(2024, 7, 1), new DateTime(2024, 7, 10));\r\n            Event event2 = new Event(new DateTime(2024, 7, 5), new DateTime(2024, 7, 15));\r\n\r\n            // Print the duration of each event\r\n            Console.WriteLine($\"Event 1 Duration: {event1.GetDuration()} days\");\r\n            Console.WriteLine($\"Event 2 Duration: {event2.GetDuration()} days\");\r\n\r\n            // Check and print whether the events overlap\r\n            Console.WriteLine($\"Events Overlap: {event1.IsOverlapping(event2)}\");\r\n        }\r\n    }\r\n}\r\n\r\n"}]};
+            const quizData = {"title": "تمرین پیشرفته: استفاده از استراکت‌ها با <bdi class=\"ltr-token nowrap\">DateTime<\/bdi> و <bdi class=\"ltr-token nowrap\">Math<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/p><p>تمرین‌هایی که به عنوان «پیشرفته» برچسب‌گذاری شده‌اند، برای کسانی در نظر گرفته شده‌اند که می‌خواهند دانش خود را به چالش بکشند. حل مداوم آن‌ها بسیار دشوار است، بنابراین اگر متوجه شدید که گیر کرده‌اید و در ادامه دادن سردرگم هستید، اصلاً نگران نباشید! شما ۲ گزینه پیش رو دارید:<\/p><ul><li><p>یا ۳ بار ناموفق شوید تا بخش توضیح راه‌حل باز شود؛ در آنجا می‌توانید راه‌حل ما را کپی کرده و تمرین را کامل کنید.<\/p><\/li><li><p>یا تمرین را ناقص رها کنید و بعداً در طول دوره، زمانی که احساس کردید به اندازه کافی پیشرفت کرده‌اید، دوباره آن را امتحان کنید.<\/p><\/li><\/ul><p>در هر صورت، برای این تمرین آرزوی موفقیت داریم!<\/p><p>#########################################<\/p><p>استفاده از استراکت‌ها با <bdi class=\"ltr-token nowrap\">DateTime<\/bdi> و <bdi class=\"ltr-token nowrap\">Math<\/bdi><\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع اولیه تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستوری داده نشده، چیزی را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که استفاده از استراکت‌ها را به همراه عملیات‌های <bdi class=\"ltr-token nowrap\">DateTime<\/bdi> و <bdi class=\"ltr-token nowrap\">Math<\/bdi> نشان دهد. این برنامه باید کارهای زیر را انجام دهد:<\/p><ol><li><p>یک استراکت به نام <bdi class=\"ltr-token nowrap\">Event<\/bdi> با اعضای زیر تعریف کنید:<\/p><ul><li><p>یک فیلد از نوع <bdi class=\"ltr-token nowrap\">DateTime<\/bdi> به نام <bdi class=\"ltr-token nowrap\">StartDate<\/bdi>.<\/p><\/li><li><p>یک فیلد از نوع <bdi class=\"ltr-token nowrap\">DateTime<\/bdi> به نام <bdi class=\"ltr-token nowrap\">EndDate<\/bdi>.<\/p><\/li><li><p>یک متد به نام <bdi class=\"ltr-token nowrap\">double GetDuration()<\/bdi> که مدت زمان رویداد را بر حسب روز برمی‌گرداند.<\/p><\/li><li><p>یک متد به نام <bdi class=\"ltr-token\">bool IsOverlapping(Event otherEvent)<\/bdi> که اگر رویداد با رویداد دیگری تداخل داشته باشد، مقدار <bdi class=\"ltr-token nowrap\">true<\/bdi> را برمی‌گرداند.<\/p><\/li><\/ul><\/li><li><p>در کلاس <bdi class=\"ltr-token nowrap\">Exercise<\/bdi>، یک متد به نام <bdi class=\"ltr-token nowrap\">TestEvents()<\/bdi> ایجاد کنید که:<\/p><ul><li><p>دو نمونه از <bdi class=\"ltr-token nowrap\">Event<\/bdi> با تاریخ‌های شروع و پایان متفاوت ایجاد کند.<\/p><\/li><li><p>مدت زمان هر رویداد را چاپ کند.<\/p><\/li><li><p>بررسی کند که آیا این دو رویداد با هم تداخل دارند یا خیر و نتیجه را چاپ کند.<\/p><\/li><\/ul><\/li><\/ol><p>هشدار!<\/p><p>نتیجه اجرا باید شامل مدت زمان هر رویداد و وضعیت تداخل آن‌ها باشد که در کنسول چاپ می‌شود.<\/p><p>مثال:<\/p><p>برای یک رویداد که از تاریخ <bdi class=\"ltr-token nowrap\">2024-07-01<\/bdi> شروع شده و در تاریخ <bdi class=\"ltr-token nowrap\">2024-07-10<\/bdi> به پایان می‌رسد، و رویداد دیگری که از تاریخ <bdi class=\"ltr-token nowrap\">2024-07-05<\/bdi> شروع شده و در تاریخ <bdi class=\"ltr-token nowrap\">2024-07-15<\/bdi> به پایان می‌رسد، خروجی باید به شکل زیر باشد:<\/p><pre class=\"prettyprint linenums\">Event 1 Duration: 9 days\nEvent 2 Duration: 10 days\nEvents Overlap: True<\/pre><p>تب «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم <\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class StructsWithDateTimeTestSuite\r\n    {\r\n        [Test]\r\n        public void TestEvents()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the TestEvents method which prints the event details to the console.\r\n                exercise.TestEvents();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output is as expected.\r\n                string expectedOutput = $\"Event 1 Duration: 9 days\\nEvent 2 Duration: 10 days\\nEvents Overlap: True\\n\";\r\n                Assert.That(sw.ToString(), Is.EqualTo(expectedOutput), \"The output should be the durations of the events and whether they overlap.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    // Define the Event struct with necessary fields and methods\r\n    public struct Event \r\n    {\r\n        public DateTime StartDate; // Public field to store the start date of the event\r\n        public DateTime EndDate; // Public field to store the end date of the event\r\n\r\n        // Constructor to initialize the fields\r\n        public Event(DateTime startDate, DateTime endDate)\r\n        {\r\n            // Throw an exception if the start date is not before the end date\r\n            if (startDate >= endDate)\r\n                throw new ArgumentException(\"StartDate must be before EndDate\");\r\n\r\n            StartDate = startDate;\r\n            EndDate = endDate;\r\n        }\r\n\r\n        // Method to get the duration of the event in days\r\n        public double GetDuration()\r\n        {\r\n            // Calculate the difference between EndDate and StartDate and return TotalDays\r\n            return (EndDate - StartDate).TotalDays;\r\n        }\r\n\r\n        // Method to check if this event overlaps with another event\r\n        public bool IsOverlapping(Event otherEvent)\r\n        {\r\n            // Two events overlap if one's start date is before the other's end date\r\n            // and one's end date is after the other's start date\r\n            return StartDate < otherEvent.EndDate && EndDate > otherEvent.StartDate;\r\n        }\r\n    }\r\n\r\n    public class Exercise // Defining the Exercise class\r\n    {\r\n        public void TestEvents() // Method to test the Event struct\r\n        {\r\n            // Create two Event instances with different dates\r\n            Event event1 = new Event(new DateTime(2024, 7, 1), new DateTime(2024, 7, 10));\r\n            Event event2 = new Event(new DateTime(2024, 7, 5), new DateTime(2024, 7, 15));\r\n\r\n            // Print the duration of each event\r\n            Console.WriteLine($\"Event 1 Duration: {event1.GetDuration()} days\");\r\n            Console.WriteLine($\"Event 2 Duration: {event2.GetDuration()} days\");\r\n\r\n            // Check and print whether the events overlap\r\n            Console.WriteLine($\"Events Overlap: {event1.IsOverlapping(event2)}\");\r\n        }\r\n    }\r\n}\r\n\r\n"}], "quiz_title": "ADVANCED EXERCISE: Using Structs with DateTime and Math"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

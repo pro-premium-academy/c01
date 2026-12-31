@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "نوع داده بولی و دستورات شرطی", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>تمرین: نوع داده بولی و دستورات شرطی<\/strong><\/p><p><strong>دستورالعمل‌ها:<\/strong><\/p><p>وظیفه شما این است که یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که با استفاده از یک متغیر بولی بررسی کند آیا کاربر وارد سیستم شده است یا خیر. اگر کاربر وارد شده باشد، برنامه باید عبارت <strong>\"<bdi class=\"ltr-token nowrap\">Welcome back<\/bdi>!\"<\/strong> را چاپ کند، در غیر این صورت باید عبارت <strong>\"<bdi class=\"ltr-token\">Please log in<\/bdi>.\"<\/strong> را چاپ کند.<\/p><p><strong>کارهایی که باید انجام دهید:<\/strong><\/p><ol><li><p>درون متد <bdi class=\"ltr-token nowrap\"><code>CheckLogin<\/code><\/bdi>، یک متغیر بولی به نام <bdi class=\"ltr-token nowrap\"><code>isLoggedIn<\/code><\/bdi> تعریف کنید.<\/p><\/li><li><p>مقدار <bdi class=\"ltr-token nowrap\"><code>isLoggedIn<\/code><\/bdi> را برابر با <bdi class=\"ltr-token nowrap\"><code>true<\/code><\/bdi> قرار دهید (برای شبیه‌سازی یک کاربر وارد شده).<\/p><\/li><li><p>از یک دستور <bdi class=\"ltr-token nowrap\"><code>if<\/code><\/bdi> برای بررسی مقدار <bdi class=\"ltr-token nowrap\"><code>isLoggedIn<\/code><\/bdi> استفاده کنید:<\/p><ul><li><p>اگر مقدار آن <bdi class=\"ltr-token nowrap\"><code>true<\/code><\/bdi> بود، عبارت <strong>\"<bdi class=\"ltr-token nowrap\">Welcome back<\/bdi>!\"<\/strong> را چاپ کنید.<\/p><\/li><li><p>در غیر این صورت، عبارت <strong>\"<bdi class=\"ltr-token\">Please log in<\/bdi>.\"<\/strong> را چاپ کنید.<\/p><\/li><\/ul><\/li><\/ol><p><strong>خروجی مورد انتظار:<\/strong><\/p><pre class=\"prettyprint linenums\">Welcome back!<\/pre><p><strong>مهم:<\/strong><br> امضای متد موجود یا ساختار کلاس را تغییر <strong>ندهید<\/strong>.<br> دقیقاً از فرمت خروجی خواسته‌شده پیروی کنید.<\/p><p> <strong>راهنمایی:<\/strong> برای تکمیل این تمرین، فقط به چند خط کد درون متد <bdi class=\"ltr-token nowrap\"><code>CheckLogin<\/code><\/bdi> نیاز دارید.<br><\/p><p>تب \"توضیح راه‌حل\" در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما برای این تمرین را پیدا کنید. با این حال، ابتدا سعی کنید خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم<\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class LoginTestSuite\r\n    {\r\n        [Test]\r\n        public void TestCheckLogin()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n            \r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the CheckLogin method which checks the login status and prints a message.\r\n                exercise.CheckLogin();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"Welcome back!\" followed by a newline (depends on environment).\r\n                Assert.That(sw.ToString(), Is.EqualTo(\"Welcome back!\\n\"), \"The output should be exactly 'Welcome back!' followed by a newline.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System;\r\n\r\nnamespace Coding.Exercise\r\n{\r\n    public class Exercise\r\n    {\r\n        public void CheckLogin()\r\n        {\r\n            bool isLoggedIn = true; // Simulate user login\r\n\r\n            if (isLoggedIn)\r\n            {\r\n                Console.WriteLine(\"Welcome back!\");\r\n            }\r\n            else\r\n            {\r\n                Console.WriteLine(\"Please log in.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}]};
+            const quizData = {"title": "نوع داده بولی و دستورات شرطی", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>تمرین: نوع داده بولی و دستورات شرطی<\/strong><\/p><p><strong>دستورالعمل‌ها:<\/strong><\/p><p>وظیفه شما این است که یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که با استفاده از یک متغیر بولی بررسی کند آیا کاربر وارد سیستم شده است یا خیر. اگر کاربر وارد سیستم شده باشد، برنامه باید عبارت <strong>\"<bdi class=\"ltr-token nowrap\">Welcome back<\/bdi>!\"<\/strong> را چاپ کند و در غیر این صورت، عبارت <strong>\"<bdi class=\"ltr-token\">Please log in<\/bdi>.\"<\/strong> را چاپ نماید.<\/p><p><strong>کارهایی که باید انجام دهید:<\/strong><\/p><ol><li><p>درون متد <bdi class=\"ltr-token nowrap\">CheckLogin<\/bdi>، یک متغیر بولی به نام <bdi class=\"ltr-token nowrap\">isLoggedIn<\/bdi> تعریف کنید.<\/p><\/li><li><p>مقدار <bdi class=\"ltr-token nowrap\">isLoggedIn<\/bdi> را روی <bdi class=\"ltr-token nowrap\">true<\/bdi> تنظیم کنید (تا ورود یک کاربر به سیستم شبیه‌سازی شود).<\/p><\/li><li><p>از یک دستور <bdi class=\"ltr-token nowrap\">if<\/bdi> برای بررسی مقدار <bdi class=\"ltr-token nowrap\">isLoggedIn<\/bdi> استفاده کنید:<\/p><ul><li><p>اگر مقدار آن <bdi class=\"ltr-token nowrap\">true<\/bdi> بود، عبارت <strong>\"<bdi class=\"ltr-token nowrap\">Welcome back<\/bdi>!\"<\/strong> را چاپ کنید.<\/p><\/li><li><p>در غیر این صورت، عبارت <strong>\"<bdi class=\"ltr-token\">Please log in<\/bdi>.\"<\/strong> را چاپ کنید.<\/p><\/li><\/ul><\/li><\/ol><p><strong>خروجی مورد انتظار:<\/strong><\/p><pre class=\"prettyprint linenums\">Welcome back!<\/pre><p><strong>مهم:<\/strong><br> امضای متد موجود یا ساختار کلاس را تغییر <strong>ندهید<\/strong>.<br> قالب خروجی دقیق درخواست‌شده را رعایت کنید.<\/p><p> <strong>راهنمایی:<\/strong> برای تکمیل این تمرین تنها به چند خط کد درون متد <bdi class=\"ltr-token nowrap\">CheckLogin<\/bdi> نیاز دارید.<br><\/p><p>برگه «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم <\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class LoginTestSuite\r\n    {\r\n        [Test]\r\n        public void TestCheckLogin()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n            \r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the CheckLogin method which checks the login status and prints a message.\r\n                exercise.CheckLogin();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"Welcome back!\" followed by a newline (depends on environment).\r\n                Assert.That(sw.ToString(), Is.EqualTo(\"Welcome back!\\n\"), \"The output should be exactly 'Welcome back!' followed by a newline.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System;\r\n\r\nnamespace Coding.Exercise\r\n{\r\n    public class Exercise\r\n    {\r\n        public void CheckLogin()\r\n        {\r\n            bool isLoggedIn = true; // Simulate user login\r\n\r\n            if (isLoggedIn)\r\n            {\r\n                Console.WriteLine(\"Welcome back!\");\r\n            }\r\n            else\r\n            {\r\n                Console.WriteLine(\"Please log in.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "quiz_title": "DataType Bool and Conditional Statements"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="43.12 ADVANCED EXERCISE Creating a Class with Properties and Methods-farsi.html">
-    <title>تمرین پیشرفته: ایجاد یک Class با Propertyها و Methodها | آکادمی پرو پرمیوم</title>
+    <title>تمرین پیشرفته: ایجاد یک کلاس با پراپرتی‌ها و متدها | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "تمرین پیشرفته: ایجاد یک <bdi class=\"ltr-token nowrap\">Class<\/bdi> با <bdi class=\"ltr-token nowrap\">Property<\/bdi>ها و <bdi class=\"ltr-token nowrap\">Method<\/bdi>ها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/p><p>تمرین‌هایی که به عنوان «پیشرفته» مشخص شده‌اند، تمرین‌های چالش‌برانگیزی هستند برای کسانی که می‌خواهند دانش خود را به طور جدی محک بزنند. تکمیل کردن آن‌ها به صورت مداوم فوق‌العاده سخت است، بنابراین اگر دیدید که گیر کرده‌اید و در نحوه ادامه دادن سردرگم هستید، اصلاً نگران نباشید! در اینجا ۲ گزینه پیش رو دارید:<\/p><ul><li><p>یا ۳ بار شکست بخورید تا بخش «توضیح راه‌حل» باز شود؛ در آنجا راه‌حل ما برای تمرین را دریافت می‌کنید که می‌توانید آن را کپی/پیست کنید تا تمرین تکمیل شود.<\/p><\/li><li><p>یا تمرین را تکمیل‌نشده رها کنید و بعداً در طول دوره، زمانی که احساس کردید به اندازه کافی پیشرفته شده‌ید تا تمرین را کامل کنید، دوباره به سراغ آن بیایید.<\/p><\/li><\/ul><p>علاوه بر این، در این تمرین برای شما آرزوی موفقیت داریم!<\/p><p>#########################################<br>ایجاد یک <bdi class=\"ltr-token nowrap\">Class<\/bdi> با <bdi class=\"ltr-token nowrap\">Property<\/bdi>ها و <bdi class=\"ltr-token nowrap\">Method<\/bdi>ها<\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن سورس‌کد داده‌شده برای تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستور داده نشده است، چیزی را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> ایجاد کنید که:<\/p><ol><li><p>یک <bdi class=\"ltr-token nowrap\">Class<\/bdi> به نام <code>Person<\/code> را با موارد زیر اعلام کند:<\/p><ul><li><p>یک فیلد عضو (<bdi class=\"ltr-token nowrap\">Field<\/bdi>) خصوصی <code>_name<\/code> از نوع <code>string<\/code>.<\/p><\/li><li><p>یک <bdi class=\"ltr-token nowrap\">Property<\/bdi> عمومی <code>Name<\/code> با یک <bdi class=\"ltr-token nowrap\">getter<\/bdi> و <bdi class=\"ltr-token nowrap\">setter<\/bdi> برای دسترسی به <code>_name<\/code>.<\/p><\/li><li><p>یک فیلد عضو (<bdi class=\"ltr-token nowrap\">Field<\/bdi>) خصوصی <code>_age<\/code> از نوع <code>int<\/code>.<\/p><\/li><li><p>یک <bdi class=\"ltr-token nowrap\">Property<\/bdi> عمومی <code>Age<\/code> با یک <bdi class=\"ltr-token nowrap\">getter<\/bdi> و یک <bdi class=\"ltr-token nowrap\">setter<\/bdi> سفارشی که تنها در صورتی <code>_age<\/code> را مقداردهی می‌کند که مقدار آن بیشتر از ۰ باشد.<\/p><\/li><\/ul><\/li><li><p>یک سازنده (<bdi class=\"ltr-token nowrap\">Constructor<\/bdi>) به <code>Person<\/code> اضافه کند که دو پارامتر به نام‌های <code>name<\/code> و <code>age<\/code> را بپذیرد و فیلد‌های عضو (<bdi class=\"ltr-token nowrap\">Field<\/bdi>) را مقداردهی اولیه کند.<\/p><\/li><li><p>یک <bdi class=\"ltr-token nowrap\">Method<\/bdi> به نام <code>Greet<\/code> اضافه کند که یک پیام خوش‌آمدگویی شامل نام و سن شخص را چاپ کند.<\/p><\/li><li><p>استفاده از <bdi class=\"ltr-token nowrap\">Class<\/bdi> را در <bdi class=\"ltr-token nowrap\">Method<\/bdi> اصلی <code>Main<\/code> با ایجاد یک نمونه (<bdi class=\"ltr-token nowrap\">Instance<\/bdi>) از <code>Person<\/code> و فراخوانی <bdi class=\"ltr-token nowrap\">Method<\/bdi> <code>Greet<\/code> نشان دهد.<\/p><\/li><\/ol><p>هشدار!<\/p><p>نتیجه اجرای رشته پیش‌فرض باید به صورت زیر باشد:<\/p><p>\\\"<bdi class=\"ltr-token nowrap\">Hello<\/bdi>, <bdi class=\"ltr-token\">my name is John and<\/bdi> <bdi class=\"ltr-token\">I am 30 years old<\/bdi>.\\\"<br><br>زبانه «توضیح راه‌حل» در بالا در سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، ابتدا سعی کنید خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم<\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class PersonTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPersonGreet()\r\n        {\r\n            // Create an instance of the Person class\r\n            var person = new Person(\"John\", 30);\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the Greet method which prints the greeting message to the console.\r\n                person.Greet();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"Hello, my name is John and I am 30 years old.\\n\".\r\n                Assert.That(sw.ToString(), Is.EqualTo(\"Hello, my name is John and I am 30 years old.\\n\"), \"The output should be exactly 'Hello, my name is John and I am 30 years old.' followed by a newline.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    public class Program // Defining the Program class\r\n    {\r\n        public static void Main(string[] args) // Main method, the entry point of the program\r\n        {\r\n            // Creating a new Person object with the name \"John\" and age 30\r\n            Person person = new Person(\"John\", 30);\r\n            person.Greet(); // Calling the Greet method on the person object\r\n            // Output: \"Hello, my name is John and I am 30 years old.\"\r\n        }\r\n    }\r\n\r\n    public class Person // Defining the Person class\r\n    {\r\n        private string _name; // Private field to store the name\r\n        private int _age; // Private field to store the age\r\n\r\n        public string Name // Public property for the name\r\n        {\r\n            get { return _name; } // Getter for the name\r\n            set { _name = value; } // Setter for the name\r\n        }\r\n\r\n        public int Age // Public property for the age\r\n        {\r\n            get { return _age; } // Getter for the age\r\n            set \r\n            {\r\n                if (value > 0) // Checking if the age value is greater than 0\r\n                {\r\n                    _age = value; // Setting the age if the condition is true\r\n                }\r\n            }\r\n        }\r\n\r\n        // Constructor for the Person class\r\n        public Person(string name, int age)\r\n        {\r\n            _name = name; // Assigning the name to the private field _name\r\n            Age = age; // Assigning the age using the property to ensure the value is valid\r\n        }\r\n\r\n        public void Greet() // Public method to print a greeting message\r\n        {\r\n            // Printing the greeting message to the console\r\n            Console.WriteLine($\"Hello, my name is {_name} and I am {_age} years old.\");\r\n        }\r\n    }\r\n}\r\n"}]};
+            const quizData = {"title": "تمرین پیشرفته: ایجاد یک کلاس با پراپرتی‌ها و متدها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>هشدار! فقط برای برنامه‌نویسان پیشرفته.<\/p><p>تمرین‌هایی که به عنوان «پیشرفته» مشخص شده‌اند، برای به چالش کشیدن کسانی طراحی شده‌اند که می‌خواهند دانش خود را به طور جدی محک بزنند. حل مداوم آن‌ها بسیار دشوار است؛ بنابراین اگر دیدید گیر کرده‌اید و نمی‌دانید چگونه ادامه دهید، اصلاً نگران نباشید! شما در اینجا ۲ گزینه دارید:<\/p><ul><li><p>یا ۳ بار تلاش ناموفق داشته باشید تا بخش توضیح راه‌حل باز شود؛ در آنجا می‌توانید راه‌حل ما را کپی/پست کنید تا تمرین کامل شود.<\/p><\/li><li><p>یا تمرین را نیمه‌کاره رها کنید و بعداً در طول دوره، زمانی که احساس کردید به اندازه کافی پیشرفت کرده‌اید، دوباره آن را امتحان کنید.<\/p><\/li><\/ul><p>در هر صورت، برای این تمرین موفق باشید!<\/p><p>#########################################<br>ایجاد یک کلاس با پراپرتی‌ها و متدها<\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع داده‌شده برای تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستور داده نشده، کدهای موجود را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> ایجاد کنید که:<\/p><ol><li><p>یک کلاس <code>Person<\/code> را با ویژگی‌های زیر تعریف کند:<\/p><ul><li><p>یک فیلد عضو خصوصی <code>_name<\/code> از نوع <code>string<\/code>.<\/p><\/li><li><p>یک پراپرتی عمومی <code>Name<\/code> همراه با یک <bdi class=\"ltr-token nowrap\">getter<\/bdi> و <bdi class=\"ltr-token nowrap\">setter<\/bdi> برای دسترسی به <code>_name<\/code>.<\/p><\/li><li><p>یک فیلد عضو خصوصی <code>_age<\/code> از نوع <code>int<\/code>.<\/p><\/li><li><p>یک پراپرتی عمومی <code>Age<\/code> همراه با یک <bdi class=\"ltr-token nowrap\">getter<\/bdi> و یک <bdi class=\"ltr-token nowrap\">setter<\/bdi> سفارشی که مقدار <code>_age<\/code> را فقط در صورتی تنظیم می‌کند که مقدار ورودی بزرگ‌تر از صفر باشد.<\/p><\/li><\/ul><\/li><li><p>یک سازنده به کلاس <code>Person<\/code> اضافه کند که دو پارامتر <code>name<\/code> و <code>age<\/code> را دریافت کرده و فیلدهای عضو را مقداردهی اولیه کند.<\/p><\/li><li><p>یک متد <code>Greet<\/code> اضافه کند که یک پیام خوش‌آمدگویی شامل نام و سن شخص را چاپ کند.<\/p><\/li><li><p>استفاده از کلاس را در متد <code>Main<\/code> با ایجاد یک نمونه از <code>Person<\/code> و فراخوانی متد <code>Greet<\/code> نشان دهد.<\/p><\/li><\/ol><p>هشدار!<\/p><p>نتیجه اجرای برنامه برای مقدار پیش‌فرض باید به صورت زیر باشد:<\/p><p>\"<bdi class=\"ltr-token nowrap\">Hello<\/bdi>, <bdi class=\"ltr-token\">my name is John and<\/bdi> <bdi class=\"ltr-token\">I am 30 years old<\/bdi>.\"<br><br>تب «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، سعی کنید ابتدا خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم <\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class PersonTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPersonGreet()\r\n        {\r\n            // Create an instance of the Person class\r\n            var person = new Person(\"John\", 30);\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the Greet method which prints the greeting message to the console.\r\n                person.Greet();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"Hello, my name is John and I am 30 years old.\\n\".\r\n                Assert.That(sw.ToString(), Is.EqualTo(\"Hello, my name is John and I am 30 years old.\\n\"), \"The output should be exactly 'Hello, my name is John and I am 30 years old.' followed by a newline.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System; // Importing the System namespace\r\n\r\nnamespace Coding.Exercise // Defining the Coding.Exercise namespace\r\n{\r\n    public class Program // Defining the Program class\r\n    {\r\n        public static void Main(string[] args) // Main method, the entry point of the program\r\n        {\r\n            // Creating a new Person object with the name \"John\" and age 30\r\n            Person person = new Person(\"John\", 30);\r\n            person.Greet(); // Calling the Greet method on the person object\r\n            // Output: \"Hello, my name is John and I am 30 years old.\"\r\n        }\r\n    }\r\n\r\n    public class Person // Defining the Person class\r\n    {\r\n        private string _name; // Private field to store the name\r\n        private int _age; // Private field to store the age\r\n\r\n        public string Name // Public property for the name\r\n        {\r\n            get { return _name; } // Getter for the name\r\n            set { _name = value; } // Setter for the name\r\n        }\r\n\r\n        public int Age // Public property for the age\r\n        {\r\n            get { return _age; } // Getter for the age\r\n            set \r\n            {\r\n                if (value > 0) // Checking if the age value is greater than 0\r\n                {\r\n                    _age = value; // Setting the age if the condition is true\r\n                }\r\n            }\r\n        }\r\n\r\n        // Constructor for the Person class\r\n        public Person(string name, int age)\r\n        {\r\n            _name = name; // Assigning the name to the private field _name\r\n            Age = age; // Assigning the age using the property to ensure the value is valid\r\n        }\r\n\r\n        public void Greet() // Public method to print a greeting message\r\n        {\r\n            // Printing the greeting message to the console\r\n            Console.WriteLine($\"Hello, my name is {_name} and I am {_age} years old.\");\r\n        }\r\n    }\r\n}\r\n"}], "quiz_title": "ADVANCED EXERCISE: Creating a Class with Properties and Methods"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

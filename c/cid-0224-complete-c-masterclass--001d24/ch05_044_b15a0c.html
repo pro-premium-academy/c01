@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "کار با پراپرتی‌های فقط‌خواندنی", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>کار با پراپرتی‌های فقط‌خواندنی<\/strong><\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع داده‌شده برای این تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستور داده نشده چیزی را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که کلاسی را با یک فیلد خصوصی <code>readonly<\/code> و یک پراپرتی عمومی فقط‌خواندنی برای دسترسی به آن تعریف کند. این کلاس باید یک سازنده داشته باشد که فیلد <code>readonly<\/code> را مقداردهی اولیه کند. یک نمونه از کلاس بسازید و مقدار پراپرتی فقط‌خواندنی را در کنسول چاپ کنید.<\/p><p><strong>هشدار!<\/strong><\/p><p>نتیجه اجرا برای رشته پیش‌فرض باید به صورت زیر باشد:<\/p><p>\"<bdi class=\"ltr-token nowrap\">Read-Only Property Value<\/bdi>\"<\/p><p>تب «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، ابتدا سعی کنید خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم<\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class ReadOnlyPropertyTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPrintReadOnlyProperty()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the PrintReadOnlyProperty method which prints the property value to the console.\r\n                exercise.PrintReadOnlyProperty();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"Read-Only Property Value\" followed by a newline.\r\n                Assert.That(sw.ToString(), Is.EqualTo(\"Read-Only Property Value\\n\"), \"The output should be exactly 'Read-Only Property Value' followed by a newline.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System;\r\n\r\nnamespace Coding.Exercise\r\n{\r\n    public class MyClass\r\n    {\r\n        private readonly string _readOnlyField;\r\n\r\n        public string ReadOnlyProperty\r\n        {\r\n            get { return _readOnlyField; }\r\n        }\r\n\r\n        public MyClass(string value)\r\n        {\r\n            _readOnlyField = value;\r\n        }\r\n    }\r\n\r\n    public class Exercise\r\n    {\r\n        public void PrintReadOnlyProperty()\r\n        {\r\n            var myObject = new MyClass(\"Read-Only Property Value\");\r\n            Console.WriteLine(myObject.ReadOnlyProperty);\r\n        }\r\n    }\r\n}\r\n"}]};
+            const quizData = {"title": "کار با پراپرتی‌های فقط‌خواندنی", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>کار با پراپرتی‌های فقط‌خواندنی<\/strong><\/p><p>#########################################<\/p><p>لطفاً از تغییر دادن کد منبع داده‌شده برای این تمرین خودداری کنید! بنابراین فقط کد اضافه کنید و تا زمانی که دستور داده نشده، چیزی را تغییر ندهید!<\/p><p>#########################################<\/p><p>یک برنامه ساده <bdi class=\"ltr-token nowrap\">C#<\/bdi> بنویسید که کلاسی را با یک فیلد <bdi class=\"ltr-token nowrap\">readonly<\/bdi> خصوصی و یک پراپرتی فقط‌خواندنی عمومی برای دسترسی به آن تعریف می‌کند. این کلاس باید یک سازنده داشته باشد که فیلد <bdi class=\"ltr-token nowrap\">readonly<\/bdi> را مقداردهی اولیه کند. یک نمونه از کلاس ایجاد کنید و مقدار پراپرتی فقط‌خواندنی را در کنسول چاپ کنید.<\/p><p><strong>هشدار!<\/strong><\/p><p>نتیجه اجرای برنامه برای رشته پیش‌فرض باید به صورت زیر باشد:<\/p><p>\"<bdi class=\"ltr-token nowrap\">Read-Only Property Value<\/bdi>\"<\/p><p>تب «توضیح راه‌حل» در بالا پس از سومین تلاش ناموفق باز خواهد شد. در آنجا می‌توانید راه‌حل ما را برای این تمرین پیدا کنید. با این حال، ابتدا سعی کنید خودتان آن را حل کنید!<\/p><p>ما به شما ایمان داریم <\/p>", "tests": [{"file_name": "Evaluate.cs", "content": "using System;\r\nusing System.IO;\r\nusing Coding.Exercise;\r\nusing NUnit.Framework;\r\n\r\nnamespace Coding.Exercise.UnitTests\r\n{\r\n    [TestFixture]\r\n    public class ReadOnlyPropertyTestSuite\r\n    {\r\n        [Test]\r\n        public void TestPrintReadOnlyProperty()\r\n        {\r\n            // Create an instance of the Exercise class\r\n            var exercise = new Exercise();\r\n\r\n            using (StringWriter sw = new StringWriter())\r\n            {\r\n                // Save a reference to the standard output.\r\n                TextWriter stdout = Console.Out;\r\n\r\n                // Redirect standard output to the StringWriter instance.\r\n                Console.SetOut(sw);\r\n\r\n                // Call the PrintReadOnlyProperty method which prints the property value to the console.\r\n                exercise.PrintReadOnlyProperty();\r\n\r\n                // Restore the original standard output.\r\n                Console.SetOut(stdout);\r\n\r\n                // Assert that the output was \"Read-Only Property Value\" followed by a newline.\r\n                Assert.That(sw.ToString(), Is.EqualTo(\"Read-Only Property Value\\n\"), \"The output should be exactly 'Read-Only Property Value' followed by a newline.\");\r\n            }\r\n        }\r\n    }\r\n}\r\n"}], "solutions": [{"file_name": "Exercise.cs", "content": "using System;\r\n\r\nnamespace Coding.Exercise\r\n{\r\n    public class MyClass\r\n    {\r\n        private readonly string _readOnlyField;\r\n\r\n        public string ReadOnlyProperty\r\n        {\r\n            get { return _readOnlyField; }\r\n        }\r\n\r\n        public MyClass(string value)\r\n        {\r\n            _readOnlyField = value;\r\n        }\r\n    }\r\n\r\n    public class Exercise\r\n    {\r\n        public void PrintReadOnlyProperty()\r\n        {\r\n            var myObject = new MyClass(\"Read-Only Property Value\");\r\n            Console.WriteLine(myObject.ReadOnlyProperty);\r\n        }\r\n    }\r\n}\r\n"}], "quiz_title": "Working with Read-Only Properties"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';
