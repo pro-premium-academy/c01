@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- PRO_QUIZ_ENGINE_V11_8 -->
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -111,6 +112,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +972,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1492,7 +1545,7 @@
         </dialog>
 
         <script>
-            const quizData = {"quiz_id": 4452554, "quiz_title": "آزمون بخش ۲۰", "questions": [{"_class": "assessment", "id": 3700732, "assessment_type": "multiple-choice", "prompt": {"question": "<p>سه مورد از اجزای اصلی <bdi class=\"ltr-token nowrap\">STL<\/bdi> عبارتند از:<\/p>", "answers": ["<p><bdi class=\"ltr-token nowrap\">list<\/bdi>، <bdi class=\"ltr-token nowrap\">forward_list<\/bdi> و <bdi class=\"ltr-token nowrap\">deque<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">vector<\/bdi>، <bdi class=\"ltr-token nowrap\">deque<\/bdi> و <bdi class=\"ltr-token nowrap\">array<\/bdi><\/p>", "<p>کانتینرها، ایتریتورها و الگوریتم‌ها<\/p>", "<p>اشاره‌گرها، ارجاع‌ها و سازنده‌ها<\/p>"], "relatedLectureIds": "", "feedbacks": ["", "", "", ""]}, "correct_response": ["c"], "section": "", "question_plain": "Three of the main components of the STL are:", "related_lectures": []}, {"_class": "assessment", "id": 3700742, "assessment_type": "multiple-choice", "prompt": {"question": "<p>سه نوع کانتینر در <bdi class=\"ltr-token nowrap\">STL<\/bdi> عبارتند از ________________<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", "", ""], "answers": ["<p>کانتینرهای جلوگرد، عقب‌گرد و دوطرفه.<\/p>", "<p>کانتینرهای با زمان ثابت و زمان خطی.<\/p>", "<p>کانتینرهای خطی و غیرخطی.<\/p>", "<p>کانتینرهای دنباله‌ای، انجمنی و آداپتور.<\/p>"]}, "correct_response": ["d"], "section": "", "question_plain": "Three types of containers in the STL are ________________", "related_lectures": []}, {"_class": "assessment", "id": 3701084, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کدام یک از موارد زیر آداپتور کانتینر هستند؟<\/p>", "feedbacks": ["", "", "", ""], "relatedLectureIds": "", "answers": ["<p><bdi class=\"ltr-token nowrap\">list<\/bdi> و <bdi class=\"ltr-token nowrap\">forward_list<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">multiset<\/bdi> و <bdi class=\"ltr-token nowrap\">multimap<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">stack<\/bdi>، <bdi class=\"ltr-token nowrap\">queue<\/bdi> و <bdi class=\"ltr-token nowrap\">priority_queue<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">unordered_map<\/bdi> و <bdi class=\"ltr-token nowrap\">unordered_set<\/bdi><\/p>"]}, "correct_response": ["c"], "section": "", "question_plain": "Which of the following are container adapters?", "related_lectures": []}, {"_class": "assessment", "id": 3701086, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p><bdi class=\"ltr-token nowrap\">operator=<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">operator==<\/bdi> و <bdi class=\"ltr-token nowrap\">operator&lt;<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">operator&lt;<\/bdi> و <bdi class=\"ltr-token nowrap\">operator&gt;<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">operator&lt;&lt;<\/bdi><\/p>"], "question": "<p>به منظور استفاده و مقایسه کلاس‌های تعریف‌شده توسط کاربر در <bdi class=\"ltr-token nowrap\">STL<\/bdi>, عملگرهای زیر باید سربارگذاری شوند:<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", "", ""]}, "correct_response": ["b"], "section": "", "question_plain": "In order to use and compare user-defined Classes in the STL, the following operators must be overloaded:", "related_lectures": []}, {"_class": "assessment", "id": 3701096, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["", "", "", ""], "question": "<p>ما باید از _______________ برای دریافت یک ایتریتور به اولین عنصر در یک کانتینر استفاده کنیم.<\/p>", "relatedLectureIds": "", "answers": ["<p><bdi class=\"ltr-token nowrap\">begin()<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">start()<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">first()<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">head()<\/bdi><\/p>"]}, "correct_response": ["a"], "section": "", "question_plain": "We should use _______________ to obtain an iterator to the first element in a container.", "related_lectures": []}, {"_class": "assessment", "id": 3701102, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p><bdi class=\"ltr-token nowrap\">stack<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">deque<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">map<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">list<\/bdi><\/p>"], "feedbacks": ["", "", "", ""], "relatedLectureIds": "", "question": "<p>اگر انتظار داریم عناصر زیادی را در وسط کانتینر درج کنیم، باید کانتینر ____________ را در نظر بگیریم.<\/p>"}, "correct_response": ["d"], "section": "", "question_plain": "The ____________ container should be considered if we expect to insert many elements into the middle of the container.", "related_lectures": []}, {"_class": "assessment", "id": 3701104, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p><bdi class=\"ltr-token nowrap\">queue<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">map<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">list<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">priority_queue<\/bdi><\/p>"], "question": "<p>اگر می‌خواهیم جفت‌های کلید/مقدار یکتا را که بر اساس کلید مرتب شده‌اند ذخیره کنیم، باید کانتینر ____________ را در نظر بگیریم.<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", "", ""]}, "correct_response": ["b"], "section": "", "question_plain": "The ____________ container should be considered if we want to store unique key/value pairs sorted by key.", "related_lectures": []}, {"_class": "assessment", "id": 3701114, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>برخی از کلاس‌های کانتینر <bdi class=\"ltr-token nowrap\">STL<\/bdi> همان تابعی را فراهم می‌کنند که توسط کتابخانه الگوریتم‌ها ارائه شده است. برای مثال، کانتینر <bdi class=\"ltr-token nowrap\">list<\/bdi> تابع <bdi class=\"ltr-token nowrap\">sort<\/bdi> را فراهم می‌کند همانطور که کتابخانه الگوریتم‌ها این کار را انجام می‌دهد. چرا چنین است؟<\/p>", "feedbacks": ["", "", "", ""], "answers": ["<p>تابع موجود در کتابخانه الگوریتم‌ها عمومی (سنریک) است، در حالی که تابع موجود در کلاس کانتینر برای آن نوع کانتینر بهینه‌سازی شده است.<\/p>", "<p>این یک اشتباه در طراحی است.<\/p>", "<p>هیچ تفاوتی بین این توابع وجود ندارد.<\/p>", "<p>تابع موجود در کتابخانه الگوریتم‌ها همیشه کارآمدتر خواهد بود.<\/p>"]}, "correct_response": ["a"], "section": "", "question_plain": "Some STL container classes provide the same function that is provided by in the algorithms library. For example, the list container provides a sort function as does the algorithms library? Why is this so?", "related_lectures": []}, {"_class": "assessment", "id": 3701124, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["", "", "", ""], "question": "<p>الگوریتم‌های <bdi class=\"ltr-token nowrap\">STL<\/bdi> از ایتریتورها استفاده می‌کنند و در بسیاری از موارد به برنامه‌نویس اجازه می‌دهند با استفاده از ____________ رفتار خاصی را فراهم کند.<\/p>", "relatedLectureIds": "", "answers": ["<p>فانکتورها (شیءهای تابع)<\/p>", "<p>عبارت‌های لامبدا<\/p>", "<p>اشاره‌گرهای تابع<\/p>", "<p>همه موارد بالا<\/p>"]}, "correct_response": ["d"], "section": "", "question_plain": "The STL algorithms use iterators and in many cases allow the programmer to provide specific behavior by using ____________.", "related_lectures": []}, {"_class": "assessment", "id": 3701130, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>اگر انتظار داریم عناصر را از ابتدا و انتهای کانتینر درج و حذف کنیم، باید کانتینر ____________ را در نظر بگیریم.<\/p>", "feedbacks": ["", "", "", ""], "answers": ["<p><bdi class=\"ltr-token nowrap\">deque<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">queue<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">forward_list<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">priority_queue<\/bdi><\/p>"]}, "correct_response": ["a"], "section": "", "question_plain": "The ____________ container should be considered if we expect to insert and remove elements from the front and back of the container.", "related_lectures": []}], "quiz_description": null};
+            const quizData = {"quiz_id": 4452554, "quiz_title": "آزمون بخش ۲۰", "questions": [{"_class": "assessment", "id": 3700732, "assessment_type": "multiple-choice", "prompt": {"question": "<p>سه مؤلفه اصلی <bdi class=\"ltr-token nowrap\">STL<\/bdi> عبارتند از:<\/p>", "answers": ["<p><bdi class=\"ltr-token nowrap\">list<\/bdi>، <bdi class=\"ltr-token nowrap\">forward_list<\/bdi> و <bdi class=\"ltr-token nowrap\">deque<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">vector<\/bdi>، <bdi class=\"ltr-token nowrap\">deque<\/bdi> و <bdi class=\"ltr-token nowrap\">array<\/bdi><\/p>", "<p>کانتینرها، ایتریتورها و الگوریتم‌ها<\/p>", "<p>اشاره‌گرها، ارجاع‌ها و سازنده‌ها<\/p>"], "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ این‌ها نمونه‌هایی از کانتینرهای توالی هستند و مؤلفه‌های اصلی محسوب نمی‌شوند.", "این گزینه نادرست است؛ این‌ها کانتینرهای آرایه‌ای و توالی هستند.", "این گزینه درست است؛ کانتینرها، ایتریتورها و الگوریتم‌ها سه مؤلفه اصلی و اساسی در <bdi class=\"ltr-token nowrap\">STL<\/bdi> هستند.", "این گزینه نادرست است؛ اشاره‌گرها، ارجاع‌ها و سازنده‌ها مفهوم پایه‌ای زبان هستند، نه مؤلفه‌های اصلی <bdi class=\"ltr-token nowrap\">STL<\/bdi>."], "explanation": "کتابخانه استاندارد <bdi class=\"ltr-token nowrap\">STL<\/bdi> بر پایه سه مؤلفه اصلی یعنی کانتینرها، ایتریتورها و الگوریتم‌ها طراحی شده است."}, "correct_response": ["c"], "section": "", "question_plain": "Three of the main components of the STL are:", "related_lectures": []}, {"_class": "assessment", "id": 3700742, "assessment_type": "multiple-choice", "prompt": {"question": "<p>سه نوع کانتینر در <bdi class=\"ltr-token nowrap\">STL<\/bdi> عبارتند از ________________<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ چنین دسته‌بندی برای کانتینرها وجود ندارد.", "این گزینه نادرست است؛ این دسته‌بندی مربوط به پیچیدگی زمانی عملیات است.", "این گزینه نادرست است؛ کانتینرهای <bdi class=\"ltr-token nowrap\">STL<\/bdi> با این اصطلاحات دسته‌بندی نمی‌شوند.", "این گزینه درست است؛ کانتینرها در <bdi class=\"ltr-token nowrap\">STL<\/bdi> به سه دسته اصلی توالی، انجمنی و آداپتور تقسیم می‌شوند."], "answers": ["<p>کانتینرهای جلو، عقب و دوطرفه.<\/p>", "<p>کانتینرهای زمان ثابت و زمان خطی.<\/p>", "<p>کانتینرهای خطی و غیرخطی.<\/p>", "<p>کانتینرهای توالی، انجمنی و آداپتور.<\/p>"], "explanation": "کانتینرها در <bdi class=\"ltr-token nowrap\">STL<\/bdi> به سه گروه اصلی شامل کانتینرهای توالی، کانتینرهای انجمنی و آداپتورهای کانتینر دسته‌بندی می‌شوند."}, "correct_response": ["d"], "section": "", "question_plain": "Three types of containers in the STL are ________________", "related_lectures": []}, {"_class": "assessment", "id": 3701084, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کدام‌یک از موارد زیر از آداپتورهای کانتینر محسوب می‌شوند؟<\/p>", "feedbacks": ["این گزینه نادرست است؛ این‌ها کانتینرهای توالی هستند.", "این گزینه نادرست است؛ این‌ها کانتینرهای انجمنی هستند.", "این گزینه درست است؛ <bdi class=\"ltr-token nowrap\">stack<\/bdi>، <bdi class=\"ltr-token nowrap\">queue<\/bdi> و <bdi class=\"ltr-token nowrap\">priority_queue<\/bdi> آداپتورهای کانتینر هستند که روی کانتینرهای دیگر ساخته می‌شوند.", "این گزینه نادرست است؛ این‌ها کانتینرهای انجمنی ناهمگام یا هش هستند."], "relatedLectureIds": "", "answers": ["<p><bdi class=\"ltr-token nowrap\">list<\/bdi> و <bdi class=\"ltr-token nowrap\">forward_list<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">multiset<\/bdi> و <bdi class=\"ltr-token nowrap\">multimap<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">stack<\/bdi>، <bdi class=\"ltr-token nowrap\">queue<\/bdi> و <bdi class=\"ltr-token nowrap\">priority_queue<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">unordered_map<\/bdi> و <bdi class=\"ltr-token nowrap\">unordered_set<\/bdi><\/p>"], "explanation": "آداپتورهای کانتینر در <bdi class=\"ltr-token nowrap\">STL<\/bdi> مانند <bdi class=\"ltr-token nowrap\">stack<\/bdi> و <bdi class=\"ltr-token nowrap\">queue<\/bdi> رابط‌های خاصی را روی کانتینرهای پایه ارائه می‌دهند."}, "correct_response": ["c"], "section": "", "question_plain": "Which of the following are container adapters?", "related_lectures": []}, {"_class": "assessment", "id": 3701086, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>عملگر <bdi class=\"ltr-token nowrap\">operator<\/bdi>=<\/p>", "<p>عملگرهای <code dir=\"ltr\">operator== و operator&lt;<\/code><\/p>", "<p>عملگرهای <bdi class=\"ltr-token nowrap\">operator<\/bdi>&lt; و <bdi class=\"ltr-token nowrap\">operator<\/bdi>&gt;<\/p>", "<p>عملگر <bdi class=\"ltr-token nowrap\">operator<\/bdi>&lt;&lt;<\/p>"], "question": "<p>به منظور استفاده و مقایسه کلاس‌های تعریف‌شده توسط کاربر در <bdi class=\"ltr-token nowrap\">STL<\/bdi>, کدام عملگرها باید سربارگذاری (<bdi class=\"ltr-token nowrap\">Overload<\/bdi>) شوند؟<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ عملگر انتساب برای کپی کردن است و برای مقایسه الگوریتم‌ها کافی نیست.", "این گزینه درست است؛ الگوریتم‌ها و کانتینرهای <bdi class=\"ltr-token nowrap\">STL<\/bdi> معمولاً برای برابری و مرتب‌سازی به این دو عملگر نیاز دارند.", "این گزینه نادرست است؛ داشتن <bdi class=\"ltr-token nowrap\">operator<\/bdi>&lt; برای بسیاری از ساختارها کافی است و تعریف <bdi class=\"ltr-token nowrap\">operator<\/bdi>&gt; الزامی نیست.", "این گزینه نادرست است؛ این عملگر برای خروجی دادن در جریان‌ها استفاده می‌شود."], "explanation": "بسیاری از الگوریتم‌ها و ساختارهای داده‌ای <bdi class=\"ltr-token nowrap\">STL<\/bdi> برای مقایسه و ترتیب‌دهی اشیاء به عملگرهای برابری و کوچکتری نیاز دارند."}, "correct_response": ["b"], "section": "", "question_plain": "In order to use and compare user-defined Classes in the STL, the following operators must be overloaded:", "related_lectures": []}, {"_class": "assessment", "id": 3701096, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["این گزینه درست است؛ تابع <bdi class=\"ltr-token nowrap\">begin()<\/bdi> یک ایتریتور به اولین عنصر کانتینر برمی‌گرداند.", "این گزینه نادرست است؛ چنین تابعی در کانتینرهای <bdi class=\"ltr-token nowrap\">STL<\/bdi> وجود ندارد.", "این گزینه نادرست است؛ تابع <bdi class=\"ltr-token nowrap\">first<\/bdi> معمولاً در زوج‌ها (<bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">pair<\/bdi>) استفاده می‌شود.", "این گزینه نادرست است؛ این اصطلاح معمولاً در لیست‌های پیوندی دستی استفاده می‌شود نه کانتینرهای <bdi class=\"ltr-token nowrap\">STL<\/bdi>."], "question": "<p>برای دریافت یک ایتریتور به اولین عنصر در یک کانتینر باید از _______________ استفاده کنیم.<\/p>", "relatedLectureIds": "", "answers": ["<code class=\"quiz-code-option\" dir=\"ltr\">begin()<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">start()<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">first()<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">head()<\/code>"], "explanation": "تابع عضوی <bdi class=\"ltr-token nowrap\">begin()<\/bdi> در کانتینرهای <bdi class=\"ltr-token nowrap\">STL<\/bdi> برای اشاره به ابتدای مجموعه عناصر استفاده می‌شود."}, "correct_response": ["a"], "section": "", "question_plain": "We should use _______________ to obtain an iterator to the first element in a container.", "related_lectures": []}, {"_class": "assessment", "id": 3701102, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p><bdi class=\"ltr-token nowrap\">stack<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">deque<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">map<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">list<\/bdi><\/p>"], "feedbacks": ["این گزینه نادرست است زیرا کانتینر <bdi class=\"ltr-token nowrap\">stack<\/bdi> از درج در وسط پشتیبانی نمی‌کند.", "این گزینه نادرست است زیرا <bdi class=\"ltr-token nowrap\">deque<\/bdi> برای درج در وسط بهینه نشده است.", "این گزینه نادرست است زیرا <bdi class=\"ltr-token nowrap\">map<\/bdi> یک کانتینر انجمنی است و ساختار متفاوتی دارد.", "این گزینه صحیح است زیرا <bdi class=\"ltr-token nowrap\">list<\/bdi> (پیاده‌سازی شده به صورت لیست پیوندی دوطرفه) درج و حذف سریع عناصر در وسط را امکان‌پذیر می‌کند."], "relatedLectureIds": "", "question": "<p>اگر انتظار داریم عناصر زیادی را در وسط کانتینر درج کنیم، باید کانتینر ____________ را در نظر بگیریم.<\/p>", "explanation": "انتخاب کانتینر مناسب در <bdi class=\"ltr-token nowrap\">STL<\/bdi> بستگی به الگوی دسترسی و عملیات درج و حذف دارد؛ <bdi class=\"ltr-token nowrap\">list<\/bdi> برای درج‌های مکرر در وسط بهترین گزینه است."}, "correct_response": ["d"], "section": "", "question_plain": "The ____________ container should be considered if we expect to insert many elements into the middle of the container.", "related_lectures": []}, {"_class": "assessment", "id": 3701104, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p><bdi class=\"ltr-token nowrap\">queue<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">map<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">list<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">priority_queue<\/bdi><\/p>"], "question": "<p>اگر بخواهیم جفت‌کلید/مقادیر یکتا را که بر اساس کلید مرتب شده‌اند ذخیره کنیم، باید کانتینر ____________ را در نظر بگیریم.<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است زیرا صف (<bdi class=\"ltr-token nowrap\">queue<\/bdi>) جفت‌کلید/مقدار ذخیره نمی‌کند.", "این گزینه صحیح است زیرا کانتینر <bdi class=\"ltr-token nowrap\">map<\/bdi> عناصر را به صورت جفت‌کلید/مقدار یکتا و مرتب‌شده بر اساس کلید نگه می‌دارد.", "این گزینه نادرست است زیرا <bdi class=\"ltr-token nowrap\">list<\/bdi> داده‌ها را بر اساس کلید مرتب نمی‌کند.", "این گزینه نادرست است زیرا <bdi class=\"ltr-token nowrap\">priority_queue<\/bdi> ساختار متفاوتی دارد."], "explanation": "کانتینر <bdi class=\"ltr-token nowrap\">map<\/bdi> در <bdi class=\"ltr-token nowrap\">STL<\/bdi> برای نگهداری داده‌ها به صورت جفت‌کلید و مقدار به شکل مرتب‌شده استفاده می‌شود."}, "correct_response": ["b"], "section": "", "question_plain": "The ____________ container should be considered if we want to store unique key/value pairs sorted by key.", "related_lectures": []}, {"_class": "assessment", "id": 3701114, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>برخی از کلاس‌های کانتینر <bdi class=\"ltr-token nowrap\">STL<\/bdi> همان تابعی را فراهم می‌کنند که در کتابخانه الگوریتم‌ها وجود دارد. به عنوان مثال، کانتینر <bdi class=\"ltr-token nowrap\">list<\/bdi> تابع <bdi class=\"ltr-token nowrap\">sort<\/bdi> را ارائه می‌دهد و کتابخانه الگوریتم‌ها نیز همینطور. چرا این‌طور است؟<\/p>", "feedbacks": ["این گزینه صحیح است؛ متدهای عضو خاص کانتینر مانند <bdi class=\"ltr-token nowrap\">list<\/bdi>::<bdi class=\"ltr-token nowrap\">sort<\/bdi> با آگاهی از ساختار داده داخلی کانتینر بهینه‌سازی شده‌اند.", "این گزینه نادرست است و این یک تصمیم آگاهانه در طراحی <bdi class=\"ltr-token nowrap\">STL<\/bdi> بوده است.", "این گزینه نادرست است زیرا عملکرد و پیاده‌سازی آن‌ها تفاوت دارد.", "این گزینه نادرست است زیرا توابع اختصاصی کانتینر در برخی موارد عملکرد بهتری دارند."], "answers": ["<p>تابع موجود در کتابخانه الگوریتم‌ها عمومی است، در حالی که تابع موجود در کلاس کانتینر برای آن نوع کانتینر بهینه شده است.<\/p>", "<p>این یک اشتباه طراحی است.<\/p>", "<p>هیچ تفاوتی بین این توابع وجود ندارد.<\/p>", "<p>تابع موجود در کتابخانه الگوریتم‌ها همیشه کارآمدتر خواهد بود.<\/p>"], "explanation": "برخی کانتینرها مانند <bdi class=\"ltr-token nowrap\">list<\/bdi> توابع اختصاصی خود را دارند تا با در نظر گرفتن ساختار داخلی کانتینر، کارایی بالاتری ارائه دهند."}, "correct_response": ["a"], "section": "", "question_plain": "Some STL container classes provide the same function that is provided by in the algorithms library. For example, the list container provides a sort function as does the algorithms library? Why is this so?", "related_lectures": []}, {"_class": "assessment", "id": 3701124, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["این گزینه صحیح است اما کامل نیست زیرا گزینه‌های دیگر نیز معتبر هستند.", "این گزینه صحیح است اما کامل نیست.", "این گزینه صحیح است اما تنها مورد نیست.", "این گزینه صحیح است زیرا <bdi class=\"ltr-token nowrap\">STL<\/bdi> از فانکتورها، عبارت‌های لامبدا و اشاره‌گرهای تابع برای سفارشی‌سازی رفتار الگوریتم‌ها پشتیبانی می‌کند."], "question": "<p>الگوریتم‌های <bdi class=\"ltr-token nowrap\">STL<\/bdi> از ایتریتورها استفاده می‌کنند و در بسیاری از موارد به برنامه نویس اجازه می‌دهند با استفاده از ____________ رفتار خاصی را ارائه دهد.<\/p>", "relatedLectureIds": "", "answers": ["<p>فانکتورها (اشیای تابع) (<bdi class=\"ltr-token nowrap\">functors<\/bdi>)<\/p>", "<p>عبارت‌های لامبدا (<bdi class=\"ltr-token nowrap\">lambda expressions<\/bdi>)<\/p>", "<p>اشاره‌گرهای تابع (<bdi class=\"ltr-token nowrap\">function pointers<\/bdi>)<\/p>", "<p>همه موارد بالا<\/p>"], "explanation": "الگوریتم‌های <bdi class=\"ltr-token nowrap\">STL<\/bdi> بسیار انعطاف‌پذیر هستند و به برنامه‌نویس اجازه می‌دهند با روش‌های مختلفی مانند فانکتورها، لامبداها و اشاره‌گرهای تابع، منطق سفارشی خود را تزریق کنند."}, "correct_response": ["d"], "section": "", "question_plain": "The STL algorithms use iterators and in many cases allow the programmer to provide specific behavior by using ____________.", "related_lectures": []}, {"_class": "assessment", "id": 3701130, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>اگر انتظار داریم عناصر را از ابتدا و انتهای کانتینر درج و حذف کنیم، باید کانتینر ____________ را در نظر بگیریم.<\/p>", "feedbacks": ["این گزینه صحیح است زیرا <bdi class=\"ltr-token nowrap\">deque<\/bdi> امکان درج و حذف سریع در هر دو سر (ابتدا و انتها) را فراهم می‌کند.", "این گزینه نادرست است زیرا <bdi class=\"ltr-token nowrap\">queue<\/bdi> یک آداپتور کانتینر است که دسترسی عمومی به دو سر را فراهم نمی‌کند.", "این گزینه نادرست است زیرا <bdi class=\"ltr-token nowrap\">forward_list<\/bdi> فقط از درج و حذف در ابتدا پشتیبانی می‌کند.", "این گزینه نادرست است زیرا <bdi class=\"ltr-token nowrap\">priority_queue<\/bdi> بر اساس اولویت عناصر را مدیریت می‌کند."], "answers": ["<p><bdi class=\"ltr-token nowrap\">deque<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">queue<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">forward_list<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">priority_queue<\/bdi><\/p>"], "explanation": "کانتینر <bdi class=\"ltr-token nowrap\">deque<\/bdi> (صف دوطرفه) برای درج و حذف کارآمد در هر دو انتهای مجموعه طراحی شده است."}, "correct_response": ["a"], "section": "", "question_plain": "The ____________ container should be considered if we expect to insert and remove elements from the front and back of the container.", "related_lectures": []}], "quiz_description": null};
             let correct = new Set();
             let incorrect = new Set();
             let formattedQuestions = [];
@@ -1509,8 +1562,19 @@
             }
 
             function main() {
-                if (quizContainerElement.innerHTML.trim() !== "") return;
+                if (!quizContainerElement || quizContainerElement.innerHTML.trim() !== "") return;
                 buildQuizQuestions();
+            }
+
+            function parseCorrectIndex(rawCode) {
+                if (typeof rawCode === "number" && Number.isInteger(rawCode) && rawCode >= 0) {
+                    return rawCode;
+                }
+                const s = String(rawCode == null ? "" : rawCode).toLowerCase().trim();
+                if (!s) return -1;
+                if (/^\d+$/.test(s)) return parseInt(s, 10);
+                const code = s.charCodeAt(0) - 97;
+                return code >= 0 && code < 26 ? code : -1;
             }
 
             function buildQuizQuestions() {
@@ -1518,21 +1582,25 @@
                 correct.clear();
                 incorrect.clear();
 
-                const quizTitle = quizData.quiz_title || "آزمون خودارزیابی";
-                document.title = quizTitle.replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
+                const quizTitle = quizData.quiz_title || quizData.title || "آزمون خودارزیابی";
+                document.title = String(quizTitle).replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
                 quizTitleElement.innerHTML = quizTitle;
 
-                if (quizData.quiz_description && String(quizData.quiz_description).trim() !== "" && String(quizData.quiz_description) !== "null") {
-                    quizDescriptionElement.innerHTML = quizData.quiz_description;
+                const descVal = quizData.quiz_description || quizData.description;
+                if (descVal && String(descVal).trim() !== "" && String(descVal) !== "null") {
+                    quizDescriptionElement.innerHTML = descVal;
                     quizDescriptionElement.hidden = false;
                 }
 
-                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent) !== "null") {
+                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent).trim() !== "" && String(quizData.pass_percent).trim().toLowerCase() !== "null") {
                     document.getElementById("pass-percent").textContent = toFaDigits(quizData.pass_percent) + "٪";
                     document.getElementById("pass-percent-wrapper").hidden = false;
                 }
 
-                const rawQuestions = Array.isArray(quizData.questions) ? [...quizData.questions] : [];
+                const sourceList = Array.isArray(quizData.questions)
+                    ? quizData.questions
+                    : (Array.isArray(quizData.assessments) ? quizData.assessments : []);
+                const rawQuestions = [...sourceList];
                 document.getElementById("total-questions-count").textContent = toFaDigits(rawQuestions.length);
 
                 formattedQuestions = rawQuestions.map(function(q, idx) { return formatSingleQuestionData(q, idx + 1); });
@@ -1547,9 +1615,15 @@
                 const prompt = singleQuizData.prompt || {};
                 const rawAnswers = Array.isArray(prompt.answers) ? prompt.answers : [];
                 const rawFeedbacks = Array.isArray(prompt.feedbacks) ? prompt.feedbacks : [];
-                const correctResp = Array.isArray(singleQuizData.correct_response) ? singleQuizData.correct_response : ["a"];
+                const correctResp = Array.isArray(singleQuizData.correct_response) && singleQuizData.correct_response.length > 0
+                    ? singleQuizData.correct_response
+                    : ["a"];
                 const correctIndices = new Set(
-                    correctResp.map(function(c) { return String(c).toLowerCase().trim().charCodeAt(0) - 97; })
+                    correctResp.map(parseCorrectIndex).filter(function(i) { return i >= 0; })
+                );
+                const isMulti = (
+                    String(singleQuizData.assessment_type || "").toLowerCase() === "multi-select" ||
+                    correctIndices.size > 1
                 );
 
                 const optionItems = rawAnswers.map(function(ansHtml, i) {
@@ -1572,16 +1646,57 @@
                     id: String(singleQuizData.id || seqNum),
                     question: prompt.question || "",
                     explanation: prompt.explanation || "",
+                    isMulti: isMulti,
                     options: optionItems
                 };
             }
 
+            function handleOptionBoxClick(ev, optionId, isMulti) {
+                if (ev && ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "LABEL" || ev.target.closest("label") || ev.target.closest("a"))) {
+                    return;
+                }
+                const inp = document.getElementById(optionId);
+                if (!inp) return;
+                if (isMulti) {
+                    inp.checked = !inp.checked;
+                } else {
+                    inp.checked = true;
+                }
+            }
+
+            function isLtrQuizOption(optHtml) {
+                const raw = String(optHtml || "");
+                if (/<pre\b|class=["'][^"']*quiz-code-option/i.test(raw)) return true;
+                const tmp = document.createElement("div");
+                tmp.innerHTML = raw;
+                const txt = (tmp.textContent || "").replace(/\u00a0/g, " ").trim();
+                if (!txt) return false;
+                if (/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(txt)) return false;
+                return /[A-Za-z0-9+\-\u2013\u2014\u2212*/%&|^~!<>=(){}\[\];:'"`\\@#$]/.test(txt);
+            }
+
             function renderSingleQuestion(qObj, qIdx) {
+                const inputType = qObj.isMulti ? "checkbox" : "radio";
+                const multiTag = qObj.isMulti ? ' <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">(چندگزینه‌ای)</span>' : "";
+                const allOptionsLtr = qObj.options.length > 0 && qObj.options.every(function(opt) {
+                    return isLtrQuizOption(opt.html);
+                });
                 const optionsHTML = qObj.options.map(function(opt, optIdx) {
                     const optionId = "q_" + qObj.id + "_opt_" + optIdx;
+                    const isPreOpt = /<pre\b/i.test(opt.html || "");
+                    const isLtrOpt = allOptionsLtr || isLtrQuizOption(opt.html);
+                    let rowCls = "question-lable";
+                    if (allOptionsLtr) {
+                        rowCls += " is-ltr-row";
+                    } else if (isLtrOpt) {
+                        rowCls += " is-ltr-option";
+                    }
+                    if (isPreOpt) {
+                        rowCls += " is-code-block-option";
+                    }
                     return (
-                        '<div class="question-lable" data-opt-idx="' + optIdx + '" onclick="document.getElementById('' + optionId + '').checked = true;">' +
-                            '<input type="radio" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" />' +
+                        '<div class="' + rowCls + '" data-opt-idx="' + optIdx + '" data-option-id="' + optionId + '">' +
+                            '<input type="' + inputType + '" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" style="width:20px;height:20px;margin-top:4px;accent-color:var(--brand-primary);flex-shrink:0;cursor:pointer;" />' +
                             '<label for="' + optionId + '">' + opt.html + '</label>' +
                         '</div>'
                     );
@@ -1591,7 +1706,7 @@
                 container.innerHTML =
                     '<form data-q-index="' + qIdx + '" class="single-question-container" onsubmit="submitButtonListener(event)">' +
                         '<div class="question-header-row">' +
-                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + '</span>' +
+                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + multiTag + '</span>' +
                             '<button type="button" onclick="renderExplanation(' + qIdx + ')" class="explanation-btn">راهنمای گزینه‌ها</button>' +
                         '</div>' +
                         '<div class="question-body-text">' + qObj.question + '</div>' +
@@ -1599,6 +1714,13 @@
                         '<div id="feedback-box-' + qObj.id + '" class="inline-feedback-box"></div>' +
                         '<div><button type="submit" class="pro-submit-btn">ثبت و بررسی پاسخ</button></div>' +
                     '</form>';
+
+                container.querySelectorAll(".question-lable").forEach(function(rowEl) {
+                    const optId = rowEl.getAttribute("data-option-id");
+                    rowEl.addEventListener("click", function(ev) {
+                        handleOptionBoxClick(ev, optId, qObj.isMulti);
+                    });
+                });
                 quizContainerElement.appendChild(container);
             }
 
@@ -1607,18 +1729,27 @@
                 const form = e.target;
                 const qIdx = Number(form.dataset.qIndex);
                 const qObj = formattedQuestions[qIdx];
-                const selectedRadio = form.querySelector('input[type="radio"]:checked');
+                const checkedInputs = Array.from(form.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked'));
 
-                if (!selectedRadio) {
+                if (checkedInputs.length === 0) {
                     if (typeof proShowToast === 'function') {
                         proShowToast("لطفاً ابتدا یکی از گزینه‌ها را انتخاب کنید");
                     }
                     return;
                 }
 
-                const chosenOptIdx = Number(selectedRadio.value);
-                const chosenOpt = qObj.options[chosenOptIdx];
-                const isCorrect = Boolean(chosenOpt && chosenOpt.isCorrect);
+                const chosenSet = new Set(checkedInputs.map(function(inp) { return Number(inp.value); }));
+                const correctSet = new Set();
+                qObj.options.forEach(function(opt, idx) {
+                    if (opt.isCorrect) correctSet.add(idx);
+                });
+
+                let isCorrect = (chosenSet.size === correctSet.size);
+                if (isCorrect) {
+                    chosenSet.forEach(function(i) {
+                        if (!correctSet.has(i)) isCorrect = false;
+                    });
+                }
 
                 if (isCorrect) {
                     correct.add(qObj.id);
@@ -1632,13 +1763,21 @@
                 form.querySelectorAll(".question-lable").forEach(function(el) {
                     el.classList.remove("correct-answer", "incorrect-answer");
                 });
-                selectedRadio.closest(".question-lable").classList.add(isCorrect ? "correct-answer" : "incorrect-answer");
+                checkedInputs.forEach(function(inp) {
+                    const idx = Number(inp.value);
+                    const optOk = Boolean(qObj.options[idx] && qObj.options[idx].isCorrect);
+                    const row = inp.closest(".question-lable");
+                    if (row) row.classList.add(optOk ? "correct-answer" : "incorrect-answer");
+                });
 
                 const fbBox = document.getElementById("feedback-box-" + qObj.id);
                 if (fbBox) {
                     const statusPrefix = isCorrect ? "<strong>پاسخ صحیح:</strong> " : "<strong>پاسخ نادرست:</strong> ";
-                    const fbText = (chosenOpt && chosenOpt.feedback) ? chosenOpt.feedback : (qObj.explanation || "");
-                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "این گزینه صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
+                    const chosenFeedbacks = Array.from(chosenSet)
+                        .map(function(i) { return (qObj.options[i] && qObj.options[i].feedback) ? qObj.options[i].feedback : ""; })
+                        .filter(Boolean);
+                    const fbText = chosenFeedbacks.length > 0 ? chosenFeedbacks.join("<br>") : (qObj.explanation || "");
+                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "پاسخ انتخابی کامل یا صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
                     fbBox.className = "inline-feedback-box " + (isCorrect ? "show-correct" : "show-incorrect");
                 }
             }
@@ -1656,10 +1795,12 @@
                     if (!qObj) return;
                     form.querySelectorAll(".question-lable").forEach(function(el, idx) {
                         el.classList.remove("correct-answer", "incorrect-answer");
+                        const inp = el.querySelector('input[type="radio"], input[type="checkbox"]');
                         if (qObj.options[idx] && qObj.options[idx].isCorrect) {
                             el.classList.add("correct-answer");
-                            const radio = el.querySelector('input[type="radio"]');
-                            if (radio) radio.checked = true;
+                            if (inp) inp.checked = true;
+                        } else if (inp) {
+                            inp.checked = false;
                         }
                     });
                 });
@@ -1670,25 +1811,40 @@
                 if (!qObj) return;
 
                 let htmlParts = [];
-                if (qObj.explanation && String(qObj.explanation).trim() !== "") {
-                    htmlParts.push('<div style="margin-bottom:12px;">' + qObj.explanation + '</div>');
+                if (qObj.explanation && String(qObj.explanation).trim() !== "" && String(qObj.explanation).trim().toLowerCase() !== "null") {
+                    htmlParts.push(
+                        '<div style="margin-bottom:14px;padding:12px 14px;border-radius:10px;background:var(--brand-soft);border-inline-start:3px solid var(--brand-primary);line-height:1.8;">' +
+                        '<div style="font-size:0.8rem;font-weight:800;color:var(--brand-primary);margin-bottom:4px;">تحلیل کلی سوال</div>' +
+                        '<div>' + qObj.explanation + '</div>' +
+                        '</div>'
+                    );
                 }
 
                 const optionFeedbacks = qObj.options
                     .map(function(opt, idx) {
-                        if (!opt.feedback && !opt.isCorrect) return "";
+                        const cleanFb = (opt.feedback && String(opt.feedback).trim().toLowerCase() !== "null") ? String(opt.feedback).trim() : "";
                         const badge = opt.isCorrect
                             ? '<span style="color:var(--success-text);font-weight:800;">[گزینه صحیح]</span>'
-                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ']</span>';
-                        return '<div style="padding:10px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + opt.html + '<div style="margin-top:4px;color:var(--text-muted);font-size:0.85rem;">' + (opt.feedback || "") + '</div></div>';
-                    })
-                    .filter(Boolean);
+                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ' — نادرست]</span>';
+                        const fbHtml = cleanFb
+                            ? '<div style="margin-top:6px;color:var(--text-muted);font-size:0.88rem;line-height:1.75;">' + cleanFb + '</div>'
+                            : '<div style="margin-top:4px;color:var(--text-muted);font-size:0.84rem;opacity:0.75;">' + (opt.isCorrect ? 'این گزینه پاسخ صحیح سوال است.' : 'این گزینه صحیح نیست.') + '</div>';
+                        const optIsLtr = isLtrQuizOption(opt.html);
+                        const optIsBlock = /<pre\b/i.test(opt.html || "");
+                        const optSpan = optIsLtr
+                            ? (optIsBlock
+                                ? '<div dir="ltr" style="direction:ltr;text-align:left;unicode-bidi:isolate;margin-top:6px;">' + opt.html + '</div>'
+                                : '<span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;">' + opt.html + '</span>')
+                            : '<span>' + opt.html + '</span>';
+                        return '<div style="padding:11px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + optSpan + fbHtml + '</div>';
+                    });
 
                 if (optionFeedbacks.length > 0) {
                     htmlParts.push(optionFeedbacks.join(""));
                 }
 
                 modalTextElement.innerHTML = htmlParts.length > 0 ? htmlParts.join("") : "توضیح بیشتری برای این سوال ثبت نشده است.";
+                if (typeof enhanceAllCodeBlocks === 'function') enhanceAllCodeBlocks();
                 dialog.showModal();
             }
 
@@ -1971,8 +2127,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

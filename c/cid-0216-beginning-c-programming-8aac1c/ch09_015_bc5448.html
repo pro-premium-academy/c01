@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "حلقه <bdi class=\"ltr-token nowrap\">for<\/bdi> - مجموع اعداد صحیح فرد", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>کدی بنویسید که با استفاده از یک <bdi class=\"ltr-token nowrap\">حلقه for<\/bdi>، مجموع <bdi class=\"ltr-token nowrap\">اعداد صحیح<\/bdi> فرد از ۱ تا ۱۵ (شامل خودشان) را محاسبه کند. نتیجه نهایی باید در یک <bdi class=\"ltr-token nowrap\">متغیر<\/bdi> <bdi class=\"ltr-token nowrap\">عدد صحیح<\/bdi> به نام <code>sum<\/code> ذخیره شود.<\/p><p><br><\/p><p>شما می‌توانید با کلیک بر روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ، راه حل من را پیدا کنید. اما لطفاً ابتدا مطمئن شوید که خودتان آن را امتحان کرده‌اید و فقط در صورت گیر کردن جدی، راه حل را بررسی کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nint calculate_sum();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    EXPECT_EQ( 64 ,calculate_sum()) << \"The result should be 64\";\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "int calculate_sum() {\n    //---- WRITE YOUR CODE BELOW THIS LINE\n    \n    int sum {0};\n    \n    for (int i=1;i<=15; ++i) {\n        if (i % 2 != 0) {\n            sum += i;\n        }\n    }\n    \n    \n    //---- WRITE YOUR CODE ABOVE THIS LINE\n    //---- DO NOT MODIFY THE CODE BELOW\n    return sum;\n}"}, {"file_name": "solution.txt", "content": "\nint calculate_sum() {\n    //---- WRITE YOUR CODE BELOW THIS LINE\n    \n    int sum {0};\n    \n    for (int i=1;i<=15; ++i) {\n        if (i % 2 != 0) {\n            sum += i;\n        }\n    }\n    \n    \n    //---- WRITE YOUR CODE ABOVE THIS LINE\n    //---- DO NOT MODIFY THE CODE BELOW\n    return sum;\n}"}]};
+            const quizData = {"title": "حلقه <bdi class=\"ltr-token nowrap\">for<\/bdi> - مجموع اعداد صحیح فرد", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>کدی بنویسید که با استفاده از یک <bdi class=\"ltr-token nowrap\">حلقه for<\/bdi>، مجموع اعداد صحیح فرد از ۱ تا ۱۵ (شامل خود ۱۵) را محاسبه کند. نتیجه نهایی باید در یک <bdi class=\"ltr-token nowrap\">متغیر<\/bdi> <bdi class=\"ltr-token nowrap\">عدد صحیح<\/bdi> به نام <code>sum<\/code> ذخیره شود.<\/p><p><br><\/p><p>شما می‌توانید راه حل من را با کلیک روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورتی که واقعاً گیر کردید، راه حل را بررسی کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nint calculate_sum();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    EXPECT_EQ( 64 ,calculate_sum()) << \"The result should be 64\";\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "int calculate_sum() {\n    //---- WRITE YOUR CODE BELOW THIS LINE\n    \n    int sum {0};\n    \n    for (int i=1;i<=15; ++i) {\n        if (i % 2 != 0) {\n            sum += i;\n        }\n    }\n    \n    \n    //---- WRITE YOUR CODE ABOVE THIS LINE\n    //---- DO NOT MODIFY THE CODE BELOW\n    return sum;\n}"}, {"file_name": "solution.txt", "content": "\nint calculate_sum() {\n    //---- WRITE YOUR CODE BELOW THIS LINE\n    \n    int sum {0};\n    \n    for (int i=1;i<=15; ++i) {\n        if (i % 2 != 0) {\n            sum += i;\n        }\n    }\n    \n    \n    //---- WRITE YOUR CODE ABOVE THIS LINE\n    //---- DO NOT MODIFY THE CODE BELOW\n    return sum;\n}"}], "quiz_title": "For loop - Sum of Odd Integers"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

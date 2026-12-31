@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- PRO_QUIZ_ENGINE_V11_8 -->
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="11.18 Section 21 Quiz-farsi.html">
-    <title>کوئیز بخش ۲۱ | آکادمی پرو پرمیوم</title>
+    <title>آزمون بخش ۲۱ | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +112,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +972,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1492,7 +1545,7 @@
         </dialog>
 
         <script>
-            const quizData = {"quiz_id": 5900038, "quiz_title": "کوئیز بخش ۲۱", "questions": [{"_class": "assessment", "id": 60197130, "assessment_type": "multiple-choice", "prompt": {"question": "<p>تابع لامبدا در <bdi class=\"ltr-token nowrap\">C++<\/bdi> چیست؟<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", "یک تابع ناشناس که در محل فراخوانی خود تعریف می‌شود\nتوضیح: توابع لامبدا در <bdi class=\"ltr-token nowrap\">C++<\/bdi> توابع ناشناسی هستند که می‌توانند در مکانی که فراخوانی یا اجرا می‌شوند تعریف گردند.", ""], "answers": ["<p>یک تابع ریاضی بدون نام<\/p>", "<p>یک تابع با تعداد ثابتی از آرگومان‌ها<\/p>", "<p>یک تابع ناشناس که در محل فراخوانی خود تعریف می‌شود<\/p>", "<p>تابعی که فقط یک بار در کُد قابل استفاده است<\/p>"]}, "correct_response": ["c"], "section": "", "question_plain": "What is a lambda function in C++?", "related_lectures": []}, {"_class": "assessment", "id": 60197152, "assessment_type": "multiple-choice", "prompt": {"question": "<p>در یک عبارت لامبدا که از بند کپچر <bdi class=\"ltr-token nowrap\">[&amp;]<\/bdi> استفاده می‌کند، چه چیزی کپچر می‌شود؟<\/p>", "relatedLectureIds": "", "feedbacks": ["", "بند کپچر <bdi class=\"ltr-token nowrap\">[&amp;]<\/bdi> در یک عبارت لامبدا به کامپایلر دستور می‌دهد که تمام متغیرهای محلی موجود در اسکوپ را به روش ارجاع کپچر کند.", "", ""], "answers": ["<p>هیچ‌چیز<\/p>", "<p>تمام متغیرهای محلی به روش ارجاع<\/p>", "<p>تمام متغیرهای محلی به روش مقدار<\/p>", "<p>فقط متغیرهای سراسری<\/p>"]}, "correct_response": ["b"], "section": "", "question_plain": "What is captured in a lambda expression that uses the [&amp;] capture clause?", "related_lectures": []}, {"_class": "assessment", "id": 60197176, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کُد زیر چه چیزی را چاپ می‌کند؟<\/p><pre class=\"prettyprint linenums\">int a = 5;\nauto lambda = [a]() mutable { a = 10; return a; };\ncout &lt;&lt; a &lt;&lt; \" \" &lt;&lt; lambda() &lt;&lt; endl;<\/pre><p><br><\/p>", "relatedLectureIds": "", "feedbacks": ["تابع لامبدا متغیر '<bdi class=\"ltr-token nowrap\">a<\/bdi>' را به روش مقدار کپچر می‌کند. بنابراین، تغییرات ایجاد شده روی '<bdi class=\"ltr-token nowrap\">a<\/bdi>' در داخل تابع لامبدا روی متغیر '<bdi class=\"ltr-token nowrap\">a<\/bdi>' در خارج از آن تأثیری نخواهد گذاشت. در نتیجه، مقدار اولیه '<bdi class=\"ltr-token nowrap\">a<\/bdi>' روی '5' باقی می‌ماند و تابع لامبدا مقدار '10' را بازمی‌گرداند.", "", "", ""], "answers": ["<p>5 10<\/p>", "<p>10 10<\/p>", "<p>5 5<\/p>", "<p>10 5<\/p>"]}, "correct_response": ["a"], "section": "", "question_plain": "What will the following code print?int a = 5;\nauto lambda = [a]() mutable { a = 10; return a; };\ncout &lt;&lt; a &lt;&lt; \" \" &lt;&lt; lambda() &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 60197194, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کدام‌یک از موارد زیر جزءِ <strong>الزامی<\/strong> یک عبارت لامبدا در <bdi class=\"ltr-token nowrap\">C++<\/bdi> <strong>نیست<\/strong>؟<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", "", "اعلام نوع بازگشتی در یک تابع لامبدا در <bdi class=\"ltr-token nowrap\">C++<\/bdi> ضروری نیست. کامپایلر می‌تواند نوع بازگشتی را به‌طور خودکار استنتاج کند. با این حال، در صورت نیاز، می‌توان آن را پس از لیست پارامترها با عملگر <bdi class=\"ltr-token nowrap\">-&gt;<\/bdi> مشخص کرد."], "answers": ["<p>لیست کپچر<\/p>", "<p>لیست پارامتر<\/p>", "<p>بدنه تابع<\/p>", "<p>اعلام نوع بازگشتی<\/p>"]}, "correct_response": ["d"], "section": "", "question_plain": "Which of the following is NOT a required component of a lambda expression in C++?", "related_lectures": []}, {"_class": "assessment", "id": 60197216, "assessment_type": "multiple-choice", "prompt": {"question": "<p>بند کپچر <bdi class=\"ltr-token nowrap\">[=]<\/bdi> در یک عبارت لامبدا چه چیزی را نشان می‌دهد؟<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", "بند کپچر <bdi class=\"ltr-token nowrap\">[=]<\/bdi> در یک عبارت لامبدا به کامپایلر نشان می‌دهد که تمام متغیرهای محلی موجود در اسکوپ را به روش مقدار کپچر کند.", ""], "answers": ["<p>کپچر نکردن هیچ‌چیز<\/p>", "<p>کپچر کردن تمام متغیرهای محلی به روش ارجاع<\/p>", "<p>کپچر کردن تمام متغیرهای محلی به روش مقدار<\/p>", "<p>کپچر کردن متغیرهای سراسری<\/p>"]}, "correct_response": ["c"], "section": "", "question_plain": "What does the [=] capture clause in a lambda expression indicate?", "related_lectures": []}, {"_class": "assessment", "id": 60197232, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کلیدواژه <code>mutable<\/code> در یک عبارت لامبدا چه کاری انجام می‌دهد؟<\/p>", "relatedLectureIds": "", "feedbacks": ["", "در <bdi class=\"ltr-token nowrap\">C++<\/bdi>، توابع لامبدا که متغیرها را به روش مقدار کپچر می‌کنند، آن‌ها را در بدنه لامبدا به صورت <bdi class=\"ltr-token nowrap\">const<\/bdi> در نظر می‌گیرند. کلیدواژه <bdi class=\"ltr-token nowrap\">mutable<\/bdi> به این متغیرهای کپچرشده اجازه می‌دهد که در داخل لامبدا تغییر کنند.", "", ""], "answers": ["<p>به تابع اجازه می‌دهد تغییر کند<\/p>", "<p>به متغیرهای کپچرشده اجازه می‌دهد تغییر کنند<\/p>", "<p>نوع بازگشتی تابع را تغییر می‌دهد<\/p>", "<p>تابع لامبدا را ایمن در برابر ترد (<bdi class=\"ltr-token nowrap\">thread-safe<\/bdi>) می‌سازد<\/p>"]}, "correct_response": ["b"], "section": "", "question_plain": "What does the keyword mutable do in a lambda expression?", "related_lectures": []}, {"_class": "assessment", "id": 60197272, "assessment_type": "multiple-choice", "prompt": {"question": "<p>اگر هیچ نوع بازگشتی برای یک عبارت لامبدا مشخص نشده باشد، نوع بازگشتی آن چیست؟<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", "اگر هیچ نوع بازگشتی برای یک عبارت لامبدا مشخص نشده باشد، کامپایلر نوع بازگشتی را بر اساس دستور بازگشت در بدنه تابع استنتاج خواهد کرد.", ""], "answers": ["<p><bdi class=\"ltr-token nowrap\">int<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">void<\/bdi><\/p>", "<p>بر اساس دستور بازگشت توسط کامپایلر استنتاج می‌شود<\/p>", "<p>همیشه منجر به خطای کامپایلر می‌شود<\/p>"]}, "correct_response": ["c"], "section": "", "question_plain": "What is the return type of a lambda expression if no return type is specified?", "related_lectures": []}, {"_class": "assessment", "id": 60197390, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کدام‌یک از موارد زیر باعث خطای زمان کامپایل می‌شود؟<\/p><pre class=\"prettyprint linenums\">A) auto lambda = [](int a, int b){ return a + b; }; \nB) auto lambda = [](){ return \"Hello, World!\"; }; \nC) auto lambda = []=(){ return 5; }; \nD) auto lambda = [&amp;](int a, int b){ return a + b; };<\/pre>", "relatedLectureIds": "", "feedbacks": ["", "", "بند کپچری به شکل <bdi class=\"ltr-token nowrap\">[] =<\/bdi> وجود ندارد. بندهای کپچر درست عبارتند از <bdi class=\"ltr-token nowrap\">[]<\/bdi> (هیچ‌چیز را کپچر نمی‌کند)، <bdi class=\"ltr-token nowrap\">[&amp;]<\/bdi> (همه را به روش ارجاع کپچر می‌کند) و <bdi class=\"ltr-token nowrap\">[=]<\/bdi> (همه را به روش مقدار کپچر می‌کند).", ""], "answers": ["<p><bdi class=\"ltr-token nowrap\">A<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">B<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">C<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">D<\/bdi><\/p>"]}, "correct_response": ["c"], "section": "", "question_plain": "Which of the following will cause a compile-time error?A) auto lambda = [](int a, int b){ return a + b; }; \nB) auto lambda = [](){ return \"Hello, World!\"; }; \nC) auto lambda = []=(){ return 5; }; \nD) auto lambda = [&amp;](int a, int b){ return a + b; };", "related_lectures": []}, {"_class": "assessment", "id": 60197398, "assessment_type": "multiple-choice", "prompt": {"question": "<p>از کدام عملگر برای فراخوانی یک تابع لامبدا استفاده می‌شود؟<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", "", "عملگر <bdi class=\"ltr-token nowrap\">()<\/bdi> برای فراخوانی یا اجرای یک تابع لامبدا، درست مانند یک تابع معمولی، استفاده می‌شود."], "answers": ["<p>-&<bdi class=\"ltr-token nowrap\">gt<\/bdi>;<\/p>", "<p>::<\/p>", "<p>.<\/p>", "<p>()<\/p>"]}, "correct_response": ["d"], "section": "", "question_plain": "Which operator is used to call a lambda function?", "related_lectures": []}, {"_class": "assessment", "id": 60197406, "assessment_type": "multiple-choice", "prompt": {"question": "<p>در کدام‌یک از الگوریتم‌های <bdi class=\"ltr-token nowrap\">STL<\/bdi> زیر ممکن است از یک تابع لامبدا استفاده کنید؟<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", "", "شما می‌توانید از عبارات لامبدا به عنوان گزاره‌های شرطی یا توابع سفارشی برای الگوریتم‌های <bdi class=\"ltr-token nowrap\">STL<\/bdi> مانند <bdi class=\"ltr-token nowrap\">std::for_each<\/bdi>، <bdi class=\"ltr-token nowrap\">std::sort<\/bdi> و <bdi class=\"ltr-token nowrap\">std::transform<\/bdi> استفاده کنید."], "answers": ["<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">for_each<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">sort<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">transform<\/bdi><\/p>", "<p>همه موارد بالا<\/p>"]}, "correct_response": ["d"], "section": "", "question_plain": "In which of the following STL algorithms might you use a lambda function?", "related_lectures": []}, {"_class": "assessment", "id": 60197414, "assessment_type": "multiple-choice", "prompt": {"question": "<p>با توجه به کُد زیر، خروجی چیست؟<\/p><pre class=\"prettyprint linenums\">vector&lt;int&gt; vec  {2, 4, 6, 8, 10};\nauto it = find_if(vec.begin(), vec.end(), [](int num){ return num &gt; 5; });\ncout &lt;&lt; *it &lt;&lt; endl;\n<\/pre>", "relatedLectureIds": "", "feedbacks": ["", "", "تابع لامبدا استفاده شده در <bdi class=\"ltr-token nowrap\">std::find_if<\/bdi> به دنبال اولین عددی در وکتور است که بزرگ‌تر از ۵ باشد. این تابع عدد <bdi class=\"ltr-token nowrap\">'6'<\/bdi> را پیدا می‌کند که اولین عدد دارای این شرط است.", ""], "answers": ["<p>2<\/p>", "<p>4<\/p>", "<p>6<\/p>", "<p>10<\/p>"]}, "correct_response": ["c"], "section": "", "question_plain": "Given the following code, what is the output?vector&lt;int&gt; vec  {2, 4, 6, 8, 10};\nauto it = find_if(vec.begin(), vec.end(), [](int num){ return num &gt; 5; });\ncout &lt;&lt; *it &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 60197532, "assessment_type": "multiple-choice", "prompt": {"question": "<p>چگونه می‌توانید با استفاده از تابع <bdi class=\"ltr-token nowrap\">std::sort<\/bdi> و یک تابع لامبدا، یک وکتور از اعداد صحیح را به ترتیب نزولی مرتب کنید؟&<bdi class=\"ltr-token nowrap\">nbsp<\/bdi>; &<bdi class=\"ltr-token nowrap\">nbsp<\/bdi>;<\/p>", "relatedLectureIds": "", "feedbacks": ["تابع لامبدا ارائه‌شده به عنوان آرگومان سوم به تابع <bdi class=\"ltr-token nowrap\">std::sort<\/bdi> به عنوان یک مقایسه‌گر سفارشی عمل می‌کند. اگر آرگومان اول باید قبل از آرگومان دوم قرار گیرد، این تابع باید مقدار <bdi class=\"ltr-token nowrap\">true<\/bdi> را برگرداند. در این مورد، برای مرتب‌سازی نزولی، زمانی که <bdi class=\"ltr-token nowrap\">'a'<\/bdi> بزرگ‌تر از <bdi class=\"ltr-token nowrap\">'b'<\/bdi> است، باید <bdi class=\"ltr-token nowrap\">true<\/bdi> را برگردانیم.", "", "", ""], "answers": ["<pre class=\"prettyprint linenums\">std::sort(vec.begin(), vec.end(), [](int a, int b){ return a &gt; b; });<\/pre>", "<pre class=\"prettyprint linenums\">std::sort(vec.begin(), vec.end(), [](int a, int b){ return a &lt; b; });<\/pre>", "<pre class=\"prettyprint linenums\">std::sort(vec.begin(), vec.end(), [](int a, int b){ return a == b; });<\/pre>", "<pre class=\"prettyprint linenums\">std::sort(vec.begin(), vec.end(), [](int a, int b){ return a != b; });<\/pre>"]}, "correct_response": ["a"], "section": "", "question_plain": "How can you use a lambda function to sort a vector of integers in descending order using the std::sort function?&nbsp; &nbsp;", "related_lectures": []}, {"_class": "assessment", "id": 60197544, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کدام تابع <bdi class=\"ltr-token nowrap\">STL<\/bdi> را ممکن است همراه با یک تابع لامبدا برای اعمال یک عملیات روی هر عنصر در یک کانتینر استفاده کنید؟<\/p>", "relatedLectureIds": "", "feedbacks": ["تابع <bdi class=\"ltr-token nowrap\">std::transform<\/bdi> یک تابع مشخص‌شده را روی یک بازه اعمال می‌کند و نتیجه را در بازه دیگری ذخیره می‌کند که ممکن است همان بازه اول باشد.", "", "", ""], "answers": ["<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">transform<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">count<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">find<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">accumulate<\/bdi><\/p>"]}, "correct_response": ["a"], "section": "", "question_plain": "Which STL function might you use with a lambda function to apply an operation to every element in a container?", "related_lectures": []}, {"_class": "assessment", "id": 60197560, "assessment_type": "multiple-choice", "prompt": {"question": "<p>با توجه به کُد زیر، خروجی چیست؟<\/p><pre class=\"prettyprint linenums\">vector&lt;int&gt; vec  {1, 2, 3, 4, 5};\nint sum = std::accumulate(vec.begin(), vec.end(), 0, [](int total, int x){ return total + x; });\ncout &lt;&lt; sum &lt;&lt; endl;<\/pre>", "relatedLectureIds": "", "feedbacks": ["", "تابع <bdi class=\"ltr-token nowrap\">std::accumulate<\/bdi> در اینجا با یک تابع لامبدا استفاده شده است که تمام عناصر موجود در وکتور را با هم جمع می‌کند. مجموع اولیه برابر با <bdi class=\"ltr-token nowrap\">'0'<\/bdi> است و تابع لامبدا هر عنصر در <bdi class=\"ltr-token nowrap\">vec<\/bdi> را به این مجموع اضافه می‌کند. مجموع اعداد از ۱ تا ۵ برابر با ۱۵ است.", "", ""], "answers": ["<p>10<\/p>", "<p>15<\/p>", "<p>20<\/p>", "<p>25<\/p>"]}, "correct_response": ["b"], "section": "", "question_plain": "Given the following code, what is the output?vector&lt;int&gt; vec  {1, 2, 3, 4, 5};\nint sum = std::accumulate(vec.begin(), vec.end(), 0, [](int total, int x){ return total + x; });\ncout &lt;&lt; sum &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 60197690, "assessment_type": "multiple-choice", "prompt": {"question": "<p>خروجی کُد زیر چیست:<\/p><pre class=\"prettyprint linenums\">#include &lt;iostream&gt;\nusing namespace std;\n\nclass MyClass {\npublic:\n    int val = 10;\n\n    void func() {\n        int local_val = 20;\n        auto lambda = [this, local_val]() { \n            return val * local_val; \n        };\n        cout &lt;&lt; lambda() &lt;&lt; endl;\n    }\n};\n\nint main() {\n    MyClass obj;\n    obj.func();\n    return 0;\n}<\/pre>", "relatedLectureIds": "", "feedbacks": ["", "", "کُد اشاره‌گر <bdi class=\"ltr-token nowrap\">this<\/bdi> از نمونه کلاس <bdi class=\"ltr-token nowrap\">MyClass<\/bdi> و متغیر محلی <bdi class=\"ltr-token nowrap\">local_val<\/bdi> را به روش مقدار در تابع لامبدا داخل <bdi class=\"ltr-token nowrap\">func()<\/bdi> کپچر می‌کند. تابع لامبدا عضو <bdi class=\"ltr-token nowrap\">val<\/bdi> از <bdi class=\"ltr-token nowrap\">MyClass<\/bdi> (که برابر با ۱۰ است) را در <bdi class=\"ltr-token nowrap\">local_val<\/bdi> (که برابر با ۲۰ است) ضرب می‌کند که حاصل آن ۲۰۰ می‌شود.", ""], "answers": ["<p>یک پیام خطا زیرا توابع عضو نمی‌توانند کپچر شوند<\/p>", "<p>یک پیام خطا زیرا اشاره‌گر <bdi class=\"ltr-token nowrap\">this<\/bdi> نمی‌تواند کپچر شود<\/p>", "<p>200<\/p>", "<p>30<\/p>"]}, "correct_response": ["c"], "section": "", "question_plain": "What is the output from the following code:#include &lt;iostream&gt;\nusing namespace std;\n\nclass MyClass {\npublic:\n    int val = 10;\n\n    void func() {\n        int local_val = 20;\n        auto lambda = [this, local_val]() { \n            return val * local_val; \n        };\n        cout &lt;&lt; lambda() &lt;&lt; endl;\n    }\n};\n\nint main() {\n    MyClass obj;\n    obj.func();\n    return 0;\n}", "related_lectures": []}], "quiz_description": null};
+            const quizData = {"quiz_id": 5900038, "quiz_title": "آزمون بخش ۲۱", "questions": [{"_class": "assessment", "id": 60197130, "assessment_type": "multiple-choice", "prompt": {"question": "<p>تابع لامبدا در <bdi class=\"ltr-token nowrap\">C++<\/bdi> چیست؟<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ تابع لامبدا در <bdi class=\"ltr-token nowrap\">C++<\/bdi> صرفاً یک تابع ریاضی نیست بلکه یک ساختار برنامه‌نویسی برای ایجاد توابع ناشناس است.", "این گزینه نادرست است؛ تعداد پارامترهای توابع لامبدا می‌تواند متغیر و به دلخواه برنامه‌نویس باشد.", "توابع لامبدا در <bdi class=\"ltr-token nowrap\">C++<\/bdi> توابع ناشناسی هستند که می‌توانند در محل فراخوانی یا استفاده خود تعریف شوند.", "این گزینه نادرست است؛ یک تابع لامبدا را می‌توان چندین بار در بخش‌های مختلف کُد فراخوانی کرد."], "answers": ["<p>یک تابع ریاضی بدون نام<\/p>", "<p>یک تابع با تعداد ثابتی از آرگومان‌ها<\/p>", "<p>یک تابع ناشناس که در همان مکانی که فراخوانی می‌شود تعریف می‌گردد<\/p>", "<p>تابعی که فقط یک بار می‌تواند در کُد استفاده شود<\/p>"], "explanation": "توابع لامبدا در <bdi class=\"ltr-token nowrap\">C++<\/bdi> ابزاری قدرتمند برای نوشتن توابع ناشناس و درون‌خطی هستند که به ویژه در ترکیب با الگوریتم‌های <bdi class=\"ltr-token nowrap\">STL<\/bdi> کاربرد فراوانی دارند."}, "correct_response": ["c"], "section": "", "question_plain": "What is a lambda function in C++?", "related_lectures": []}, {"_class": "assessment", "id": 60197152, "assessment_type": "multiple-choice", "prompt": {"question": "<p>در یک عبارت لامبدا که از دستور کپچر <code>[&amp;]<\/code> استفاده می‌کند، چه چیزی کپچر می‌شود؟<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ علامت <code>[&amp;]<\/code> به معنی عدم کپچر کردن نیست.", "دستور کپچر <code>[&amp;]<\/code> در یک عبارت لامبدا به کامپایلر می‌گوید که تمام متغیرهای محلی موجود در اسکوپ را با ارجاع کپچر کند.", "این گزینه نادرست است؛ کپچر کردن با مقدار توسط علامت <code>[=]<\/code> انجام می‌شود نه <code>[&amp;]<\/code>.", "این گزینه نادرست است؛ دستور <code>[&amp;]<\/code> متغیرهای محلی را هدف قرار می‌دهد و به متغیرهای سراسری محدود نمی‌شود."], "answers": ["<p>هیچ‌چیز<\/p>", "<p>تمام متغیرهای محلی با ارجاع<\/p>", "<p>تمام متغیرهای محلی با مقدار<\/p>", "<p>فقط متغیرهای سراسری<\/p>"], "explanation": "استفاده از علامت <code>[&amp;]<\/code> در لیست کپچر به تابع لامبدا اجازه می‌دهد تا به تمام متغیرهای محلی اسکوپ اطراف خود به صورت ارجاع دسترسی داشته باشد و آن‌ها را تغییر دهد."}, "correct_response": ["b"], "section": "", "question_plain": "What is captured in a lambda expression that uses the [&amp;] capture clause?", "related_lectures": []}, {"_class": "assessment", "id": 60197176, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کُد زیر چه چیزی را چاپ خواهد کرد؟<\/p><pre dir=\"ltr\" class=\"prettyprint linenums\">int a = 5;\nauto lambda = [a]() mutable { a = 10; return a; };\ncout &lt;&lt; a &lt;&lt; \" \" &lt;&lt; lambda() &lt;&lt; endl;<\/pre><p><br><\/p>", "relatedLectureIds": "", "feedbacks": ["تابع لامبدا متغیر <bdi class=\"ltr-token nowrap\">a<\/bdi> را با مقدار کپچر می‌کند. بنابراین تغییر <bdi class=\"ltr-token nowrap\">a<\/bdi> در داخل تابع لامبدا تاثیری روی <bdi class=\"ltr-token nowrap\">a<\/bdi> بیرون از آن ندارد. در نتیجه <bdi class=\"ltr-token nowrap\">a<\/bdi> اصلی همان 5 باقی می‌ماند و تابع لامبدا مقدار 10 را برمی‌گرداند.", "این گزینه نادرست است زیرا متغیر <bdi class=\"ltr-token nowrap\">a<\/bdi> با مقدار کپچر شده و مقدار اصلی بیرون از لامبدا تغییر نمی‌کند.", "این گزینه نادرست است زیرا کلمه کلیدی <code>mutable<\/code> اجازه تغییر کپی متغیر <bdi class=\"ltr-token nowrap\">a<\/bdi> را درون لامبدا می‌دهد و مقدار بازگشتی 10 خواهد بود.", "این گزینه نادرست است زیرا متغیر اصلی <bdi class=\"ltr-token nowrap\">a<\/bdi> تغییر نکرده و مقدار 5 را حفظ می‌کند، در حالی که لامبدا مقدار 10 را برمی‌گرداند."], "answers": ["<p>5 10<\/p>", "<p>10 10<\/p>", "<p>5 5<\/p>", "<p>10 5<\/p>"], "explanation": "هنگامی که یک متغیر با مقدار (<bdi class=\"ltr-token nowrap\">by value<\/bdi>) کپچر می‌شود، یک کپی از آن درون لامبدا استفاده می‌شود. کلمه کلیدی <code>mutable<\/code> به ما اجازه می‌دهد این کپی را درون بدنه لامبدا تغییر دهیم، اما روی متغیر اصلی تأثیری ندارد."}, "correct_response": ["a"], "section": "", "question_plain": "What will the following code print?int a = 5;\nauto lambda = [a]() mutable { a = 10; return a; };\ncout &lt;&lt; a &lt;&lt; \" \" &lt;&lt; lambda() &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 60197194, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کدام‌یک از موارد زیر جزء اجزای <strong>اجباری<\/strong> یک عبارت لامبدا در <bdi class=\"ltr-token nowrap\">C++<\/bdi> <strong>نیست<\/strong>؟<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ لیست کپچر حتی اگر خالی باشد ([]) برای ساختار لامبدا نیاز است.", "این گزینه نادرست است؛ لیست پارامترها اگرچه در صورت عدم نیاز به آرگومان می‌تواند خالی باشد، اما بخشی از ساختار تعریف لامبدا محسوب می‌شود.", "این گزینه نادرست است؛ بدنه تابع بخش اصلی و ضروری هر عبارت لامبدا برای اجرای دستورات است.", "تعریف نوع بازگشتی در یک تابع لامبدا در <bdi class=\"ltr-token nowrap\">C++<\/bdi> ضروری نیست. کامپایلر می‌تواند نوع بازگشتی را به صورت خودکار استنتاج کند. با این حال، در صورت نیاز می‌توان آن را پس از لیست پارامترها با عملگر <code>-&gt;<\/code> مشخص کرد."], "answers": ["<p>لیست کپچر<\/p>", "<p>لیست پارامتر<\/p>", "<p>بدنه تابع<\/p>", "<p>تعریف نوع بازگشتی<\/p>"], "explanation": "کامپایلر <bdi class=\"ltr-token nowrap\">C++<\/bdi> به اندازه کافی هوشمند است تا نوع بازگشتی تابع لامبدا را از دستور <code>return<\/code> استنتاج کند، بنابراین مشخص کردن صریح نوع بازگشتی اختیاری است."}, "correct_response": ["d"], "section": "", "question_plain": "Which of the following is NOT a required component of a lambda expression in C++?", "related_lectures": []}, {"_class": "assessment", "id": 60197216, "assessment_type": "multiple-choice", "prompt": {"question": "<p>دستور کپچر <code>[=]<\/code> در یک عبارت لامبدا چه چیزی را نشان می‌دهد؟<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ عدم کپچر کردن با علامت <code>[]<\/code> خالی نشان داده می‌شود.", "این گزینه نادرست است؛ کپچر کردن با ارجاع توسط علامت <code>[&amp;]<\/code> انجام می‌شود.", "دستور کپچر <code>[=]<\/code> در یک عبارت لامبدا به کامپایلر اعلام می‌کند که تمام متغیرهای محلی موجود در اسکوپ را با مقدار کپچر کند.", "این گزینه نادرست است؛ دستور <code>[=]<\/code> متغیرهای محلی اسکوپ را هدف قرار می‌دهد و ربطی به متغیرهای سراسری ندارد."], "answers": ["<p>کپچر نکردن هیچ‌چیز<\/p>", "<p>کپچر کردن تمام متغیرهای محلی با ارجاع<\/p>", "<p>کپچر کردن تمام متغیرهای محلی با مقدار<\/p>", "<p>کپچر کردن متغیرهای سراسری<\/p>"], "explanation": "استفاده از <code>[=]<\/code> به تابع لامبدا اجازه می‌دهد تا به تمام متغیرهای محلی تعریف‌شده در اسکوپ اطراف خود به صورت کپی یا همان مقدار دسترسی داشته باشد."}, "correct_response": ["c"], "section": "", "question_plain": "What does the [=] capture clause in a lambda expression indicate?", "related_lectures": []}, {"_class": "assessment", "id": 60197232, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کلیدواژه <code>mutable<\/code> در یک عبارت لامبدا چه کاری انجام می‌دهد؟<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ کلمه کلیدی <bdi class=\"ltr-token nowrap\">mutable<\/bdi> روی خود تابع تأثیر نمی‌گذارد بلکه روی متغیرهای کپچر شده اثر دارد.", "در <bdi class=\"ltr-token nowrap\">C++<\/bdi>، توابع لامبدا که متغیرها را با مقدار (<bdi class=\"ltr-token nowrap\">by value<\/bdi>) کپچر می‌کنند، آن‌ها را به عنوان <bdi class=\"ltr-token nowrap\">const<\/bdi> در بدنه لامبدا در نظر می‌گیرند. کلمه کلیدی <bdi class=\"ltr-token nowrap\">mutable<\/bdi> اجازه می‌دهد که این متغیرهای کپچر شده در داخل لامبدا تغییر کنند.", "این گزینه نادرست است؛ نوع بازگشتی با این کلیدواژه تغییر نمی‌کند.", "این گزینه نادرست است؛ کلمه کلیدی <bdi class=\"ltr-token nowrap\">mutable<\/bdi> ارتباطی با ایمنی در برابر نخ ندارد."], "answers": ["<p>به تابع اجازه می‌دهد که اصلاح شود<\/p>", "<p>به متغیرهای کپچر شده اجازه می‌دهد که تغییر کنند<\/p>", "<p>نوع بازگشتی تابع را تغییر می‌دهد<\/p>", "<p>تابع لامبدا را ایمن در برابر نخ (<bdi class=\"ltr-token nowrap\">thread-safe<\/bdi>) می‌کند<\/p>"], "explanation": "کلیدواژه <code>mutable<\/code> در عبارت لامبدا اجازه تغییر متغیرهای کپچر شده با مقدار را در داخل بدنه لامبدا فراهم می‌کند."}, "correct_response": ["b"], "section": "", "question_plain": "What does the keyword mutable do in a lambda expression?", "related_lectures": []}, {"_class": "assessment", "id": 60197272, "assessment_type": "multiple-choice", "prompt": {"question": "<p>نوع بازگشتی یک عبارت لامبدا در صورتی که مشخص نشده باشد چه چیزی است؟<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ نوع بازگشتی به‌طور پیش‌فرض <bdi class=\"ltr-token nowrap\">int<\/bdi> نیست مگر اینکه دستور بازگشت آن را تعیین کند.", "این گزینه نادرست است؛ نوع بازگشتی ممکن است <bdi class=\"ltr-token nowrap\">void<\/bdi> نباشد اگر مقداری برگردانده شود.", "اگر نوع بازگشتی برای یک عبارت لامبدا مشخص نشده باشد، کامپایلر نوع بازگشتی را بر اساس دستور بازگشت در بدنه تابع استنتاج می‌کند.", "این گزینه نادرست است؛ عدم تعیین نوع بازگشتی باعث خطا نمی‌شود."], "answers": ["<p><bdi class=\"ltr-token nowrap\">int<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">void<\/bdi><\/p>", "<p>توسط کامپایلر بر اساس دستور بازگشت استنتاج می‌شود<\/p>", "<p>همیشه منجر به یک خطای کامپایلر می‌شود<\/p>"], "explanation": "در <bdi class=\"ltr-token nowrap\">C++<\/bdi>، اگر نوع بازگشتی یک لامبدا صریحاً ذکر نشود، کامپایلر آن را به صورت خودکار از روی دستور بازگشت تشخیص می‌دهد."}, "correct_response": ["c"], "section": "", "question_plain": "What is the return type of a lambda expression if no return type is specified?", "related_lectures": []}, {"_class": "assessment", "id": 60197390, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کدام یک از موارد زیر باعث ایجاد یک خطای زمان کامپایل می‌شود؟<\/p><pre dir=\"ltr\" class=\"prettyprint linenums\">A) auto lambda = [](int a, int b){ return a + b; }; \nB) auto lambda = [](){ return \"Hello, World!\"; }; \nC) auto lambda = []=(){ return 5; }; \nD) auto lambda = [&amp;](int a, int b){ return a + b; };<\/pre>", "relatedLectureIds": "", "feedbacks": ["این گزینه یک لامبدا معتبر با پارامترهای صحیح است.", "این گزینه یک لامبدا معتبر بدون پارامتر است که یک رشته برمی‌گرداند.", "هیچ بند کپچری به صورت []= وجود ندارد. بندهای کپچر صحیح شامل [] (کپچر هیچ‌چیز)، [&] (کپچر همه با ارجاع) و [=] (کپچر همه با مقدار) هستند.", "این گزینه یک لامبدا معتبر با کپچر ارجاعی است."], "answers": ["<p><bdi class=\"ltr-token nowrap\">A<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">B<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">C<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">D<\/bdi><\/p>"], "explanation": "نحو نادرست در لیست کپچر مانند []= باعث بروز خطای کامپایلر می‌شود."}, "correct_response": ["c"], "section": "", "question_plain": "Which of the following will cause a compile-time error?A) auto lambda = [](int a, int b){ return a + b; }; \nB) auto lambda = [](){ return \"Hello, World!\"; }; \nC) auto lambda = []=(){ return 5; }; \nD) auto lambda = [&amp;](int a, int b){ return a + b; };", "related_lectures": []}, {"_class": "assessment", "id": 60197398, "assessment_type": "multiple-choice", "prompt": {"question": "<p>از کدام عملگر برای فراخوانی یک عبارت لامبدا استفاده می‌شود؟<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ عملگر -> برای تعیین نوع بازگشتی یا اشاره‌گر به عضو استفاده می‌شود.", "این گزینه نادرست است؛ عملگر :: برای محدوده (<bdi class=\"ltr-token nowrap\">scope resolution<\/bdi>) استفاده می‌شود.", "این گزینه نادرست است؛ عملگر . برای دسترسی به اعضای شیء است.", "عملگر () برای فراخوانی یا اجرای یک عبارت لامبدا، درست مانند یک تابع معمولی استفاده می‌شود."], "answers": ["<code class=\"quiz-code-option\" dir=\"ltr\">-&gt;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">::<\/code>", "<p>.<\/p>", "<p>()<\/p>"], "explanation": "برای فراخوانی هر لامبدا درست مانند توابع عادی، از عملگر فراخوانی تابع یعنی () استفاده می‌کنیم."}, "correct_response": ["d"], "section": "", "question_plain": "Which operator is used to call a lambda function?", "related_lectures": []}, {"_class": "assessment", "id": 60197406, "assessment_type": "multiple-choice", "prompt": {"question": "<p>در کدام یک از الگوریتمهای <bdi class=\"ltr-token nowrap\">STL<\/bdi> ممکن است از یک عبارت لامبدا استفاده کنید؟<\/p>", "relatedLectureIds": "", "feedbacks": ["می‌توان از لامبدا در این تابع استفاده کرد، اما گزینه کاملتری وجود دارد.", "می‌توان از لامبدا در این تابع استفاده کرد، اما گزینه کاملتری وجود دارد.", "می‌توان از لامبدا در این تابع استفاده کرد، اما گزینه کاملتری وجود دارد.", "شما می‌توانید از عبارت لامبدا به عنوان گزاره شرطی یا توابع سفارشی برای الگوریتمهای <bdi class=\"ltr-token nowrap\">STL<\/bdi> مانند <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">for_each<\/bdi>، <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">sort<\/bdi> و <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">transform<\/bdi> استفاده کنید."], "answers": ["<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">for_each<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">sort<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">transform<\/bdi><\/p>", "<p>همه موارد بالا<\/p>"], "explanation": "توابع لامبدا در ترکیب با الگوریتمهای مختلف <bdi class=\"ltr-token nowrap\">STL<\/bdi> برای اجرای عملیات سفارشی بسیار کاربردی هستند."}, "correct_response": ["d"], "section": "", "question_plain": "In which of the following STL algorithms might you use a lambda function?", "related_lectures": []}, {"_class": "assessment", "id": 60197414, "assessment_type": "multiple-choice", "prompt": {"question": "<p>با توجه به کد زیر، خروجی چیست؟<\/p><pre dir=\"ltr\" class=\"prettyprint linenums\">vector&lt;int&gt; vec  {2, 4, 6, 8, 10};\nauto it = find_if(vec.begin(), vec.end(), [](int num){ return num &gt; 5; });\ncout &lt;&lt; *it &lt;&lt; endl;\n<\/pre>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است زیرا مقدار بازگشتی تابع <bdi class=\"ltr-token nowrap\">find_if<\/bdi> اولین عنصر بزرگ‌تر از 5 است که مقدار 2 این شرط را ندارد.", "این گزینه نادرست است زیرا عدد 4 از 5 کوچک‌تر است.", "تابع لامبدا استفاده شده در <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">find_if<\/bdi> به دنبال اولین عدد در <bdi class=\"ltr-token nowrap\">vector<\/bdi> می‌گردد که از 5 بزرگ‌تر باشد. این تابع عدد 6 را پیدا می‌کند که اولین عدد برآورده‌کننده این شرط است.", "این گزینه نادرست است زیرا <bdi class=\"ltr-token nowrap\">find_if<\/bdi> اولین عنصری را که شرط را برآورده کند بازمی‌گرداند که عدد 6 است."], "answers": ["<p>2<\/p>", "<p>4<\/p>", "<p>6<\/p>", "<p>10<\/p>"], "explanation": "تابع <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">find_if<\/bdi> به همراه یک <bdi class=\"ltr-token nowrap\">Lambda Expression<\/bdi> برای جستجوی اولین عنصری که با یک <bdi class=\"ltr-token nowrap\">Predicate<\/bdi> همخوانی داشته باشد استفاده می‌شود."}, "correct_response": ["c"], "section": "", "question_plain": "Given the following code, what is the output?vector&lt;int&gt; vec  {2, 4, 6, 8, 10};\nauto it = find_if(vec.begin(), vec.end(), [](int num){ return num &gt; 5; });\ncout &lt;&lt; *it &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 60197532, "assessment_type": "multiple-choice", "prompt": {"question": "<p>چگونه می‌توانید از یک <bdi class=\"ltr-token nowrap\">Lambda Expression<\/bdi> برای مرتب‌سازی یک <bdi class=\"ltr-token nowrap\">vector<\/bdi> از اعداد صحیح به صورت نزولی با استفاده از تابع <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">sort<\/bdi> استفاده کنید؟<\/p>", "relatedLectureIds": "", "feedbacks": ["تابع لامبدا ارائه شده به عنوان آرگومان سوم به تابع <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">sort<\/bdi> به عنوان یک مقایسه‌گر سفارشی عمل می‌کند. اگر آرگومان اول باید قبل از آرگومان دوم قرار گیرد، باید <bdi class=\"ltr-token nowrap\">true<\/bdi> را برگرداند. در این حالت، برای مرتب‌سازی نزولی، زمانی که <bdi class=\"ltr-token nowrap\">a<\/bdi> بزرگ‌تر از <bdi class=\"ltr-token nowrap\">b<\/bdi> است، <bdi class=\"ltr-token nowrap\">true<\/bdi> را برمی‌گردانیم.", "این گزینه باعث مرتب‌سازی صعودی می‌شود، نه نزولی.", "این گزینه معتبر نیست و نمی‌تواند ترتیب مرتب‌سازی مناسبی را فراهم کند.", "این گزینه یک <bdi class=\"ltr-token nowrap\">Predicate<\/bdi> نامعتبر برای مرتب‌سازی است."], "answers": ["<pre dir=\"ltr\" class=\"prettyprint linenums\">std::sort(vec.begin(), vec.end(), [](int a, int b){ return a &gt; b; });<\/pre>", "<pre dir=\"ltr\" class=\"prettyprint linenums\">std::sort(vec.begin(), vec.end(), [](int a, int b){ return a &lt; b; });<\/pre>", "<pre dir=\"ltr\" class=\"prettyprint linenums\">std::sort(vec.begin(), vec.end(), [](int a, int b){ return a == b; });<\/pre>", "<pre dir=\"ltr\" class=\"prettyprint linenums\">std::sort(vec.begin(), vec.end(), [](int a, int b){ return a != b; });<\/pre>"], "explanation": "برای مرتب‌سازی نزولی با <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">sort<\/bdi>، <bdi class=\"ltr-token nowrap\">Lambda Expression<\/bdi> باید شرط <bdi class=\"ltr-token nowrap\">a<\/bdi> > <bdi class=\"ltr-token nowrap\">b<\/bdi> را بررسی کند."}, "correct_response": ["a"], "section": "", "question_plain": "How can you use a lambda function to sort a vector of integers in descending order using the std::sort function?&nbsp; &nbsp;", "related_lectures": []}, {"_class": "assessment", "id": 60197544, "assessment_type": "multiple-choice", "prompt": {"question": "<p>از کدام تابع <bdi class=\"ltr-token nowrap\">STL<\/bdi> ممکن است همراه با یک <bdi class=\"ltr-token nowrap\">Lambda Expression<\/bdi> برای اعمال یک عملیات روی تمام عناصر یک <bdi class=\"ltr-token nowrap\">container<\/bdi> استفاده کنید؟<\/p>", "relatedLectureIds": "", "feedbacks": ["تابع <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">transform<\/bdi> یک تابع داده شده را روی یک بازه اعمال می‌کند و نتیجه را در بازه دیگری ذخیره می‌کند که ممکن است همان بازه اول باشد.", "تابع <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">count<\/bdi> برای شمارش تعداد دفعات تکرار یک مقدار خاص استفاده می‌شود نه اعمال عملیات روی همه عناصر.", "تابع <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">find<\/bdi> برای جستجوی یک عنصر خاص استفاده می‌شود.", "تابع <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">accumulate<\/bdi> برای محاسبه مجموع یا کاهش دادن عناصر یک <bdi class=\"ltr-token nowrap\">container<\/bdi> استفاده می‌شود."], "answers": ["<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">transform<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">count<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">find<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">accumulate<\/bdi><\/p>"], "explanation": "تابع <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">transform<\/bdi> در <bdi class=\"ltr-token nowrap\">STL<\/bdi> به همراه یک <bdi class=\"ltr-token nowrap\">Lambda Expression<\/bdi> برای اعمال تغییرات روی تک‌تک عناصر یک <bdi class=\"ltr-token nowrap\">container<\/bdi> به کار می‌رود."}, "correct_response": ["a"], "section": "", "question_plain": "Which STL function might you use with a lambda function to apply an operation to every element in a container?", "related_lectures": []}, {"_class": "assessment", "id": 60197560, "assessment_type": "multiple-choice", "prompt": {"question": "<p>با توجه به کد زیر، خروجی چیست؟<\/p><pre dir=\"ltr\" class=\"prettyprint linenums\">vector&lt;int&gt; vec  {1, 2, 3, 4, 5};\nint sum = std::accumulate(vec.begin(), vec.end(), 0, [](int total, int x){ return total + x; });\ncout &lt;&lt; sum &lt;&lt; endl;<\/pre>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ مجموع اعداد 1 تا 5 برابر با 10 نیست.", "تابع <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">accumulate<\/bdi> در اینجا همراه با یک <bdi class=\"ltr-token nowrap\">Lambda Expression<\/bdi> استفاده شده است که تمام عناصر موجود در <bdi class=\"ltr-token nowrap\">vector<\/bdi> را جمع می‌زند. مقدار اولیه <bdi class=\"ltr-token nowrap\">total<\/bdi> برابر با 0 است و تابع لامبدا هر عنصر را به این مجموع اضافه می‌کند. مجموع اعداد از 1 تا 5 برابر با 15 است.", "این گزینه نادرست است زیرا مجموع اعداد 1 تا 5 برابر با 20 نمی‌شود.", "این گزینه نادرست است و حاصل جمع اشتباهی را نشان می‌دهد."], "answers": ["<p>10<\/p>", "<p>15<\/p>", "<p>20<\/p>", "<p>25<\/p>"], "explanation": "تابع <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">accumulate<\/bdi> به همراه یک <bdi class=\"ltr-token nowrap\">Lambda Expression<\/bdi> می‌تواند عملیات انباشت سفارشی مانند مجموع عناصر را انجام دهد."}, "correct_response": ["b"], "section": "", "question_plain": "Given the following code, what is the output?vector&lt;int&gt; vec  {1, 2, 3, 4, 5};\nint sum = std::accumulate(vec.begin(), vec.end(), 0, [](int total, int x){ return total + x; });\ncout &lt;&lt; sum &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 60197690, "assessment_type": "multiple-choice", "prompt": {"question": "<p>خروجی کد زیر چیست:<\/p><pre dir=\"ltr\" class=\"prettyprint linenums\">#include &lt;iostream&gt;\nusing namespace std;\n\nclass MyClass {\npublic:\n    int val = 10;\n\n    void func() {\n        int local_val = 20;\n        auto lambda = [this, local_val]() { \n            return val * local_val; \n        };\n        cout &lt;&lt; lambda() &lt;&lt; endl;\n    }\n};\n\nint main() {\n    MyClass obj;\n    obj.func();\n    return 0;\n}<\/pre>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است، توابع عضو کپچر نمی‌شوند بلکه اشاره‌گر <bdi class=\"ltr-token nowrap\">this<\/bdi> کپچر می‌شود تا به اعضای کلاس دسترسی داشته باشیم.", "این گزینه نادرست است زیرا اشاره‌گر <bdi class=\"ltr-token nowrap\">this<\/bdi> می‌تواند به راحتی در <bdi class=\"ltr-token nowrap\">Lambda Expression<\/bdi> کپچر شود.", "کد اشاره‌گر <bdi class=\"ltr-token nowrap\">this<\/bdi> از نمونه کلاس <bdi class=\"ltr-token nowrap\">MyClass<\/bdi> و متغیر محلی <bdi class=\"ltr-token nowrap\">local_val<\/bdi> را به صورت مقدار در <bdi class=\"ltr-token nowrap\">Lambda Expression<\/bdi> داخل تابع <bdi class=\"ltr-token nowrap\">func()<\/bdi> کپچر می‌کند. تابع لامبدا عضو <bdi class=\"ltr-token nowrap\">val<\/bdi> از <bdi class=\"ltr-token nowrap\">MyClass<\/bdi> (که 10 است) را در <bdi class=\"ltr-token nowrap\">local_val<\/bdi> (که 20 است) ضرب می‌کند که حاصل آن 200 می‌شود.", "این گزینه حاصل جمع را نشان می‌دهد در حالی که عملگر استفاده شده ضرب (*) است."], "answers": ["<p>یک پیام خطا به دلیل اینکه توابع عضو نمی‌توانند کپچر شوند<\/p>", "<p>یک پیام خطا به دلیل اینکه اشاره‌گر <bdi class=\"ltr-token nowrap\">this<\/bdi> نمی‌تواند کپچر شود<\/p>", "<p>200<\/p>", "<p>30<\/p>"], "explanation": "نحوه استفاده از <bdi class=\"ltr-token nowrap\">Capture List<\/bdi> در یک <bdi class=\"ltr-token nowrap\">Lambda Expression<\/bdi> به شما اجازه می‌دهد هم به اعضای کلاس از طریق اشاره‌گر <bdi class=\"ltr-token nowrap\">this<\/bdi> و هم به متغیرهای محلی اسکوپ جاری دسترسی داشته باشید."}, "correct_response": ["c"], "section": "", "question_plain": "What is the output from the following code:#include &lt;iostream&gt;\nusing namespace std;\n\nclass MyClass {\npublic:\n    int val = 10;\n\n    void func() {\n        int local_val = 20;\n        auto lambda = [this, local_val]() { \n            return val * local_val; \n        };\n        cout &lt;&lt; lambda() &lt;&lt; endl;\n    }\n};\n\nint main() {\n    MyClass obj;\n    obj.func();\n    return 0;\n}", "related_lectures": []}], "quiz_description": null};
             let correct = new Set();
             let incorrect = new Set();
             let formattedQuestions = [];
@@ -1509,8 +1562,19 @@
             }
 
             function main() {
-                if (quizContainerElement.innerHTML.trim() !== "") return;
+                if (!quizContainerElement || quizContainerElement.innerHTML.trim() !== "") return;
                 buildQuizQuestions();
+            }
+
+            function parseCorrectIndex(rawCode) {
+                if (typeof rawCode === "number" && Number.isInteger(rawCode) && rawCode >= 0) {
+                    return rawCode;
+                }
+                const s = String(rawCode == null ? "" : rawCode).toLowerCase().trim();
+                if (!s) return -1;
+                if (/^\d+$/.test(s)) return parseInt(s, 10);
+                const code = s.charCodeAt(0) - 97;
+                return code >= 0 && code < 26 ? code : -1;
             }
 
             function buildQuizQuestions() {
@@ -1518,21 +1582,25 @@
                 correct.clear();
                 incorrect.clear();
 
-                const quizTitle = quizData.quiz_title || "آزمون خودارزیابی";
-                document.title = quizTitle.replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
+                const quizTitle = quizData.quiz_title || quizData.title || "آزمون خودارزیابی";
+                document.title = String(quizTitle).replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
                 quizTitleElement.innerHTML = quizTitle;
 
-                if (quizData.quiz_description && String(quizData.quiz_description).trim() !== "" && String(quizData.quiz_description) !== "null") {
-                    quizDescriptionElement.innerHTML = quizData.quiz_description;
+                const descVal = quizData.quiz_description || quizData.description;
+                if (descVal && String(descVal).trim() !== "" && String(descVal) !== "null") {
+                    quizDescriptionElement.innerHTML = descVal;
                     quizDescriptionElement.hidden = false;
                 }
 
-                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent) !== "null") {
+                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent).trim() !== "" && String(quizData.pass_percent).trim().toLowerCase() !== "null") {
                     document.getElementById("pass-percent").textContent = toFaDigits(quizData.pass_percent) + "٪";
                     document.getElementById("pass-percent-wrapper").hidden = false;
                 }
 
-                const rawQuestions = Array.isArray(quizData.questions) ? [...quizData.questions] : [];
+                const sourceList = Array.isArray(quizData.questions)
+                    ? quizData.questions
+                    : (Array.isArray(quizData.assessments) ? quizData.assessments : []);
+                const rawQuestions = [...sourceList];
                 document.getElementById("total-questions-count").textContent = toFaDigits(rawQuestions.length);
 
                 formattedQuestions = rawQuestions.map(function(q, idx) { return formatSingleQuestionData(q, idx + 1); });
@@ -1547,9 +1615,15 @@
                 const prompt = singleQuizData.prompt || {};
                 const rawAnswers = Array.isArray(prompt.answers) ? prompt.answers : [];
                 const rawFeedbacks = Array.isArray(prompt.feedbacks) ? prompt.feedbacks : [];
-                const correctResp = Array.isArray(singleQuizData.correct_response) ? singleQuizData.correct_response : ["a"];
+                const correctResp = Array.isArray(singleQuizData.correct_response) && singleQuizData.correct_response.length > 0
+                    ? singleQuizData.correct_response
+                    : ["a"];
                 const correctIndices = new Set(
-                    correctResp.map(function(c) { return String(c).toLowerCase().trim().charCodeAt(0) - 97; })
+                    correctResp.map(parseCorrectIndex).filter(function(i) { return i >= 0; })
+                );
+                const isMulti = (
+                    String(singleQuizData.assessment_type || "").toLowerCase() === "multi-select" ||
+                    correctIndices.size > 1
                 );
 
                 const optionItems = rawAnswers.map(function(ansHtml, i) {
@@ -1572,16 +1646,57 @@
                     id: String(singleQuizData.id || seqNum),
                     question: prompt.question || "",
                     explanation: prompt.explanation || "",
+                    isMulti: isMulti,
                     options: optionItems
                 };
             }
 
+            function handleOptionBoxClick(ev, optionId, isMulti) {
+                if (ev && ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "LABEL" || ev.target.closest("label") || ev.target.closest("a"))) {
+                    return;
+                }
+                const inp = document.getElementById(optionId);
+                if (!inp) return;
+                if (isMulti) {
+                    inp.checked = !inp.checked;
+                } else {
+                    inp.checked = true;
+                }
+            }
+
+            function isLtrQuizOption(optHtml) {
+                const raw = String(optHtml || "");
+                if (/<pre\b|class=["'][^"']*quiz-code-option/i.test(raw)) return true;
+                const tmp = document.createElement("div");
+                tmp.innerHTML = raw;
+                const txt = (tmp.textContent || "").replace(/\u00a0/g, " ").trim();
+                if (!txt) return false;
+                if (/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(txt)) return false;
+                return /[A-Za-z0-9+\-\u2013\u2014\u2212*/%&|^~!<>=(){}\[\];:'"`\\@#$]/.test(txt);
+            }
+
             function renderSingleQuestion(qObj, qIdx) {
+                const inputType = qObj.isMulti ? "checkbox" : "radio";
+                const multiTag = qObj.isMulti ? ' <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">(چندگزینه‌ای)</span>' : "";
+                const allOptionsLtr = qObj.options.length > 0 && qObj.options.every(function(opt) {
+                    return isLtrQuizOption(opt.html);
+                });
                 const optionsHTML = qObj.options.map(function(opt, optIdx) {
                     const optionId = "q_" + qObj.id + "_opt_" + optIdx;
+                    const isPreOpt = /<pre\b/i.test(opt.html || "");
+                    const isLtrOpt = allOptionsLtr || isLtrQuizOption(opt.html);
+                    let rowCls = "question-lable";
+                    if (allOptionsLtr) {
+                        rowCls += " is-ltr-row";
+                    } else if (isLtrOpt) {
+                        rowCls += " is-ltr-option";
+                    }
+                    if (isPreOpt) {
+                        rowCls += " is-code-block-option";
+                    }
                     return (
-                        '<div class="question-lable" data-opt-idx="' + optIdx + '" onclick="document.getElementById('' + optionId + '').checked = true;">' +
-                            '<input type="radio" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" />' +
+                        '<div class="' + rowCls + '" data-opt-idx="' + optIdx + '" data-option-id="' + optionId + '">' +
+                            '<input type="' + inputType + '" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" style="width:20px;height:20px;margin-top:4px;accent-color:var(--brand-primary);flex-shrink:0;cursor:pointer;" />' +
                             '<label for="' + optionId + '">' + opt.html + '</label>' +
                         '</div>'
                     );
@@ -1591,7 +1706,7 @@
                 container.innerHTML =
                     '<form data-q-index="' + qIdx + '" class="single-question-container" onsubmit="submitButtonListener(event)">' +
                         '<div class="question-header-row">' +
-                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + '</span>' +
+                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + multiTag + '</span>' +
                             '<button type="button" onclick="renderExplanation(' + qIdx + ')" class="explanation-btn">راهنمای گزینه‌ها</button>' +
                         '</div>' +
                         '<div class="question-body-text">' + qObj.question + '</div>' +
@@ -1599,6 +1714,13 @@
                         '<div id="feedback-box-' + qObj.id + '" class="inline-feedback-box"></div>' +
                         '<div><button type="submit" class="pro-submit-btn">ثبت و بررسی پاسخ</button></div>' +
                     '</form>';
+
+                container.querySelectorAll(".question-lable").forEach(function(rowEl) {
+                    const optId = rowEl.getAttribute("data-option-id");
+                    rowEl.addEventListener("click", function(ev) {
+                        handleOptionBoxClick(ev, optId, qObj.isMulti);
+                    });
+                });
                 quizContainerElement.appendChild(container);
             }
 
@@ -1607,18 +1729,27 @@
                 const form = e.target;
                 const qIdx = Number(form.dataset.qIndex);
                 const qObj = formattedQuestions[qIdx];
-                const selectedRadio = form.querySelector('input[type="radio"]:checked');
+                const checkedInputs = Array.from(form.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked'));
 
-                if (!selectedRadio) {
+                if (checkedInputs.length === 0) {
                     if (typeof proShowToast === 'function') {
                         proShowToast("لطفاً ابتدا یکی از گزینه‌ها را انتخاب کنید");
                     }
                     return;
                 }
 
-                const chosenOptIdx = Number(selectedRadio.value);
-                const chosenOpt = qObj.options[chosenOptIdx];
-                const isCorrect = Boolean(chosenOpt && chosenOpt.isCorrect);
+                const chosenSet = new Set(checkedInputs.map(function(inp) { return Number(inp.value); }));
+                const correctSet = new Set();
+                qObj.options.forEach(function(opt, idx) {
+                    if (opt.isCorrect) correctSet.add(idx);
+                });
+
+                let isCorrect = (chosenSet.size === correctSet.size);
+                if (isCorrect) {
+                    chosenSet.forEach(function(i) {
+                        if (!correctSet.has(i)) isCorrect = false;
+                    });
+                }
 
                 if (isCorrect) {
                     correct.add(qObj.id);
@@ -1632,13 +1763,21 @@
                 form.querySelectorAll(".question-lable").forEach(function(el) {
                     el.classList.remove("correct-answer", "incorrect-answer");
                 });
-                selectedRadio.closest(".question-lable").classList.add(isCorrect ? "correct-answer" : "incorrect-answer");
+                checkedInputs.forEach(function(inp) {
+                    const idx = Number(inp.value);
+                    const optOk = Boolean(qObj.options[idx] && qObj.options[idx].isCorrect);
+                    const row = inp.closest(".question-lable");
+                    if (row) row.classList.add(optOk ? "correct-answer" : "incorrect-answer");
+                });
 
                 const fbBox = document.getElementById("feedback-box-" + qObj.id);
                 if (fbBox) {
                     const statusPrefix = isCorrect ? "<strong>پاسخ صحیح:</strong> " : "<strong>پاسخ نادرست:</strong> ";
-                    const fbText = (chosenOpt && chosenOpt.feedback) ? chosenOpt.feedback : (qObj.explanation || "");
-                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "این گزینه صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
+                    const chosenFeedbacks = Array.from(chosenSet)
+                        .map(function(i) { return (qObj.options[i] && qObj.options[i].feedback) ? qObj.options[i].feedback : ""; })
+                        .filter(Boolean);
+                    const fbText = chosenFeedbacks.length > 0 ? chosenFeedbacks.join("<br>") : (qObj.explanation || "");
+                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "پاسخ انتخابی کامل یا صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
                     fbBox.className = "inline-feedback-box " + (isCorrect ? "show-correct" : "show-incorrect");
                 }
             }
@@ -1656,10 +1795,12 @@
                     if (!qObj) return;
                     form.querySelectorAll(".question-lable").forEach(function(el, idx) {
                         el.classList.remove("correct-answer", "incorrect-answer");
+                        const inp = el.querySelector('input[type="radio"], input[type="checkbox"]');
                         if (qObj.options[idx] && qObj.options[idx].isCorrect) {
                             el.classList.add("correct-answer");
-                            const radio = el.querySelector('input[type="radio"]');
-                            if (radio) radio.checked = true;
+                            if (inp) inp.checked = true;
+                        } else if (inp) {
+                            inp.checked = false;
                         }
                     });
                 });
@@ -1670,25 +1811,40 @@
                 if (!qObj) return;
 
                 let htmlParts = [];
-                if (qObj.explanation && String(qObj.explanation).trim() !== "") {
-                    htmlParts.push('<div style="margin-bottom:12px;">' + qObj.explanation + '</div>');
+                if (qObj.explanation && String(qObj.explanation).trim() !== "" && String(qObj.explanation).trim().toLowerCase() !== "null") {
+                    htmlParts.push(
+                        '<div style="margin-bottom:14px;padding:12px 14px;border-radius:10px;background:var(--brand-soft);border-inline-start:3px solid var(--brand-primary);line-height:1.8;">' +
+                        '<div style="font-size:0.8rem;font-weight:800;color:var(--brand-primary);margin-bottom:4px;">تحلیل کلی سوال</div>' +
+                        '<div>' + qObj.explanation + '</div>' +
+                        '</div>'
+                    );
                 }
 
                 const optionFeedbacks = qObj.options
                     .map(function(opt, idx) {
-                        if (!opt.feedback && !opt.isCorrect) return "";
+                        const cleanFb = (opt.feedback && String(opt.feedback).trim().toLowerCase() !== "null") ? String(opt.feedback).trim() : "";
                         const badge = opt.isCorrect
                             ? '<span style="color:var(--success-text);font-weight:800;">[گزینه صحیح]</span>'
-                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ']</span>';
-                        return '<div style="padding:10px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + opt.html + '<div style="margin-top:4px;color:var(--text-muted);font-size:0.85rem;">' + (opt.feedback || "") + '</div></div>';
-                    })
-                    .filter(Boolean);
+                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ' — نادرست]</span>';
+                        const fbHtml = cleanFb
+                            ? '<div style="margin-top:6px;color:var(--text-muted);font-size:0.88rem;line-height:1.75;">' + cleanFb + '</div>'
+                            : '<div style="margin-top:4px;color:var(--text-muted);font-size:0.84rem;opacity:0.75;">' + (opt.isCorrect ? 'این گزینه پاسخ صحیح سوال است.' : 'این گزینه صحیح نیست.') + '</div>';
+                        const optIsLtr = isLtrQuizOption(opt.html);
+                        const optIsBlock = /<pre\b/i.test(opt.html || "");
+                        const optSpan = optIsLtr
+                            ? (optIsBlock
+                                ? '<div dir="ltr" style="direction:ltr;text-align:left;unicode-bidi:isolate;margin-top:6px;">' + opt.html + '</div>'
+                                : '<span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;">' + opt.html + '</span>')
+                            : '<span>' + opt.html + '</span>';
+                        return '<div style="padding:11px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + optSpan + fbHtml + '</div>';
+                    });
 
                 if (optionFeedbacks.length > 0) {
                     htmlParts.push(optionFeedbacks.join(""));
                 }
 
                 modalTextElement.innerHTML = htmlParts.length > 0 ? htmlParts.join("") : "توضیح بیشتری برای این سوال ثبت نشده است.";
+                if (typeof enhanceAllCodeBlocks === 'function') enhanceAllCodeBlocks();
                 dialog.showModal();
             }
 
@@ -1971,8 +2127,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

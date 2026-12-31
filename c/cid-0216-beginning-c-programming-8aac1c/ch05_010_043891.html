@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "استفاده از <bdi class=\"ltr-token nowrap\">cout<\/bdi> و عملگر درج", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین، شما یک دستور با استفاده از <bdi class=\"ltr-token nowrap\"><code>cout<\/code><\/bdi> و عملگر درج <bdi class=\"ltr-token nowrap\"><code>&lt;&lt;<\/code><\/bdi> می‌نویسید تا تعداد سگ‌های سالی را نمایش دهید.<\/p><p>متغیر <bdi class=\"ltr-token nowrap\"><code>x<\/code><\/bdi> تعداد سگ‌ها را نشان می‌دهد.<\/p><p>متغیر <bdi class=\"ltr-token nowrap\"><code>x<\/code><\/bdi> از قبل برای شما اعلان کردن و مقداردهی اولیه کردن شده است.<\/p><p>خروجی باید به صورت \"<strong><bdi class=\"ltr-token\">Sally has 3 dogs<\/bdi>.<\/strong>\" خوانده شود.<\/p><p>برای این تمرین، <strong>هیچ<\/strong> نیازی به استفاده از کاراکتر <bdi class=\"ltr-token nowrap\"><code>'\\n '<\/code><\/bdi> یا <bdi class=\"ltr-token nowrap\"><code>endl<\/code><\/bdi> برای ایجاد یک خط جدید پس از دستور خروجی نیست.<\/p><p>توجه: فقط یک دستور <bdi class=\"ltr-token nowrap\"><code>cout <\/code><\/bdi> برای این تمرین لازم است. <strong>هیچ<\/strong> کد دیگری نباید مورد نیاز باشد.<\/p><p>شما می‌توانید راه‌حل من را با کلیک روی فایل <bdi class=\"ltr-token nowrap\"><strong>solution.txt<\/strong><\/bdi> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورت گیر کردن واقعی، راه‌حل را بررسی کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include <string>\n#include <utility>\n#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid sallys_dogs();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {\n\nprotected:\n    Evaluate() {\n        // You can do set-up work for each test here.\n    }\n\n    virtual ~Evaluate() {\n        // You can do clean-up work that doesn't throw exceptions here.\n    }\n\n    // Objects declared here can be used by all tests in the test case for Foo.\n};\n\nTEST_F(Evaluate, Message) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(sallys_dogs());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Sally has 3 dogs.\", stdout) << \"Your code should display: Sally has 3 dogs.\";\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <iostream>\nusing namespace std;\n\nvoid sallys_dogs() {\n    \n    int x {3};\n    \n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE YOUR CODE BELOW THIS LINE----\n    \n    cout << \"Sally has \" << x << \" dogs.\";\n    \n    //---- WRITE YOUR CODE ABOVE THIS LINE----\n}"}, {"file_name": "solution.txt", "content": "//"}]};
+            const quizData = {"title": "استفاده از <bdi class=\"ltr-token nowrap\">cout<\/bdi> و عملگر درج", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین، شما دستوری با استفاده از <bdi class=\"ltr-token nowrap\">cout<\/bdi> و عملگر درج <bdi class=\"ltr-token nowrap\">&lt;&lt;<\/bdi> می‌نویسید تا تعداد سگ‌هایی که سالی دارد را نمایش دهید.<\/p><p>متغیر <bdi class=\"ltr-token nowrap\">x<\/bdi> تعداد سگ‌ها را نشان می‌دهد.<\/p><p>متغیر <bdi class=\"ltr-token nowrap\">x<\/bdi> از قبل برای شما اعلان و مقداردهی اولیه شده است.<\/p><p>خروجی باید به این صورت باشد: \"<strong><bdi class=\"ltr-token\">Sally has 3 dogs<\/bdi>.<\/strong>\".<\/p><p>برای این تمرین، <strong>هیچ<\/strong> نیازی به استفاده از کاراکتر <bdi class=\"ltr-token nowrap\">'\\n '<\/bdi> یا <bdi class=\"ltr-token nowrap\">endl<\/bdi> برای ایجاد خط جدید پس از دستور خروجی نیست.<\/p><p>نکته: برای این تمرین فقط یک دستور <bdi class=\"ltr-token nowrap\">cout<\/bdi> مورد نیاز است. <strong>هیچ<\/strong> کد دیگری لازم نیست.<\/p><p>می‌توانید با کلیک روی فایل <bdi class=\"ltr-token nowrap\">solution.txt<\/bdi> در پنل سمت چپ، راه‌حل من را پیدا کنید. اما لطفاً ابتدا حتماً خودتان آن را امتحان کنید و فقط در صورتی که واقعاً گیر کردید، راه‌حل را بررسی کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include <string>\n#include <utility>\n#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid sallys_dogs();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {\n\nprotected:\n    Evaluate() {\n        // You can do set-up work for each test here.\n    }\n\n    virtual ~Evaluate() {\n        // You can do clean-up work that doesn't throw exceptions here.\n    }\n\n    // Objects declared here can be used by all tests in the test case for Foo.\n};\n\nTEST_F(Evaluate, Message) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(sallys_dogs());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Sally has 3 dogs.\", stdout) << \"Your code should display: Sally has 3 dogs.\";\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <iostream>\nusing namespace std;\n\nvoid sallys_dogs() {\n    \n    int x {3};\n    \n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE YOUR CODE BELOW THIS LINE----\n    \n    cout << \"Sally has \" << x << \" dogs.\";\n    \n    //---- WRITE YOUR CODE ABOVE THIS LINE----\n}"}, {"file_name": "solution.txt", "content": "//"}], "quiz_title": "Using cout and the insertion operator"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

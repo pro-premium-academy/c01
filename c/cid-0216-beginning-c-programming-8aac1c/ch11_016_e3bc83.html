@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "ارسال آرایه‌ها به تابع - چاپ فهرست مهمانان", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین، برنامه‌ای ایجاد می‌کنید که برای <code>print<\/code> کردن <bdi class=\"ltr-token nowrap\">guest_list<\/bdi> (فهرست مهمانان) یک رویداد و سپس <code>clear<\/code> کردن آن پس از پایان رویداد استفاده می‌شود.<\/p><p>با تکمیل کردن پروتوتایپ تابع‌های <bdi class=\"ltr-token nowrap\">print_guest_list<\/bdi> و <bdi class=\"ltr-token nowrap\">clear_guest_list<\/bdi> شروع کنید که به هر دوی آن‌ها یک <bdi class=\"ltr-token nowrap\">array<\/bdi> از نوع <bdi class=\"ltr-token nowrap\">std::string<\/bdi> و یک مقدار <bdi class=\"ltr-token nowrap\">size_t<\/bdi> پاس داده می‌شود. مطمئن شوید که با استفاده از ک کلیدواژه <bdi class=\"ltr-token nowrap\">const<\/bdi> در لیست پارامترها، نتوان آرایه را در داخل تابع <bdi class=\"ltr-token nowrap\">print_guest_list<\/bdi> تغییر داد.<\/p><p>حاکنون که پروتوتایپ تابع‌ها اعلان شده‌اند، در انتهای فایل هر دو تابع را تعریف کنید.<\/p><p>به هر دو تابع <bdi class=\"ltr-token nowrap\">print_guest_list<\/bdi> و <bdi class=\"ltr-token nowrap\">clear_guest_list<\/bdi>، آرگومان آرایه <bdi class=\"ltr-token nowrap\">guest_list<\/bdi> و آرگومان <bdi class=\"ltr-token nowrap\">size_t<\/bdi> یعنی <bdi class=\"ltr-token nowrap\">guest_list_size<\/bdi> که هر دو در اختیار شما قرار داده شده‌اند، پاس داده خواهند شد.<\/p><p>تابع <bdi class=\"ltr-token nowrap\">print_guest_list<\/bdi> باید مقادیر موجود در <bdi class=\"ltr-token nowrap\">guest_list<\/bdi> را از چپ به راست چاپ کند و هر عنصر در یک خط جدید چاپ شود. برای پیمایش در آرایه از یک <bdi class=\"ltr-token nowrap\">for loop<\/bdi> استفاده کنید.<\/p><p>تابع <bdi class=\"ltr-token nowrap\">clear_guest_list<\/bdi> باید هر عنصر از آرایه را با مقدار رشته‌ای <code>\" \"<\/code> (یک فاصله خالی) جایگزین کند. برای پیمایش در آرایه از یک <bdi class=\"ltr-token nowrap\">for loop<\/bdi> استفاده کنید.<\/p><p>اکنون، از بدنه تابع <bdi class=\"ltr-token nowrap\">event_guest_list<\/bdi>، فراخوانی‌های تابع زیر را به این ترتیب انجام دهید:<\/p><p> <code>print_guest_list<\/code><\/p><p> <code>clear_guest_list<\/code><\/p><p> <code>print_guest_list<\/code> <\/p><p>و در هر فراخوانی تابع، آرگومان آرایه <bdi class=\"ltr-token nowrap\">guest_list<\/bdi> و آرگومان <bdi class=\"ltr-token nowrap\">size_t<\/bdi> یعنی <bdi class=\"ltr-token nowrap\">guest_list_size<\/bdi> را پاس دهید.<\/p><p>می‌توانید با کلیک روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ، راه‌حل من را پیدا کنید. اما لطفاً ابتدا خودتان آن را امتحان کنید و فقط در صورت گیر افتادن واقعی، راه‌حل را بررسی کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n#include <string>\nusing namespace std;\n\nvoid event_guest_list();\nstring print_guest_list(const string[],size_t);\nvoid clear_guest_list(string[], size_t);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    \n    string test[] {\"T\"};\n    EXPECT_EQ(\"PKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE\", print_guest_list(test,1)) << \"Be sure tha array parameter is const qualified\";\n    \n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(event_guest_list());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Larry\\nMoe\\nCurly\\n \\n \\n \\n\", stdout);\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <iostream>\n#include <string>\n#include <typeinfo>\nusing namespace std;\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION PROTOTYPES BELOW THIS LINE----\n\nstring print_guest_list(const string[], size_t);//----WRITE THE FUNCTION PARAMETER LIST WITHIN THE ROUND BRACKETS\nvoid clear_guest_list(string[], size_t);//----WRITE THE FUNCTION PARAMETER LIST WITHIN THE ROUND BRACKETS\n\n//----WRITE THE FUNCTION PROTOTYPES ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n\nvoid event_guest_list() {\n\n    string guest_list[] {\"Larry\", \"Moe\", \"Curly\"};\n    size_t guest_list_size {3};\n\n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE THE FUNCTION CALLS BELOW THIS LINE----\n\n    print_guest_list(guest_list, guest_list_size);\n    clear_guest_list(guest_list, guest_list_size);\n    print_guest_list(guest_list, guest_list_size);\n\n    //----WRITE THE FUNCTION CALLS ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION DEFINITION BELOW THIS LINE----\n\nstring print_guest_list(const string guest_list[], size_t guest_list_size) {//----WRITE THE FUNCTION PARAMETER LIST                                                                                WITHIN THE ROUND BRACKETS\n    //----WRITE THE FUNCTION BODY BELOW THIS LINE----\n    \n    for (size_t i{0}; i < guest_list_size; i++)\n        cout << guest_list[i] << endl;\n    \n    //----WRITE THE FUNCTION BODY ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    return typeid(guest_list).name();\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION DEFINITION BELOW THIS LINE----\n\nvoid clear_guest_list(string guest_list[], size_t guest_list_size) {//----WRITE THE FUNCTION PARAMETER LIST WITHIN                                                                         THE ROUND BRACKETS\n    //----WRITE THE FUNCTION BODY BELOW THIS LINE----\n    \n    for (size_t i{0}; i < guest_list_size; i++)\n        guest_list[i] = \" \";\n        \n    //----WRITE THE FUNCTION BODY ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n}"}, {"file_name": "solution.txt", "content": "//"}]};
+            const quizData = {"title": "ارسال آرایه‌ها به تابع - چاپ فهرست مهمانان", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین، برنامه‌ای ایجاد می‌کنید که برای <bdi class=\"ltr-token nowrap\">چاپ<\/bdi> <bdi class=\"ltr-token nowrap\">فهرست مهمانان<\/bdi> یک رویداد و سپس <bdi class=\"ltr-token nowrap\">پاکسازی<\/bdi> آن پس از پایان رویداد استفاده می‌شود.<\/p><p>با تکمیل پروتوتایپ‌های تابع <code>print_guest_list<\/code> و <code>clear_guest_list<\/code> شروع کنید که هر دو یک <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> از نوع <bdi class=\"ltr-token nowrap\"><code>std::string<\/code><\/bdi> و یک مقدار با نوع <bdi class=\"ltr-token nowrap\"><code>size_t<\/code><\/bdi> را دریافت می‌کنند. با استفاده از کلیدواژه <bdi class=\"ltr-token nowrap\"><code>const<\/code><\/bdi> در فهرست پارامترها، اطمینان حاصل کنید که <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> درون تابع <code>print_guest_list<\/code> قابل تغییر نیست.<\/p><p>اکنون که پروتوتایپ‌های تابع <bdi class=\"ltr-token nowrap\">اعلان شده‌اند<\/bdi>، در انتهای فایل هر دو تابع را <bdi class=\"ltr-token nowrap\">تعریف<\/bdi> کنید.<\/p><p>به هر دو تابع <code>print_guest_list<\/code> و <code>clear_guest_list<\/code>، <bdi class=\"ltr-token nowrap\">آرگومان<\/bdi> <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> به نام <code>guest_list<\/code> و <bdi class=\"ltr-token nowrap\">آرگومان<\/bdi> <bdi class=\"ltr-token nowrap\"><code>size_t<\/code><\/bdi> به نام <code>guest_list_size<\/code> ارسال می‌شود که هر دو از پیش در اختیار شما قرار گرفته‌اند.<\/p><p>تابع <code>print_guest_list<\/code> باید مقادیر موجود در <code>guest_list<\/code> را از چپ به راست چاپ کند، به طوری که هر عنصر در یک خط جدید چاپ شود. برای پیمایش <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> از یک <bdi class=\"ltr-token nowrap\">حلقه <code>for<\/code><\/bdi> استفاده کنید.<\/p><p>تابع <code>clear_guest_list<\/code> باید هر عنصر از <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> را با مقدار رشته‌ای <code>\" \"<\/code> (یک فاصله خالی) جایگزین کند. برای پیمایش <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> از یک <bdi class=\"ltr-token nowrap\">حلقه <code>for<\/code><\/bdi> استفاده کنید.<\/p><p>اکنون، از درون بدنه تابع <code>event_guest_list<\/code>، فراخوانی‌های تابع زیر را به همین ترتیب انجام دهید:<\/p><p> <code>print_guest_list<\/code><\/p><p> <code>clear_guest_list<\/code><\/p><p> <code>print_guest_list<\/code> <\/p><p>و در هر فراخوانی تابع، <bdi class=\"ltr-token nowrap\">آرگومان<\/bdi> <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> <code>guest_list<\/code> و <bdi class=\"ltr-token nowrap\">آرگومان<\/bdi> <bdi class=\"ltr-token nowrap\"><code>size_t<\/code><\/bdi> یعنی <code>guest_list_size<\/code> را ارسال کنید.<\/p><p>شما می‌توانید راه حل من را با کلیک بر روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً ابتدا خودتان آن را امتحان کنید و فقط در صورتی که واقعاً گیر کردید، راه حل را بررسی کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n#include <string>\nusing namespace std;\n\nvoid event_guest_list();\nstring print_guest_list(const string[],size_t);\nvoid clear_guest_list(string[], size_t);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    \n    string test[] {\"T\"};\n    EXPECT_EQ(\"PKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE\", print_guest_list(test,1)) << \"Be sure tha array parameter is const qualified\";\n    \n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(event_guest_list());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Larry\\nMoe\\nCurly\\n \\n \\n \\n\", stdout);\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <iostream>\n#include <string>\n#include <typeinfo>\nusing namespace std;\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION PROTOTYPES BELOW THIS LINE----\n\nstring print_guest_list(const string[], size_t);//----WRITE THE FUNCTION PARAMETER LIST WITHIN THE ROUND BRACKETS\nvoid clear_guest_list(string[], size_t);//----WRITE THE FUNCTION PARAMETER LIST WITHIN THE ROUND BRACKETS\n\n//----WRITE THE FUNCTION PROTOTYPES ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n\nvoid event_guest_list() {\n\n    string guest_list[] {\"Larry\", \"Moe\", \"Curly\"};\n    size_t guest_list_size {3};\n\n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE THE FUNCTION CALLS BELOW THIS LINE----\n\n    print_guest_list(guest_list, guest_list_size);\n    clear_guest_list(guest_list, guest_list_size);\n    print_guest_list(guest_list, guest_list_size);\n\n    //----WRITE THE FUNCTION CALLS ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION DEFINITION BELOW THIS LINE----\n\nstring print_guest_list(const string guest_list[], size_t guest_list_size) {//----WRITE THE FUNCTION PARAMETER LIST                                                                                WITHIN THE ROUND BRACKETS\n    //----WRITE THE FUNCTION BODY BELOW THIS LINE----\n    \n    for (size_t i{0}; i < guest_list_size; i++)\n        cout << guest_list[i] << endl;\n    \n    //----WRITE THE FUNCTION BODY ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    return typeid(guest_list).name();\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION DEFINITION BELOW THIS LINE----\n\nvoid clear_guest_list(string guest_list[], size_t guest_list_size) {//----WRITE THE FUNCTION PARAMETER LIST WITHIN                                                                         THE ROUND BRACKETS\n    //----WRITE THE FUNCTION BODY BELOW THIS LINE----\n    \n    for (size_t i{0}; i < guest_list_size; i++)\n        guest_list[i] = \" \";\n        \n    //----WRITE THE FUNCTION BODY ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n}"}, {"file_name": "solution.txt", "content": "//"}], "quiz_title": "Passing Arrays to Functions - Print a Guest List"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

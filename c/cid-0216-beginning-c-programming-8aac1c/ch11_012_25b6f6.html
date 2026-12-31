@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="9.24 Using Default Argument Values - Grocery List-farsi.html">
-    <title>استفاده از مقادیر آرگومان پیش‌فرض - فهرست خواربار | آکادمی پرو پرمیوم</title>
+    <title>استفاده از مقادیر آرگومان پیش‌فرض - فهرست خرید خواربار | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "استفاده از مقادیر آرگومان پیش‌فرض - فهرست خواربار", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین برنامه‌ای ایجاد خواهید کرد که برای چاپ خودکار یک فهرست خواربار استفاده می‌شود. در بیشتر هفته‌ها فهرست خواربار یکسان است، بنابراین می‌توانید با اعلان کردن پروتوتایپ تابع <code>print_grocery_list<\/code> که دارای مقادیر آرگومان پیش‌فرض زیر است، شروع کنید:<\/p><p><code>mangos<\/code> = <code>13<\/code><\/p><p><code>apples<\/code> = <code>3<\/code><\/p><p><code>oranges<\/code> = <code>7<\/code> <\/p><p>تابع <code>print_grocery_list<\/code> هیچ دستور بازگشتی ندارد و بنابراین نوع بازگشتی پروتوتایپ تابع باید <code>void<\/code> باشد.<\/p><p><strong>مهم:<\/strong> پیش از اعلان کردن پروتوتایپ تابع، کل تمرین را بخوانید تا ترتیب مناسب آرگومان‌ها را در فهرست پارامترهای تابع تعیین کنید. به یاد داشته باشید که مقادیر آرگومان پیش‌فرض که تغییر نمی‌کنند باید در انتهای فهرست پارامترها قرار گیرند و آنهایی که بیشتر از همه تغییر می‌کنند باید در ابتدا قرار گیرند.<\/p><p>هنگامی که پروتوتایپ تابع اعلان شد، فهرست پارامترهای تعریف تابع را در انتهای فایل تکمیل کنید.<\/p><p>اکنون، با فراخوانی تابع <code>print_grocery_list<\/code> از بدنه تابع <code>modify_grocery_list<\/code>، فهرست خواربار این هفته را چاپ کنید.<\/p><p>در هفته بعد، تصمیم می‌گیرید که به جای <bdi class=\"ltr-token nowrap\">3<\/bdi> عدد سیب، <bdi class=\"ltr-token nowrap\">5<\/bdi> عدد سیب <code>5 apples<\/code> بخواهید. با فراخوانی تابع <code>print_grocery_list<\/code> از بدنه تابع <code>modify_grocery_list<\/code> و ارسال آرگومان جدید <code>apples<\/code>، فهرست خواربار جدید را چاپ کنید.<\/p><p>برای هفته پایانی، مهمانی دارید و می‌خواهید پانچ میوه سرو کنید، بنابراین به <bdi class=\"ltr-token nowrap\">7<\/bdi> عدد سیب <code>7 apples<\/code>، <bdi class=\"ltr-token nowrap\">11<\/bdi> عدد پرتقال <code>11 oranges<\/code> و تعداد پیش‌فرض <code>mangos<\/code> نیاز خواهید داشت. با فراخوانی تابع <code>print_grocery_list<\/code> از بدنه تابع <code>modify_grocery_list<\/code> و ارسال آرگومان‌های جدید <code>apples<\/code> و <code>oranges<\/code>، فهرست خواربار جدید را چاپ کنید.<\/p><p>می‌توانید راه‌حل من را با کلیک روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورت گیر افتادن واقعی، راه‌حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid modify_grocery_list();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(modify_grocery_list());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"3 apples\\n7 oranges\\n13 mangos\\n5 apples\\n7 oranges\\n13 mangos\\n7 apples\\n11 oranges\\n13 mangos\\n\", stdout);\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.5976065953840479}], "solutions": [{"content": "#include <iostream>\nusing namespace std;\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE YOUR FUNCTION PROTOTYPE BELOW THIS LINE----\n\nvoid print_grocery_list(int apples = 3, int oranges = 7, int mangos = 13);\n\n//----WRITE YOUR FUNCTION PROTOTYPE ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n\nvoid modify_grocery_list() {\n    \n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE YOUR FUNCTION CALLS BELOW THIS LINE----\n    \n    print_grocery_list();\n    print_grocery_list(5);\n    print_grocery_list(7, 11);\n    \n    //----WRITE YOUR FUNCTION CALLS ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n}\n\nvoid print_grocery_list(int apples, int oranges, int mangos) { //----WRITE THE FUNCTION PARAMETER LIST WITHIN THE                                                                     ROUND BRACKET\n                                                               //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    cout << apples << \" apples\" << \"\\n\" << oranges << \" oranges\" << \"\\n\" << mangos << \" mangos\" << \"\\n\";\n}\n\n\n", "file_name": "exercise.cpp", "key": 0.4632600914388627}, {"content": "//", "file_name": "solution.txt", "key": 0.9572605287496627}]};
+            const quizData = {"title": "استفاده از مقادیر آرگومان پیش‌فرض - فهرست خرید خواربار", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین برنامه‌ای ایجاد خواهید کرد که برای چاپ خودکار فهرست خرید خواربار استفاده می‌شود. بیشتر هفته‌ها فهرست خرید یکسان است و بنابراین می‌توانید با اعلان کردن پروتوتایپ تابع <code>print_grocery_list<\/code> که دارای مقادیر آرگومان پیش‌فرض زیر است، شروع کنید:<\/p><p><code>mangos<\/code> = <code>13<\/code><\/p><p><code>apples<\/code> = <code>3<\/code><\/p><p><code>oranges<\/code> = <code>7<\/code> <\/p><p>تابع <code>print_grocery_list<\/code> هیچ دستور بازگشتی ندارد و بنابراین نوع بازگشتی پروتوتایپ تابع باید <code>void<\/code> باشد.<\/p><p><strong>مهم:<\/strong> پیش از اعلان کردن پروتوتایپ تابع، کل تمرین را بخوانید تا ترتیب مناسب آرگومان‌ها در فهرست پارامترهای تابع مشخص شود. به یاد داشته باشید که مقادیر آرگومان پیش‌فرض که تغییر نمی‌کنند باید در انتهای فهرست پارامترها قرار گیرند و آنهایی که بیشتر از همه تغییر می‌کنند باید در ابتدا قرار گیرند.<\/p><p>هنگامی که پروتوتایپ تابع اعلان شد، فهرست پارامترهای تعریف تابع را در انتهای فایل تکمیل کنید.<\/p><p>اکنون، فهرست خرید خواربار این هفته را با فراخوانی تابع <code>print_grocery_list<\/code> از بدنه تابع <code>modify_grocery_list<\/code> چاپ کنید.<\/p><p>هفته بعد، تصمیم می‌گیرید که به جای <code>3<\/code> عدد سیب، <code>5 apples<\/code> بخواهید. فهرست خرید جدید را با فراخوانی تابع <code>print_grocery_list<\/code> از بدنه تابع <code>modify_grocery_list<\/code> و ارسال آرگومان جدید <code>apples<\/code> چاپ کنید.<\/p><p>برای هفته آخر، مهمانی دارید و می‌خواهید پانچ میوه سرو کنید؛ بنابراین به <code>7 apples<\/code>، <code>11 oranges<\/code> و تعداد پیش‌فرض <code>mangos<\/code> نیاز خواهید داشت. فهرست خرید جدید را با فراخوانی تابع <code>print_grocery_list<\/code> از بدنه تابع <code>modify_grocery_list<\/code> و ارسال آرگومان‌های جدید <code>apples<\/code> و <code>oranges<\/code> چاپ کنید. <\/p><p>می‌توانید راه‌حل من را با کلیک روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً ابتدا خودتان آن را امتحان کنید و فقط در صورت گیر افتادن واقعی، راه‌حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid modify_grocery_list();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(modify_grocery_list());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"3 apples\\n7 oranges\\n13 mangos\\n5 apples\\n7 oranges\\n13 mangos\\n7 apples\\n11 oranges\\n13 mangos\\n\", stdout);\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.5976065953840479}], "solutions": [{"content": "#include <iostream>\nusing namespace std;\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE YOUR FUNCTION PROTOTYPE BELOW THIS LINE----\n\nvoid print_grocery_list(int apples = 3, int oranges = 7, int mangos = 13);\n\n//----WRITE YOUR FUNCTION PROTOTYPE ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n\nvoid modify_grocery_list() {\n    \n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE YOUR FUNCTION CALLS BELOW THIS LINE----\n    \n    print_grocery_list();\n    print_grocery_list(5);\n    print_grocery_list(7, 11);\n    \n    //----WRITE YOUR FUNCTION CALLS ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n}\n\nvoid print_grocery_list(int apples, int oranges, int mangos) { //----WRITE THE FUNCTION PARAMETER LIST WITHIN THE                                                                     ROUND BRACKET\n                                                               //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    cout << apples << \" apples\" << \"\\n\" << oranges << \" oranges\" << \"\\n\" << mangos << \" mangos\" << \"\\n\";\n}\n\n\n", "file_name": "exercise.cpp", "key": 0.4632600914388627}, {"content": "//", "file_name": "solution.txt", "key": 0.9572605287496627}], "quiz_title": "Using Default Argument Values - Grocery List"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

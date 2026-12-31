@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="6.35 Creating and Accessing Objects-farsi.html">
-    <title>ایجاد و دسترسی به شیءها | آکادمی پرو پرمیوم</title>
+    <title>ایجاد و دسترسی به اشیاء | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "ایجاد و دسترسی به شیءها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>ما از قبل یک کلاس <bdi class=\"ltr-token nowrap\">C++<\/bdi> به نام <code>Dog<\/code> اعلان کرده‌ایم که در فایل <code>Dog.h<\/code> قرار دارد (در ادامه این بخش با فایل هدر آشنا خواهیم شد).<\/p><p>در تابع <code>test_dog<\/code>، یک شیء از نوع <code>Dog<\/code> به نام <code>spot<\/code> ایجاد کنید و با استفاده از عملگر (<bdi class=\"ltr-token nowrap\">Operator<\/bdi>) <code>.<\/code>، ویژگی <code>name<\/code> را برابر با مقدار رشته‌ای <code>\"Spot\"<\/code> و ویژگی <code>age<\/code> را برابر با <code>5<\/code> قرار دهید.<br><\/p><p>می‌توانید با کلیک روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ، راه حل من را پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و تنها در صورتی که واقعاً گیر کردید، راه حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n#include \"Dog.h\"\n\nDog test_dog();\n\nnamespace {\n   \n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    Dog t = test_dog();\n    EXPECT_EQ(\"Spot\", t.name) << \"The dog's name should be Spot\";\n    EXPECT_EQ(5, t.age) << \"The dog's age should be 5\";\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.18879711126220133}], "solutions": [{"content": "#include \"Dog.h\"\n\nDog test_dog() {\n//---- WRITE YOUR CODE BELOW THIS LINE----\n\n    Dog spot;\n    spot.name = \"Spot\";\n    spot.age = 5;\n\n//---- WRITE YOUR CODE ABOVE THIS LINE----\n//---- DO NOT CHANGE THE CODE BELOW----\n    return spot;\n}", "file_name": "exercise.cpp", "key": 0.3449335552341535}, {"content": "//---- DO NOT MODIFY THIS FILE----\n\n#ifndef __DOG_H__\n#define __DOG_H__\n#include <string>\n\nclass Dog {\npublic:\n    std::string name;\n    int age;\n};\n\n#endif\n", "file_name": "Dog.h", "key": 0.9498097630839306}, {"content": "//", "file_name": "solution.txt", "key": 0.8875940860765195}]};
+            const quizData = {"title": "ایجاد و دسترسی به اشیاء", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>ما از قبل یک کلاس <bdi class=\"ltr-token nowrap\">C++<\/bdi> به نام <code>Dog<\/code> را اعلان کرده‌ایم که در فایل <code>Dog.h<\/code> قرار دارد (در بخش‌های بعدی با فایل‌ هدر آشنا خواهیم شد).<\/p><p>در تابع <code>test_dog<\/code>، یک شیء از کلاس <code>Dog<\/code> به نام <code>spot<\/code> ایجاد کنید و با استفاده از عملگر <code>.<\/code>، ویژگی <code>name<\/code> را برابر با رشته <code>\"Spot\"<\/code> و ویژگی <code>age<\/code> را برابر با <code>5<\/code> قرار دهید.<br><\/p><p>شما می‌توانید راه حل من را با کلیک بر روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورتی که واقعاً گیر کردید، راه حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n#include \"Dog.h\"\n\nDog test_dog();\n\nnamespace {\n   \n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    Dog t = test_dog();\n    EXPECT_EQ(\"Spot\", t.name) << \"The dog's name should be Spot\";\n    EXPECT_EQ(5, t.age) << \"The dog's age should be 5\";\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.18879711126220133}], "solutions": [{"content": "#include \"Dog.h\"\n\nDog test_dog() {\n//---- WRITE YOUR CODE BELOW THIS LINE----\n\n    Dog spot;\n    spot.name = \"Spot\";\n    spot.age = 5;\n\n//---- WRITE YOUR CODE ABOVE THIS LINE----\n//---- DO NOT CHANGE THE CODE BELOW----\n    return spot;\n}", "file_name": "exercise.cpp", "key": 0.3449335552341535}, {"content": "//---- DO NOT MODIFY THIS FILE----\n\n#ifndef __DOG_H__\n#define __DOG_H__\n#include <string>\n\nclass Dog {\npublic:\n    std::string name;\n    int age;\n};\n\n#endif\n", "file_name": "Dog.h", "key": 0.9498097630839306}, {"content": "//", "file_name": "solution.txt", "key": 0.8875940860765195}], "quiz_title": "Creating and Accessing Objects"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

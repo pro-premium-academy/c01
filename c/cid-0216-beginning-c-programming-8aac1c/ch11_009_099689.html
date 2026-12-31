@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "تابع‌ها و پروتوتایپ‌ها - تبدیل دماها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین برنامه‌ای ایجاد خواهید کرد که برای تبدیل دماهای فارنهایت به دماهای سلسیوس و کلوین از طریق استفاده از دو <bdi class=\"ltr-token nowrap\">تابع<\/bdi> استفاده می‌شود. <\/p><p>برای این برنامه، فرض کنید که <code>temperature will be represented as a double value<\/code>. <\/p><p>با تعریف <bdi class=\"ltr-token nowrap\">پروتوتایپ تابع<\/bdi> برای <bdi class=\"ltr-token nowrap\">تابع<\/bdi>های <code>fahrenheit_to_celsius<\/code> و <code>fahrenheit_to_kelvin<\/code> شروع کنید که هر دو <code>passed a double value<\/code> و <code>return a double value<\/code> هستند. <\/p><p>اکنون، در انتهای فایل، <bdi class=\"ltr-token nowrap\">تعریف تابع<\/bdi> کامل هر دو <bdi class=\"ltr-token nowrap\">تابع<\/bdi> را بنویسید. <\/p><p><bdi class=\"ltr-token nowrap\">تابع<\/bdi> <code>fahrenheit_to_celsius<\/code> یک <code>passed a Fahrenheit temperature<\/code> است و یک <code>returns a rounded Celsius temperature<\/code> برمی‌گرداند. برای گرد کردن مقدار بازگشتی می‌توانید از <bdi class=\"ltr-token nowrap\">تابع<\/bdi> &<bdi class=\"ltr-token nowrap\">lt<\/bdi>;<bdi class=\"ltr-token nowrap\">cmath<\/bdi>&<bdi class=\"ltr-token nowrap\">gt<\/bdi>; به نام <code>round<\/code> استفاده کنید. فرمول تبدیل فارنهایت به سلسیوس عبارت است از <code>(5.0/9.0)*(temperature - 32)<\/code>.  <\/p><p><bdi class=\"ltr-token nowrap\">تابع<\/bdi> <code>fahrenheit_to_kelvin<\/code> یک <code>passed a Fahrenheit temperature<\/code> است و یک <code>returns a rounded Kelvin temperature<\/code> برمی‌گرداند. فرمول تبدیل فارنهایت به کلوین عبارت است از <code>(5.0/9.0)*(temperature - 32) + 273<\/code>.<\/p><p>هنگام تعریف بدنه <bdi class=\"ltr-token nowrap\">تابع<\/bdi>های خود، قوانین <strong><bdi class=\"ltr-token nowrap\">PEMDAS<\/bdi><\/strong> را به خاطر بسپارید. <\/p><p>اکنون، از داخل <bdi class=\"ltr-token nowrap\">تابع<\/bdi> <code>temperature_conversion<\/code>، با فراخوانی <bdi class=\"ltr-token nowrap\">تابع<\/bdi>های مناسبی که تازه تعریف کرده‌اید و ارسال <bdi class=\"ltr-token nowrap\">متغیر<\/bdi> <code>fahrenheit_temperature<\/code>، <bdi class=\"ltr-token nowrap\">متغیر<\/bdi>های <code>celsius_temperature<\/code> و <code>kelvin_temperature<\/code> را <bdi class=\"ltr-token nowrap\">اعلان کردن<\/bdi> و <bdi class=\"ltr-token\">مقداردهی اولیه کردن<\/bdi> کنید. <\/p><p>نیازی به <bdi class=\"ltr-token nowrap\">اعلان کردن<\/bdi> یا <bdi class=\"ltr-token\">مقداردهی اولیه کردن<\/bdi> <bdi class=\"ltr-token nowrap\">متغیر<\/bdi> <code>fahrenheit_temperature<\/code> ندارید، زیرا این مورد از قبل به عنوان یک <bdi class=\"ltr-token nowrap\">پارامتر<\/bdi> از <bdi class=\"ltr-token nowrap\">تابع<\/bdi> <code>temperature_conversion<\/code> در دسترس شما است. <\/p><p><br><\/p><p>با کلیک بر روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ می‌توانید راه‌حل من را پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورتی که واقعاً گیر کردید، راه‌حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\ndouble fahrenheit_to_celsius(double);\ndouble fahrenheit_to_kelvin(double);\nvoid temperature_conversion(double);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    EXPECT_EQ(-40.0, fahrenheit_to_celsius(-40.0));\n    EXPECT_EQ(-18.0, fahrenheit_to_celsius(0.0));\n    EXPECT_EQ(0.0, fahrenheit_to_celsius(32.0));\n    EXPECT_EQ(233.0, fahrenheit_to_kelvin(-40));\n    EXPECT_EQ(255.0, fahrenheit_to_kelvin(0.0));\n    EXPECT_EQ(273.0, fahrenheit_to_kelvin(32.0));\n    \n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(temperature_conversion(89.0));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"The fahrenheit temperature 89 degrees is equivalent to 32 degrees celsius and 305 degrees kelvin.\", stdout);\n    \n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.5641704805793517}], "solutions": [{"content": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE YOUR FUNCTION PROTOTYPES BELOW THIS LINE----\n\ndouble fahrenheit_to_celsius(double);\ndouble fahrenheit_to_kelvin(double);\n\n//----WRITE YOUR FUNCTION PROTOTYPES ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n\nvoid temperature_conversion(double fahrenheit_temperature) {\n\n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE YOUR FUNCTION CALLS BELOW THIS LINE----\n    \n    double celsius_temperature = fahrenheit_to_celsius(fahrenheit_temperature);\n    double kelvin_temperature = fahrenheit_to_kelvin(fahrenheit_temperature);\n    \n    //----WRITE YOUR FUNCTION CALLS ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    \n    cout << \"The fahrenheit temperature \" << fahrenheit_temperature << \" degrees is equivalent to \" << celsius_temperature << \" degrees celsius and \" << kelvin_temperature << \" degrees kelvin.\";\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE YOUR FUNCTION DEFINITIONS BELOW THIS LINE----\n\ndouble fahrenheit_to_celsius(double temperature) {\n    return round(((temperature - 32)*5)/9);\n} \n\ndouble fahrenheit_to_kelvin(double temperature) {\n    return round(((temperature - 32)*5)/9 + 273);\n}", "file_name": "exercise.cpp", "key": 0.7310022176120377}, {"content": "//", "file_name": "solution.txt", "key": 0.8204986933325211}]};
+            const quizData = {"title": "تابع‌ها و پروتوتایپ‌ها - تبدیل دماها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین برنامه‌ای می‌سازید که از طریق استفاده از دو <bdi class=\"ltr-token nowrap\">function<\/bdi> برای تبدیل دماهای فارنهایت به دماهای سلسیوس و کلوین استفاده می‌شود.<\/p><p>برای این برنامه، فرض کنید که <code>temperature<\/code> به عنوان یک مقدار <bdi class=\"ltr-token nowrap\">double<\/bdi> نمایش داده می‌شود.<\/p><p>با تعریف <bdi class=\"ltr-token nowrap\">function prototype<\/bdi>ها برای تابع‌های <code>fahrenheit_to_celsius<\/code> و <code>fahrenheit_to_kelvin<\/code> شروع کنید که هر دو یک مقدار <bdi class=\"ltr-token nowrap\">double<\/bdi> را به عنوان <bdi class=\"ltr-token nowrap\">parameter<\/bdi> دریافت می‌کنند و یک مقدار <bdi class=\"ltr-token nowrap\">double<\/bdi> را برمی‌گردانند.<\/p><p>اکنون، در انتهای فایل، تعریف کامل هر دو تابع را بنویسید.<\/p><p>تابع <code>fahrenheit_to_celsius<\/code> یک دمای فارنهایت را دریافت می‌کند و یک دمای سلسیوس گرد شده را برمی‌گرداند. می‌توانید از تابع <bdi class=\"ltr-token nowrap\">&lt;cmath&gt;<\/bdi> به نام <code>round<\/code> برای گرد کردن مقدار بازگشتی استفاده کنید. فرمول تبدیل فارنهایت به سلسیوس عبارت است از <code>(5.0/9.0)*(temperature - 32)<\/code>.<\/p><p>تابع <code>fahrenheit_to_kelvin<\/code> یک دمای فارنهایت را دریافت می‌کند و یک دمای کلوین گرد شده را برمی‌گرداند. فرمول تبدیل فارنهایت به کلوین عبارت است از <code>(5.0/9.0)*(temperature - 32) + 273<\/code>.<\/p><p>قوانین <bdi class=\"ltr-token nowrap\">PEMDAS<\/bdi> را هنگام تعریف بدنه تابع‌های خود به خاطر بسپارید.<\/p><p>اکنون، از درون تابع <code>temperature_conversion<\/code>، با فراخوانی تابع‌های مناسبی که تازه تعریف کرده‌اید و ارسال <bdi class=\"ltr-token nowrap\">variable<\/bdi>ی <code>fahrenheit_temperature<\/code>، متغیرهای <code>celsius_temperature<\/code> و <code>kelvin_temperature<\/code> را اعلان و مقداردهی اولیه کنید.<\/p><p>نیازی به اعلان یا مقداردهی اولیه <bdi class=\"ltr-token nowrap\">variable<\/bdi>ی <code>fahrenheit_temperature<\/code> ندارید زیرا از قبل به عنوان یک <bdi class=\"ltr-token nowrap\">parameter<\/bdi> از تابع <code>temperature_conversion<\/code> در دسترس شما قرار دارد.<\/p><p><br><\/p><p>شما می‌توانید با کلیک کردن روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ، راه‌حل من را پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورت گیر افتادن واقعی، راه‌حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\ndouble fahrenheit_to_celsius(double);\ndouble fahrenheit_to_kelvin(double);\nvoid temperature_conversion(double);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    EXPECT_EQ(-40.0, fahrenheit_to_celsius(-40.0));\n    EXPECT_EQ(-18.0, fahrenheit_to_celsius(0.0));\n    EXPECT_EQ(0.0, fahrenheit_to_celsius(32.0));\n    EXPECT_EQ(233.0, fahrenheit_to_kelvin(-40));\n    EXPECT_EQ(255.0, fahrenheit_to_kelvin(0.0));\n    EXPECT_EQ(273.0, fahrenheit_to_kelvin(32.0));\n    \n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(temperature_conversion(89.0));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"The fahrenheit temperature 89 degrees is equivalent to 32 degrees celsius and 305 degrees kelvin.\", stdout);\n    \n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.5641704805793517}], "solutions": [{"content": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE YOUR FUNCTION PROTOTYPES BELOW THIS LINE----\n\ndouble fahrenheit_to_celsius(double);\ndouble fahrenheit_to_kelvin(double);\n\n//----WRITE YOUR FUNCTION PROTOTYPES ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n\nvoid temperature_conversion(double fahrenheit_temperature) {\n\n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE YOUR FUNCTION CALLS BELOW THIS LINE----\n    \n    double celsius_temperature = fahrenheit_to_celsius(fahrenheit_temperature);\n    double kelvin_temperature = fahrenheit_to_kelvin(fahrenheit_temperature);\n    \n    //----WRITE YOUR FUNCTION CALLS ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    \n    cout << \"The fahrenheit temperature \" << fahrenheit_temperature << \" degrees is equivalent to \" << celsius_temperature << \" degrees celsius and \" << kelvin_temperature << \" degrees kelvin.\";\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE YOUR FUNCTION DEFINITIONS BELOW THIS LINE----\n\ndouble fahrenheit_to_celsius(double temperature) {\n    return round(((temperature - 32)*5)/9);\n} \n\ndouble fahrenheit_to_kelvin(double temperature) {\n    return round(((temperature - 32)*5)/9 + 273);\n}", "file_name": "exercise.cpp", "key": 0.7310022176120377}, {"content": "//", "file_name": "solution.txt", "key": 0.8204986933325211}], "quiz_title": "Functions and Prototypes - Converting Temperatures"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

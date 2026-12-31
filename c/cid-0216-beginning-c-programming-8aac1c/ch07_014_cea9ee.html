@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- PRO_QUIZ_ENGINE_V11_8 -->
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="12.4 Section 07 Quiz-farsi.html">
-    <title>کوئیز بخش 07 | آکادمی پرو پرمیوم</title>
+    <title>آزمون بخش 07 | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +112,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +972,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1492,7 +1545,7 @@
         </dialog>
 
         <script>
-            const quizData = {"quiz_id": 4399254, "quiz_title": "کوئیز بخش 07", "questions": [{"_class": "assessment", "id": 2653548, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>0<\/p>", "<p>1<\/p>", "<p>“<bdi class=\"ltr-token nowrap\">start<\/bdi>”<\/p>", "<p>“<bdi class=\"ltr-token nowrap\">begin<\/bdi>”<\/p>"], "relatedLectureIds": "", "question": "<p>اندیس‌گذاری <bdi class=\"ltr-token nowrap\">Array<\/bdi>ها همیشه از زیروند ________ شروع می‌شود.<\/p>", "feedbacks": ["", "", "", ""]}, "correct_response": ["a"], "section": "", "question_plain": "Arrays are always indexed starting at subscript ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653558, "assessment_type": "multiple-choice", "prompt": {"question": "<p><bdi class=\"ltr-token nowrap\">Array<\/bdi> با نام <bdi class=\"ltr-token nowrap\">numbers<\/bdi> می‌تواند چند عدد صحیح (<bdi class=\"ltr-token nowrap\">Integer<\/bdi>) در خود جای دهد؟<\/p>\n\n<p><code>int numbers[10];<\/code> <\/p>", "relatedLectureIds": "", "answers": ["<p>11<\/p>", "<p>9<\/p>", "<p>10<\/p>", "<p>0<\/p>"], "feedbacks": ["", "", "", ""]}, "correct_response": ["c"], "section": "", "question_plain": "How many integers can the array named numbers contain?\n\nint numbers[10];", "related_lectures": []}, {"_class": "assessment", "id": 2653560, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["", "", "", ""], "question": "<p>کدام‌یک از موارد زیر یک تعریف معتبر برای <bdi class=\"ltr-token nowrap\">Array<\/bdi> در زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi> است؟<\/p>", "answers": ["<p><code>int numbers[0];<\/code> <\/p>", "<p><code>double 5numbers[5];<\/code> <\/p>", "<p><code>real numbers[5]; <\/code> <\/p>", "<p><code>float numbers[10];<\/code> <\/p>"], "relatedLectureIds": ""}, "correct_response": ["d"], "section": "", "question_plain": "Which of the following is a legal array definition in C++?", "related_lectures": []}, {"_class": "assessment", "id": 2653564, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "feedbacks": ["", "", "", ""], "question": "<p>زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi> نام یک <bdi class=\"ltr-token nowrap\">Array<\/bdi> را چگونه در نظر می‌گیرد:<\/p>", "answers": ["<p>تمام عناصر <bdi class=\"ltr-token nowrap\">Array<\/bdi><\/p>", "<p>یک <bdi class=\"ltr-token nowrap\">Variable<\/bdi><\/p>", "<p>محل قرارگیری اولین عنصر <bdi class=\"ltr-token nowrap\">Array<\/bdi> در حافظه<\/p>", "<p>اولین عنصر <bdi class=\"ltr-token nowrap\">Array<\/bdi><\/p>"]}, "correct_response": ["c"], "section": "", "question_plain": "C++ treats an array name as:", "related_lectures": []}, {"_class": "assessment", "id": 2653566, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>تمام عناصر یک <bdi class=\"ltr-token nowrap\">Array<\/bdi> باید:<\/p>", "feedbacks": ["", "", "", ""], "answers": ["<p>در داخل براکت‌های مربعی [ ] قرار گیرند<\/p>", "<p><bdi class=\"ltr-token nowrap\">Constant<\/bdi> باشند<\/p>", "<p>از نوع مقادیر ثابت (<bdi class=\"ltr-token nowrap\">Literal<\/bdi>) باشند <\/p>", "<p>از یک نوع داده باشند<\/p>"]}, "correct_response": ["d"], "section": "", "question_plain": "All array elements must be:", "related_lectures": []}, {"_class": "assessment", "id": 2653568, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p><code>cout &lt;&lt; temperatures[4] &lt;&lt; endl;<\/code> <\/p>", "<p><code>cout &lt;&lt; 100.7 &lt;&lt; endl;<\/code> <\/p>", "<p><code>cout &lt;&lt; temps[3] &lt;&lt; endl;<\/code> <\/p>", "<p><code>cout &lt;&lt; temperatures[3] &lt;&lt; endl;<\/code> <\/p>"], "question": "<p>با توجه به اعلان <bdi class=\"ltr-token nowrap\">Array<\/bdi> زیر، چگونه مقدار <code>100.7<\/code> را از آن چاپ می‌کنید؟<\/p>\n\n<p><code>double temperatures[] = {98.6, 95.2, 88.7, 100.7, 89.0}; <\/code> <\/p>", "feedbacks": ["", "", "", ""], "relatedLectureIds": ""}, "correct_response": ["d"], "section": "", "question_plain": "Given the following array declaration, how would you display 100.7  from the array?\n\ndouble temperatures[] = {98.6, 95.2, 88.7, 100.7, 89.0};", "related_lectures": []}, {"_class": "assessment", "id": 2653570, "assessment_type": "multiple-choice", "prompt": {"question": "<p>با توجه به اعلان <bdi class=\"ltr-token nowrap\">Array<\/bdi> زیر، کد روبه‌رو چه چیزی را چاپ می‌کند؟&<bdi class=\"ltr-token nowrap\">nbsp<\/bdi>;<\/p><pre class=\"prettyprint linenums\">double temperatures[] {98.6, 95.2, 88.7, 100.7, 89.0}; \ncout &lt;&lt; temperatures[5] &lt;&lt; endl;<\/pre>", "relatedLectureIds": "", "feedbacks": ["", "", "", ""], "answers": ["<p>داده‌های آشغال (<bdi class=\"ltr-token nowrap\">garbage data<\/bdi>)<\/p>", "<p>89.0<\/p>", "<p><bdi class=\"ltr-token nowrap\">Compile<\/bdi> نمی‌شود<\/p>", "<p>یک خطای «خارج از محدوده» (<bdi class=\"ltr-token\">out of range error<\/bdi>) ایجاد می‌کند<\/p>"]}, "correct_response": ["a"], "section": "", "question_plain": "Given the following array declaration, what would the following code display?&nbsp;double temperatures[] {98.6, 95.2, 88.7, 100.7, 89.0}; \ncout &lt;&lt; temperatures[5] &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 2653572, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p><code>vector&lt;double&gt; temperatures;<\/code> <\/p>", "<p><code>vector double temperatures;<\/code> <\/p>", "<p><code>vector[double] temperatures;<\/code> <\/p>", "<p><code>double vector temperatures<\/code> <\/p>"], "question": "<p>چگونه یک <bdi class=\"ltr-token nowrap\">Vector<\/bdi> به نام <bdi class=\"ltr-token nowrap\">temperatures<\/bdi> که شامل مقادیر اعشاری (<bdi class=\"ltr-token nowrap\">double<\/bdi>) است را تعریف می‌کنید؟<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", "", ""]}, "correct_response": ["a"], "section": "", "question_plain": "How would you define a vector named temperatures that contains doubles?", "related_lectures": []}, {"_class": "assessment", "id": 2653576, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p><code>length(temperatures); <\/code> <\/p>", "<p><code>temperatures.length();<\/code> <\/p>", "<p><code>temperatures.size();<\/code> <\/p>", "<p><code>temperatures.num_elements();<\/code> <\/p>"], "question": "<p>چگونه تعداد عناصر موجود در یک <bdi class=\"ltr-token nowrap\">Vector<\/bdi> به نام <bdi class=\"ltr-token nowrap\">temperatures<\/bdi> را به دست می‌آورید؟<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", "", ""]}, "correct_response": ["c"], "section": "", "question_plain": "How would you determine the number of elements contained in a vector named temperatures?", "related_lectures": []}, {"_class": "assessment", "id": 2653578, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["", "", "", ""], "answers": ["<p><bdi class=\"ltr-token nowrap\">Vector<\/bdi>ها همیشه نسبت به <bdi class=\"ltr-token nowrap\">Array<\/bdi>ها کارآمدتر هستند<\/p>", "<p><bdi class=\"ltr-token nowrap\">Array<\/bdi>ها فقط می‌توانند نوع داده پایه (<bdi class=\"ltr-token nowrap\">Primitive Type<\/bdi>) را ذخیره کنند<\/p>", "<p><bdi class=\"ltr-token nowrap\">Vector<\/bdi>ها می‌توانند ظرفیت خود را با اجرای برنامه تغییر دهند، اما <bdi class=\"ltr-token nowrap\">Array<\/bdi>ها اندازه ثابتی دارند<\/p>", "<p>عناصر <bdi class=\"ltr-token nowrap\">Vector<\/bdi> را نمی‌توان با استفاده از زیروند آن‌ها فراخوانی کرد<\/p>"], "question": "<p>یکی از راه‌هایی که <bdi class=\"ltr-token nowrap\">Vector<\/bdi>ها و <bdi class=\"ltr-token nowrap\">Array<\/bdi>ها با هم تفاوت دارند چیست؟<\/p>", "relatedLectureIds": ""}, "correct_response": ["c"], "section": "", "question_plain": "What is one way that vectors and arrays are different?", "related_lectures": []}], "quiz_description": null};
+            const quizData = {"quiz_id": 4399254, "quiz_title": "آزمون بخش 07", "questions": [{"_class": "assessment", "id": 2653548, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>0<\/p>", "<p>1<\/p>", "<code class=\"quiz-code-option\" dir=\"ltr\">“start”<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">“begin”<\/code>"], "relatedLectureIds": "", "question": "<p>اندیس‌گذاری <bdi class=\"ltr-token nowrap\">Array<\/bdi>ها همیشه از چه شماره‌ای شروع می‌شود؟<\/p>", "feedbacks": ["این گزینه صحیح است زیرا در زبان برنامه‌نویسی <bdi class=\"ltr-token nowrap\">C++<\/bdi>، اندیس‌گذاری آرایه‌ها همیشه از صفر شروع می‌شود.", "این گزینه نادرست است؛ اندیس آرایه‌ها از یک شروع نمی‌شود.", "این گزینه نادرست است، زیرا اندیس‌ها از نوع عددی هستند نه رشته‌ای.", "این گزینه نادرست است و کلیدواژه <bdi class=\"ltr-token nowrap\">begin<\/bdi> برای اندیس‌گذاری آرایه استفاده نمی‌شود."], "explanation": "در زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi>، آرایه‌ها از اندیس صفر شروع می‌شوند، به این معنا که اولین عنصر دارای اندیس 0 است."}, "correct_response": ["a"], "section": "", "question_plain": "Arrays are always indexed starting at subscript ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653558, "assessment_type": "multiple-choice", "prompt": {"question": "<p>آرایه با نام <bdi class=\"ltr-token nowrap\">numbers<\/bdi> توانایی نگهداری چند عدد صحیح را دارد؟<\/p>\n<pre dir=\"ltr\"><code class=\"language-plaintext\">int numbers[10];<\/code><\/pre>", "relatedLectureIds": "", "answers": ["<p>11<\/p>", "<p>9<\/p>", "<p>10<\/p>", "<p>0<\/p>"], "feedbacks": ["این گزینه نادرست است؛ اندازه تعیین شده در براکت تعداد دقیق عناصر را مشخص می‌کند.", "این گزینه نادرست است زیرا اندازه آرایه دقیقاً همان مقدار داخل براکت است.", "این گزینه صحیح است زیرا اندازه آرایه در تعریف آن برابر با 10 تعیین شده است.", "این گزینه نادرست است؛ اندازه آرایه صفر نیست."], "explanation": "هنگامی که یک <bdi class=\"ltr-token nowrap\">Array<\/bdi> با اندازه مشخص (مانند 10) تعریف می‌شود، ظرفیت آن دقیقاً به همان تعداد عنصر خواهد بود."}, "correct_response": ["c"], "section": "", "question_plain": "How many integers can the array named numbers contain?\n\nint numbers[10];", "related_lectures": []}, {"_class": "assessment", "id": 2653560, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["این گزینه نادرست است زیرا اندازه آرایه نمی‌تواند صفر باشد.", "این گزینه نادرست است زیرا نام متغیر نمی‌تواند با عدد شروع شود.", "این گزینه نادرست است زیرا واژه کلیدی <bdi class=\"ltr-token nowrap\">real<\/bdi> در <bdi class=\"ltr-token nowrap\">C++<\/bdi> برای تعریف نوع اعشاری وجود ندارد.", "این گزینه صحیح است زیرا از نوع داده معتبر <bdi class=\"ltr-token nowrap\">float<\/bdi> و ساختار صحیح نام‌گذاری استفاده کرده است."], "question": "<p>کدام‌یک از موارد زیر یک تعریف معتبر برای <bdi class=\"ltr-token nowrap\">Array<\/bdi> در زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi> محسوب می‌شود؟<\/p>", "answers": ["<code class=\"quiz-code-option\" dir=\"ltr\">int numbers[0];<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">double 5numbers[5];<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">real numbers[5];<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">float numbers[10];<\/code>"], "relatedLectureIds": "", "explanation": "تعریف صحیح آرایه در <bdi class=\"ltr-token nowrap\">C++<\/bdi> نیازمند تعیین نوع داده معتبر، نام‌گذاری درست شناسه و اندازه عددی مثبت است."}, "correct_response": ["d"], "section": "", "question_plain": "Which of the following is a legal array definition in C++?", "related_lectures": []}, {"_class": "assessment", "id": 2653564, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ نام آرایه به تمام عناصر اشاره مستقیم ندارد بلکه یک آدرس پایه است.", "این گزینه نادرست است؛ نام آرایه یک متغیر ساده نیست.", "این گزینه صحیح است زیرا نام آرایه در واقع به آدرس حافظه مربوط به اولین عنصر آن اشاره می‌کند.", "این گزینه نادرست است؛ نام آرایه برابر با آدرس حافظه است نه مقدار اولین عنصر."], "question": "<p>زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi> نام یک <bdi class=\"ltr-token nowrap\">Array<\/bdi> را به عنوان چه چیزی در نظر می‌گیرد؟<\/p>", "answers": ["<p>تمام عناصر آرایه<\/p>", "<p>یک متغیر معمولی<\/p>", "<p>مکان حافظه اولین عنصر آرایه<\/p>", "<p>خود اولین عنصر آرایه<\/p>"], "explanation": "در <bdi class=\"ltr-token nowrap\">C++<\/bdi>، نام <bdi class=\"ltr-token nowrap\">Array<\/bdi> معادل آدرس حافظه محل قرارگیری اولین عنصر آن است که به مدیریت حافظه کمک می‌کند."}, "correct_response": ["c"], "section": "", "question_plain": "C++ treats an array name as:", "related_lectures": []}, {"_class": "assessment", "id": 2653566, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>تمامی عناصر یک <bdi class=\"ltr-token nowrap\">Array<\/bdi> باید دارای چه ویژگی‌ای باشند؟<\/p>", "feedbacks": ["این گزینه نادرست است؛ براکت‌ها فقط برای تعریف یا دسترسی استفاده می‌شوند نه محصور کردن تک‌تک عناصر در بدنه مقداردهی اولیه به این شکل.", "این گزینه نادرست است؛ عناصر آرایه می‌توانند متغیر و قابل تغییر باشند.", "این گزینه نادرست است؛ عناصر آرایه الزامی به لیترال بودن ندارند.", "این گزینه صحیح است؛ یکی از ویژگی‌های اصلی آرایه‌ها همگن بودن و داشتن نوع داده یکسان برای همه عناصر است."], "answers": ["<p>در داخل براکت‌های مربعی [ ] محصور شوند<\/p>", "<p>از نوع ثابت باشند<\/p>", "<p>به صورت لیترال باشند<\/p>", "<p>از یک نوع داده باشند<\/p>"], "explanation": "ساختار <bdi class=\"ltr-token nowrap\">Array<\/bdi> ایجاب می‌کند که تمامی عناصر تشکیل‌دهنده آن از یک <bdi class=\"ltr-token nowrap\">Primitive Type<\/bdi> یا نوع داده واحد باشند."}, "correct_response": ["d"], "section": "", "question_plain": "All array elements must be:", "related_lectures": []}, {"_class": "assessment", "id": 2653568, "assessment_type": "multiple-choice", "prompt": {"answers": ["<code class=\"quiz-code-option\" dir=\"ltr\">cout &lt;&lt; temperatures[4] &lt;&lt; endl;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">cout &lt;&lt; 100.7 &lt;&lt; endl;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">cout &lt;&lt; temps[3] &lt;&lt; endl;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">cout &lt;&lt; temperatures[3] &lt;&lt; endl;<\/code>"], "question": "<p>با توجه به اعلان آرایه زیر، چگونه می‌توانید مقدار <code>100.7<\/code> را از آرایه نمایش دهید؟<\/p>\n<pre dir=\"ltr\"><code class=\"language-c\">double temperatures[] = {98.6, 95.2, 88.7, 100.7, 89.0};<\/code><\/pre>", "feedbacks": ["این گزینه نادرست است زیرا شاخص 4 به پنجمین عنصر آرایه (89.0) اشاره دارد.", "این گزینه مقدار مستقیم را چاپ می‌کند نه مقدار ذخیره شده در آرایه.", "نام آرایه در این گزینه به اشتباه <bdi class=\"ltr-token nowrap\">temps<\/bdi> نوشته شده است در حالی که نام آن <bdi class=\"ltr-token nowrap\">temperatures<\/bdi> است.", "این گزینه صحیح است زیرا شاخص 3 به چهارمین عنصر آرایه یعنی 100.7 اشاره می‌کند (شماره‌گذاری از صفر شروع می‌شود)."], "relatedLectureIds": "", "explanation": "در زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi>، آرایه‌ها از شاخص‌گذاری مبتنی بر صفر استفاده می‌کنند؛ بنابراین برای دسترسی به چهارمین عنصر باید از شاخص 3 استفاده شود."}, "correct_response": ["d"], "section": "", "question_plain": "Given the following array declaration, how would you display 100.7  from the array?\n\ndouble temperatures[] = {98.6, 95.2, 88.7, 100.7, 89.0};", "related_lectures": []}, {"_class": "assessment", "id": 2653570, "assessment_type": "multiple-choice", "prompt": {"question": "<p>با توجه به اعلان آرایه زیر، کد روبه‌رو چه چیزی را نمایش خواهد داد؟&nbsp;<\/p><pre dir=\"ltr\" class=\"prettyprint linenums\">double temperatures[] {98.6, 95.2, 88.7, 100.7, 89.0}; \ncout &lt;&lt; temperatures[5] &lt;&lt; endl;<\/pre>", "relatedLectureIds": "", "feedbacks": ["این گزینه صحیح است؛ دسترسی به شاخص 5 در یک آرایه با 5 عنصر منجر به رفتار تعریف‌نشده (<bdi class=\"ltr-token nowrap\">UB<\/bdi>) و خواندن داده‌های نامعتبر حافظه می‌شود.", "این گزینه نادرست است زیرا شاخص 5 به عنصر خارج از محدوده اشاره دارد و آخرین عنصر در شاخص 4 قرار دارد.", "این گزینه نادرست است، زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi> دسترسی به شاخص خارج از محدوده را در زمان کامپایل بررسی نمی‌کند بنابراین کامپایل با موفقیت انجام می‌شود.", "این گزینه نادرست است زیرا زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi> استثنای مدیریت شده‌ای برای خروج از محدوده آرایه‌های سنتی تولید نمی‌کند."], "answers": ["<p>داده‌های نامعتبر یا زباله حافظه<\/p>", "<p>89.0<\/p>", "<p>کد کامپایل نخواهد شد<\/p>", "<p>یک خطای \"خارج از محدوده\" تولید می‌کند<\/p>"], "explanation": "دسترسی به عناصر آرایه فراتر از اندازه مشخص شده در <bdi class=\"ltr-token nowrap\">C++<\/bdi> منجر به رفتار تعریف‌نشده (<bdi class=\"ltr-token nowrap\">UB<\/bdi>) می‌شود که ممکن است مقادیر تصادفی یا زباله حافظه را نمایش دهد."}, "correct_response": ["a"], "section": "", "question_plain": "Given the following array declaration, what would the following code display?&nbsp;double temperatures[] {98.6, 95.2, 88.7, 100.7, 89.0}; \ncout &lt;&lt; temperatures[5] &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 2653572, "assessment_type": "multiple-choice", "prompt": {"answers": ["<code class=\"quiz-code-option\" dir=\"ltr\">vector&lt;double&gt; temperatures;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">vector double temperatures;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">vector[double] temperatures;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">double vector temperatures<\/code>"], "question": "<p>چگونه می‌توانید یک <bdi class=\"ltr-token nowrap\">vector<\/bdi> به نام <bdi class=\"ltr-token nowrap\">temperatures<\/bdi> که شامل اعداد اعشاری (<bdi class=\"ltr-token nowrap\">double<\/bdi>) است را تعریف کنید؟<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه صحیح است؛ <bdi class=\"ltr-token nowrap\">vector<\/bdi> یک الگو (<bdi class=\"ltr-token nowrap\">template<\/bdi>) در کتابخانه استاندارد <bdi class=\"ltr-token nowrap\">STL<\/bdi> است و نوع داده آن درون علامت‌های زاویه‌دار قرار می‌گیرد.", "این گزینه نادرست است زیرا نحو صحیح استفاده از الگوها در <bdi class=\"ltr-token nowrap\">vector<\/bdi> رعایت نشده است.", "این گزینه نادرست است؛ در <bdi class=\"ltr-token nowrap\">C++<\/bdi> برای تعیین نوع داده <bdi class=\"ltr-token nowrap\">vector<\/bdi> از علامت‌های [] استفاده نمی‌شود.", "این گزینه نادرست است و ترتیب کلمات کلیدی و نحو تعریف <bdi class=\"ltr-token nowrap\">vector<\/bdi> کاملاً اشتباه است."], "explanation": "برای تعریف یک <bdi class=\"ltr-token nowrap\">vector<\/bdi> در <bdi class=\"ltr-token nowrap\">STL<\/bdi> باید از نحو <code>vector&lt;نوع_داده&gt; نام_متغیر;<\/code> استفاده کرد."}, "correct_response": ["a"], "section": "", "question_plain": "How would you define a vector named temperatures that contains doubles?", "related_lectures": []}, {"_class": "assessment", "id": 2653576, "assessment_type": "multiple-choice", "prompt": {"answers": ["<code class=\"quiz-code-option\" dir=\"ltr\">length(temperatures);<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">temperatures.length();<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">temperatures.size();<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">temperatures.num_elements();<\/code>"], "question": "<p>چگونه می‌توانید تعداد عناصر موجود در یک <bdi class=\"ltr-token nowrap\">vector<\/bdi> به نام <bdi class=\"ltr-token nowrap\">temperatures<\/bdi> را تعیین کنید؟<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ تابع عمومی <bdi class=\"ltr-token nowrap\">length<\/bdi> وجود ندارد.", "این گزینه نادرست است؛ کلاس <bdi class=\"ltr-token nowrap\">vector<\/bdi> متدی به نام <bdi class=\"ltr-token nowrap\">length<\/bdi> ندارد.", "این گزینه صحیح است؛ متد <bdi class=\"ltr-token nowrap\">size()<\/bdi> تعداد عناصر موجود در یک <bdi class=\"ltr-token nowrap\">vector<\/bdi> را بازمی‌گرداند.", "این گزینه نادرست است زیرا متدی با نام <bdi class=\"ltr-token nowrap\">num_elements()<\/bdi> در <bdi class=\"ltr-token nowrap\">vector<\/bdi> تعریف نشده است."], "explanation": "برای دریافت تعداد عناصر یک <bdi class=\"ltr-token nowrap\">vector<\/bdi> در کتابخانه <bdi class=\"ltr-token nowrap\">STL<\/bdi> از متد <bdi class=\"ltr-token nowrap\">size()<\/bdi> استفاده می‌شود."}, "correct_response": ["c"], "section": "", "question_plain": "How would you determine the number of elements contained in a vector named temperatures?", "related_lectures": []}, {"_class": "assessment", "id": 2653578, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["این گزینه نادرست است؛ در برخی سناریوهای خاص، آرایه‌های سنتی سربار کمتر و سرعت بیشتری دارند.", "این گزینه نادرست است؛ آرایه‌ها می‌توانند انواع داده‌های سفارشی و شیءگرا را نیز ذخیره کنند.", "این گزینه صحیح است؛ <bdi class=\"ltr-token nowrap\">vector<\/bdi>ها به صورت پویا اندازه خود را تغییر می‌دهند، در حالی که اندازه آرایه‌های سنتی ثابت است.", "این گزینه نادرست است؛ عناصر <bdi class=\"ltr-token nowrap\">vector<\/bdi> دقیقاً مانند آرایه‌ها با استفاده از عملگر شاخص ([]) قابل دسترسی هستند."], "answers": ["<p><bdi class=\"ltr-token nowrap\">vector<\/bdi>ها همیشه کارآمدتر از آرایه‌ها هستند<\/p>", "<p>آرایه‌ها فقط می‌توانند انواع داده پایه را ذخیره کنند<\/p>", "<p><bdi class=\"ltr-token nowrap\">vector<\/bdi>ها می‌توانند ظرفیت خود را در طول اجرای برنامه تغییر دهند، اما اندازه آرایه‌ها ثابت است<\/p>", "<p>به عناصر <bdi class=\"ltr-token nowrap\">vector<\/bdi> نمی‌توان با استفاده از عملگر شاخص دسترسی پیدا کرد<\/p>"], "question": "<p>یکی از تفاوت‌های اصلی میان <bdi class=\"ltr-token nowrap\">vector<\/bdi>ها و آرایه‌ها چیست؟<\/p>", "relatedLectureIds": "", "explanation": "مزیت اصلی <bdi class=\"ltr-token nowrap\">vector<\/bdi> نسبت به آرایه‌های سنتی، قابلیت تغییر اندازه پویا (<bdi class=\"ltr-token nowrap\">dynamic resizing<\/bdi>) در حین اجرای برنامه است."}, "correct_response": ["c"], "section": "", "question_plain": "What is one way that vectors and arrays are different?", "related_lectures": []}], "quiz_description": null};
             let correct = new Set();
             let incorrect = new Set();
             let formattedQuestions = [];
@@ -1509,8 +1562,19 @@
             }
 
             function main() {
-                if (quizContainerElement.innerHTML.trim() !== "") return;
+                if (!quizContainerElement || quizContainerElement.innerHTML.trim() !== "") return;
                 buildQuizQuestions();
+            }
+
+            function parseCorrectIndex(rawCode) {
+                if (typeof rawCode === "number" && Number.isInteger(rawCode) && rawCode >= 0) {
+                    return rawCode;
+                }
+                const s = String(rawCode == null ? "" : rawCode).toLowerCase().trim();
+                if (!s) return -1;
+                if (/^\d+$/.test(s)) return parseInt(s, 10);
+                const code = s.charCodeAt(0) - 97;
+                return code >= 0 && code < 26 ? code : -1;
             }
 
             function buildQuizQuestions() {
@@ -1518,21 +1582,25 @@
                 correct.clear();
                 incorrect.clear();
 
-                const quizTitle = quizData.quiz_title || "آزمون خودارزیابی";
-                document.title = quizTitle.replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
+                const quizTitle = quizData.quiz_title || quizData.title || "آزمون خودارزیابی";
+                document.title = String(quizTitle).replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
                 quizTitleElement.innerHTML = quizTitle;
 
-                if (quizData.quiz_description && String(quizData.quiz_description).trim() !== "" && String(quizData.quiz_description) !== "null") {
-                    quizDescriptionElement.innerHTML = quizData.quiz_description;
+                const descVal = quizData.quiz_description || quizData.description;
+                if (descVal && String(descVal).trim() !== "" && String(descVal) !== "null") {
+                    quizDescriptionElement.innerHTML = descVal;
                     quizDescriptionElement.hidden = false;
                 }
 
-                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent) !== "null") {
+                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent).trim() !== "" && String(quizData.pass_percent).trim().toLowerCase() !== "null") {
                     document.getElementById("pass-percent").textContent = toFaDigits(quizData.pass_percent) + "٪";
                     document.getElementById("pass-percent-wrapper").hidden = false;
                 }
 
-                const rawQuestions = Array.isArray(quizData.questions) ? [...quizData.questions] : [];
+                const sourceList = Array.isArray(quizData.questions)
+                    ? quizData.questions
+                    : (Array.isArray(quizData.assessments) ? quizData.assessments : []);
+                const rawQuestions = [...sourceList];
                 document.getElementById("total-questions-count").textContent = toFaDigits(rawQuestions.length);
 
                 formattedQuestions = rawQuestions.map(function(q, idx) { return formatSingleQuestionData(q, idx + 1); });
@@ -1547,9 +1615,15 @@
                 const prompt = singleQuizData.prompt || {};
                 const rawAnswers = Array.isArray(prompt.answers) ? prompt.answers : [];
                 const rawFeedbacks = Array.isArray(prompt.feedbacks) ? prompt.feedbacks : [];
-                const correctResp = Array.isArray(singleQuizData.correct_response) ? singleQuizData.correct_response : ["a"];
+                const correctResp = Array.isArray(singleQuizData.correct_response) && singleQuizData.correct_response.length > 0
+                    ? singleQuizData.correct_response
+                    : ["a"];
                 const correctIndices = new Set(
-                    correctResp.map(function(c) { return String(c).toLowerCase().trim().charCodeAt(0) - 97; })
+                    correctResp.map(parseCorrectIndex).filter(function(i) { return i >= 0; })
+                );
+                const isMulti = (
+                    String(singleQuizData.assessment_type || "").toLowerCase() === "multi-select" ||
+                    correctIndices.size > 1
                 );
 
                 const optionItems = rawAnswers.map(function(ansHtml, i) {
@@ -1572,16 +1646,57 @@
                     id: String(singleQuizData.id || seqNum),
                     question: prompt.question || "",
                     explanation: prompt.explanation || "",
+                    isMulti: isMulti,
                     options: optionItems
                 };
             }
 
+            function handleOptionBoxClick(ev, optionId, isMulti) {
+                if (ev && ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "LABEL" || ev.target.closest("label") || ev.target.closest("a"))) {
+                    return;
+                }
+                const inp = document.getElementById(optionId);
+                if (!inp) return;
+                if (isMulti) {
+                    inp.checked = !inp.checked;
+                } else {
+                    inp.checked = true;
+                }
+            }
+
+            function isLtrQuizOption(optHtml) {
+                const raw = String(optHtml || "");
+                if (/<pre\b|class=["'][^"']*quiz-code-option/i.test(raw)) return true;
+                const tmp = document.createElement("div");
+                tmp.innerHTML = raw;
+                const txt = (tmp.textContent || "").replace(/\u00a0/g, " ").trim();
+                if (!txt) return false;
+                if (/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(txt)) return false;
+                return /[A-Za-z0-9+\-\u2013\u2014\u2212*/%&|^~!<>=(){}\[\];:'"`\\@#$]/.test(txt);
+            }
+
             function renderSingleQuestion(qObj, qIdx) {
+                const inputType = qObj.isMulti ? "checkbox" : "radio";
+                const multiTag = qObj.isMulti ? ' <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">(چندگزینه‌ای)</span>' : "";
+                const allOptionsLtr = qObj.options.length > 0 && qObj.options.every(function(opt) {
+                    return isLtrQuizOption(opt.html);
+                });
                 const optionsHTML = qObj.options.map(function(opt, optIdx) {
                     const optionId = "q_" + qObj.id + "_opt_" + optIdx;
+                    const isPreOpt = /<pre\b/i.test(opt.html || "");
+                    const isLtrOpt = allOptionsLtr || isLtrQuizOption(opt.html);
+                    let rowCls = "question-lable";
+                    if (allOptionsLtr) {
+                        rowCls += " is-ltr-row";
+                    } else if (isLtrOpt) {
+                        rowCls += " is-ltr-option";
+                    }
+                    if (isPreOpt) {
+                        rowCls += " is-code-block-option";
+                    }
                     return (
-                        '<div class="question-lable" data-opt-idx="' + optIdx + '" onclick="document.getElementById('' + optionId + '').checked = true;">' +
-                            '<input type="radio" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" />' +
+                        '<div class="' + rowCls + '" data-opt-idx="' + optIdx + '" data-option-id="' + optionId + '">' +
+                            '<input type="' + inputType + '" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" style="width:20px;height:20px;margin-top:4px;accent-color:var(--brand-primary);flex-shrink:0;cursor:pointer;" />' +
                             '<label for="' + optionId + '">' + opt.html + '</label>' +
                         '</div>'
                     );
@@ -1591,7 +1706,7 @@
                 container.innerHTML =
                     '<form data-q-index="' + qIdx + '" class="single-question-container" onsubmit="submitButtonListener(event)">' +
                         '<div class="question-header-row">' +
-                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + '</span>' +
+                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + multiTag + '</span>' +
                             '<button type="button" onclick="renderExplanation(' + qIdx + ')" class="explanation-btn">راهنمای گزینه‌ها</button>' +
                         '</div>' +
                         '<div class="question-body-text">' + qObj.question + '</div>' +
@@ -1599,6 +1714,13 @@
                         '<div id="feedback-box-' + qObj.id + '" class="inline-feedback-box"></div>' +
                         '<div><button type="submit" class="pro-submit-btn">ثبت و بررسی پاسخ</button></div>' +
                     '</form>';
+
+                container.querySelectorAll(".question-lable").forEach(function(rowEl) {
+                    const optId = rowEl.getAttribute("data-option-id");
+                    rowEl.addEventListener("click", function(ev) {
+                        handleOptionBoxClick(ev, optId, qObj.isMulti);
+                    });
+                });
                 quizContainerElement.appendChild(container);
             }
 
@@ -1607,18 +1729,27 @@
                 const form = e.target;
                 const qIdx = Number(form.dataset.qIndex);
                 const qObj = formattedQuestions[qIdx];
-                const selectedRadio = form.querySelector('input[type="radio"]:checked');
+                const checkedInputs = Array.from(form.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked'));
 
-                if (!selectedRadio) {
+                if (checkedInputs.length === 0) {
                     if (typeof proShowToast === 'function') {
                         proShowToast("لطفاً ابتدا یکی از گزینه‌ها را انتخاب کنید");
                     }
                     return;
                 }
 
-                const chosenOptIdx = Number(selectedRadio.value);
-                const chosenOpt = qObj.options[chosenOptIdx];
-                const isCorrect = Boolean(chosenOpt && chosenOpt.isCorrect);
+                const chosenSet = new Set(checkedInputs.map(function(inp) { return Number(inp.value); }));
+                const correctSet = new Set();
+                qObj.options.forEach(function(opt, idx) {
+                    if (opt.isCorrect) correctSet.add(idx);
+                });
+
+                let isCorrect = (chosenSet.size === correctSet.size);
+                if (isCorrect) {
+                    chosenSet.forEach(function(i) {
+                        if (!correctSet.has(i)) isCorrect = false;
+                    });
+                }
 
                 if (isCorrect) {
                     correct.add(qObj.id);
@@ -1632,13 +1763,21 @@
                 form.querySelectorAll(".question-lable").forEach(function(el) {
                     el.classList.remove("correct-answer", "incorrect-answer");
                 });
-                selectedRadio.closest(".question-lable").classList.add(isCorrect ? "correct-answer" : "incorrect-answer");
+                checkedInputs.forEach(function(inp) {
+                    const idx = Number(inp.value);
+                    const optOk = Boolean(qObj.options[idx] && qObj.options[idx].isCorrect);
+                    const row = inp.closest(".question-lable");
+                    if (row) row.classList.add(optOk ? "correct-answer" : "incorrect-answer");
+                });
 
                 const fbBox = document.getElementById("feedback-box-" + qObj.id);
                 if (fbBox) {
                     const statusPrefix = isCorrect ? "<strong>پاسخ صحیح:</strong> " : "<strong>پاسخ نادرست:</strong> ";
-                    const fbText = (chosenOpt && chosenOpt.feedback) ? chosenOpt.feedback : (qObj.explanation || "");
-                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "این گزینه صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
+                    const chosenFeedbacks = Array.from(chosenSet)
+                        .map(function(i) { return (qObj.options[i] && qObj.options[i].feedback) ? qObj.options[i].feedback : ""; })
+                        .filter(Boolean);
+                    const fbText = chosenFeedbacks.length > 0 ? chosenFeedbacks.join("<br>") : (qObj.explanation || "");
+                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "پاسخ انتخابی کامل یا صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
                     fbBox.className = "inline-feedback-box " + (isCorrect ? "show-correct" : "show-incorrect");
                 }
             }
@@ -1656,10 +1795,12 @@
                     if (!qObj) return;
                     form.querySelectorAll(".question-lable").forEach(function(el, idx) {
                         el.classList.remove("correct-answer", "incorrect-answer");
+                        const inp = el.querySelector('input[type="radio"], input[type="checkbox"]');
                         if (qObj.options[idx] && qObj.options[idx].isCorrect) {
                             el.classList.add("correct-answer");
-                            const radio = el.querySelector('input[type="radio"]');
-                            if (radio) radio.checked = true;
+                            if (inp) inp.checked = true;
+                        } else if (inp) {
+                            inp.checked = false;
                         }
                     });
                 });
@@ -1670,25 +1811,40 @@
                 if (!qObj) return;
 
                 let htmlParts = [];
-                if (qObj.explanation && String(qObj.explanation).trim() !== "") {
-                    htmlParts.push('<div style="margin-bottom:12px;">' + qObj.explanation + '</div>');
+                if (qObj.explanation && String(qObj.explanation).trim() !== "" && String(qObj.explanation).trim().toLowerCase() !== "null") {
+                    htmlParts.push(
+                        '<div style="margin-bottom:14px;padding:12px 14px;border-radius:10px;background:var(--brand-soft);border-inline-start:3px solid var(--brand-primary);line-height:1.8;">' +
+                        '<div style="font-size:0.8rem;font-weight:800;color:var(--brand-primary);margin-bottom:4px;">تحلیل کلی سوال</div>' +
+                        '<div>' + qObj.explanation + '</div>' +
+                        '</div>'
+                    );
                 }
 
                 const optionFeedbacks = qObj.options
                     .map(function(opt, idx) {
-                        if (!opt.feedback && !opt.isCorrect) return "";
+                        const cleanFb = (opt.feedback && String(opt.feedback).trim().toLowerCase() !== "null") ? String(opt.feedback).trim() : "";
                         const badge = opt.isCorrect
                             ? '<span style="color:var(--success-text);font-weight:800;">[گزینه صحیح]</span>'
-                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ']</span>';
-                        return '<div style="padding:10px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + opt.html + '<div style="margin-top:4px;color:var(--text-muted);font-size:0.85rem;">' + (opt.feedback || "") + '</div></div>';
-                    })
-                    .filter(Boolean);
+                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ' — نادرست]</span>';
+                        const fbHtml = cleanFb
+                            ? '<div style="margin-top:6px;color:var(--text-muted);font-size:0.88rem;line-height:1.75;">' + cleanFb + '</div>'
+                            : '<div style="margin-top:4px;color:var(--text-muted);font-size:0.84rem;opacity:0.75;">' + (opt.isCorrect ? 'این گزینه پاسخ صحیح سوال است.' : 'این گزینه صحیح نیست.') + '</div>';
+                        const optIsLtr = isLtrQuizOption(opt.html);
+                        const optIsBlock = /<pre\b/i.test(opt.html || "");
+                        const optSpan = optIsLtr
+                            ? (optIsBlock
+                                ? '<div dir="ltr" style="direction:ltr;text-align:left;unicode-bidi:isolate;margin-top:6px;">' + opt.html + '</div>'
+                                : '<span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;">' + opt.html + '</span>')
+                            : '<span>' + opt.html + '</span>';
+                        return '<div style="padding:11px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + optSpan + fbHtml + '</div>';
+                    });
 
                 if (optionFeedbacks.length > 0) {
                     htmlParts.push(optionFeedbacks.join(""));
                 }
 
                 modalTextElement.innerHTML = htmlParts.length > 0 ? htmlParts.join("") : "توضیح بیشتری برای این سوال ثبت نشده است.";
+                if (typeof enhanceAllCodeBlocks === 'function') enhanceAllCodeBlocks();
                 dialog.showModal();
             }
 
@@ -1971,8 +2127,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

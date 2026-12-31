@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="7.8 Using the Arithmetic Operators-farsi.html">
-    <title>استفاده از عملگرهای محاسباتی | آکادمی پرو پرمیوم</title>
+    <title>استفاده از عملگرهای حسابی | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "استفاده از عملگرهای محاسباتی", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین، برنامه‌ای خواهید نوشت که از عملگرهای محاسباتی برای دستکاری یک عدد صحیح (<bdi class=\"ltr-token nowrap\">integer<\/bdi>) ارائه‌شده استفاده می‌کند.<\/p><p>نیازی نیست متغیر <code>number<\/code> را اعلان کنید (<bdi class=\"ltr-token nowrap\">declare<\/bdi>)؛ این متغیر از پیش اعلان شده و توسط آزمون‌گر خودکار روی مقادیر مختلفی تنظیم می‌شود.<\/p><p>برای تکمیل این تمرین، باید مقدار موجود در متغیر <code>number<\/code> را با استفاده از مقدار فعلی به عنوان آرگومان (<bdi class=\"ltr-token nowrap\">argument<\/bdi>) در دستور (<bdi class=\"ltr-token nowrap\">statement<\/bdi>) به‌روزرسانی کنید.<\/p><p>این کار را می‌توانید با استفاده از عملگر انتساب (<bdi class=\"ltr-token nowrap\">assignment operator<\/bdi>) یعنی <code>=<\/code> به روش زیر انجام دهید:<\/p><p>مثلاً: <code>number<\/code> <code>=<\/code> <code>number<\/code> <code>+<\/code> <strong>4<\/strong><\/p><p>بیایید فرض کنیم متغیر <code>number<\/code> در حال حاضر مقدار <strong>3<\/strong> را نگه می‌دارد. این یعنی دستور بالا معادل <code>number<\/code> <code>=<\/code> <strong>3<\/strong> <code>+<\/code> <strong>4<\/strong> است. بنابراین، از طریق عملگر انتساب، مقدار جدید <code>number<\/code> برابر با <strong>7<\/strong> خواهد شد.<\/p><p><br><\/p><p>از عملگرهای محاسباتی به همان شکل و ترتیبی که در ادامه فهرست شده‌اند استفاده کنید. برای کسانی که تمایل دارند، با به خاطر سپردن قوانین <strong><bdi class=\"ltr-token nowrap\">PEMDAS<\/bdi><\/strong>، سعی کنید با انجام دادن تمام عملیات در یک دستور، خود را به چالش بکشید.<\/p><p>از عملگر ضرب <code>*<\/code> برای دو برابر کردن مقدار متغیر <code>number<\/code> استفاده کنید و نتیجه را دوباره در <code>number<\/code> ذخیره کنید.<\/p><p>از عملگر جمع <code>+<\/code> برای اضافه کردن <code>9<\/code> به متغیر <code>number<\/code> استفاده کنید و نتیجه را دوباره در <code>number<\/code> ذخیره کنید.<\/p><p>از عملگر تفریق <code>-<\/code> برای کم کردن <code>3<\/code> از متغیر <code>number<\/code> استفاده کنید و نتیجه را دوباره در <code>number<\/code> ذخیره کنید.<\/p><p>از عملگر تقسیم <code>/<\/code> برای تقسیم کردن متغیر <code>number<\/code> بر <code>2<\/code> استفاده کنید و نتیجه را دوباره در <code>number<\/code> ذخیره کنید.<\/p><p>از عملگر تفریق <code>-<\/code> برای کم کردن متغیری به نام <code>original_number<\/code> از متغیر <code>number<\/code> استفاده کنید و نتیجه را دوباره در <code>number<\/code> ذخیره کنید.<\/p><p>از عملگر باقیمانده (<bdi class=\"ltr-token nowrap\">modulo operator<\/bdi>) یعنی <code>%<\/code> برای پیدا کردن باقیمانده‌ی مقدار جدید هنگام تقسیم بر <code>3<\/code> استفاده کنید و نتیجه را دوباره در <code>number<\/code> ذخیره کنید.<\/p><p>می‌توانید راه حل من را با کلیک کردن روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و تنها در صورتی که واقعاً گیر افتادید، به راه حل نگاه کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n#include <vector>\nusing namespace std;\n\nint arithmetic_operators(int);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n   vector<int> tests {1,2,5,10,100,200,500};\n   for (int t: tests) {\n        EXPECT_EQ(0, arithmetic_operators(t)) << \"The result when num = \" << t << \" should be 0\";\n   }\n}\n\n}  // namespace\n", "key": 0.23964297984926386, "file_name": "evaluate.cpp"}], "solutions": [{"content": "#include <iostream>\nusing namespace std;\n\nint arithmetic_operators(int number) {\n    int original_number {number};\n    \n    //----WRITE YOUR CODE BELOW THIS LINE----\n    \n    //-- Multiply number by 2 and assign the result back to number\n    number = number * 2;\n    \n    //-- Add 9 to number and assign the result back to number\n    number = number + 9;\n    \n    //-- Subtract 3 from number and assign the result back to number\n    number = number - 3;\n    \n    //-- Divide number by 2 and assign the result back to number\n    number = number / 2;\n    \n    //-- Subtract the variable original_number from number and assign the result back to number\n    number = number - original_number;\n    \n    //-- Take the modulus 3 (%) of number and assign it back to number\n    number = number % 3;\n    \n    //The following is also a valid solution\n    // number = ((number * 2 + 9 - 3) / 2 - number) % 3;\n    \n    //----WRITE YOUR CODE ABOVE THIS LINE----\n    \n    return number;\n}", "key": 0.5840765985998129, "file_name": "exercise.cpp"}, {"content": "//", "key": 0.5856680710269553, "file_name": "solution.txt"}]};
+            const quizData = {"title": "استفاده از عملگرهای حسابی", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین برنامه‌ای می‌نویسید که از عملگرهای حسابی برای دستکاری یک عدد صحیح که به شما داده شده است، استفاده می‌کند.<\/p><p>شما <strong>نیازی<\/strong> به اعلان کردن <code>number<\/code> ندارید، این متغیر از پیش اعلان شده و توسط سیستم تست خودکار روی مقادیر مختلفی تنظیم می‌شود.<\/p><p>برای تکمیل این تمرین باید مقدار موجود در متغیر <code>number<\/code> را با استفاده از مقدار فعلی موجود به عنوان یک آرگومان در دستور به‌روزرسانی کنید.<\/p><p>این کار را می‌توانید با استفاده از عملگر انتساب <code>=<\/code> به روش زیر انجام دهید:<\/p><p>مثلاً <code>number<\/code> <code>=<\/code> <code>number<\/code> <code>+<\/code> <strong>۴<\/strong><\/p><p>فرض کنیم <code>number<\/code> در حال حاضر مقدار <strong>۳<\/strong> را در خود نگه می‌دارد. این یعنی دستور بالا معادل <code>number<\/code> <code>=<\/code> <strong>۳<\/strong> <code>+<\/code> <strong>۴<\/strong> است. در نتیجه، از طریق عملگر انتساب، مقدار جدید <code>number<\/code> برابر با <strong>۷<\/strong> خواهد شد.<\/p><p><br><\/p><p>از عملگرهای حسابی به همان روش و ترتیبی که در ادامه فهرست شده‌اند استفاده کنید. برای کسانی که تمایل دارند، با به خاطر سپردن قوانین <strong><bdi class=\"ltr-token nowrap\">PEMDAS<\/bdi><\/strong> سعی کنید خود را به چالش بکشید و تمام عملیات را در یک دستور کامل کنید.<\/p><p>از عملگر ضرب <code>*<\/code> برای دو برابر کردن مقدار متغیر <code>number<\/code> استفاده کنید و نتیجه را دوباره در <code>number<\/code> ذخیره کنید.<\/p><p>از عملگر جمع <code>+<\/code> برای اضافه کردن <code>9<\/code> به متغیر <code>number<\/code> استفاده کنید و نتیجه را دوباره در <code>number<\/code> ذخیره کنید.<\/p><p>از عملگر تفریق <code>-<\/code> برای کم کردن <code>3<\/code> از متغیر <code>number<\/code> استفاده کنید و نتیجه را دوباره در <code>number<\/code> ذخیره کنید.<\/p><p>از عملگر تقسیم <code>/<\/code> برای تقسیم کردن متغیر <code>number<\/code> بر <code>2<\/code> استفاده کنید و نتیجه را دوباره در <code>number<\/code> ذخیره کنید.<\/p><p>از عملگر تفریق <code>-<\/code> برای کم کردن متغیر با نام <code>original_number<\/code> از متغیر <code>number<\/code> استفاده کنید و نتیجه را دوباره در <code>number<\/code> ذخیره کنید.<\/p><p>از عملگر باقیمانده <code>%<\/code> برای پیدا کردن باقیمانده مقدار جدید هنگام تقسیم بر <code>3<\/code> استفاده کنید و نتیجه را دوباره در <code>number<\/code> ذخیره کنید.<\/p><p>می‌توانید پاسخ من را با کلیک کردن روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط اگر واقعاً گیر افتادید، پاسخ را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n#include <vector>\nusing namespace std;\n\nint arithmetic_operators(int);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n   vector<int> tests {1,2,5,10,100,200,500};\n   for (int t: tests) {\n        EXPECT_EQ(0, arithmetic_operators(t)) << \"The result when num = \" << t << \" should be 0\";\n   }\n}\n\n}  // namespace\n", "key": 0.23964297984926386, "file_name": "evaluate.cpp"}], "solutions": [{"content": "#include <iostream>\nusing namespace std;\n\nint arithmetic_operators(int number) {\n    int original_number {number};\n    \n    //----WRITE YOUR CODE BELOW THIS LINE----\n    \n    //-- Multiply number by 2 and assign the result back to number\n    number = number * 2;\n    \n    //-- Add 9 to number and assign the result back to number\n    number = number + 9;\n    \n    //-- Subtract 3 from number and assign the result back to number\n    number = number - 3;\n    \n    //-- Divide number by 2 and assign the result back to number\n    number = number / 2;\n    \n    //-- Subtract the variable original_number from number and assign the result back to number\n    number = number - original_number;\n    \n    //-- Take the modulus 3 (%) of number and assign it back to number\n    number = number % 3;\n    \n    //The following is also a valid solution\n    // number = ((number * 2 + 9 - 3) / 2 - number) % 3;\n    \n    //----WRITE YOUR CODE ABOVE THIS LINE----\n    \n    return number;\n}", "key": 0.5840765985998129, "file_name": "exercise.cpp"}, {"content": "//", "key": 0.5856680710269553, "file_name": "solution.txt"}], "quiz_title": "Using the Arithmetic Operators"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

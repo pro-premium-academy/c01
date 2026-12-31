@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "دستورات <bdi class=\"ltr-token nowrap\">if<\/bdi> تو در تو - آیا می‌توانید رانندگی کنید؟", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین از دستورات <bdi class=\"ltr-token nowrap\"><code>if<\/code><\/bdi> تو در تو استفاده خواهید کرد تا تصمیم بگیرید آیا شخصی می‌تواند رانندگی کند یا خیر. فرض کنیم هر فردی که <strong>۱۶ سال یا بیشتر<\/strong> داشته باشد می‌تواند به صورت قانونی رانندگی کند، اما او همچنین باید <strong>یک خودرو نیز داشته باشد تا بتواند رانندگی کند.<\/strong><\/p><p>اگر سن فرد ۱۶ سال یا بیشتر نباشد، باید این پیام را چاپ کنید: \"<strong><bdi class=\"ltr-token nowrap\">Sorry<\/bdi>, <bdi class=\"ltr-token\">come back in<\/bdi> <\/strong><code><strong>n<\/strong><\/code><strong> <bdi class=\"ltr-token\">years and be sure you<\/bdi> <bdi class=\"ltr-token\">own a car when you<\/bdi> <bdi class=\"ltr-token nowrap\">come back<\/bdi>.<\/strong>\" که در آن <bdi class=\"ltr-token nowrap\">n<\/bdi> تعداد سال‌های باقی‌مانده تا ۱۶ ساله شدن فرد است.<\/p><p>اگر سن فرد ۱۶ سال یا بیشتر باشد اما <strong>نباشد<\/strong> که خودرویی داشته باشد (خودرو نداشته باشد)، برنام شما باید این پیام را چاپ کند: \"<strong><bdi class=\"ltr-token nowrap\">Sorry<\/bdi>, <bdi class=\"ltr-token\">you need to buy a<\/bdi> <bdi class=\"ltr-token\">car before you can drive<\/bdi>!<\/strong>\"<\/p><p>اگر سن فرد ۱۶ سال یا بیشتر باشد و <strong>خودرو داشته باشد<\/strong>، برنام شما باید این پیام را چاپ کند: \"<strong><bdi class=\"ltr-token nowrap\">Yes<\/bdi> - <bdi class=\"ltr-token\">you can drive<\/bdi>!<\/strong>\"<\/p><p>سن (<bdi class=\"ltr-token nowrap\"><code>age<\/code><\/bdi>) به شما داده خواهد شد، نیازی به اعلان کردن (<bdi class=\"ltr-token nowrap\">declare<\/bdi>) متغیر <bdi class=\"ltr-token nowrap\"><code>age<\/code><\/bdi> <strong>ندارید<\/strong>. ما همچنین به طور خودکار یک متغیر <bdi class=\"ltr-token nowrap\">بولین (<bdi>Boolean<\/bdi>)<\/bdi> به نام <bdi class=\"ltr-token nowrap\"><code>has_car<\/code><\/bdi> در اختیار شما قرار می‌دهیم که اگر آن شخص خودرو داشته باشد مقدار <bdi class=\"ltr-token nowrap\"><code>true<\/code><\/bdi> و در غیر این صورت مقدار <bdi class=\"ltr-token nowrap\"><code>false<\/code><\/bdi> خواهد داشت. موارد آزمون ما مقادیر مختلفی را برای <bdi class=\"ltr-token nowrap\"><code>age<\/code><\/bdi> و <bdi class=\"ltr-token nowrap\"><code>has_car<\/code><\/bdi> فراهم می‌کنند تا کد شما را تست کنند.<\/p><p>لطفاً <strong>نسازید<\/strong> (یا استفاده نکنید) از کاراکتر '<code>\\n<\/code>' یا <bdi class=\"ltr-token nowrap\"><code>endl<\/code><\/bdi> در دستورات چاپ خود.<\/p><p>شما می‌توانید راه‌حل من را با کلیک بر روی فایل <bdi class=\"ltr-token nowrap\"><strong>solution.txt<\/strong><\/bdi> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و تنها در صورتی که واقعاً گیر کردید به راه‌حل نگاه کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid can_you_drive(int, bool);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, Test1) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(1, true));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Sorry, come back in 15 years and be sure you own a car when you come back.\", stdout) << \"One year olds cannot even walk\";\n}\n\nTEST_F(Evaluate, Test2) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(1, false));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Sorry, come back in 15 years and be sure you own a car when you come back.\", stdout) << \"One year olds cannot even walk\";\n}\n\n\n\nTEST_F(Evaluate, Test3) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(15, true));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Sorry, come back in 1 years and be sure you own a car when you come back.\", stdout) << \"15 year olds cannot legally drive\";\n}\n\nTEST_F(Evaluate, Test4) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(15, false));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Sorry, come back in 1 years and be sure you own a car when you come back.\", stdout) << \"15 year olds cannot legally drive\";\n}\n\n\nTEST_F(Evaluate, Test5) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(16, true));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Yes - you can drive!\", stdout) << \"16 year olds can legally drive\";\n}\n\nTEST_F(Evaluate, Test6) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(16, false));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Sorry, you need to buy a car before you can drive!\", stdout) << \"16 year olds can legally drive but need a car\";\n}\n\nTEST_F(Evaluate, Test7) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(30, true));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Yes - you can drive!\", stdout) << \"30 year olds can legally drive\";\n}\n\nTEST_F(Evaluate, Test8) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(30, false));\n    std::string stdout = output.first;\n     EXPECT_EQ(\"Sorry, you need to buy a car before you can drive!\", stdout) << \"30 year olds can legally drive but need a car\";\n}\n\n\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <iostream>\nusing namespace std;\n\nvoid can_you_drive(int age, bool has_car) {\n    //----WRITE YOUR CODE BELOW THIS LINE----\n    \n    const int driving_age {16};\n    \n    if (age >= driving_age) {\n        if (has_car) {\n            cout << \"Yes - you can drive!\";\n        } else {\n            cout << \"Sorry, you need to buy a car before you can drive!\";\n        }\n        \n    } else {\n        cout << \"Sorry, come back in \" << driving_age - age << \" years and be sure you own a car when you come back.\";\n    }\n    \n    //----WRITE YOUR CODE ABOVE THIS LINE----\n}"}, {"file_name": "solution.txt", "content": "//"}]};
+            const quizData = {"title": "دستورات <bdi class=\"ltr-token nowrap\">if<\/bdi> تو در تو - آیا می‌توانید رانندگی کنید؟", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین از دستورات <code>if<\/code> تو در تو استفاده خواهید کرد تا مشخص شود آیا شخصی مجاز به رانندگی است یا خیر. فرض کنیم هر کسی که <strong>۱۶ سال یا بیشتر<\/strong> داشته باشد می‌تواند به صورت قانونی رانندگی کند، اما او همچنین باید <strong>یک خودرو داشته باشد تا بتواند رانندگی کند.<\/strong><\/p><p>اگر سن شخص کمتر از ۱۶ سال باشد، باید این پیام را نمایش دهید: \"<strong><bdi class=\"ltr-token nowrap\">Sorry<\/bdi>, <bdi class=\"ltr-token\">come back in<\/bdi> <\/strong><code><strong>n<\/strong><\/code><strong> <bdi class=\"ltr-token\">years and be sure you<\/bdi> <bdi class=\"ltr-token\">own a car when you<\/bdi> <bdi class=\"ltr-token nowrap\">come back<\/bdi>.<\/strong>\" که در آن مقدار <code>n<\/code> نشان‌دهنده تعداد سال‌های باقی‌مانده تا ۱۶ ساله شدن شخص است.<\/p><p>اگر شخص ۱۶ سال یا بیشتر داشته باشد اما <strong>خودرویی نداشته باشد<\/strong>، برنامه شما باید این پیام را نمایش دهد: \"<strong><bdi class=\"ltr-token nowrap\">Sorry<\/bdi>, <bdi class=\"ltr-token\">you need to buy a<\/bdi> <bdi class=\"ltr-token\">car before you can drive<\/bdi>!<\/strong>\".<\/p><p>اگر شخص ۱۶ سال یا بیشتر داشته باشد و <strong>خودرویی نیز داشته باشد<\/strong>، برنامه شما باید این پیام را نمایش دهد: \"<strong><bdi class=\"ltr-token nowrap\">Yes<\/bdi> - <bdi class=\"ltr-token\">you can drive<\/bdi>!<\/strong>\".<\/p><p>متغیر <code>age<\/code> از قبل در اختیار شما قرار داده شده است و نیازی به اعلان کردن <code>age<\/code> <strong>ندارید<\/strong>. همچنین به صورت خودکار یک متغیر <bdi class=\"ltr-token nowrap\">بولین<\/bdi> به نام <code>has_car<\/code> را فراهم می‌کنیم که اگر شخص خودرو داشته باشد مقدار آن <code>true<\/code> و در غیر این صورت <code>false<\/code> خواهد بود. موارد آزمون ما مقادیر مختلفی را برای <code>age<\/code> و <code>has_car<\/code> جهت تست کد شما ارائه می‌دهند.<\/p><p>لطفاً در دستورات نمایش خروجی خود از نویسه <code>\\n<\/code> یا <code>endl<\/code> استفاده <strong>نکنید<\/strong>.<\/p><p>می‌توانید با کلیک روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ، راه‌حل من را پیدا کنید. اما لطفاً ابتدا حتماً خودتان تلاش کنید و فقط در صورت گیر افتادن واقعی، به راه‌حل مراجعه کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid can_you_drive(int, bool);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, Test1) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(1, true));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Sorry, come back in 15 years and be sure you own a car when you come back.\", stdout) << \"One year olds cannot even walk\";\n}\n\nTEST_F(Evaluate, Test2) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(1, false));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Sorry, come back in 15 years and be sure you own a car when you come back.\", stdout) << \"One year olds cannot even walk\";\n}\n\n\n\nTEST_F(Evaluate, Test3) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(15, true));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Sorry, come back in 1 years and be sure you own a car when you come back.\", stdout) << \"15 year olds cannot legally drive\";\n}\n\nTEST_F(Evaluate, Test4) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(15, false));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Sorry, come back in 1 years and be sure you own a car when you come back.\", stdout) << \"15 year olds cannot legally drive\";\n}\n\n\nTEST_F(Evaluate, Test5) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(16, true));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Yes - you can drive!\", stdout) << \"16 year olds can legally drive\";\n}\n\nTEST_F(Evaluate, Test6) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(16, false));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Sorry, you need to buy a car before you can drive!\", stdout) << \"16 year olds can legally drive but need a car\";\n}\n\nTEST_F(Evaluate, Test7) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(30, true));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Yes - you can drive!\", stdout) << \"30 year olds can legally drive\";\n}\n\nTEST_F(Evaluate, Test8) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(can_you_drive(30, false));\n    std::string stdout = output.first;\n     EXPECT_EQ(\"Sorry, you need to buy a car before you can drive!\", stdout) << \"30 year olds can legally drive but need a car\";\n}\n\n\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <iostream>\nusing namespace std;\n\nvoid can_you_drive(int age, bool has_car) {\n    //----WRITE YOUR CODE BELOW THIS LINE----\n    \n    const int driving_age {16};\n    \n    if (age >= driving_age) {\n        if (has_car) {\n            cout << \"Yes - you can drive!\";\n        } else {\n            cout << \"Sorry, you need to buy a car before you can drive!\";\n        }\n        \n    } else {\n        cout << \"Sorry, come back in \" << driving_age - age << \" years and be sure you own a car when you come back.\";\n    }\n    \n    //----WRITE YOUR CODE ABOVE THIS LINE----\n}"}, {"file_name": "solution.txt", "content": "//"}], "quiz_title": "Nested If Statements - Can you Drive?"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

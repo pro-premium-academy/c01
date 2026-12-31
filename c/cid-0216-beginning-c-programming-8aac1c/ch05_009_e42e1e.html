@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="8.1 Using cout and the insertion operator to say Hi to Frank-farsi.html">
-    <title>استفاده از cout و عملگر درج برای گفتن سلام به فرانک | آکادمی پرو پرمیوم</title>
+    <title>استفاده از cout و عملگر درج برای سلام کردن به فرانک | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "استفاده از <bdi class=\"ltr-token nowrap\">cout<\/bdi> و عملگر درج برای گفتن سلام به فرانک", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>مهم<\/strong><\/p><p><strong>دستورالعمل‌های عمومی برای تمرین‌های برنامه‌نویسی<br>لطفاً مطالعه کنید<br><\/strong>--------------------------------------<\/p><p>این تمرین‌های برنامه‌نویسی برای این طراحی شده‌اند که در محیط آزمایشی <bdi class=\"ltr-token nowrap\">Udemy<\/bdi> درون مرورگر شما اجرا شوند.<br><br>لطفاً تلاش نکنید که این تمرین‌های برنامه‌نویسی را در <bdi class=\"ltr-token nowrap\">IDE<\/bdi> خود اجرا کنید، زیرا با مشکل مواجه خواهید شد.<\/p><p><br>توجه داشته باشید که تمرین‌های برنامه‌نویسی هیچ تابع <bdi class=\"ltr-token nowrap\">main()<\/bdi> در دسترسی ندارند. <br>دلیلش این است که من از تابع <bdi class=\"ltr-token nowrap\">main()<\/bdi> در سمت خودم برای فراخوانی و تست کد شما استفاده می‌کنم.<\/p><p>در برخی از تمرین‌های برنامه‌نویسی، ممکن است عناصر کدی را ببینید که هنوز درباره آن‌ها بحث نکرده‌ایم.<br>این به آن دلیل است که من برای اجرای و تست کد شما به آن‌ها نیاز دارم. <br>لازم نیست نگران ناشناخته بودن آن‌ها باشید.<\/p><p>شما فقط باید کد خود را بین کامنت‌های ارائه‌شده وارد کنید.<\/p><pre class=\"prettyprint linenums\">//--- WRITE YOUR CODE BELOW THIS LINE----  \n     \n//--- WRITE YOUR CODE ABOVE THIS LINE----<\/pre><p>کدی که وارد می‌کنید همان چیزی خواهد بود که در جلسات آموزشی مرتبط پوشش داده شده است.<\/p><p>خوش بگذرانید و از این تمرین‌های برنامه‌نویسی برای تمرین نهایت استفاده را ببرید!<\/p><p>در نهایت، گاهی اوقات کد به درستی در مرورگر رندر نمی‌شود و ممکن است به نظر برسد برخی بخش‌ها گم شده‌اند. من به همه ترغیب می‌کنم که اولین باری که یک تمرین برنامه‌نویسی را تلاش می‌کنند، روی دکمه «<strong>بازنشانی (<bdi class=\"ltr-token nowrap\">Reset<\/bdi>)<\/strong>» کلیک کنند. این کار تضمین می‌کند که کد به درستی در مرورگر نمایش داده شود.<\/p><p><strong>پایان دستورالعمل‌ها<\/strong><\/p><p>--------------------------------------<\/p><p><strong>تمرین برنامه‌نویسی شماره ۱<\/strong><\/p><p>یک دستور خروجی تکی با استفاده از <bdi class=\"ltr-token nowrap\">cout<\/bdi> بنویسید که عبارت \"<strong><bdi class=\"ltr-token nowrap\">Hi Frank<\/bdi>!<\/strong>\" را در کنسول نمایش دهد. لطفاً از کاراکتر <bdi class=\"ltr-token nowrap\">\\n<\/bdi> یا <bdi class=\"ltr-token nowrap\">endl<\/bdi> استفاده نکنید، فقط متن را نمایش دهید.<\/p><p>توجه: برای این چالش فقط باید از یک دستور <bdi class=\"ltr-token nowrap\">cout<\/bdi> تکی استفاده شود - و هیچ کد دیگری ضروری نیست.<\/p><p><br><\/p><p>می‌توانید راه‌حل من را با کلیک روی فایل <bdi class=\"ltr-token nowrap\">solution.txt<\/bdi> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورتی که واقعاً گیر کردید، راه‌حل را بررسی کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid say_hi();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, Message) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(say_hi());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Hi Frank!\", stdout) << \"Your code should display: Hi Frank!\";\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <iostream>\r\n\r\nusing namespace std;\r\n\r\nvoid say_hi() {\r\n    // --- WRITE YOUR CODE BELOW THIS LINE----  \r\n    \r\n    cout << \"Hi Frank!\";\r\n    \r\n    //--- WRITE YOUR CODE ABOVE THIS LINE----\r\n}"}, {"file_name": "solution.txt", "content": "#include <iostream>\r\n\r\nusing namespace std;\r\n\r\nvoid say_hi() {\r\n    // --- WRITE YOUR CODE BELOW THIS LINE----  \r\n    \r\n    cout << \"Hi Frank!\";\r\n    \r\n    //--- WRITE YOUR CODE ABOVE THIS LINE----\r\n}"}]};
+            const quizData = {"title": "استفاده از <bdi class=\"ltr-token nowrap\">cout<\/bdi> و عملگر درج برای سلام کردن به فرانک", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>مهم<\/strong><\/p><p><strong>دستورالعمل‌های عمومی برای تمرین‌های برنامه‌نویسی<br>لطفاً مطالعه کنید<br><\/strong>--------------------------------------<\/p><p>این تمرین‌های برنامه‌نویسی به‌گونه‌ای طراحی شده‌اند که در محیط تست <bdi class=\"ltr-token nowrap\">Udemy<\/bdi> درون مرورگر شما اجرا شوند.<br><br>لطفاً <strong>تلاش نکنید<\/strong> این تمرین‌های برنامه‌نویسی را در <bdi class=\"ltr-token nowrap\">IDE<\/bdi> خود اجرا کنید زیرا با مشکل مواجه خواهید شد.<\/p><p><br>توجه داشته باشید که تمرین‌های برنامه‌نویسی هیچ تابع <bdi class=\"ltr-token nowrap\">main()<\/bdi> در دسترسی ندارند.<br>دلیل آن این است که من از تابع <bdi class=\"ltr-token nowrap\">main()<\/bdi> در سمت خود برای فراخوانی و تست کد شما استفاده می‌کنم.<\/p><p>در برخی از تمرین‌های برنامه‌نویسی، ممکن است عناصر کدی را ببینید که هنوز درباره آن‌ها بحث نکرده‌ایم.<br>دلیلش این است که من برای اجرای و تست کد شما به آن‌ها نیاز دارم.<br>شما نیازی نیست نگران ناشناخته بودن آن‌ها باشید.<\/p><p>شما فقط باید کد خود را بین کامنت‌های ارائه‌شده وارد کنید.<\/p><pre class=\"prettyprint linenums\">//--- WRITE YOUR CODE BELOW THIS LINE----  \n     \n//--- WRITE YOUR CODE ABOVE THIS LINE----<\/pre><p>کدی که وارد می‌کنید همان چیزی خواهد بود که در درس‌های مربوطه پوشش داده شده است.<\/p><p>خوش بگذرانید و از این تمرین‌های برنامه‌نویسی برای تمرین نهایت استفاده را ببرید!<\/p><p>در نهایت، گاهی اوقات کد در مرورگر به‌درستی رندر نمی‌شود و ممکن است به نظر برسد برخی بخش‌ها گم شده‌اند. من به همه ترغیب می‌کنم که اولین باری که یک تمرین برنامه‌نویسی را امتحان می‌کنند، روی دکمه «<strong>بازنشانی<\/strong>» (<bdi class=\"ltr-token nowrap\">Reset<\/bdi>) کلیک کنند. این کار تضمین می‌کند که کد به‌درستی در مرورگر نمایش داده شود.<\/p><p><strong>پایان دستورالعمل‌ها<\/strong><\/p><p>--------------------------------------<\/p><p><strong>تمرین برنامه‌نویسی شماره ۱<\/strong><\/p><p>یک دستور خروجی واحد با استفاده از <bdi class=\"ltr-token nowrap\">cout<\/bdi> بنویسید که عبارت \"<strong><bdi class=\"ltr-token nowrap\">Hi Frank<\/bdi>!<\/strong>\" را در کنسول نمایش دهد. لطفاً از کاراکتر <bdi class=\"ltr-token nowrap\">\\n<\/bdi> یا <bdi class=\"ltr-token nowrap\">endl<\/bdi> استفاده نکنید، و فقط متن را نمایش دهید.<\/p><p>توجه: فقط یک دستور <bdi class=\"ltr-token nowrap\">cout<\/bdi> <strong>واحد<\/strong> باید برای این چالش استفاده شود و هیچ کد دیگری ضروری نیست.<\/p><p><br><\/p><p>شما می‌توانید راه‌حل مرا با کلیک کردن روی فایل <bdi class=\"ltr-token nowrap\">solution.txt<\/bdi> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورتی که واقعاً گیر کردید، راه‌حل را بررسی کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid say_hi();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, Message) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(say_hi());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Hi Frank!\", stdout) << \"Your code should display: Hi Frank!\";\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <iostream>\r\n\r\nusing namespace std;\r\n\r\nvoid say_hi() {\r\n    // --- WRITE YOUR CODE BELOW THIS LINE----  \r\n    \r\n    cout << \"Hi Frank!\";\r\n    \r\n    //--- WRITE YOUR CODE ABOVE THIS LINE----\r\n}"}, {"file_name": "solution.txt", "content": "#include <iostream>\r\n\r\nusing namespace std;\r\n\r\nvoid say_hi() {\r\n    // --- WRITE YOUR CODE BELOW THIS LINE----  \r\n    \r\n    cout << \"Hi Frank!\";\r\n    \r\n    //--- WRITE YOUR CODE ABOVE THIS LINE----\r\n}"}], "quiz_title": "Using cout and the insertion operator to say Hi to Frank"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

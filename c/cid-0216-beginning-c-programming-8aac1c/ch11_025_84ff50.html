@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="20.28 Implementing a Recursive Function - Sum of Digits-farsi.html">
-    <title>پیاده‌سازی یک تابع بازگشت - مجموع ارقام | آکادمی پرو پرمیوم</title>
+    <title>پیاده‌سازی یک تابع بازگشتی - مجموع ارقام | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "پیاده‌سازی یک تابع بازگشت - مجموع ارقام", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>عنوان مسئله:<\/strong> مجموع ارقام با استفاده از بازگشت<\/p><p><strong>شرح مسئله:<\/strong><\/p><p>یک برنامه <bdi class=\"ltr-token nowrap\">C++<\/bdi> بنویسید که مجموع ارقام یک عدد را با استفاده از بازگشت پیدا کند.<\/p><p>شما باید تابع <code>int sum_of_digits(int n)<\/code> را پیاده‌سازی کنید که یک <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi> مانند <code>n<\/code> را به عنوان <bdi class=\"ltr-token nowrap\">آرگومان (Argument)<\/bdi> دریافت کرده و مجموع ارقام آن را برمی‌گرداند.<\/p><p><strong>امضای تابع:<\/strong><\/p><p><code>int sum_of_digits(int n)<\/code><\/p><p><strong>ورودی:<\/strong><\/p><ul><li><p>یک <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi><\/p><\/li><\/ul><p><strong>خروجی:<\/strong><\/p><ul><li><p>مجموع ارقام <code>n<\/code> را برگردانید.<\/p><\/li><\/ul><p><strong>مثال:<\/strong><\/p><p>ورودی:<\/p><p><bdi class=\"ltr-token nowrap\">n<\/bdi> = 1234<\/p><p>خروجی:<\/p><p>10<\/p><p>توضیح:<\/p><p>مجموع ارقام 1234 برابر است با 1 + 2 + 3 + 4 = 10.<\/p><p><strong>در اینجا چند مثال دیگر آورده شده است:<\/strong><\/p><p>مورد آزمون 1:<\/p><p>ورودی: <bdi class=\"ltr-token nowrap\">n<\/bdi> = 5678<\/p><p>خروجی: 26<\/p><p>مورد آزمون 2:<\/p><p>ورودی: <bdi class=\"ltr-token nowrap\">n<\/bdi> = 9999<\/p><p>خروجی: 36<\/p><p>مورد آزمون 3:<\/p><p>ورودی: <bdi class=\"ltr-token nowrap\">n<\/bdi> = 1000<\/p><p>خروجی: 1<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nint sum_of_digits(int n);\n\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {\n\nprotected:\n    Evaluate() {\n        // You can do set-up work for each test here.\n    }\n\n    virtual ~Evaluate() {\n        // You can do clean-up work that doesn't throw exceptions here.\n    }\n\n    // Objects declared here can be used by all tests in the test case for Foo.\n};\n\nTEST_F(Evaluate, SmallNumber) {\n        EXPECT_EQ(sum_of_digits(1234), 10) << \"Test case 1234 failed -> expected 10\";\n}\n\nTEST_F(Evaluate, SameDigits) {\n        EXPECT_EQ(sum_of_digits(5555), 20) << \"Test case 5555 failed -> expected 20\";\n}\n\nTEST_F(Evaluate, LargeNumber) {\n        EXPECT_EQ(sum_of_digits(1234567890), 45) << \"Test case 1234567890 failed -> expected 45\";\n}\n\nTEST_F(Evaluate, VeryLargeNumber) {\n        EXPECT_EQ(sum_of_digits(1111111111), 10) << \"Test case 1111111111 failed -> expected 10\\nDid you use recursion?\";\n}\n\n\n\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <iostream>\n#include <string>\n\nint sum_of_digits(int n) {\n    // Write your code below this line\n    \n    if (n == 0)\n        return 0;\n    return (n % 10 + sum_of_digits(n / 10));\n    \n    // Write your code above this line\n}"}, {"file_name": "solution.txt", "content": "#include <iostream>\n#include <string>\n\nint sum_of_digits(int n) {\n    // Write your code below this line\n    \n    if (n == 0)\n        return 0;\n    return (n % 10 + sum_of_digits(n / 10));\n    \n    // Write your code above this line\n}"}]};
+            const quizData = {"title": "پیاده‌سازی یک تابع بازگشتی - مجموع ارقام", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>عنوان مسئله:<\/strong> مجموع ارقام با استفاده از بازگشت<\/p><p><strong>توضیحات مسئله:<\/strong><\/p><p>یک برنامه <bdi class=\"ltr-token nowrap\">C++<\/bdi> بنویسید که مجموع ارقام یک عدد را با استفاده از بازگشت پیدا کند.<\/p><p>شما باید تابع <code>int sum_of_digits(int n)<\/code> را پیاده‌سازی کنید که یک عدد صحیح (<bdi class=\"ltr-token nowrap\">Integer<\/bdi>) <code>n<\/code> را به عنوان آرگومان دریافت کرده و مجموع ارقام آن را بازمی‌گرداند.<\/p><p><strong>امضای تابع:<\/strong><\/p><p><code>int sum_of_digits(int n)<\/code><\/p><p><strong>ورودی:<\/strong><\/p><ul><li><p>یک عدد صحیح (<bdi class=\"ltr-token nowrap\">Integer<\/bdi>)<\/p><\/li><\/ul><p><strong>خروجی:<\/strong><\/p><ul><li><p>مجموع ارقام <code>n<\/code> را بازگردانید.<\/p><\/li><\/ul><p><strong>نمونه:<\/strong><\/p><p>ورودی:<\/p><p><bdi class=\"ltr-token nowrap\">n<\/bdi> = 1234<\/p><p>خروجی:<\/p><p>10<\/p><p>توضیح:<\/p><p>مجموع ارقام 1234 برابر است با 1 + 2 + 3 + 4 = 10.<\/p><p><strong>در ادامه چند نمونه دیگر آورده شده است:<\/strong><\/p><p>مورد آزمون 1:<\/p><p>ورودی: <bdi class=\"ltr-token nowrap\">n<\/bdi> = 5678<\/p><p>خروجی: 26<\/p><p>مورد آزمون 2:<\/p><p>ورودی: <bdi class=\"ltr-token nowrap\">n<\/bdi> = 9999<\/p><p>خروجی: 36<\/p><p>مورد آزمون 3:<\/p><p>ورودی: <bdi class=\"ltr-token nowrap\">n<\/bdi> = 1000<\/p><p>خروجی: 1<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nint sum_of_digits(int n);\n\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {\n\nprotected:\n    Evaluate() {\n        // You can do set-up work for each test here.\n    }\n\n    virtual ~Evaluate() {\n        // You can do clean-up work that doesn't throw exceptions here.\n    }\n\n    // Objects declared here can be used by all tests in the test case for Foo.\n};\n\nTEST_F(Evaluate, SmallNumber) {\n        EXPECT_EQ(sum_of_digits(1234), 10) << \"Test case 1234 failed -> expected 10\";\n}\n\nTEST_F(Evaluate, SameDigits) {\n        EXPECT_EQ(sum_of_digits(5555), 20) << \"Test case 5555 failed -> expected 20\";\n}\n\nTEST_F(Evaluate, LargeNumber) {\n        EXPECT_EQ(sum_of_digits(1234567890), 45) << \"Test case 1234567890 failed -> expected 45\";\n}\n\nTEST_F(Evaluate, VeryLargeNumber) {\n        EXPECT_EQ(sum_of_digits(1111111111), 10) << \"Test case 1111111111 failed -> expected 10\\nDid you use recursion?\";\n}\n\n\n\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <iostream>\n#include <string>\n\nint sum_of_digits(int n) {\n    // Write your code below this line\n    \n    if (n == 0)\n        return 0;\n    return (n % 10 + sum_of_digits(n / 10));\n    \n    // Write your code above this line\n}"}, {"file_name": "solution.txt", "content": "#include <iostream>\n#include <string>\n\nint sum_of_digits(int n) {\n    // Write your code below this line\n    \n    if (n == 0)\n        return 0;\n    return (n % 10 + sum_of_digits(n / 10));\n    \n    // Write your code above this line\n}"}], "quiz_title": "Implementing a Recursive Function - Sum of Digits"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "استفاده از حلقه <bdi class=\"ltr-token nowrap\">for<\/bdi> مبتنی بر بازه", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>از یک حلقه <bdi class=\"ltr-token nowrap\">range-based for loop<\/bdi> برای پیمایش یک <bdi class=\"ltr-token nowrap\">vector<\/bdi> داده شده از <bdi class=\"ltr-token nowrap\">integer<\/bdi>ها استفاده کنید و مشخص کنید چه تعداد از عناصر موجود در آن، به‌طور کامل بر ۳ <strong>یا<\/strong> ۵ بخش‌پذیر هستند.<\/p><p>نتیجه نهایی باید در یک <bdi class=\"ltr-token nowrap\">variable<\/bdi> از نوع <bdi class=\"ltr-token nowrap\">integer<\/bdi> به نام <code>count<\/code> ذخیره شود.<\/p><p>وکتور اعداد صحیح از قبل برای شما فراهم شده و <code>vec<\/code> نام دارد.<\/p><p>می‌توانید راه‌حل مرا با کلیک روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً ابتدا حتماً خودتان آن را امتحان کنید و فقط در صورت گیر کردن واقعی، راه‌حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nint count_divisible();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    EXPECT_EQ(18, count_divisible());\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.5337107462755486}], "solutions": [{"content": "#include <vector>\nusing namespace std;\n\nint count_divisible() {\n    \n    vector<int> vec {1,3,5,15,16,17,18,19,20,21,25,26,27,30,50,55,56,58,100,200,300,400,500,600,700};\n    //---- WRITE YOUR CODE BELOW THIS LINE----\n    \n    int count{0};\n    \n    for (auto i: vec) {\n        if (i % 3 == 0 || i % 5 == 0) {\n            ++count;\n        }\n    }\n    \n    \n    //---- WRITE YOUR CODE ABOVE THIS LINE----\n    //---- DO NOT CHANGE THE CODE BELOW THIS LINE----\n    return count;\n}", "file_name": "exercise.cpp", "key": 0.6850807539363921}, {"content": "//", "file_name": "solution.txt", "key": 0.7922141611153228}]};
+            const quizData = {"title": "استفاده از حلقه <bdi class=\"ltr-token nowrap\">for<\/bdi> مبتنی بر بازه", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>از یک حلقه <bdi class=\"ltr-token nowrap\">for<\/bdi> مبتنی بر بازه برای پیمایش یک وکتور داده‌شده از اعداد صحیح استفاده کنید و تعیین کنید چند عنصر در وکتور به‌طور کامل بر ۳ <strong>یا<\/strong> ۵ بخش‌پذیر هستند.<\/p><p>نتیجه نهایی باید در یک متغیر عدد صحیح به نام <bdi class=\"ltr-token nowrap\">count<\/bdi> ذخیره شود.<\/p><p>وکتور اعداد صحیح برای شما فراهم شده و نام آن <bdi class=\"ltr-token nowrap\">vec<\/bdi> است.<\/p><p>شما می‌توانید راه‌حل من را با کلیک روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً ابتدا خودتان تلاش کنید و فقط در صورت گیر افتادن جدی، راه‌حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nint count_divisible();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    EXPECT_EQ(18, count_divisible());\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.5337107462755486}], "solutions": [{"content": "#include <vector>\nusing namespace std;\n\nint count_divisible() {\n    \n    vector<int> vec {1,3,5,15,16,17,18,19,20,21,25,26,27,30,50,55,56,58,100,200,300,400,500,600,700};\n    //---- WRITE YOUR CODE BELOW THIS LINE----\n    \n    int count{0};\n    \n    for (auto i: vec) {\n        if (i % 3 == 0 || i % 5 == 0) {\n            ++count;\n        }\n    }\n    \n    \n    //---- WRITE YOUR CODE ABOVE THIS LINE----\n    //---- DO NOT CHANGE THE CODE BELOW THIS LINE----\n    return count;\n}", "file_name": "exercise.cpp", "key": 0.6850807539363921}, {"content": "//", "file_name": "solution.txt", "key": 0.7922141611153228}], "quiz_title": "Using the range-based for loop"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

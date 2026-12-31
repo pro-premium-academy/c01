@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="8.20 Using C++ Strings - Exercise 1-farsi.html">
-    <title>استفاده از رشته C++ - تمرین ۱ | آکادمی پرو پرمیوم</title>
+    <title>استفاده از رشته‌های C++ - تمرین ۱ | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "استفاده از رشته <bdi class=\"ltr-token nowrap\">C++<\/bdi> - تمرین ۱", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین برنامه‌ای ایجاد خواهید کرد که برای قالب‌بندی مجدد یک نام استفاده می‌شود تا بتوان آن را راحت‌تر خواند. <\/p><p>متغیر <bdi class=\"ltr-token nowrap\">C++ String<\/bdi> به نام <code>unformatted_full_name<\/code> از دو زیررشته تشکیل شده است؛ <code>first_name<\/code> و <code>last_name<\/code> به همین ترتیب. هر زیررشته با یک حرف بزرگ آغاز می‌شود. <\/p><p>با اعلان کردن و مقداردهی اولیه کردن متغیر <bdi class=\"ltr-token nowrap\">C++ String<\/bdi> به نام <code>first_name<\/code> از روی متغیر <bdi class=\"ltr-token nowrap\">C++ String<\/bdi> به نام <code>unformatted_full_name<\/code> شروع کنید، و به خاطر داشته باشید که هنگام مقداردهی اولیه از یک رشته دیگر، اولین عدد صحیح داخل آکولادها نشان‌دهنده ایندکس شروع زیررشته‌ای است که می‌خواهید کپی کنید و عدد صحیح دوم نشان‌دهنده طول زیررشته است. <\/p><p>سپس، با استفاده از عملگر انتساب <code>=<\/code> و تابع رشته <code>substr<\/code> روی متغیر <bdi class=\"ltr-token nowrap\">C++ String<\/bdi> به نام <code>unformatted_full_name<\/code>، متغیر <bdi class=\"ltr-token nowrap\">C++ String<\/bdi> به نام <code>last_name<\/code> را اعلان کرده و مقداردهی اولیه کنید. <\/p><p>در ادامه، متغیر <bdi class=\"ltr-token nowrap\">C++ String<\/bdi> به نام <code>formatted_full_name<\/code> را اعلان کرده و مقداردهی اولیه کنید. این کار باید با استفاده از عملگر الحاق رشته <code>+<\/code> از طریق الحاق متغیرهای <bdi class=\"ltr-token nowrap\">C++ String<\/bdi> یعنی <code>first_name<\/code> و <code>last_name<\/code> به همین ترتیب انجام شود و سپس رشته الحاق‌شده با استفاده از عملگر انتساب <code>=<\/code> به <code>formatted_full_name<\/code> انتساب داده شود. <\/p><p>اکنون متغیر <bdi class=\"ltr-token nowrap\">C++ String<\/bdi> به نام <code>formatted_full_name<\/code> شامل رشته <code>\"StephenHawking\"<\/code> است. می‌بینیم که این رشته بیش از متغیر <bdi class=\"ltr-token nowrap\">C++ String<\/bdi> اصلی یعنی <code>unformatted_full_name<\/code> قالب‌بندی نشده است و دلیل آن این است که عملگر جمع <code>+<\/code> هنگام الحاق رشته‌ها، فاصله خالی بین آن‌ها اضافه نمی‌کند. <\/p><p>خوشبختانه، می‌توانیم از تابع رشته <code>insert<\/code> روی متغیر <bdi class=\"ltr-token nowrap\">C++ String<\/bdi> به نام <code>formatted_full_name<\/code> استفاده کنیم تا یک فاصله خالی بین زیررشته‌ها درج شود، به‌طوری‌که <code>formatted_full_name<\/code> پس از آن حاوی رشته <code>\"Stephen Hawking\"<\/code> باشد.<\/p><p><br><\/p><p>می‌توانید با کلیک روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ، راه‌حل مرا پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورت گیر افتادن واقعی، راه‌حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid cpp_strings();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(cpp_strings());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Stephen Hawking\", stdout);\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.5754030030411901}], "solutions": [{"content": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid cpp_strings() {\n    \n    string unformatted_full_name {\"StephenHawking\"};\n    \n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE YOUR CODE BELOW THIS LINE----\n    \n    string first_name {unformatted_full_name, 0, 7};\n    string last_name = unformatted_full_name.substr(7, 7);\n    \n    string formatted_full_name = first_name + last_name;\n    \n    formatted_full_name.insert(7, \" \");\n    \n    //----WRITE YOUR CODE ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    \n    cout << formatted_full_name;\n}", "file_name": "exercise.cpp", "key": 0.09545905380778774}, {"content": "//", "file_name": "solution.txt", "key": 0.5240208088456428}]};
+            const quizData = {"title": "استفاده از رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> - تمرین ۱", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین برنامه‌ای ایجاد خواهید کرد که برای قالب‌بندی مجدد یک نام استفاده می‌شود تا بتوان آن را راحت‌تر خواند.<\/p><p>متغیر رشته‌ای <code>unformatted_full_name<\/code> از دو زیررشته تشکیل شده است؛ <code>first_name<\/code> و <code>last_name<\/code> به همین ترتیب. هر زیررشته با یک حرف بزرگ شروع می‌شود.<\/p><p>با اعلان کردن و مقداردهی اولیه کردن متغیر رشته‌ای <code>first_name<\/code> از روی متغیر رشته‌ای <code>unformatted_full_name<\/code> شروع کنید، و به خاطر داشته باشید که هنگام مقداردهی اولیه از یک رشته دیگر، اولین عدد صحیح درون آکولادها نشان‌دهنده ایندکس شروع زیررشته‌ای است که می‌خواهید کپی کنید و دومین عدد صحیح نشان‌دهنده طول زیررشته است.<\/p><p>سپس، با استفاده از عملگر انتساب <code>=<\/code> و تابع رشته‌ای <code>substr<\/code> روی متغیر رشته‌ای <code>unformatted_full_name<\/code>، متغیر رشته‌ای <code>last_name<\/code> را اعلان و مقداردهی اولیه کنید.<\/p><p>در ادامه، متغیر رشته‌ای <code>formatted_full_name<\/code> را اعلان و مقداردهی اولیه کنید. این کار باید با استفاده از عملگر الحاق رشته <code>+<\/code> از طریق الحاق متغیرهای رشته‌ای <code>first_name<\/code> و <code>last_name<\/code> به همان ترتیب انجام شود، و سپس رشته الحاق‌شده با استفاده از عملگر انتساب <code>=<\/code> به <code>formatted_full_name<\/code> انتساب داده شود.<\/p><p>اکنون متغیر رشته‌ای <code>formatted_full_name<\/code> حاوی رشته <code>\"StephenHawking\"<\/code> است. می‌بینیم که این رشته فرقی با متغیر رشته‌ای اصلی <code>unformatted_full_name<\/code> ندارد و دلیل آن این است که عملگر جمع <code>+<\/code> هنگام الحاق رشته‌ها، فاصله خالی (<bdi class=\"ltr-token nowrap\">Whitespace<\/bdi>) بین آن‌ها اضافه نمی‌کند.<\/p><p>خوشبختانه، می‌توانیم از تابع رشته‌ای <code>insert<\/code> روی متغیر رشته‌ای <code>formatted_full_name<\/code> استفاده کنیم تا یک فاصله خالی بین زیررشته‌ها درج شود، به‌طوری‌که <code>formatted_full_name<\/code> پس از آن حاوی رشته <code>\"Stephen Hawking\"<\/code> باشد.<\/p><p><br><\/p><p>شما می‌توانید راه‌حل من را با کلیک روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً ابتدا حتماً خودتان آن را امتحان کنید و تنها در صورت گیر افتادن واقعی، راه‌حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid cpp_strings();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(cpp_strings());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Stephen Hawking\", stdout);\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.5754030030411901}], "solutions": [{"content": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid cpp_strings() {\n    \n    string unformatted_full_name {\"StephenHawking\"};\n    \n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE YOUR CODE BELOW THIS LINE----\n    \n    string first_name {unformatted_full_name, 0, 7};\n    string last_name = unformatted_full_name.substr(7, 7);\n    \n    string formatted_full_name = first_name + last_name;\n    \n    formatted_full_name.insert(7, \" \");\n    \n    //----WRITE YOUR CODE ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    \n    cout << formatted_full_name;\n}", "file_name": "exercise.cpp", "key": 0.09545905380778774}, {"content": "//", "file_name": "solution.txt", "key": 0.5240208088456428}], "quiz_title": "Using C++ Strings - Exercise 1"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

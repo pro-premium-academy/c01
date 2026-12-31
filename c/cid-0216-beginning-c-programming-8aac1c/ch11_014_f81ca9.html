@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="11.25 Overloading Functions - Calculating Area-farsi.html">
-    <title>بارگذاری بیش از حد تابع - محاسبه مساحت | آکادمی پرو پرمیوم</title>
+    <title>بارگذاری بیش از حد توابع - محاسبه مساحت | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "بارگذاری بیش از حد تابع - محاسبه مساحت", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین برنامه‌ای ایجاد خواهید کرد که مساحت دو شکل، یعنی یک <bdi class=\"ltr-token nowrap\">square<\/bdi> و یک <bdi class=\"ltr-token nowrap\">rectangle<\/bdi> را با فراخوانی تابع بارگذاری‌شده‌ی <bdi class=\"ltr-token nowrap\">find_area<\/bdi> محاسبه می‌کند. <\/p><p>با اعلان کردن پروتوتایپ‌های تابع برای تابع <bdi class=\"ltr-token nowrap\">find_area<\/bdi> مربوط به <bdi class=\"ltr-token nowrap\">square<\/bdi> و تابع <bdi class=\"ltr-token nowrap\">find_area<\/bdi> مربوط به <bdi class=\"ltr-token nowrap\">rectangle<\/bdi> شروع کنید. <\/p><p>به تابع <bdi class=\"ltr-token nowrap\">find_area<\/bdi> مربوط به <bdi class=\"ltr-token nowrap\">square<\/bdi> یک <bdi class=\"ltr-token nowrap\">integer<\/bdi> پاس داده می‌شود و یک <bdi class=\"ltr-token nowrap\">integer<\/bdi> برمی‌گرداند. <\/p><p>به تابع <bdi class=\"ltr-token nowrap\">find_area<\/bdi> مربوط به <bdi class=\"ltr-token nowrap\">rectangle<\/bdi> دو مقدار <bdi class=\"ltr-token nowrap\">double<\/bdi> پاس داده می‌شود و یک مقدار <bdi class=\"ltr-token nowrap\">double<\/bdi> برمی‌گرداند. <\/p><p>به یاد داشته باشید که هر دو پروتوتایپ تابع باید نام تابع یکسانی به نام <bdi class=\"ltr-token nowrap\">find_area<\/bdi> داشته باشند.<\/p><p>اکنون که پروتوتایپ‌های تابع اعلان شده‌اند، در انتهای فایل، هر دو تابع را تعریف کنید. <\/p><p>به تابع <bdi class=\"ltr-token nowrap\">find_area<\/bdi> مربوط به <bdi class=\"ltr-token nowrap\">square<\/bdi> آرگومان <bdi class=\"ltr-token nowrap\">side_length<\/bdi> پاس داده می‌شود و مساحت <bdi class=\"ltr-token nowrap\">square<\/bdi> را برمی‌گرداند. فرمول مساحت یک <bdi class=\"ltr-token nowrap\">square<\/bdi> برابر با <bdi class=\"ltr-token nowrap\">side_length*side_length<\/bdi> است. در صورت تمایل می‌توانید برای محاسبه این مقدار از تابع <bdi class=\"ltr-token nowrap\">pow<\/bdi> در کتابخانه &<bdi class=\"ltr-token nowrap\">lt<\/bdi>;<bdi class=\"ltr-token nowrap\">cmath<\/bdi>&<bdi class=\"ltr-token nowrap\">gt<\/bdi>; استفاده کنید. <\/p><p>به تابع <bdi class=\"ltr-token nowrap\">find_area<\/bdi> مربوط به <bdi class=\"ltr-token nowrap\">rectangle<\/bdi> آرگومان‌های <bdi class=\"ltr-token nowrap\">length<\/bdi> و <bdi class=\"ltr-token nowrap\">width<\/bdi> پاس داده می‌شوند و مساحت <bdi class=\"ltr-token nowrap\">rectangle<\/bdi> را برمی‌گرداند. فرمول مساحت یک <bdi class=\"ltr-token nowrap\">rectangle<\/bdi> برابر با <bdi class=\"ltr-token nowrap\">length*width<\/bdi> است. <\/p><p>اکنون از داخل بدنه‌ی تابع <bdi class=\"ltr-token nowrap\">area_calc<\/bdi>، متغیرهای <bdi class=\"ltr-token nowrap\">square_area<\/bdi> و <bdi class=\"ltr-token nowrap\">rectangle_area<\/bdi> را با فراخوانی تابع <bdi class=\"ltr-token nowrap\">find_area<\/bdi> و پاس دادن آرگومان‌های مناسب که در ادامه ذکر شده‌اند، اعلان و مقداردهی اولیه کنید.<\/p><p>مربع (<bdi class=\"ltr-token nowrap\">square<\/bdi>) دارای یک <bdi class=\"ltr-token nowrap\">side_length<\/bdi> برابر با <bdi class=\"ltr-token nowrap\">2<\/bdi> است. <\/p><p>مستطیل (<bdi class=\"ltr-token nowrap\">rectangle<\/bdi>) دارای یک <bdi class=\"ltr-token nowrap\">length<\/bdi> برابر با <bdi class=\"ltr-token nowrap\">4.5<\/bdi> و یک <bdi class=\"ltr-token nowrap\">width<\/bdi> برابر با <bdi class=\"ltr-token nowrap\">2.3<\/bdi> است.<\/p><p>شما می‌توانید با کلیک کردن روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ، راه حل من را پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و تنها در صورتی که واقعاً گیر کردید، راه حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid area_calc();\nint find_area(int);\ndouble find_area(double,double);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    EXPECT_EQ(9, find_area(3));\n    EXPECT_EQ(2.75, find_area(2.5,1.1));\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(area_calc());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"The area of the square is 4\\nThe area of the rectangle is 10.35\", stdout);\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.6209291620581099}], "solutions": [{"content": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE YOUR FUNCTION PROTOTYPES BELOW THIS LINE----\n\nint find_area(int);\ndouble find_area(double,double);\n\n//----WRITE YOUR FUNCTION PROTOTYPES ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n\nvoid area_calc() {\n    \n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE YOUR FUNCTION CALLS BELOW THIS LINE----\n    \n    int square_area = find_area(2);\n    double rectangle_area = find_area(4.5,2.3);\n    \n    //----WRITE YOUR FUNCTION CALLS ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    \n    cout << \"The area of the square is \" << square_area << \"\\n\" << \"The area of the rectangle is \" << rectangle_area;\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE YOUR FUNCTION DEFINITIONS BELOW THIS LINE----\n\nint find_area(int side_length) {\n    return pow(side_length,2); //return side_length*side_length will also work\n}\n\ndouble find_area(double length, double width) {\n    return length*width;\n}", "file_name": "exercise.cpp", "key": 0.005962215952878269}, {"content": "//", "file_name": "solution.txt", "key": 0.12029826358798901}]};
+            const quizData = {"title": "بارگذاری بیش از حد توابع - محاسبه مساحت", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین، برنامه‌ای ایجاد می‌کنید که مساحت دو شکل، یعنی یک <code>square<\/code> و یک <code>rectangle<\/code> را با فراخوانی تابع بارگذاری‌شده بیش از حد (<bdi class=\"ltr-token nowrap\">overloaded<\/bdi>) به نام <code>find_area<\/code> محاسبه می‌کند.<\/p><p>با اعلان کردن پروتوتایپ‌های تابع برای تابع <code>find_area<\/code> مربوط به <code>square<\/code> و تابع <code>find_area<\/code> مربوط به <code>rectangle<\/code> شروع کنید.<\/p><p>به تابع <code>find_area<\/code> برای <code>square<\/code> یک <bdi class=\"ltr-token nowrap\">عدد صحیح<\/bdi> (<bdi class=\"ltr-token nowrap\">integer<\/bdi>) به عنوان آرگومان داده می‌شود و یک <bdi class=\"ltr-token nowrap\">عدد صحیح<\/bdi> (<bdi class=\"ltr-token nowrap\">integer<\/bdi>) برمی‌گرداند.<\/p><p>به تابع <code>find_area<\/code> برای <code>rectangle<\/code> دو مقدار اعشاری از نوع <bdi class=\"ltr-token nowrap\">double<\/bdi> داده می‌شود و یک مقدار اعشاری از نوع <bdi class=\"ltr-token nowrap\">double<\/bdi> برمی‌گرداند.<\/p><p>به خاطر داشته باشید که هر دو پروتوتایپ تابع باید نام تابع یکسانی به نام <code>find_area<\/code> داشته باشند.<\/p><p>اکنون که پروتوتایپ‌های تابع اعلان شده‌اند، در انتهای فایل، هر دو تابع را تعریف کنید.<\/p><p>به تابع <code>find_area<\/code> برای <code>square<\/code> آرگومان <code>side_length<\/code> پاس داده می‌شود و مساحت <code>square<\/code> برگردانده می‌شود. فرمول محاسبه مساحت یک <code>square<\/code> برابر با <code>side_length*side_length<\/code> است. اگر مایل بودید، می‌توانید برای محاسبه این مقدار از تابع <code>pow<\/code> در کتابخانه &lt;<bdi class=\"ltr-token nowrap\">cmath<\/bdi>&gt; استفاده کنید.<\/p><p>به تابع <code>find_area<\/code> برای <code>rectangle<\/code> آرگومان‌های <code>length<\/code> و <code>width<\/code> پاس داده می‌شوند و مساحت <code>rectangle<\/code> برگردانده می‌شود. فرمول محاسبه مساحت یک <code>rectangle<\/code> برابر با <code>length*width<\/code> است.<\/p><p>اکنون، از درون بدنه تابع <code>area_calc<\/code>، متغیرهای <code>square_area<\/code> و <code>rectangle_area<\/code> را با فراخوانی تابع <code>find_area<\/code> و ارسال آرگومان‌های مناسب که در ادامه فهرست شده‌اند، اعلان و مقداردهی اولیه کنید.<\/p><p>موجودی <code>square<\/code> دارای یک <code>side_length<\/code> برابر با <code>2<\/code> است.<\/p><p>موجودی <code>rectangle<\/code> دارای یک <code>length<\/code> برابر با <code>4.5<\/code> و یک <code>width<\/code> برابر با <code>2.3<\/code> است.<\/p><p>شما می‌توانید راه حل من را با کلیک بر روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورت گیر افتادن واقعی، راه حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid area_calc();\nint find_area(int);\ndouble find_area(double,double);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    EXPECT_EQ(9, find_area(3));\n    EXPECT_EQ(2.75, find_area(2.5,1.1));\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(area_calc());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"The area of the square is 4\\nThe area of the rectangle is 10.35\", stdout);\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.6209291620581099}], "solutions": [{"content": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE YOUR FUNCTION PROTOTYPES BELOW THIS LINE----\n\nint find_area(int);\ndouble find_area(double,double);\n\n//----WRITE YOUR FUNCTION PROTOTYPES ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n\nvoid area_calc() {\n    \n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE YOUR FUNCTION CALLS BELOW THIS LINE----\n    \n    int square_area = find_area(2);\n    double rectangle_area = find_area(4.5,2.3);\n    \n    //----WRITE YOUR FUNCTION CALLS ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    \n    cout << \"The area of the square is \" << square_area << \"\\n\" << \"The area of the rectangle is \" << rectangle_area;\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE YOUR FUNCTION DEFINITIONS BELOW THIS LINE----\n\nint find_area(int side_length) {\n    return pow(side_length,2); //return side_length*side_length will also work\n}\n\ndouble find_area(double length, double width) {\n    return length*width;\n}", "file_name": "exercise.cpp", "key": 0.005962215952878269}, {"content": "//", "file_name": "solution.txt", "key": 0.12029826358798901}], "quiz_title": "Overloading Functions - Calculating Area"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

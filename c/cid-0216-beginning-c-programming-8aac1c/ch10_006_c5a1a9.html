@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="5.19 Using C-style Strings-farsi.html">
-    <title>استفاده از رشته به سبک C | آکادمی پرو پرمیوم</title>
+    <title>استفاده از رشته‌های به سبک C | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "استفاده از رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین، برنامه‌ای ایجاد می‌کنید که طول نام و نام خانوادگی را به‌صورت جداگانه و سپس طول کل نام را با استفاده از توابع رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> یعنی <code>strlen<\/code>، <code>strcpy<\/code> و <code>strcat<\/code> تعیین می‌کند.<\/p><p>با اعلان کردن و مقداردهی اولیه کردن کردن متغیر رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> به نام <bdi class=\"ltr-token nowrap\"><code>first_name<\/code><\/bdi> شروع کنید تا شامل مقدار <code>\"Bjarne\"<\/code> باشد. <br>اکنون، یک متغیر رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> دوم به نام <bdi class=\"ltr-token nowrap\"><code>last_name<\/code><\/bdi> را اعلان کرده و مقداردهی اولیه کنید تا شامل مقدار <code>\"Stroustrup\"<\/code> باشد. <br>همچنین باید یک متغیر رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> سوم به نام <bdi class=\"ltr-token nowrap\"><code>whole_name<\/code><\/bdi> را اعلان کنید اما هنوز آن را مقداردهی اولیه نکنید. به یاد داشته باشید که متغیر <bdi class=\"ltr-token nowrap\"><code>whole_name<\/code><\/bdi> باید به اندازه کافی بزرگ باشد تا نام و نام خانوادگی را بدون فاصله سفید در خود جای دهد. <br><br>اکنون، با استفاده از تابع رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> یعنی <code>strlen<\/code>، متغیر <bdi class=\"ltr-token nowrap\"><code>first_name_length<\/code><\/bdi> را اعلان و مقداردهی اولیه کنید تا شامل طول رشته <bdi class=\"ltr-token nowrap\"><code>first_name<\/code><\/bdi> باشد و متغیر <bdi class=\"ltr-token nowrap\"><code>last_name_length<\/code><\/bdi> را تا شامل طول رشته <bdi class=\"ltr-token nowrap\"><code>last_name<\/code><\/bdi> باشد.<\/p><p><br>با استفاده از تابع رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> یعنی <code>strcpy<\/code>، رشته <bdi class=\"ltr-token nowrap\"><code>first_name<\/code><\/bdi> را در متغیر رشته <bdi class=\"ltr-token nowrap\"><code>whole_name<\/code><\/bdi> کپی کنید. <br>اکنون، با استفاده از تابع رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> یعنی <code>strcat<\/code>، رشته <bdi class=\"ltr-token nowrap\"><code>last_name<\/code><\/bdi> را به انتهای رشته <bdi class=\"ltr-token nowrap\"><code>whole_name<\/code><\/bdi> بچسبانید. <br>در نهایت، با استفاده از تابع رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> یعنی <code>strlen<\/code>، متغیر <bdi class=\"ltr-token nowrap\"><code>whole_name_length<\/code><\/bdi> را اعلان و مقداردهی اولیه کنید تا شامل طول رشته <bdi class=\"ltr-token nowrap\"><code>whole_name<\/code><\/bdi> باشد.<\/p><p>می‌توانید راه‌حل من را با کلیک روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان می‌کنید و فقط در صورت گیر افتادن واقعی، راه‌حل را بررسی می‌کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid strings_and_functions();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(strings_and_functions());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"The length of the first name, Bjarne, is 6 letters long and the length of the last name, Stroustrup, is 10 letters long. This means that the length of the whole name must be 16 letters long.\", stdout);\n}\n\n}  // namespace\n", "key": 0.9712018171283099, "file_name": "evaluate.cpp"}], "solutions": [{"content": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nvoid strings_and_functions() {\n    \n    //----WRITE YOUR CODE BELOW THIS LINE----\n    \n    char first_name [7] {\"Bjarne\"};\n    char last_name [11] {\"Stroustrup\"};\n    char whole_name [17];\n    \n    int first_name_length = strlen(first_name);\n    int last_name_length = strlen(last_name);\n    \n    strcpy(whole_name,first_name);\n    strcat(whole_name,last_name);\n    \n    int whole_name_length = strlen(whole_name);\n    \n    //----WRITE YOUR CODE ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    \n    cout << \"The length of the first name, \" << first_name << \", is \" << first_name_length << \" letters long and the length of the last name, \" << last_name << \", is \" << last_name_length << \" letters long. This means that the length of the whole name must be \" << whole_name_length << \" letters long.\";\n}", "key": 0.5837535347770446, "file_name": "exercise.cpp"}, {"content": "//", "key": 0.32022141006308713, "file_name": "solution.txt"}]};
+            const quizData = {"title": "استفاده از رشته‌های به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین برنامه‌ای می‌سازید که طول نام و نام خانوادگی را به‌صورت جداگانه و سپس طول کل نام را با استفاده از عملکردهای رشته‌ای به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> یعنی <code>strlen<\/code>، <code>strcpy<\/code> و <code>strcat<\/code> محاسبه می‌کند.<\/p><p>با اعلان کردن و مقداردهی اولیه کردن متغیر رشته‌ای به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> با نام <code>first_name<\/code> حاوی مقدار <code>\"Bjarne\"<\/code> شروع کنید. <br>اکنون، متغیر رشته‌ای دوم به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> با نام <code>last_name<\/code> را اعلان کرده و مقداردهی اولیه کنید تا حاوی مقدار <code>\"Stroustrup\"<\/code> باشد. <br>همچنین باید متغیر رشته‌ای سوم به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> با نام <code>whole_name<\/code> را اعلان کنید اما هنوز آن را مقداردهی اولیه نکنید. به یاد داشته باشید که متغیر <code>whole_name<\/code> باید به اندازه کافی بزرگ باشد تا نام و نام خانوادگی را بدون فاصله‌های خالی در خود جای دهد. <br><br>اکنون با استفاده از تابع رشته‌ای به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> یعنی <code>strlen<\/code>، متغیر <code>first_name_length<\/code> را اعلان کرده و مقداردهی اولیه کنید تا حاوی طول رشته <code>first_name<\/code> باشد و متغیر <code>last_name_length<\/code> را برای نگهداری طول رشته <code>last_name<\/code> مقداردهی کنید.<\/p><p><br>با استفاده از تابع رشته‌ای به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> یعنی <code>strcpy<\/code>، رشته <code>first_name<\/code> را در متغیر رشته‌ای <code>whole_name<\/code> کپی کنید. <br>اکنون با استفاده از تابع رشته‌ای به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> یعنی <code>strcat<\/code>، رشته <code>last_name<\/code> را به انتهای رشته <code>whole_name<\/code> بچسبانید (الحاق کنید). <br>در نهایت با استفاده از تابع رشته‌ای به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> یعنی <code>strlen<\/code>، متغیر <code>whole_name_length<\/code> را اعلان کرده و مقداردهی اولیه کنید تا حاوی طول رشته <code>whole_name<\/code> باشد.<\/p><p>شما می‌توانید راه حل من را با کلیک بر روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورت گیر افتادن واقعی، راه حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid strings_and_functions();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(strings_and_functions());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"The length of the first name, Bjarne, is 6 letters long and the length of the last name, Stroustrup, is 10 letters long. This means that the length of the whole name must be 16 letters long.\", stdout);\n}\n\n}  // namespace\n", "key": 0.9712018171283099, "file_name": "evaluate.cpp"}], "solutions": [{"content": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nvoid strings_and_functions() {\n    \n    //----WRITE YOUR CODE BELOW THIS LINE----\n    \n    char first_name [7] {\"Bjarne\"};\n    char last_name [11] {\"Stroustrup\"};\n    char whole_name [17];\n    \n    int first_name_length = strlen(first_name);\n    int last_name_length = strlen(last_name);\n    \n    strcpy(whole_name,first_name);\n    strcat(whole_name,last_name);\n    \n    int whole_name_length = strlen(whole_name);\n    \n    //----WRITE YOUR CODE ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    \n    cout << \"The length of the first name, \" << first_name << \", is \" << first_name_length << \" letters long and the length of the last name, \" << last_name << \", is \" << last_name_length << \" letters long. This means that the length of the whole name must be \" << whole_name_length << \" letters long.\";\n}", "key": 0.5837535347770446, "file_name": "exercise.cpp"}, {"content": "//", "key": 0.32022141006308713, "file_name": "solution.txt"}], "quiz_title": "Using C-style Strings"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

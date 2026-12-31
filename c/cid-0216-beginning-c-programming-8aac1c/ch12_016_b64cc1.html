@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="14.32 Find the Maximum Element in an Array using Pointers-farsi.html">
-    <title>پیدا کردن بیشترین عنصر در یک آرایه (Array) با استفاده از اشاره‌گر (Pointer)ها | آکادمی پرو پرمیوم</title>
+    <title>پیدا کردن بزرگ‌ترین عنصر در یک آرایه با استفاده از اشاره‌گرها | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "پیدا کردن بیشترین عنصر در یک <bdi class=\"ltr-token nowrap\">آرایه (Array)<\/bdi> با استفاده از <bdi class=\"ltr-token nowrap\">اشاره‌گر (Pointer)<\/bdi>ها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>تمرین: پیدا کردن بیشترین عنصر<\/strong><\/p><p><strong>مشخصات:<\/strong><\/p><p>یک تابع <bdi class=\"ltr-token nowrap\">C++<\/bdi> به نام <code>find_max_element<\/code> بنویسید که یک <bdi class=\"ltr-token nowrap\">آرایه (Array)<\/bdi> از <bdi class=\"ltr-token\">عدد صحیح (Integer) (Integer)<\/bdi>ها و اندازه آن را به عنوان ورودی دریافت کند و با استفاده از <bdi class=\"ltr-token nowrap\">اشاره‌گر (Pointer)<\/bdi>ها، بیشترین عنصر موجود در <bdi class=\"ltr-token nowrap\">آرایه (Array)<\/bdi> را برگرداند.<\/p><p><strong>امضای تابع:<\/strong><\/p><pre class=\"prettyprint linenums\">int findMaxElement(int* arr, int size);\n<\/pre><p><strong>ورودی:<\/strong><\/p><ul><li><p><code>arr<\/code>: یک <bdi class=\"ltr-token nowrap\">اشاره‌گر (Pointer)<\/bdi> به اولین عنصر <bdi class=\"ltr-token nowrap\">آرایه (Array)<\/bdi> از <bdi class=\"ltr-token\">عدد صحیح (Integer) (Integer)<\/bdi>ها.<\/p><\/li><li><p><code>size<\/code>: اندازه <bdi class=\"ltr-token nowrap\">آرایه (Array)<\/bdi>.<\/p><\/li><\/ul><p><strong>خروجی:<\/strong><\/p><p>تابع باید بیشترین عنصر موجود در <bdi class=\"ltr-token nowrap\">آرایه (Array)<\/bdi> را برگرداند.<\/p><p><strong>مثال:<\/strong><\/p><pre class=\"prettyprint linenums\">int arr[] = {12, 45, 67, 23, 9};\nint size = sizeof(arr) / sizeof(arr[0]);\n\nint maxElement = findMaxElement(arr, size);\n\n// maxElement باید ۶۷ باشد\n<\/pre><p><strong>محدودیت‌ها:<\/strong><\/p><ul><li><p><bdi class=\"ltr-token nowrap\">آرایه (Array)<\/bdi> همیشه حداقل دارای یک عنصر خواهد بود.<\/p><\/li><li><p>عناصر موجود در <bdi class=\"ltr-token nowrap\">آرایه (Array)<\/bdi> منحصر‌به‌فرد هستند.<\/p><\/li><\/ul>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nint find_max_element(int* arr, int size);\n\n\nnamespace {\n\nclass FindMaxElement : public ::testing::Test {\n\nprotected:\n    FindMaxElement() {\n        // You can do set-up work for each test here.\n    }\n\n    virtual ~FindMaxElement() {\n        // You can do clean-up work that doesn't throw exceptions here.\n    }\n\n    // Objects declared here can be used by all tests in the test case for Foo.\n};\n\nTEST_F(FindMaxElement, ExampleTest) {\n     int arr[] = {12, 45, 67, 23, 9};\n    int size = sizeof(arr) / sizeof(arr[0]);\n\n    int maxElement = find_max_element(arr, size);\n\n    // The maximum element in the array is 67\n    EXPECT_EQ(maxElement, 67) << \"Expected 67 as the max element in [12, 45, 67, 23, 9].\"; \n        \n}\n\nTEST_F(FindMaxElement, SingleElementTest) {\n    int arr[] = {42};\n    int size = sizeof(arr) / sizeof(arr[0]);\n\n    int maxElement = find_max_element(arr, size);\n\n    // The maximum element in the array is 42\n    EXPECT_EQ(maxElement, 42) << \"Single element in the array. 42 expected as the max element\";\n}\n\nTEST_F(FindMaxElement, NegativeNumbersTest) {\n    int arr[] = {-5, -12, -3, -8, -1};\n    int size = sizeof(arr) / sizeof(arr[0]);\n\n    int maxElement = find_max_element(arr, size);\n\n    // The maximum element in the array is -1\n    EXPECT_EQ(maxElement, -1) << \"Negative numbers in the array. -1 expected as the max element of [-5, -12, -3, -8, -1].\";\n}\n\nTEST_F(FindMaxElement, LargeValuesTest) {\n    int arr[] = {1000, 9999, 500, 20000, 1500};\n    int size = sizeof(arr) / sizeof(arr[0]);\n\n    int maxElement = find_max_element(arr, size);\n\n    // The maximum element in the array is 20000 \n    EXPECT_EQ(maxElement, 20000) << \"20000 expected as the max element of [1000, 9999, 500, 20000, 1500].\";\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "int find_max_element(int* arr, int size) {\n    int maxElement = *arr;  // Initialize maxElement with the first element\n\n    for (int i = 1; i < size; i++) {\n        if (*(arr + i) > maxElement) {\n            maxElement = *(arr + i);  // Update maxElement if a larger element is found\n        }\n    }\n\n    return maxElement;\n}"}, {"file_name": "solution.txt", "content": "int find_max_element(int* arr, int size) {\n    int maxElement = *arr;  // Initialize maxElement with the first element\n\n    for (int i = 1; i < size; i++) {\n        if (*(arr + i) > maxElement) {\n            maxElement = *(arr + i);  // Update maxElement if a larger element is found\n        }\n    }\n\n    return maxElement;\n}"}]};
+            const quizData = {"title": "پیدا کردن بزرگ‌ترین عنصر در یک <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> با استفاده از <bdi class=\"ltr-token nowrap\">اشاره‌گر<\/bdi>ها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>تمرین: پیدا کردن بزرگ‌ترین عنصر<\/strong><\/p><p><strong>مشخصات:<\/strong><\/p><p>یک <bdi class=\"ltr-token nowrap\">تابع<\/bdi> <bdi class=\"ltr-token nowrap\">C++<\/bdi> به نام <code>find_max_element<\/code> بنویسید که یک <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> از نوع <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi> و اندازه آن را به عنوان ورودی دریافت کرده و بزرگ‌ترین عنصر موجود در <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> را با استفاده از <bdi class=\"ltr-token nowrap\">اشاره‌گر<\/bdi>ها برگرداند.<\/p><p><strong>امضای <bdi class=\"ltr-token nowrap\">تابع<\/bdi>:<\/strong><\/p><pre class=\"prettyprint linenums\">int findMaxElement(int* arr, int size);\n<\/pre><p><strong>ورودی:<\/strong><\/p><ul><li><p><code>arr<\/code>: یک <bdi class=\"ltr-token nowrap\">اشاره‌گر<\/bdi> به اولین عنصر <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi>.<\/p><\/li><li><p><code>size<\/code>: اندازه <bdi class=\"ltr-token nowrap\">آرایه<\/bdi>.<\/p><\/li><\/ul><p><strong>خروجی:<\/strong><\/p><p><bdi class=\"ltr-token nowrap\">تابع<\/bdi> باید بزرگ‌ترین عنصر موجود در <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> را برگرداند.<\/p><p><strong>مثال:<\/strong><\/p><pre class=\"prettyprint linenums\">int arr[] = {12, 45, 67, 23, 9};\nint size = sizeof(arr) / sizeof(arr[0]);\n\nint maxElement = findMaxElement(arr, size);\n\n// متغیر maxElement باید برابر با 67 باشد\n<\/pre><p><strong>محدودیت‌ها:<\/strong><\/p><ul><li><p><bdi class=\"ltr-token nowrap\">آرایه<\/bdi> همیشه حداقل دارای یک عنصر خواهد بود.<\/p><\/li><li><p>عناصر موجود در <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> یکتا هستند.<\/p><\/li><\/ul>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nint find_max_element(int* arr, int size);\n\n\nnamespace {\n\nclass FindMaxElement : public ::testing::Test {\n\nprotected:\n    FindMaxElement() {\n        // You can do set-up work for each test here.\n    }\n\n    virtual ~FindMaxElement() {\n        // You can do clean-up work that doesn't throw exceptions here.\n    }\n\n    // Objects declared here can be used by all tests in the test case for Foo.\n};\n\nTEST_F(FindMaxElement, ExampleTest) {\n     int arr[] = {12, 45, 67, 23, 9};\n    int size = sizeof(arr) / sizeof(arr[0]);\n\n    int maxElement = find_max_element(arr, size);\n\n    // The maximum element in the array is 67\n    EXPECT_EQ(maxElement, 67) << \"Expected 67 as the max element in [12, 45, 67, 23, 9].\"; \n        \n}\n\nTEST_F(FindMaxElement, SingleElementTest) {\n    int arr[] = {42};\n    int size = sizeof(arr) / sizeof(arr[0]);\n\n    int maxElement = find_max_element(arr, size);\n\n    // The maximum element in the array is 42\n    EXPECT_EQ(maxElement, 42) << \"Single element in the array. 42 expected as the max element\";\n}\n\nTEST_F(FindMaxElement, NegativeNumbersTest) {\n    int arr[] = {-5, -12, -3, -8, -1};\n    int size = sizeof(arr) / sizeof(arr[0]);\n\n    int maxElement = find_max_element(arr, size);\n\n    // The maximum element in the array is -1\n    EXPECT_EQ(maxElement, -1) << \"Negative numbers in the array. -1 expected as the max element of [-5, -12, -3, -8, -1].\";\n}\n\nTEST_F(FindMaxElement, LargeValuesTest) {\n    int arr[] = {1000, 9999, 500, 20000, 1500};\n    int size = sizeof(arr) / sizeof(arr[0]);\n\n    int maxElement = find_max_element(arr, size);\n\n    // The maximum element in the array is 20000 \n    EXPECT_EQ(maxElement, 20000) << \"20000 expected as the max element of [1000, 9999, 500, 20000, 1500].\";\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "int find_max_element(int* arr, int size) {\n    int maxElement = *arr;  // Initialize maxElement with the first element\n\n    for (int i = 1; i < size; i++) {\n        if (*(arr + i) > maxElement) {\n            maxElement = *(arr + i);  // Update maxElement if a larger element is found\n        }\n    }\n\n    return maxElement;\n}"}, {"file_name": "solution.txt", "content": "int find_max_element(int* arr, int size) {\n    int maxElement = *arr;  // Initialize maxElement with the first element\n\n    for (int i = 1; i < size; i++) {\n        if (*(arr + i) > maxElement) {\n            maxElement = *(arr + i);  // Update maxElement if a larger element is found\n        }\n    }\n\n    return maxElement;\n}"}], "quiz_title": "Find the Maximum Element in an Array using Pointers"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

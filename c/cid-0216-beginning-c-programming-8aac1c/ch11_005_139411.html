@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "استفاده از توابع کتابخانه <bdi class=\"ltr-token nowrap\">cmath<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین، برنامه‌ای ایجاد می‌کنید که به عنوان یک سیستم <bdi class=\"ltr-token nowrap\">POS<\/bdi> (صندوق فروشگاهی) در یک رستوران استفاده خواهد شد. متغیر <code>bill_total<\/code> و همچنین <code>number_of_guests<\/code> داده شده‌اند. ۵ مهمان صورت‌حساب را به طور مساوی تقسیم خواهند کرد و بنابراین <code>individual_bill<\/code> برابر با <code>bill_total<\/code> / <code>number_of_guests<\/code> خواهد بود. سیستم <bdi class=\"ltr-token nowrap\">POS<\/bdi> در سه شعبه مختلف استفاده خواهد شد که هر کدام دستورالعمل‌های متفاوتی برای چاپ صورت‌حساب دارند.<\/p><p>در شعبه ۱، <code>individual_bill_1<\/code> همیشه به سمت پایین و به نزدیک‌ترین دلار گرد می‌شود.<\/p><p>در شعبه ۲، <code>individual_bill_2<\/code> همیشه به نزدیک‌ترین دلار گرد می‌شود.<\/p><p>در شعبه ۳، <code>individual_bill_3<\/code> همیشه به سمت بالا و به نزدیک‌ترین سنت گرد می‌شود.<\/p><p>مشخص کنید <code>individual_bill<\/code> در هر یک از شعبه‌ها چقدر خواهد بود.<\/p><p>با اعلان کردن و مقداردهی اولیه کردن <code>individual_bill<\/code> شروع کنید.<\/p><p>اکنون، با استفاده از تابع <code>floor<\/code> از کتابخانه <bdi class=\"ltr-token nowrap\">&lt;cmath&gt;<\/bdi> و با قرار دادن <code>individual_bill<\/code> به عنوان آرگومان، متغیر <code>individual_bill_1<\/code> را اعلان و مقداردهی اولیه کنید.<\/p><p>سپس، با استفاده از تابع <code>round<\/code> از کتابخانه <bdi class=\"ltr-token nowrap\">&lt;cmath&gt;<\/bdi> و با قرار دادن <code>individual_bill<\/code> به عنوان آرگومان، متغیر <code>individual_bill_2<\/code> را اعلان و مقداردهی اولیه کنید.<\/p><p>در نهایت، با استفاده از تابع <code>ceil<\/code> از کتابخانه <bdi class=\"ltr-token nowrap\">&lt;cmath&gt;<\/bdi> و با قرار دادن <code>individual_bill<\/code> به عنوان آرگومان، متغیر <code>individual_bill_3<\/code> را اعلان و مقداردهی اولیه کنید. برای گرد کردن <code>individual_bill_3<\/code> به نزدیک‌ترین سنت، باید <code>آرگومان<\/code> تابع <code>ceil<\/code> را در <code>100<\/code> <code>ضرب کنید<\/code> و سپس <code>نتیجه<\/code> تابع را بر <code>100<\/code> <code>تقسیم کنید<\/code>.<\/p><p>می‌توانید با کلیک روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ، راه‌حل من را پیدا کنید. اما لطفاً ابتدا حتماً خودتان آن را امتحان کنید و فقط در صورت گیر افتادن واقعی، راه‌حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid c_math_functions();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(c_math_functions());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"The individual bill at location 1 will be $20\\nThe individual bill at location 2 will be $21\\nThe individual bill at location 3 will be $20.56\", stdout);\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.8503056163606058}], "solutions": [{"content": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nvoid c_math_functions() {\n    \n    double bill_total {102.78};\n    int number_of_guests {5};\n    \n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE YOUR CODE BELOW THIS LINE----\n    \n    double individual_bill = bill_total/number_of_guests;\n    \n    int individual_bill_1 = floor(individual_bill);\n    int individual_bill_2 = round(individual_bill);\n    double individual_bill_3 = ceil(individual_bill*100)/100;\n    \n    //----WRITE YOUR CODE ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    cout << \"The individual bill at location 1 will be $\" << individual_bill_1 << \"\\n\" << \"The individual bill at location 2 will be $\" << individual_bill_2 << \"\\n\" << \"The individual bill at location 3 will be $\" << individual_bill_3;\n}", "file_name": "exercise.cpp", "key": 0.29181251320167667}, {"content": "//", "file_name": "solution.txt", "key": 0.8543733956744441}]};
+            const quizData = {"title": "استفاده از توابع کتابخانه <bdi class=\"ltr-token nowrap\">cmath<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین برنامه‌ای ایجاد می‌کنید که به عنوان سیستم <bdi class=\"ltr-token nowrap\">POS<\/bdi> (صندوق فروشگاهی) در یک رستوران استفاده خواهد شد. متغیر <code>bill_total<\/code> و همچنین <code>number_of_guests<\/code> داده شده‌اند. ۵ مهمان صورت‌حساب را به طور مساوی تقسیم می‌کنند و بنابراین <code>individual_bill<\/code> برابر با <code>bill_total<\/code> / <code>number_of_guests<\/code> خواهد بود. سیستم <bdi class=\"ltr-token nowrap\">POS<\/bdi> در سه شعبه مختلف استفاده خواهد شد که هر کدام دستورالعمل‌های متفاوتی برای چاپ صورت‌حساب دارند.<\/p><p>در شعبه ۱، <code>individual_bill_1<\/code> همیشه به سمت پایین به نزدیک‌ترین دلار گرد می‌شود.<\/p><p>در شعبه ۲، <code>individual_bill_2<\/code> همیشه به نزدیک‌ترین دلار گرد می‌شود.<\/p><p>در شعبه ۳، <code>individual_bill_3<\/code> همیشه به سمت بالا به نزدیک‌ترین سنت گرد می‌شود.<\/p><p>مشخص کنید که <code>individual_bill<\/code> در هر یک از شعبه‌ها چقدر خواهد بود.<\/p><p>با اعلان کردن و مقداردهی اولیه کردن <code>individual_bill<\/code> شروع کنید.<\/p><p>اکنون، با استفاده از تابع <bdi class=\"ltr-token nowrap\">&lt;cmath&gt;<\/bdi> به نام <code>floor<\/code> و با ارسال <code>individual_bill<\/code> به عنوان آرگومان، متغیر <code>individual_bill_1<\/code> را اعلان و مقداردهی اولیه کنید.<\/p><p>در مرحله بعد، با استفاده از تابع <bdi class=\"ltr-token nowrap\">&lt;cmath&gt;<\/bdi> به نام <code>round<\/code> و با ارسال <code>individual_bill<\/code> به عنوان آرگومان، متغیر <code>individual_bill_2<\/code> را اعلان و مقداردهی اولیه کنید.<\/p><p>در نهایت، با استفاده از تابع <bdi class=\"ltr-token nowrap\">&lt;cmath&gt;<\/bdi> به نام <code>ceil<\/code> و با ارسال <code>individual_bill<\/code> به عنوان آرگومان، متغیر <code>individual_bill_3<\/code> را اعلان و مقداردهی اولیه کنید. به منظور گرد کردن <code>individual_bill_3<\/code> به نزدیک‌ترین سنت، باید آرگومان تابع <code>ceil<\/code> را در <code>100<\/code> ضرب کرده و سپس نتیجه تابع را بر <code>100<\/code> تقسیم کنید.<\/p><p>شما می‌توانید راه حل من را با کلیک بر روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و تنها در صورتی که واقعاً گیر افتادید، به راه حل نگاه کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid c_math_functions();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(c_math_functions());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"The individual bill at location 1 will be $20\\nThe individual bill at location 2 will be $21\\nThe individual bill at location 3 will be $20.56\", stdout);\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.8503056163606058}], "solutions": [{"content": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nvoid c_math_functions() {\n    \n    double bill_total {102.78};\n    int number_of_guests {5};\n    \n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE YOUR CODE BELOW THIS LINE----\n    \n    double individual_bill = bill_total/number_of_guests;\n    \n    int individual_bill_1 = floor(individual_bill);\n    int individual_bill_2 = round(individual_bill);\n    double individual_bill_3 = ceil(individual_bill*100)/100;\n    \n    //----WRITE YOUR CODE ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    cout << \"The individual bill at location 1 will be $\" << individual_bill_1 << \"\\n\" << \"The individual bill at location 2 will be $\" << individual_bill_2 << \"\\n\" << \"The individual bill at location 3 will be $\" << individual_bill_3;\n}", "file_name": "exercise.cpp", "key": 0.29181251320167667}, {"content": "//", "file_name": "solution.txt", "key": 0.8543733956744441}], "quiz_title": "Using Functions from the cmath Library"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

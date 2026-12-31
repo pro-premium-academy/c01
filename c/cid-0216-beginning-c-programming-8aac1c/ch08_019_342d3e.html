@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- PRO_QUIZ_ENGINE_V11_8 -->
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="18.5 Section 08 Quiz-farsi.html">
-    <title>کوئیز بخش ۰۸ | آکادمی پرو پرمیوم</title>
+    <title>آزمون بخش 08 | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +112,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +972,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1492,7 +1545,7 @@
         </dialog>
 
         <script>
-            const quizData = {"quiz_id": 4399280, "quiz_title": "کوئیز بخش ۰۸", "questions": [{"_class": "assessment", "id": 2653586, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "answers": ["<p>افزایش پیش‌وندی (<bdi class=\"ltr-token nowrap\">prefix increment<\/bdi>)<\/p>", "<p>افزایش پس‌وندی (<bdi class=\"ltr-token nowrap\">postfix increment<\/bdi>)<\/p>", "<p>کاهش پیش‌وندی (<bdi class=\"ltr-token nowrap\">prefix decrement<\/bdi>)<\/p>", "<p>کاهش پس‌وندی (<bdi class=\"ltr-token nowrap\">postfix decrement<\/bdi>)<\/p>"], "question": "<p>عملگر ________ ابتدا مقدار عملوند خود را یک واحد افزایش می‌دهد و سپس از آن مقدار استفاده می‌کند.<\/p>", "feedbacks": ["درست است - پیش‌وندی یعنی پیش‌افزایش، بنابراین ما عملوند را پیش از استفاده کردن، افزایش می‌دهیم.", "", "", ""]}, "correct_response": ["a"], "section": "", "question_plain": "The ________ operator increments the value of its operand by one then uses the value.", "related_lectures": []}, {"_class": "assessment", "id": 2653588, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["", "", "عالی! استفاده از علامت مساوی تکی یک اشتباه رایج است، اما آن علامت برای انتساب است، نه مقایسه برای تساوی.", ""], "relatedLectureIds": "", "answers": ["<p>برابر (<bdi class=\"ltr-token nowrap\">equals<\/bdi>)<\/p>", "<p>مقایسه (<bdi class=\"ltr-token nowrap\">compare<\/bdi>)<\/p>", "<p><code>==<\/code><\/p>", "<p><code>=<\/code><\/p>"], "question": "<p>عملگری که برای بررسی تساوی دو عملوند استفاده می‌شود ________ است.<\/p>"}, "correct_response": ["c"], "section": "", "question_plain": "The operator used to test two operands for equality is ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653590, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p><code>&amp;<\/code><\/p>", "<p><code>||<\/code><\/p>", "<p><code>|<\/code><\/p>", "<p><code>&amp;&amp;<\/code><\/p>"], "question": "<p>عملگری که عمل منطقی <bdi class=\"ltr-token nowrap\">AND<\/bdi> را نشان می‌دهد ________ است.<\/p>", "feedbacks": ["", "", "", "خوب است! عملگر <code>&amp;&amp;<\/code> برای عملیات منطقی است. همچنین یک عملگر <code>&amp;<\/code> تکی وجود دارد، اما از آن برای دستکاری بیت‌ها استفاده می‌شود."], "relatedLectureIds": ""}, "correct_response": ["d"], "section": "", "question_plain": "The operator that represents logical AND is ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653592, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "answers": ["<p><code>&amp;<\/code><\/p>", "<p><code>||<\/code><\/p>", "<p><code>|<\/code><\/p>", "<p><code>&amp;&amp;<\/code><\/p>"], "question": "<p>عملگری که عمل منطقی <bdi class=\"ltr-token nowrap\">OR<\/bdi> را نشان می‌دهد ________ است.<\/p>", "feedbacks": ["", "خوب است! عملگر <code>||<\/code> برای عملیات منطقی است. همچنین یک عملگر <code>|<\/code> تکی وجود دارد، اما از آن برای دستکاری بیت‌ها استفاده می‌شود.", "", ""]}, "correct_response": ["b"], "section": "", "question_plain": "The operator that represents logic OR is ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653596, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>موارد ۱، ۲ و ۳ درست هستند<\/p>", "<p>موارد ۱، ۲ و ۴ درست هستند<\/p>", "<p>فقط مورد ۱ درست است<\/p>", "<p>همه موارد درست هستند<\/p>"], "relatedLectureIds": "", "feedbacks": ["", "", "", ""], "question": "<p>اگر متغیر <bdi class=\"ltr-token nowrap\">a<\/bdi> برابر با 3، متغیر <bdi class=\"ltr-token nowrap\">b<\/bdi> برابر با 5 و متغیر <bdi class=\"ltr-token nowrap\">c<\/bdi> برابر با 7 باشد، کدام‌یک از موارد زیر درست هستند؟<\/p>\n\n<pre class=\"prettyprint linenums\">b == 5;\nc == (a + b) – 1;\nb &gt; 5;\na &gt;= 3;\nc &lt;= (a * b) / a<\/pre>\n\n\n\n\n\n<p><br><\/p>"}, "correct_response": ["b"], "section": "", "question_plain": "If a is 3, b is 5, and c is 7, which of the following are true?\n\nb == 5;\nc == (a + b) – 1;\nb &gt; 5;\na &gt;= 3;\nc &lt;= (a * b) / a", "related_lectures": []}, {"_class": "assessment", "id": 2653598, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["", "", "خوب است. ما در حال استفاده از یک عملگر مقایسه‌ای هستیم و این یک دستور کامل نیست.", ""], "relatedLectureIds": "", "answers": ["<p>دستور (<bdi class=\"ltr-token nowrap\">statement<\/bdi>)<\/p>", "<p>تعریف (<bdi class=\"ltr-token nowrap\">declaration<\/bdi>)<\/p>", "<p>عبارت مقایسه‌ای (<bdi class=\"ltr-token nowrap\">relational expression<\/bdi>)<\/p>", "<p>عبارت تک‌عملوندی (<bdi class=\"ltr-token nowrap\">unary expression<\/bdi>)<\/p>"], "question": "<p>عبارت <code>a &lt; 10<\/code> یک ________ نامیده می‌شود.<\/p>"}, "correct_response": ["c"], "section": "", "question_plain": "a &lt; 10  is called a(n) ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653602, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کد زیر چه چیزی را نمایش خواهد داد؟<\/p>\n\n<pre class=\"prettyprint linenums\">int x = 10, y = 3, z = 6;\ncout &lt;&lt; (x == y) &lt;&lt; \" \";\ncout &lt;&lt; (z &lt;= x) &lt;&lt; \" \";\ncout &lt;&lt; (y != z) &lt;&lt; \" \";\ncout &lt;&lt; (x &gt; y &amp;&amp; z &lt; x) &lt;&lt; \" \";\ncout &lt;&lt; (y &lt; x &amp;&amp; z &lt; x) &lt;&lt; \" \";\ncout &lt;&lt; (x &lt; y || z &lt; 0) &lt;&lt; endl;<\/pre>", "answers": ["<p>0 1 0 1 0 1<\/p>", "<p>0 1 1 0 1 0<\/p>", "<p>1 0 0 0 0 1<\/p>", "<p>0 1 1 1 1 0<\/p>"], "relatedLectureIds": "", "feedbacks": ["", "", "", ""]}, "correct_response": ["d"], "section": "", "question_plain": "What will the following code display?\n\nint x = 10, y = 3, z = 6;\ncout &lt;&lt; (x == y) &lt;&lt; \" \";\ncout &lt;&lt; (z &lt;= x) &lt;&lt; \" \";\ncout &lt;&lt; (y != z) &lt;&lt; \" \";\ncout &lt;&lt; (x &gt; y &amp;&amp; z &lt; x) &lt;&lt; \" \";\ncout &lt;&lt; (y &lt; x &amp;&amp; z &lt; x) &lt;&lt; \" \";\ncout &lt;&lt; (x &lt; y || z &lt; 0) &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 2653606, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>102<\/p>", "<p>202<\/p>", "<p>200<\/p>", "<p>300<\/p>"], "question": "<p>کد زیر چه چیزی را نمایش می‌دهد؟<\/p>\n\n<pre class=\"prettyprint linenums\">int amount = 100;\namount += amount * 2;\ncout &lt;&lt; amount &lt;&lt; endl;<\/pre>", "feedbacks": ["", "", "", "عالی! به یاد داشته باشید که ما مقدار <bdi class=\"ltr-token nowrap\">amount<\/bdi> را به اندازه مقدار عبارت سمت راست افزایش می‌دهیم."], "relatedLectureIds": ""}, "correct_response": ["d"], "section": "", "question_plain": "What is displayed by the following code?\n\nint amount = 100;\namount += amount * 2;\ncout &lt;&lt; amount &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 2653610, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "feedbacks": ["عالی! این عبارت به (1 <= 4) ارزیابی می‌شود که درست است، بنابراین از آنجا که 1 به معنای درست است، مقدار 1 نمایش داده می‌شود.", "", "", ""], "question": "<p>کد زیر چه چیزی را نمایش می‌دهد؟<\/p>\n\n<pre class=\"prettyprint linenums\">int x= 5;\nint y= -2;\nint z = 2;\ncout &lt;&lt; (x + y * z &lt;= x + z * z - x) &lt;&lt; endl;<\/pre>", "answers": ["<p>1<\/p>", "<p>0<\/p>", "<p>-1<\/p>", "<p>کامپایل نخواهد شد<\/p>"]}, "correct_response": ["a"], "section": "", "question_plain": "What is displayed by the following code?\n\nint x= 5;\nint y= -2;\nint z = 2;\ncout &lt;&lt; (x + y * z &lt;= x + z * z - x) &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 2653614, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["", "", "", ""], "answers": ["<p><bdi class=\"ltr-token nowrap\">x<\/bdi> = 0, <bdi class=\"ltr-token nowrap\">y<\/bdi> = 8 و <bdi class=\"ltr-token nowrap\">z<\/bdi> = 8<\/p>", "<p><bdi class=\"ltr-token nowrap\">x<\/bdi> = 4, <bdi class=\"ltr-token nowrap\">y<\/bdi> = 8.33333 و <bdi class=\"ltr-token nowrap\">z<\/bdi> = 8<\/p>", "<p><bdi class=\"ltr-token nowrap\">x<\/bdi> = 8, <bdi class=\"ltr-token nowrap\">y<\/bdi> = 8.33333 و <bdi class=\"ltr-token nowrap\">z<\/bdi> = 8<\/p>", "<p><bdi class=\"ltr-token nowrap\">x<\/bdi> = 0, <bdi class=\"ltr-token nowrap\">y<\/bdi> = 8.33333 و <bdi class=\"ltr-token nowrap\">z<\/bdi> = 8<\/p>"], "question": "<p>مقادیر <bdi class=\"ltr-token nowrap\">x<\/bdi> و <bdi class=\"ltr-token nowrap\">y<\/bdi> پس از اجرای کد زیر چه خواهند بود؟<\/p>\n\n<pre class=\"prettyprint linenums\">double  a = 100;\nint b = 12;\nint x = b % 3;\ndouble  y = a / b;\nint z = a / b;<\/pre>", "relatedLectureIds": ""}, "correct_response": ["d"], "section": "", "question_plain": "What are the values of x and y after the following code executes?\n\ndouble  a = 100;\nint b = 12;\nint x = b % 3;\ndouble  y = a / b;\nint z = a / b;", "related_lectures": []}], "quiz_description": null};
+            const quizData = {"quiz_id": 4399280, "quiz_title": "آزمون بخش 08", "questions": [{"_class": "assessment", "id": 2653586, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "answers": ["<p>افزایش پیشوندی (<bdi class=\"ltr-token nowrap\">prefix increment<\/bdi>)<\/p>", "<p>افزایش پسوندی (<bdi class=\"ltr-token nowrap\">postfix increment<\/bdi>)<\/p>", "<p>کاهش پیشوندی (<bdi class=\"ltr-token nowrap\">prefix decrement<\/bdi>)<\/p>", "<p>کاهش پسوندی (<bdi class=\"ltr-token nowrap\">postfix decrement<\/bdi>)<\/p>"], "question": "<p>عملگر ________ ابتدا مقدار عملوند خود را یک واحد افزایش می‌دهد و سپس از آن استفاده می‌کند.<\/p>", "feedbacks": ["درست است - پیشوند به معنای افزایش پیش از استفاده است، بنابراین عملوند را قبل از استفاده افزایش می‌دهیم.", "این گزینه نادرست است زیرا افزایش پسوندی مقدار را پس از استفاده افزایش می‌دهد.", "این گزینه نادرست است زیرا عملگر کاهش به جای افزایش، مقدار را کم می‌کند.", "این گزینه نادرست است زیرا هم کاهش است و هم به صورت پسوندی عمل می‌کند."], "explanation": "عملگر افزایش پیشوندی ابتدا مقدار را زیاد می‌کند و سپس در دستور به کار می‌برد."}, "correct_response": ["a"], "section": "", "question_plain": "The ________ operator increments the value of its operand by one then uses the value.", "related_lectures": []}, {"_class": "assessment", "id": 2653588, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["این گزینه کلمه کلیدی یا عملگر معتبری برای برابری در <bdi class=\"ltr-token nowrap\">C++<\/bdi> نیست.", "این گزینه یک تابع نیست و عملگر مقایسه‌ای محسوب نمی‌شود.", "عالی! استفاده از علامت مساوی تکی یک اشتباه رایج است که برای انتساب به کار می‌رود، نه مقایسه برابری.", "این گزینه نادرست است زیرا علامت مساوی تکی برای انتساب مقدار استفاده می‌شود."], "relatedLectureIds": "", "answers": ["<p>برابر (<bdi class=\"ltr-token nowrap\">equals<\/bdi>)<\/p>", "<p>مقایسه (<bdi class=\"ltr-token nowrap\">compare<\/bdi>)<\/p>", "<code class=\"quiz-code-option\" dir=\"ltr\">==<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">=<\/code>"], "question": "<p>عملگری که برای بررسی برابری دو عملوند استفاده می‌شود ________ است.<\/p>", "explanation": "در زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi> برای بررسی تساوی دو مقدار از عملگر مقایسه‌ای <code>==<\/code> استفاده می‌شود."}, "correct_response": ["c"], "section": "", "question_plain": "The operator used to test two operands for equality is ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653590, "assessment_type": "multiple-choice", "prompt": {"answers": ["<code class=\"quiz-code-option\" dir=\"ltr\">&amp;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">||<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">|<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">&amp;&amp;<\/code>"], "question": "<p>عملگری که نشان‌دهنده «و» منطقی (<bdi class=\"ltr-token nowrap\">logical AND<\/bdi>) است ________ می‌باشد.<\/p>", "feedbacks": ["این گزینه نادرست است زیرا علامت تک آمپرسند برای عملیات بیتی استفاده می‌شود.", "این گزینه نادرست است زیرا عملگر «یا» منطقی را نشان می‌دهد.", "این گزینه نادرست است زیرا علامت خط عمودی تک برای عملیات بیتی به کار می‌رود.", "خوب است! عملگر <code>&amp;&amp;<\/code> برای عملیات منطقی استفاده می‌شود. یک علامت <code>&amp;<\/code> تکی نیز وجود دارد که برای دستکاری بیت‌ها به کار می‌رود."], "relatedLectureIds": "", "explanation": "عملگر <code>&amp;&amp;<\/code> نشان‌دهنده عملگر منطقی <bdi class=\"ltr-token nowrap\">AND<\/bdi> است که زمانی درست برمی‌گرداند که هر دو طرف آن برقرار باشند."}, "correct_response": ["d"], "section": "", "question_plain": "The operator that represents logical AND is ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653592, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "answers": ["<code class=\"quiz-code-option\" dir=\"ltr\">&amp;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">||<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">|<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">&amp;&amp;<\/code>"], "question": "<p>عملگری که نشان‌دهنده «یا» منطقی (<bdi class=\"ltr-token nowrap\">logical OR<\/bdi>) است ________ می‌باشد.<\/p>", "feedbacks": ["این گزینه نادرست است و برای عملیات بیتی استفاده می‌شود.", "خوب است! عملگر <code>||<\/code> برای عملیات منطقی استفاده می‌شود. یک علامت <code>|<\/code> تکی نیز وجود دارد که برای دستکاری بیت‌ها به کار می‌رود.", "این گزینه نادرست است و به عنوان عملگر بیتی<bdi class=\"ltr-token nowrap\">OR<\/bdi> شناخته می‌شود.", "این گزینه نادرست است و عملگر منطقی <bdi class=\"ltr-token nowrap\">AND<\/bdi> را نشان می‌دهد."], "explanation": "عملگر <code>||<\/code> نشان‌دهنده عملگر منطقی <bdi class=\"ltr-token nowrap\">OR<\/bdi> است که اگر حداقل یکی از طرفین آن درست باشد، نتیجه درست خواهد بود."}, "correct_response": ["b"], "section": "", "question_plain": "The operator that represents logic OR is ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653596, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>موارد ۱، ۲ و ۳ درست هستند<\/p>", "<p>موارد ۱، ۲ و ۴ درست هستند<\/p>", "<p>فقط مورد ۱ درست است<\/p>", "<p>همه موارد درست هستند<\/p>"], "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است زیرا مورد ۳ نادرست است.", "عالی! عبارت‌های ۱، ۲ و ۴ درست هستند ولی عبارت ۳ و ۵ نادرست می‌باشند.", "این گزینه نادرست است زیرا بیش از یک عبارت درست وجود دارد.", "این گزینه نادرست است زیرا تمام عبارت‌ها صحیح نیستند."], "question": "<p>اگر مقدار <bdi class=\"ltr-token nowrap\">a<\/bdi> برابر با ۳، <bdi class=\"ltr-token nowrap\">b<\/bdi> برابر با ۵ و <bdi class=\"ltr-token nowrap\">c<\/bdi> برابر با ۷ باشد، کدام‌یک از موارد زیر درست است؟<\/p><pre dir=\"ltr\" class=\"prettyprint linenums\">b == 5;\nc == (a + b) – 1;\nb &gt; 5;\na &gt;= 3;\nc &lt;= (a * b) / a<\/pre><p><br><\/p>", "explanation": "با جایگذاری مقادیر، عبارت اول (۵==۵)، عبارت دوم (۷=(۳+۵)-۱) و عبارت چهارم (۳>=۳) درست هستند، در حالی که بقیه نادرست در می‌آیند."}, "correct_response": ["b"], "section": "", "question_plain": "If a is 3, b is 5, and c is 7, which of the following are true?\n\nb == 5;\nc == (a + b) – 1;\nb &gt; 5;\na &gt;= 3;\nc &lt;= (a * b) / a", "related_lectures": []}, {"_class": "assessment", "id": 2653598, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["این گزینه نادرست است؛ چون یک دستور کامل نیست.", "این گزینه نادرست است؛ چون متغیری را تعریف نمی‌کند.", "درست است. ما از یک عملگر مقایسه‌ای استفاده می‌کنیم و این یک دستور کامل نیست.", "این گزینه نادرست است؛ چون شامل بیش از یک عملوند می‌شود."], "relatedLectureIds": "", "answers": ["<p>دستور<\/p>", "<p>تعریف<\/p>", "<p>عبارت مقایسه‌ای<\/p>", "<p>عبارت تک‌عملوندی<\/p>"], "question": "<p>عبارت <code>a &lt; 10<\/code> به چه نامی شناخته می‌شود؟<\/p>", "explanation": "<p>عبارتی که از عملگرهای مقایسه‌ای برای مقایسه دو مقدار استفاده کند و مقداری را برگرداند، به عنوان یک عبارت مقایسه‌ای شناخته می‌شود.<\/p>"}, "correct_response": ["c"], "section": "", "question_plain": "a &lt; 10  is called a(n) ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653602, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کد زیر چه چیزی را نمایش خواهد داد؟<\/p>\n\n<pre dir=\"ltr\" class=\"prettyprint linenums\">int x = 10, y = 3, z = 6;\ncout &lt;&lt; (x == y) &lt;&lt; \" \";\ncout &lt;&lt; (z &lt;= x) &lt;&lt; \" \";\ncout &lt;&lt; (y != z) &lt;&lt; \" \";\ncout &lt;&lt; (x &gt; y &amp;&amp; z &lt; x) &lt;&lt; \" \";\ncout &lt;&lt; (y &lt; x &amp;&amp; z &lt; x) &lt;&lt; \" \";\ncout &lt;&lt; (x &lt; y || z &lt; 0) &lt;&lt; endl;<\/pre>", "answers": ["<p>0 1 0 1 0 1<\/p>", "<p>0 1 1 0 1 0<\/p>", "<p>1 0 0 0 0 1<\/p>", "<p>0 1 1 1 1 0<\/p>"], "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ نتیجه ارزیابی شرط‌ها با مقادیر خروجی تطابق ندارد.", "این گزینه نادرست است؛ بررسی خروجی‌ها نشان می‌دهد برخی عملگرها به اشتباه ارزیابی شده‌اند.", "این گزینه نادرست است؛ خروجی اولیه مقادیر 1 را به اشتباه تولید می‌کند.", "عالی! تک‌تک عبارت‌های منطقی و مقایسه‌ای به درستی ارزیابی شده و خروجی 0 1 1 1 1 0 تولید می‌شود."], "explanation": "<p>در این کد، ارزیابی عبارت‌های مقایسه‌ای و منطقی با استفاده از عملگرهای استاندارد <bdi class=\"ltr-token nowrap\">C++<\/bdi> انجام می‌شود و در نهایت مقادیر صحیح یا غلط (صفر و یک) چاپ می‌شوند.<\/p>"}, "correct_response": ["d"], "section": "", "question_plain": "What will the following code display?\n\nint x = 10, y = 3, z = 6;\ncout &lt;&lt; (x == y) &lt;&lt; \" \";\ncout &lt;&lt; (z &lt;= x) &lt;&lt; \" \";\ncout &lt;&lt; (y != z) &lt;&lt; \" \";\ncout &lt;&lt; (x &gt; y &amp;&amp; z &lt; x) &lt;&lt; \" \";\ncout &lt;&lt; (y &lt; x &amp;&amp; z &lt; x) &lt;&lt; \" \";\ncout &lt;&lt; (x &lt; y || z &lt; 0) &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 2653606, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>102<\/p>", "<p>202<\/p>", "<p>200<\/p>", "<p>300<\/p>"], "question": "<p>کد زیر چه چیزی را نمایش می‌دهد؟<\/p>\n\n<pre dir=\"ltr\" class=\"prettyprint linenums\">int amount = 100;\namount += amount * 2;\ncout &lt;&lt; amount &lt;&lt; endl;<\/pre>", "feedbacks": ["این گزینه نادرست است؛ محاسبات ریاضی به صورت اشتباه انجام شده است.", "این گزینه نادرست است؛ حاصل‌ضرب مقدار اولیه در 2 به درستی با مقدار اصلی جمع نشده است.", "این گزینه نادرست است؛ مقدار مقدار اولیه فقط ضرب در 2 شده است نه اینکه با خود آن جمع شود.", "بسیار عالی! به یاد داشته باشید که ما مقدار <bdi class=\"ltr-token nowrap\">amount<\/bdi> را با حاصل عبارت سمت راست جمع می‌کنیم (100 + 200 = 300)."], "relatedLectureIds": "", "explanation": "<p>عملگر انتسابی مرکب <code>+=<\/code> ابتدا مقدار سمت راست را حساب کرده و سپس آن را با مقدار متغیر سمت چپ جمع می‌کند و در آن ذخیره می‌نماید.<\/p>"}, "correct_response": ["d"], "section": "", "question_plain": "What is displayed by the following code?\n\nint amount = 100;\namount += amount * 2;\ncout &lt;&lt; amount &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 2653610, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "feedbacks": ["عالی! این عبارت به شکل <code>(1 &lt;= 4)<\/code> ارزیابی می‌شود که درست است، بنابراین چون مقدار درست است، عدد 1 نمایش داده می‌شود.", "این گزینه نادرست است؛ نتیجه ارزیابی نهایی عبارت درست است و باید 1 چاپ شود.", "این گزینه نادرست است؛ عملگرهای مقایسه‌ای مقادیر بولین (صفر یا یک) تولید می‌کنند.", "این گزینه نادرست است؛ کد کاملاً معتبر است و بدون خطا کامپایل می‌شود."], "question": "<p>کد زیر چه چیزی را نمایش می‌دهد؟<\/p>\n\n<pre dir=\"ltr\" class=\"prettyprint linenums\">int x= 5;\nint y= -2;\nint z = 2;\ncout &lt;&lt; (x + y * z &lt;= x + z * z - x) &lt;&lt; endl;<\/pre>", "answers": ["<p>1<\/p>", "<p>0<\/p>", "<p><bdi class=\"ltr-token nowrap\">-1<\/bdi><\/p>", "<p>کامپایل نخواهد شد<\/p>"], "explanation": "<p>تقدم عملگرها در <bdi class=\"ltr-token nowrap\">C++<\/bdi> تضمین می‌کند که ضرب قبل از جمع و تفریق انجام شود، و سپس عملگر مقایسه‌ای نتیجه نهایی را تعیین می‌کند.<\/p>"}, "correct_response": ["a"], "section": "", "question_plain": "What is displayed by the following code?\n\nint x= 5;\nint y= -2;\nint z = 2;\ncout &lt;&lt; (x + y * z &lt;= x + z * z - x) &lt;&lt; endl;", "related_lectures": []}, {"_class": "assessment", "id": 2653614, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["این گزینه نادرست است؛ مقدار <bdi class=\"ltr-token nowrap\">y<\/bdi> به صورت اعشاری محاسبه می‌شود و 8 نیست.", "این گزینه نادرست است؛ باقیمانده تقسیم 12 بر 3 برابر با 4 نیست.", "این گزینه نادرست است؛ محاسبه باقیمانده (باقی‌مانده تقسیم) به شکل دیگری است.", "درست است! باقیمانده <code>b % 3<\/code> برابر با 0 است، تقسیم اعشاری <code>a / b<\/code> برابر با 8.33333 و تبدیل نوع آن به عدد صحیح برابر با 8 می‌شود."], "answers": ["<code class=\"quiz-code-option\" dir=\"ltr\">x = 0, y = 8 and z = 8<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">x = 4, y = 8.33333 and z = 8<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">x = 8, y = 8.33333 and z = 8<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">x = 0, y = 8.33333 and z = 8<\/code>"], "question": "<p>مقادیر <bdi class=\"ltr-token nowrap\">x<\/bdi> و <bdi class=\"ltr-token nowrap\">y<\/bdi> پس از اجرای کد زیر چه خواهند بود؟<\/p>\n\n<pre dir=\"ltr\" class=\"prettyprint linenums\">double  a = 100;\nint b = 12;\nint x = b % 3;\ndouble  y = a / b;\nint z = a / b;<\/pre>", "relatedLectureIds": "", "explanation": "<p>انواع داده‌ها و نحوه تقسیم در <bdi class=\"ltr-token nowrap\">C++<\/bdi> (تقسیم صحیح در برابر تقسیم اعشاری) روی خروجی نهایی متغیرها تأثیر مستقیم می‌گذارد.<\/p>"}, "correct_response": ["d"], "section": "", "question_plain": "What are the values of x and y after the following code executes?\n\ndouble  a = 100;\nint b = 12;\nint x = b % 3;\ndouble  y = a / b;\nint z = a / b;", "related_lectures": []}], "quiz_description": null};
             let correct = new Set();
             let incorrect = new Set();
             let formattedQuestions = [];
@@ -1509,8 +1562,19 @@
             }
 
             function main() {
-                if (quizContainerElement.innerHTML.trim() !== "") return;
+                if (!quizContainerElement || quizContainerElement.innerHTML.trim() !== "") return;
                 buildQuizQuestions();
+            }
+
+            function parseCorrectIndex(rawCode) {
+                if (typeof rawCode === "number" && Number.isInteger(rawCode) && rawCode >= 0) {
+                    return rawCode;
+                }
+                const s = String(rawCode == null ? "" : rawCode).toLowerCase().trim();
+                if (!s) return -1;
+                if (/^\d+$/.test(s)) return parseInt(s, 10);
+                const code = s.charCodeAt(0) - 97;
+                return code >= 0 && code < 26 ? code : -1;
             }
 
             function buildQuizQuestions() {
@@ -1518,21 +1582,25 @@
                 correct.clear();
                 incorrect.clear();
 
-                const quizTitle = quizData.quiz_title || "آزمون خودارزیابی";
-                document.title = quizTitle.replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
+                const quizTitle = quizData.quiz_title || quizData.title || "آزمون خودارزیابی";
+                document.title = String(quizTitle).replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
                 quizTitleElement.innerHTML = quizTitle;
 
-                if (quizData.quiz_description && String(quizData.quiz_description).trim() !== "" && String(quizData.quiz_description) !== "null") {
-                    quizDescriptionElement.innerHTML = quizData.quiz_description;
+                const descVal = quizData.quiz_description || quizData.description;
+                if (descVal && String(descVal).trim() !== "" && String(descVal) !== "null") {
+                    quizDescriptionElement.innerHTML = descVal;
                     quizDescriptionElement.hidden = false;
                 }
 
-                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent) !== "null") {
+                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent).trim() !== "" && String(quizData.pass_percent).trim().toLowerCase() !== "null") {
                     document.getElementById("pass-percent").textContent = toFaDigits(quizData.pass_percent) + "٪";
                     document.getElementById("pass-percent-wrapper").hidden = false;
                 }
 
-                const rawQuestions = Array.isArray(quizData.questions) ? [...quizData.questions] : [];
+                const sourceList = Array.isArray(quizData.questions)
+                    ? quizData.questions
+                    : (Array.isArray(quizData.assessments) ? quizData.assessments : []);
+                const rawQuestions = [...sourceList];
                 document.getElementById("total-questions-count").textContent = toFaDigits(rawQuestions.length);
 
                 formattedQuestions = rawQuestions.map(function(q, idx) { return formatSingleQuestionData(q, idx + 1); });
@@ -1547,9 +1615,15 @@
                 const prompt = singleQuizData.prompt || {};
                 const rawAnswers = Array.isArray(prompt.answers) ? prompt.answers : [];
                 const rawFeedbacks = Array.isArray(prompt.feedbacks) ? prompt.feedbacks : [];
-                const correctResp = Array.isArray(singleQuizData.correct_response) ? singleQuizData.correct_response : ["a"];
+                const correctResp = Array.isArray(singleQuizData.correct_response) && singleQuizData.correct_response.length > 0
+                    ? singleQuizData.correct_response
+                    : ["a"];
                 const correctIndices = new Set(
-                    correctResp.map(function(c) { return String(c).toLowerCase().trim().charCodeAt(0) - 97; })
+                    correctResp.map(parseCorrectIndex).filter(function(i) { return i >= 0; })
+                );
+                const isMulti = (
+                    String(singleQuizData.assessment_type || "").toLowerCase() === "multi-select" ||
+                    correctIndices.size > 1
                 );
 
                 const optionItems = rawAnswers.map(function(ansHtml, i) {
@@ -1572,16 +1646,57 @@
                     id: String(singleQuizData.id || seqNum),
                     question: prompt.question || "",
                     explanation: prompt.explanation || "",
+                    isMulti: isMulti,
                     options: optionItems
                 };
             }
 
+            function handleOptionBoxClick(ev, optionId, isMulti) {
+                if (ev && ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "LABEL" || ev.target.closest("label") || ev.target.closest("a"))) {
+                    return;
+                }
+                const inp = document.getElementById(optionId);
+                if (!inp) return;
+                if (isMulti) {
+                    inp.checked = !inp.checked;
+                } else {
+                    inp.checked = true;
+                }
+            }
+
+            function isLtrQuizOption(optHtml) {
+                const raw = String(optHtml || "");
+                if (/<pre\b|class=["'][^"']*quiz-code-option/i.test(raw)) return true;
+                const tmp = document.createElement("div");
+                tmp.innerHTML = raw;
+                const txt = (tmp.textContent || "").replace(/\u00a0/g, " ").trim();
+                if (!txt) return false;
+                if (/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(txt)) return false;
+                return /[A-Za-z0-9+\-\u2013\u2014\u2212*/%&|^~!<>=(){}\[\];:'"`\\@#$]/.test(txt);
+            }
+
             function renderSingleQuestion(qObj, qIdx) {
+                const inputType = qObj.isMulti ? "checkbox" : "radio";
+                const multiTag = qObj.isMulti ? ' <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">(چندگزینه‌ای)</span>' : "";
+                const allOptionsLtr = qObj.options.length > 0 && qObj.options.every(function(opt) {
+                    return isLtrQuizOption(opt.html);
+                });
                 const optionsHTML = qObj.options.map(function(opt, optIdx) {
                     const optionId = "q_" + qObj.id + "_opt_" + optIdx;
+                    const isPreOpt = /<pre\b/i.test(opt.html || "");
+                    const isLtrOpt = allOptionsLtr || isLtrQuizOption(opt.html);
+                    let rowCls = "question-lable";
+                    if (allOptionsLtr) {
+                        rowCls += " is-ltr-row";
+                    } else if (isLtrOpt) {
+                        rowCls += " is-ltr-option";
+                    }
+                    if (isPreOpt) {
+                        rowCls += " is-code-block-option";
+                    }
                     return (
-                        '<div class="question-lable" data-opt-idx="' + optIdx + '" onclick="document.getElementById('' + optionId + '').checked = true;">' +
-                            '<input type="radio" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" />' +
+                        '<div class="' + rowCls + '" data-opt-idx="' + optIdx + '" data-option-id="' + optionId + '">' +
+                            '<input type="' + inputType + '" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" style="width:20px;height:20px;margin-top:4px;accent-color:var(--brand-primary);flex-shrink:0;cursor:pointer;" />' +
                             '<label for="' + optionId + '">' + opt.html + '</label>' +
                         '</div>'
                     );
@@ -1591,7 +1706,7 @@
                 container.innerHTML =
                     '<form data-q-index="' + qIdx + '" class="single-question-container" onsubmit="submitButtonListener(event)">' +
                         '<div class="question-header-row">' +
-                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + '</span>' +
+                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + multiTag + '</span>' +
                             '<button type="button" onclick="renderExplanation(' + qIdx + ')" class="explanation-btn">راهنمای گزینه‌ها</button>' +
                         '</div>' +
                         '<div class="question-body-text">' + qObj.question + '</div>' +
@@ -1599,6 +1714,13 @@
                         '<div id="feedback-box-' + qObj.id + '" class="inline-feedback-box"></div>' +
                         '<div><button type="submit" class="pro-submit-btn">ثبت و بررسی پاسخ</button></div>' +
                     '</form>';
+
+                container.querySelectorAll(".question-lable").forEach(function(rowEl) {
+                    const optId = rowEl.getAttribute("data-option-id");
+                    rowEl.addEventListener("click", function(ev) {
+                        handleOptionBoxClick(ev, optId, qObj.isMulti);
+                    });
+                });
                 quizContainerElement.appendChild(container);
             }
 
@@ -1607,18 +1729,27 @@
                 const form = e.target;
                 const qIdx = Number(form.dataset.qIndex);
                 const qObj = formattedQuestions[qIdx];
-                const selectedRadio = form.querySelector('input[type="radio"]:checked');
+                const checkedInputs = Array.from(form.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked'));
 
-                if (!selectedRadio) {
+                if (checkedInputs.length === 0) {
                     if (typeof proShowToast === 'function') {
                         proShowToast("لطفاً ابتدا یکی از گزینه‌ها را انتخاب کنید");
                     }
                     return;
                 }
 
-                const chosenOptIdx = Number(selectedRadio.value);
-                const chosenOpt = qObj.options[chosenOptIdx];
-                const isCorrect = Boolean(chosenOpt && chosenOpt.isCorrect);
+                const chosenSet = new Set(checkedInputs.map(function(inp) { return Number(inp.value); }));
+                const correctSet = new Set();
+                qObj.options.forEach(function(opt, idx) {
+                    if (opt.isCorrect) correctSet.add(idx);
+                });
+
+                let isCorrect = (chosenSet.size === correctSet.size);
+                if (isCorrect) {
+                    chosenSet.forEach(function(i) {
+                        if (!correctSet.has(i)) isCorrect = false;
+                    });
+                }
 
                 if (isCorrect) {
                     correct.add(qObj.id);
@@ -1632,13 +1763,21 @@
                 form.querySelectorAll(".question-lable").forEach(function(el) {
                     el.classList.remove("correct-answer", "incorrect-answer");
                 });
-                selectedRadio.closest(".question-lable").classList.add(isCorrect ? "correct-answer" : "incorrect-answer");
+                checkedInputs.forEach(function(inp) {
+                    const idx = Number(inp.value);
+                    const optOk = Boolean(qObj.options[idx] && qObj.options[idx].isCorrect);
+                    const row = inp.closest(".question-lable");
+                    if (row) row.classList.add(optOk ? "correct-answer" : "incorrect-answer");
+                });
 
                 const fbBox = document.getElementById("feedback-box-" + qObj.id);
                 if (fbBox) {
                     const statusPrefix = isCorrect ? "<strong>پاسخ صحیح:</strong> " : "<strong>پاسخ نادرست:</strong> ";
-                    const fbText = (chosenOpt && chosenOpt.feedback) ? chosenOpt.feedback : (qObj.explanation || "");
-                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "این گزینه صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
+                    const chosenFeedbacks = Array.from(chosenSet)
+                        .map(function(i) { return (qObj.options[i] && qObj.options[i].feedback) ? qObj.options[i].feedback : ""; })
+                        .filter(Boolean);
+                    const fbText = chosenFeedbacks.length > 0 ? chosenFeedbacks.join("<br>") : (qObj.explanation || "");
+                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "پاسخ انتخابی کامل یا صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
                     fbBox.className = "inline-feedback-box " + (isCorrect ? "show-correct" : "show-incorrect");
                 }
             }
@@ -1656,10 +1795,12 @@
                     if (!qObj) return;
                     form.querySelectorAll(".question-lable").forEach(function(el, idx) {
                         el.classList.remove("correct-answer", "incorrect-answer");
+                        const inp = el.querySelector('input[type="radio"], input[type="checkbox"]');
                         if (qObj.options[idx] && qObj.options[idx].isCorrect) {
                             el.classList.add("correct-answer");
-                            const radio = el.querySelector('input[type="radio"]');
-                            if (radio) radio.checked = true;
+                            if (inp) inp.checked = true;
+                        } else if (inp) {
+                            inp.checked = false;
                         }
                     });
                 });
@@ -1670,25 +1811,40 @@
                 if (!qObj) return;
 
                 let htmlParts = [];
-                if (qObj.explanation && String(qObj.explanation).trim() !== "") {
-                    htmlParts.push('<div style="margin-bottom:12px;">' + qObj.explanation + '</div>');
+                if (qObj.explanation && String(qObj.explanation).trim() !== "" && String(qObj.explanation).trim().toLowerCase() !== "null") {
+                    htmlParts.push(
+                        '<div style="margin-bottom:14px;padding:12px 14px;border-radius:10px;background:var(--brand-soft);border-inline-start:3px solid var(--brand-primary);line-height:1.8;">' +
+                        '<div style="font-size:0.8rem;font-weight:800;color:var(--brand-primary);margin-bottom:4px;">تحلیل کلی سوال</div>' +
+                        '<div>' + qObj.explanation + '</div>' +
+                        '</div>'
+                    );
                 }
 
                 const optionFeedbacks = qObj.options
                     .map(function(opt, idx) {
-                        if (!opt.feedback && !opt.isCorrect) return "";
+                        const cleanFb = (opt.feedback && String(opt.feedback).trim().toLowerCase() !== "null") ? String(opt.feedback).trim() : "";
                         const badge = opt.isCorrect
                             ? '<span style="color:var(--success-text);font-weight:800;">[گزینه صحیح]</span>'
-                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ']</span>';
-                        return '<div style="padding:10px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + opt.html + '<div style="margin-top:4px;color:var(--text-muted);font-size:0.85rem;">' + (opt.feedback || "") + '</div></div>';
-                    })
-                    .filter(Boolean);
+                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ' — نادرست]</span>';
+                        const fbHtml = cleanFb
+                            ? '<div style="margin-top:6px;color:var(--text-muted);font-size:0.88rem;line-height:1.75;">' + cleanFb + '</div>'
+                            : '<div style="margin-top:4px;color:var(--text-muted);font-size:0.84rem;opacity:0.75;">' + (opt.isCorrect ? 'این گزینه پاسخ صحیح سوال است.' : 'این گزینه صحیح نیست.') + '</div>';
+                        const optIsLtr = isLtrQuizOption(opt.html);
+                        const optIsBlock = /<pre\b/i.test(opt.html || "");
+                        const optSpan = optIsLtr
+                            ? (optIsBlock
+                                ? '<div dir="ltr" style="direction:ltr;text-align:left;unicode-bidi:isolate;margin-top:6px;">' + opt.html + '</div>'
+                                : '<span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;">' + opt.html + '</span>')
+                            : '<span>' + opt.html + '</span>';
+                        return '<div style="padding:11px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + optSpan + fbHtml + '</div>';
+                    });
 
                 if (optionFeedbacks.length > 0) {
                     htmlParts.push(optionFeedbacks.join(""));
                 }
 
                 modalTextElement.innerHTML = htmlParts.length > 0 ? htmlParts.join("") : "توضیح بیشتری برای این سوال ثبت نشده است.";
+                if (typeof enhanceAllCodeBlocks === 'function') enhanceAllCodeBlocks();
                 dialog.showModal();
             }
 
@@ -1971,8 +2127,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

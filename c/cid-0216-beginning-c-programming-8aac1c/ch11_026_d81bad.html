@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "پیاده‌سازی یک تابع بازگشتی - پس‌انداز یک پنی", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین، برنامه‌ای خواهید نوشت که مقدار <code>total_amount<\/code> پول انباشته‌شده را محاسبه می‌کند؛ اگر با یک پنی شروع کنید و آن را هر روز برای تعداد <code>n<\/code> روز دو برابر کنید.<\/p><p>به عنوان مثال:<\/p><p><strong><bdi class=\"ltr-token nowrap\">Day 1<\/bdi>: $0.01<\/strong><\/p><p><strong><bdi class=\"ltr-token nowrap\">Day 2<\/bdi>: $0.02<\/strong><\/p><p><strong><bdi class=\"ltr-token nowrap\">Day 3<\/bdi>: $0.04<\/strong><\/p><p><strong>. . . <\/strong><\/p><p><strong>. . . <\/strong><\/p><p><strong>. . . <\/strong><\/p><p><strong><bdi class=\"ltr-token nowrap\">Day 16<\/bdi>: $327.68<\/strong><\/p><p><strong><bdi class=\"ltr-token nowrap\">Day 17<\/bdi>: $655.36<\/strong><\/p><p><strong><bdi class=\"ltr-token nowrap\">Day 18<\/bdi>: $1310.72<\/strong><\/p><p>برای این برنامه، فرض کنید که تمام <code>money will be represented as a double value<\/code> و بر همین اساس <code>a penny will be represented as 0.01<\/code>.<\/p><p>با تکمیل کردن پروتوتایپ تابع <code>a_penny_doubled_everyday<\/code> که به آن <code>passed an int and a double<\/code> می‌شود، شروع کنید.<\/p><p>اکنون که پروتوتایپ تابع اعلان کردن شده است، در انتهای فایل، تعریف تابع را انجام دهید.<\/p><p>تابع باید مقدار <code>total_amount<\/code> انباشته‌شده پس از تعداد <code>n<\/code> روز را بازگرداند. برای مثال، اگر <code>n<\/code> = <code>18<\/code> باشد، تابع باید مقدار <code>1310.72<\/code> را بازگرداند. این تابع باید قادر باشد مقدار <code>total_amount<\/code> را برای <code>any number of days<\/code> با شروع از <code>any amount<\/code> محاسبه کند، با این حال <code>the default amount should be a penny<\/code>.<\/p><p>اکنون، از درون بدنه تابع <code>amount_accumulated<\/code>، متغیر <code>total_amount<\/code> را با فراخوانی تابع <code>a_penny_doubled_everyday<\/code> برای <code>n<\/code> = <code>25<\/code> روز، اعلان کردن و مقداردهی اولیه کردن کنید.<\/p><p>نکته: اگر خطایی مانند \"<strong><bdi class=\"ltr-token nowrap\">Oops<\/bdi>, <bdi class=\"ltr-token\">there was a problem on<\/bdi> <bdi class=\"ltr-token nowrap\">our end<\/bdi><\/strong>\" دریافت کردید، ممکن است به این معنا باشد که در راه‌حل خود بازگشتی بی‌نهایت دارید. اطمینان حاصل کنید که منطق شما شرط پایه را بررسی می‌کند و تا ابد فراخوانی بازگشتی انجام نمی‌دهد.<br><\/p><p>می‌توانید با کلیک روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ، راه حل من را پیدا کنید. اما لطفاً ابتدا حتماً خودتان آن را امتحان کنید و فقط در صورتی که واقعاً گیر افتادید، به راه حل نگاه کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\ndouble a_penny_doubled_everyday(int, double amount = 0.01);\nvoid amount_accumulated();\nint test_function_activation_count();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(amount_accumulated());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"If I start with a penny and doubled it every day for 25 days, I will have $167772.16\", stdout);\n  //  EXPECT_EQ(0.01, a_penny_doubled_everyday(0));\n  //   EXPECT_EQ(0.01, a_penny_doubled_everyday(1));   //\n  //   EXPECT_EQ(5368709.12, a_penny_doubled_everyday(30)); //\n  //   EXPECT_EQ(5368709.12, a_penny_doubled_everyday(29,0.02));\n    // EXPECT_EQ(85,test_function_activation_count());\n   //  EXPECT_EQ(56,test_function_activation_count());   //\n    }\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nint function_activation_count {0};\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION PROTOTYPE BELOW THIS LINE----\n\ndouble a_penny_doubled_everyday(int, double amount = 0.01);\n\n//----WRITE THE FUNCTION PROTOTYPE ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n\nvoid amount_accumulated() {\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION CALL BELOW THIS LINE----\n\n    double total_amount = a_penny_doubled_everyday(25);\n    \n//----WRITE THE FUNCTION CALL ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    cout <<  \"If I start with a penny and doubled it every day for 25 days, I will have $\" << setprecision(10) << total_amount;\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION DEFINITION BELOW THIS LINE----\n\ndouble a_penny_doubled_everyday(int n, double amount) {\n    function_activation_count++;\n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE THE FUNCTION BODY BELOW THIS LINE----\n    \n    if (n <= 1)\n        return amount;\n    return a_penny_doubled_everyday(--n, amount*2);\n    \n    //----WRITE THE FUNCTION BODY ABOVE THIS LINE----\n    //DO NOT MODIFY THE CODE BELOW THIS LINE----\n}\n\nint test_function_activation_count() {\n    return function_activation_count;\n}"}, {"file_name": "solution.txt", "content": "//"}]};
+            const quizData = {"title": "پیاده‌سازی یک تابع بازگشتی - پس‌انداز یک پنی", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین برنامه‌ای می‌سازید که مقدار کل پول (<code>total_amount<\/code>) انباشته‌شده را محاسبه می‌کند؛ اگر با یک پنی شروع کنید و آن را هر روز برای تعداد <code>n<\/code> روز دو برابر کنید.<\/p><p>به عنوان مثال:<\/p><p><strong>روز ۱: ۰.۰۱ دلار<\/strong><\/p><p><strong>روز ۲: ۰.۰۲ دلار<\/strong><\/p><p><strong>روز ۳: ۰.۰۴ دلار<\/strong><\/p><p><strong>. . . <\/strong><\/p><p><strong>. . . <\/strong><\/p><p><strong>. . . <\/strong><\/p><p><strong>روز ۱۶: ۳۲۷.۶۸ دلار<\/strong><\/p><p><strong>روز ۱۷: ۶۵۵.۳۶ دلار<\/strong><\/p><p><strong>روز ۱۸: ۱۳۱۰.۷۲ دلار<\/strong><\/p><p>برای این برنامه، فرض کنید که تمام مقادیر پول به صورت یک مقدار <code>double<\/code> نشان داده می‌شوند و بنابراین یک پنی به صورت <code>0.01<\/code> نمایش داده خواهد شد.<\/p><p>کار را با تکمیل کردن پروتوتایپ تابع <code>a_penny_doubled_everyday<\/code> آغاز کنید که یک <code>int<\/code> و یک <code>double<\/code> به آن ارسال می‌شود.<\/p><p>اکنون که پروتوتایپ تابع اعلان شده است، در انتهای فایل، تابع را تعریف کنید.<\/p><p>این تابع باید مقدار کل پول انباشته‌شده (<code>total_amount<\/code>) پس از <code>n<\/code> روز را بازگرداند. برای مثال، اگر <code>n<\/code> برابر با <code>18<\/code> باشد، تابع باید <code>1310.72<\/code> را بازگرداند. این تابع باید قادر باشد مقدار کل پول را برای <code>هر تعداد روز<\/code> که با <code>هر مقداری<\/code> شروع می‌شود محاسبه کند، با این حال <code>مقدار پیش‌فرض باید یک پنی باشد<\/code>.<\/p><p>اکنون، از بدنه تابع <code>amount_accumulated<\/code>، متغیر <code>total_amount<\/code> را با فراخوانی تابع <code>a_penny_doubled_everyday<\/code> برای <code>n<\/code> = <code>25<\/code> روز اعلان و مقداردهی اولیه کنید.<\/p><p>نکته: اگر خطایی مانند \"<strong>اوپس، مشکلی در سمت ما رخ داده است<\/strong>\" دریافت کردید، ممکن است به این معنا باشد که در راه حل خود بازگشت بی‌نهایت دارید. مطمئن شوید که منطق شما شرط پایه را بررسی می‌کند و تا ابد بازگشت انجام نمی‌دهد.<br><\/p><p>شما می‌توانید راه حل مرا با کلیک کردن روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورت گیر کردن واقعی، راه حل را بررسی کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\ndouble a_penny_doubled_everyday(int, double amount = 0.01);\nvoid amount_accumulated();\nint test_function_activation_count();\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, ExampleTest) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(amount_accumulated());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"If I start with a penny and doubled it every day for 25 days, I will have $167772.16\", stdout);\n  //  EXPECT_EQ(0.01, a_penny_doubled_everyday(0));\n  //   EXPECT_EQ(0.01, a_penny_doubled_everyday(1));   //\n  //   EXPECT_EQ(5368709.12, a_penny_doubled_everyday(30)); //\n  //   EXPECT_EQ(5368709.12, a_penny_doubled_everyday(29,0.02));\n    // EXPECT_EQ(85,test_function_activation_count());\n   //  EXPECT_EQ(56,test_function_activation_count());   //\n    }\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nint function_activation_count {0};\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION PROTOTYPE BELOW THIS LINE----\n\ndouble a_penny_doubled_everyday(int, double amount = 0.01);\n\n//----WRITE THE FUNCTION PROTOTYPE ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n\nvoid amount_accumulated() {\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION CALL BELOW THIS LINE----\n\n    double total_amount = a_penny_doubled_everyday(25);\n    \n//----WRITE THE FUNCTION CALL ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    cout <<  \"If I start with a penny and doubled it every day for 25 days, I will have $\" << setprecision(10) << total_amount;\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION DEFINITION BELOW THIS LINE----\n\ndouble a_penny_doubled_everyday(int n, double amount) {\n    function_activation_count++;\n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE THE FUNCTION BODY BELOW THIS LINE----\n    \n    if (n <= 1)\n        return amount;\n    return a_penny_doubled_everyday(--n, amount*2);\n    \n    //----WRITE THE FUNCTION BODY ABOVE THIS LINE----\n    //DO NOT MODIFY THE CODE BELOW THIS LINE----\n}\n\nint test_function_activation_count() {\n    return function_activation_count;\n}"}, {"file_name": "solution.txt", "content": "//"}], "quiz_title": "Implementing a Recursive Function - Save a Penny"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

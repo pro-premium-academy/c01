@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="15.33 Reverse an Array using Pointers (Challenging!)-farsi.html">
-    <title>معکوس کردن یک آرایه با استفاده از اشاره‌گرها (چالشی!) | آکادمی پرو پرمیوم</title>
+    <title>معکوس کردن یک آرایه با استفاده از اشاره‌گرها (چالش‌برانگیز!) | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "معکوس کردن یک <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> با استفاده از <bdi class=\"ltr-token nowrap\">اشاره‌گر<\/bdi>ها (چالشی!)", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>تمرین: معکوس کردن آرایه با استفاده از اشاره‌گرها<\/strong><\/p><p><strong>مشخصات:<\/strong><\/p><p>یک <bdi class=\"ltr-token nowrap\">تابع<\/bdi> <bdi class=\"ltr-token nowrap\">C++<\/bdi> به نام <code>reverse_array<\/code> بنویسید که یک <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> از نوع <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi> و اندازه آن را به عنوان ورودی دریافت کرده و ترتیب عناصر موجود در <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> را معکوس کند. <bdi class=\"ltr-token nowrap\">تابع<\/bdi> باید <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> را در جا (<bdi class=\"ltr-token nowrap\">in-place<\/bdi>) تغییر دهد.<\/p><p><strong>امضای تابع:<\/strong><\/p><pre class=\"prettyprint linenums\">void reverse_array(int* arr, int size);\n<\/pre><p><strong>ورودی:<\/strong><\/p><ul><li><p><code>arr<\/code>: یک <bdi class=\"ltr-token nowrap\">اشاره‌گر<\/bdi> به اولین عنصر <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi>.<\/p><\/li><li><p><code>size<\/code>: اندازه <bdi class=\"ltr-token nowrap\">آرایه<\/bdi>.<\/p><\/li><\/ul><p><strong>خروجی:<\/strong><\/p><p>این <bdi class=\"ltr-token nowrap\">تابع<\/bdi> باید <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> را در جا تغییر داده و ترتیب عناصر را معکوس کند. شما نباید از <bdi class=\"ltr-token nowrap\">آرایه<\/bdi> اصلی کپی بگیرید (نباید این کار را انجام دهید).<\/p><p><strong>مثال:<\/strong><\/p><pre class=\"prettyprint linenums\">int arr[] = {1, 2, 3, 4, 5};\nint size = <bdi class=\"ltr-token nowrap\">sizeof<\/bdi>(arr) / <bdi class=\"ltr-token nowrap\">sizeof<\/bdi>(arr[0]);\n\nreverse_array(arr, size);\n\n// پس از فراخوانی تابع، آرایه باید معکوس شده باشد:\n// arr[] = {5, 4, 3, 2, 1}\n<\/pre><p><strong>محدودیت‌ها:<\/strong><\/p><ul><li><p><bdi class=\"ltr-token nowrap\">آرایه<\/bdi> همیشه حداقل یک عنصر خواهد داشت.<\/p><\/li><li><p>شما باید معکوس‌سازی را به صورت در جا (<bdi class=\"ltr-token nowrap\">in-place<\/bdi>) و بدون تخصیص حافظه اضافی انجام دهید.<\/p><\/li><\/ul>", "tests": [{"file_name": "evaluate.cpp", "content": "#include <gtest/gtest.h>\nvoid reverse_array(int* arr, int size);\nnamespace {\n\nclass ReverseArray : public ::testing::Test {\n\nprotected:\n    ReverseArray() {\n        // You can do set-up work for each test here.\n    }\n\n    virtual ~ReverseArray() {\n        // You can do clean-up work that doesn't throw exceptions here.\n    }\n\n    // Objects declared here can be used by all tests in the test case for Foo.\n};\n\nTEST_F(ReverseArray, PositiveTest) {\n    int arr[] = {1, 2, 3, 4, 5};\n    int size = sizeof(arr) / sizeof(arr[0]);\n    reverse_array(arr, size);\n    EXPECT_EQ(arr[0], 5) << \"First element is not correct\";\n    EXPECT_EQ(arr[1], 4) << \"Second element is not correct\";\n    EXPECT_EQ(arr[2], 3) << \"Third element is not correct\";\n    EXPECT_EQ(arr[3], 2) << \"Fourth element is not correct\";\n    EXPECT_EQ(arr[4], 1) << \"Fifth element is not correct\";\n}\n\nTEST_F(ReverseArray, NegativeTest) {\n    int arr[] = {1, 2, 3, 4, 5};\n    int size = sizeof(arr) / sizeof(arr[0]);\n    reverse_array(arr, size);\n    EXPECT_NE(arr[0], 1) << \"First element is not correct\";\n    EXPECT_NE(arr[1], 2) << \"Second element is not correct\";\n    EXPECT_EQ(arr[2], 3) << \"Third element is not correct\";\n    EXPECT_NE(arr[3], 4) << \"Fourth element is not correct\";\n    EXPECT_NE(arr[4], 5) << \"Fifth element is not correct\";\n}\n\nTEST_F(ReverseArray, SingleElementTest) {\n    int arr[] = {1};\n    int size = sizeof(arr) / sizeof(arr[0]);\n    reverse_array(arr, size);\n    EXPECT_EQ(arr[0], 1) << \"Single element test is not correct\";\n}\n\nTEST_F(ReverseArray, OddSizeTest) {\n    int arr[] = {10, 20, 30, 40, 50, 60, 70};\n    int size = sizeof(arr) / sizeof(arr[0]);\n\n    reverse_array(arr, size);\n\n    // After reversal: {70, 60, 50, 40, 30, 20, 10}\n    EXPECT_EQ(arr[0], 70) << \"Odd numbers of elements test is not correct\"; \n    EXPECT_EQ(arr[1], 60)<< \"Odd numbers of elements test is not correct\";\n    EXPECT_EQ(arr[2], 50)<< \"Odd numbers of elements test is not correct\";\n    EXPECT_EQ(arr[3], 40)<< \"Odd numbers of elements test is not correct\";\n    EXPECT_EQ(arr[4], 30)<< \"Odd numbers of elements test is not correct\";\n    EXPECT_EQ(arr[5], 20)<< \"Odd numbers of elements test is not correct\";\n    EXPECT_EQ(arr[6], 10)<< \"Odd numbers of elements test is not correct\";\n}\n\nTEST_F(ReverseArray, EvenSizeTest) {\n    int arr[] = {1, 2, 3, 4, 5, 6};\n    int size = sizeof(arr) / sizeof(arr[0]);\n\n    reverse_array(arr, size);\n\n    // After reversal: {6, 5, 4, 3, 2, 1}\n    EXPECT_EQ(arr[0], 6) << \"Even numbers of elements test is not correct\";\n    EXPECT_EQ(arr[1], 5) << \"Even numbers of elements test is not correct\";\n    EXPECT_EQ(arr[2], 4) << \"Even numbers of elements test is not correct\";\n    EXPECT_EQ(arr[3], 3) << \"Even numbers of elements test is not correct\";\n    EXPECT_EQ(arr[4], 2) << \"Even numbers of elements test is not correct\";\n    EXPECT_EQ(arr[5], 1) << \"Even numbers of elements test is not correct\";\n}\n}\n\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "void reverse_array(int* arr, int size) {\n    int *start = arr;\n    int *end = arr + size - 1;\n    while (start < end) {\n        // swap elements pointed to by start and end pointers\n        int temp = *start;\n        *start = *end;\n        *end = temp;\n        \n        // Move the pointers towards the center\n        start++;\n        end--;\n    }\n}\n\n"}, {"file_name": "solution.txt", "content": "void reverse_array(int* arr, int size) {\n    int *start = arr;\n    int *end = arr + size - 1;\n    while (start < end) {\n        // swap elements pointed to by start and end pointers\n        int temp = *start;\n        *start = *end;\n        *end = temp;\n        \n        // Move the pointers towards the center\n        start++;\n        end--;\n    }\n}\n\n"}]};
+            const quizData = {"title": "معکوس کردن یک آرایه با استفاده از اشاره‌گرها (چالش‌برانگیز!)", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>تمرین: معکوس کردن آرایه با استفاده از اشاره‌گرها<\/strong><\/p><p><strong>مشخصات:<\/strong><\/p><p>یک تابع در <bdi class=\"ltr-token nowrap\">C++<\/bdi> به نام <code>reverse_array<\/code> بنویسید که یک آرایه از نوع <bdi class=\"ltr-token nowrap\">Integer<\/bdi> و اندازه آن را به عنوان ورودی دریافت کرده و ترتیب عناصر موجود در آرایه را معکوس کند. تابع باید آرایه را به صورت درجا (<bdi class=\"ltr-token nowrap\">in-place<\/bdi>) تغییر دهد.<\/p><p><strong>امضای تابع:<\/strong><\/p><pre class=\"prettyprint linenums\">void reverse_array(int* arr, int size);\n<\/pre><p><strong>ورودی:<\/strong><\/p><ul><li><p><code>arr<\/code>: یک اشاره‌گر به اولین عنصر آرایه اعداد صحیح.<\/p><\/li><li><p><code>size<\/code>: اندازه آرایه.<\/p><\/li><\/ul><p><strong>خروجی:<\/strong><\/p><p>تابع باید آرایه را به صورت درجا تغییر دهد و ترتیب عناصر را معکوس کند. شما نباید از آرایه اصلی کپی تهیه کنید.<\/p><p><strong>مثال:<\/strong><\/p><pre class=\"prettyprint linenums\">int arr[] = {1, 2, 3, 4, 5};\nint size = sizeof(arr) / sizeof(arr[0]);\n\nreverse_array(arr, size);\n\n// پس از فراخوانی تابع، آرایه باید معکوس شده باشد:\n// arr[] = {5, 4, 3, 2, 1}\n<\/pre><p><strong>محدودیت‌ها:<\/strong><\/p><ul><li><p>آرایه همیشه حداقل یک عنصر خواهد داشت.<\/p><\/li><li><p>شما باید عمل معکوس‌سازی را به صورت درجا و بدون تخصیص حافظه اضافی انجام دهید.<\/p><\/li><\/ul>", "tests": [{"file_name": "evaluate.cpp", "content": "#include <gtest/gtest.h>\nvoid reverse_array(int* arr, int size);\nnamespace {\n\nclass ReverseArray : public ::testing::Test {\n\nprotected:\n    ReverseArray() {\n        // You can do set-up work for each test here.\n    }\n\n    virtual ~ReverseArray() {\n        // You can do clean-up work that doesn't throw exceptions here.\n    }\n\n    // Objects declared here can be used by all tests in the test case for Foo.\n};\n\nTEST_F(ReverseArray, PositiveTest) {\n    int arr[] = {1, 2, 3, 4, 5};\n    int size = sizeof(arr) / sizeof(arr[0]);\n    reverse_array(arr, size);\n    EXPECT_EQ(arr[0], 5) << \"First element is not correct\";\n    EXPECT_EQ(arr[1], 4) << \"Second element is not correct\";\n    EXPECT_EQ(arr[2], 3) << \"Third element is not correct\";\n    EXPECT_EQ(arr[3], 2) << \"Fourth element is not correct\";\n    EXPECT_EQ(arr[4], 1) << \"Fifth element is not correct\";\n}\n\nTEST_F(ReverseArray, NegativeTest) {\n    int arr[] = {1, 2, 3, 4, 5};\n    int size = sizeof(arr) / sizeof(arr[0]);\n    reverse_array(arr, size);\n    EXPECT_NE(arr[0], 1) << \"First element is not correct\";\n    EXPECT_NE(arr[1], 2) << \"Second element is not correct\";\n    EXPECT_EQ(arr[2], 3) << \"Third element is not correct\";\n    EXPECT_NE(arr[3], 4) << \"Fourth element is not correct\";\n    EXPECT_NE(arr[4], 5) << \"Fifth element is not correct\";\n}\n\nTEST_F(ReverseArray, SingleElementTest) {\n    int arr[] = {1};\n    int size = sizeof(arr) / sizeof(arr[0]);\n    reverse_array(arr, size);\n    EXPECT_EQ(arr[0], 1) << \"Single element test is not correct\";\n}\n\nTEST_F(ReverseArray, OddSizeTest) {\n    int arr[] = {10, 20, 30, 40, 50, 60, 70};\n    int size = sizeof(arr) / sizeof(arr[0]);\n\n    reverse_array(arr, size);\n\n    // After reversal: {70, 60, 50, 40, 30, 20, 10}\n    EXPECT_EQ(arr[0], 70) << \"Odd numbers of elements test is not correct\"; \n    EXPECT_EQ(arr[1], 60)<< \"Odd numbers of elements test is not correct\";\n    EXPECT_EQ(arr[2], 50)<< \"Odd numbers of elements test is not correct\";\n    EXPECT_EQ(arr[3], 40)<< \"Odd numbers of elements test is not correct\";\n    EXPECT_EQ(arr[4], 30)<< \"Odd numbers of elements test is not correct\";\n    EXPECT_EQ(arr[5], 20)<< \"Odd numbers of elements test is not correct\";\n    EXPECT_EQ(arr[6], 10)<< \"Odd numbers of elements test is not correct\";\n}\n\nTEST_F(ReverseArray, EvenSizeTest) {\n    int arr[] = {1, 2, 3, 4, 5, 6};\n    int size = sizeof(arr) / sizeof(arr[0]);\n\n    reverse_array(arr, size);\n\n    // After reversal: {6, 5, 4, 3, 2, 1}\n    EXPECT_EQ(arr[0], 6) << \"Even numbers of elements test is not correct\";\n    EXPECT_EQ(arr[1], 5) << \"Even numbers of elements test is not correct\";\n    EXPECT_EQ(arr[2], 4) << \"Even numbers of elements test is not correct\";\n    EXPECT_EQ(arr[3], 3) << \"Even numbers of elements test is not correct\";\n    EXPECT_EQ(arr[4], 2) << \"Even numbers of elements test is not correct\";\n    EXPECT_EQ(arr[5], 1) << \"Even numbers of elements test is not correct\";\n}\n}\n\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "void reverse_array(int* arr, int size) {\n    int *start = arr;\n    int *end = arr + size - 1;\n    while (start < end) {\n        // swap elements pointed to by start and end pointers\n        int temp = *start;\n        *start = *end;\n        *end = temp;\n        \n        // Move the pointers towards the center\n        start++;\n        end--;\n    }\n}\n\n"}, {"file_name": "solution.txt", "content": "void reverse_array(int* arr, int size) {\n    int *start = arr;\n    int *end = arr + size - 1;\n    while (start < end) {\n        // swap elements pointed to by start and end pointers\n        int temp = *start;\n        *start = *end;\n        *end = temp;\n        \n        // Move the pointers towards the center\n        start++;\n        end--;\n    }\n}\n\n"}], "quiz_title": "Reverse an Array using Pointers (Challenging!)"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

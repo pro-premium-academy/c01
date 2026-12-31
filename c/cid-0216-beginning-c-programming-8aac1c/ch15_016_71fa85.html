@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- PRO_QUIZ_ENGINE_V11_8 -->
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -111,6 +112,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +972,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1492,7 +1545,7 @@
         </dialog>
 
         <script>
-            const quizData = {"quiz_id": 4399308, "quiz_title": "آزمون بخش ۱۵", "questions": [{"_class": "assessment", "id": 2653972, "assessment_type": "multiple-choice", "prompt": {"question": "<p>________ حالتی است که در آن یک <bdi class=\"ltr-token nowrap\">کلاس<\/bdi> مشتق جدید از یک <bdi class=\"ltr-token nowrap\">کلاس<\/bdi> موجود ایجاد می‌کنید.<\/p>", "relatedLectureIds": "", "answers": ["<p>چندریختی<\/p>", "<p>شامل‌سازی<\/p>", "<p>بارگذاری بیش از حد<\/p>", "<p>وراثت<\/p>"], "feedbacks": ["", "", "", ""]}, "correct_response": ["d"], "section": "", "question_plain": "________ is when you derive a new class from an existing class.", "related_lectures": []}, {"_class": "assessment", "id": 2653974, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "feedbacks": ["", "", "", ""], "answers": ["<p><code>private<\/code><\/p>", "<p><code>public<\/code><\/p>", "<p><code>protected<\/code><\/p>", "<p>همه موارد بالا<\/p>"], "question": "<p>اعضای <bdi class=\"ltr-token nowrap\">کلاس پایه<\/bdi> زیر همیشه توسط یک <bdi class=\"ltr-token nowrap\">کلاس<\/bdi> مشتق ارث‌بری می‌شوند.<\/p>"}, "correct_response": ["d"], "section": "", "question_plain": "The following base class members are always inherited by a derived class.", "related_lectures": []}, {"_class": "assessment", "id": 2653976, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>شامل‌سازی<\/p>", "<p>بارگذاری بیش از حد<\/p>", "<p>وراثت چندگانه<\/p>", "<p>چندریختی<\/p>"], "question": "<p>________ زمانی اتفاق می‌افتد که یک <bdi class=\"ltr-token nowrap\">کلاس<\/bdi> مشتق دارای ۲ یا چند <bdi class=\"ltr-token nowrap\">کلاس پایه<\/bdi> باشد.<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", "", ""]}, "correct_response": ["c"], "section": "", "question_plain": "________ is when a derived class has 2 or more base classes.", "related_lectures": []}, {"_class": "assessment", "id": 2653978, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p><code>private<\/code><\/p>", "<p><code>public<\/code><\/p>", "<p><code>protected<\/code><\/p>", "<p>غیرقابل دسترسی<\/p>"], "feedbacks": ["", "", "", ""], "relatedLectureIds": "", "question": "<p>هنگام استفاده از وراثت عمومی (<bdi class=\"ltr-token nowrap\">public inheritance<\/bdi>)، یک <bdi class=\"ltr-token nowrap\">عضو داده<\/bdi> عمومی (<bdi class=\"ltr-token nowrap\">public<\/bdi>) از یک <bdi class=\"ltr-token nowrap\">کلاس پایه<\/bdi> در <bdi class=\"ltr-token nowrap\">کلاس<\/bdi> مشتق‌شده‌ی آن ________ است.<\/p>"}, "correct_response": ["b"], "section": "", "question_plain": "A public data member of a base class is ________ in its derived class when using public inheritance.", "related_lectures": []}, {"_class": "assessment", "id": 2653980, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "feedbacks": ["", "", "", ""], "answers": ["<p><code>private<\/code><\/p>", "<p><code>public<\/code><\/p>", "<p><code>protected<\/code><\/p>", "<p>غیرقابل دسترسی<\/p>"], "question": "<p>هنگام استفاده از وراثت عمومی (<bdi class=\"ltr-token nowrap\">public inheritance<\/bdi>)، یک <bdi class=\"ltr-token nowrap\">عضو داده<\/bdi> خصوصی (<bdi class=\"ltr-token nowrap\">private<\/bdi>) از یک <bdi class=\"ltr-token nowrap\">کلاس پایه<\/bdi> در <bdi class=\"ltr-token nowrap\">کلاس<\/bdi> مشتق‌شده‌ی آن ________ است.<\/p>"}, "correct_response": ["d"], "section": "", "question_plain": "A private data member of a base class is ________ in its derived class when using public inheritance.", "related_lectures": []}, {"_class": "assessment", "id": 2653982, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>مجموعه‌ای از <bdi class=\"ltr-token nowrap\">کلاس<\/bdi>‌ها که از طریق روابط وراثت به یکدیگر مرتبط هستند، ________ نامیده می‌شود.<\/p>", "answers": ["<p>سلسله‌مراتب وراثت<\/p>", "<p>مجموعه <bdi class=\"ltr-token nowrap\">کلاس<\/bdi><\/p>", "<p>دسته وراثت<\/p>", "<p>رابطه وراثت<\/p>"], "feedbacks": ["", "", "", ""]}, "correct_response": ["a"], "section": "", "question_plain": "A collection of classes related with via inheritance relationships is called a(n) ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653986, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "answers": ["<p><bdi class=\"ltr-token nowrap\">D<\/bdi> یک <bdi class=\"ltr-token nowrap\">B<\/bdi> است<\/p>", "<p><bdi class=\"ltr-token nowrap\">A<\/bdi> یک <bdi class=\"ltr-token nowrap\">B<\/bdi> است<\/p>", "<p><bdi class=\"ltr-token nowrap\">A<\/bdi> یک <bdi class=\"ltr-token nowrap\">C<\/bdi> است<\/p>", "<p><bdi class=\"ltr-token nowrap\">A<\/bdi> یک <bdi class=\"ltr-token nowrap\">B<\/bdi> است<\/p>"], "question": "<p>با توجه به تعاریف <bdi class=\"ltr-token nowrap\">کلاس<\/bdi> زیر، کدام <bdi class=\"ltr-token nowrap\">دستور<\/bdi> لزوماً همیشه درست نیست؟<\/p>\n\n<pre class=\"prettyprint linenums\">class A: public B { };\nclass C: public B { };\nclass D: public C { };<\/pre>", "feedbacks": ["", "", "", ""]}, "correct_response": ["c"], "section": "", "question_plain": "Which statement is NOT always true given the class declarations below?\n\nclass A: public B { };\nclass C: public B { };\nclass D: public C { };", "related_lectures": []}, {"_class": "assessment", "id": 2653988, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کدام <bdi class=\"ltr-token nowrap\">دستور<\/bdi> زیر در مورد وراثت درست نیست؟<\/p>", "feedbacks": ["", "", "", ""], "answers": ["<p>وراثت یک مکانیزم بازاستفاده است.<\/p>", "<p>وراثت یک مکانیزم انتستاع است.<\/p>", "<p>وراثت همیشه کیفیت طراحی را بهبود می‌بخشد.<\/p>", "<p>وراثت می‌تواند قدرتمند و پیچیده باشد.<\/p>"], "relatedLectureIds": ""}, "correct_response": ["c"], "section": "", "question_plain": "Which statement below is NOT true about inheritance?", "related_lectures": []}, {"_class": "assessment", "id": 2653990, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>با توجه به تعاریف <bdi class=\"ltr-token nowrap\">کلاس<\/bdi> زیر. هنگامی که یک <bdi class=\"ltr-token nowrap\">شیء<\/bdi> از نوع <bdi class=\"ltr-token nowrap\">D<\/bdi> ایجاد می‌کنیم، <bdi class=\"ltr-token nowrap\">سازنده<\/bdi>‌های <bdi class=\"ltr-token nowrap\">کلاس<\/bdi> به چه ترتیبی اجرا می‌شوند؟<\/p>\n\n<pre class=\"prettyprint linenums\">class A: public B { };\nclass C: public B { };\nclass D: public C { };<\/pre>", "answers": ["<p><bdi class=\"ltr-token\">D C B<\/bdi><\/p>", "<p><bdi class=\"ltr-token\">B C D<\/bdi><\/p>", "<p><bdi class=\"ltr-token\">D B C<\/bdi><\/p>", "<p>فقط <bdi class=\"ltr-token nowrap\">سازنده<\/bdi> <bdi class=\"ltr-token nowrap\">D<\/bdi> اجرا می‌شود<\/p>"], "feedbacks": ["", "", "", ""]}, "correct_response": ["b"], "section": "", "question_plain": "Given the class declarations below. In what order are the class constructors executed when we create an object of type D?\n\nclass A: public B { };\nclass C: public B { };\nclass D: public C { };", "related_lectures": []}, {"_class": "assessment", "id": 2653992, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "answers": ["<p><bdi class=\"ltr-token\">D C B<\/bdi><\/p>", "<p><bdi class=\"ltr-token\">B C D<\/bdi><\/p>", "<p><bdi class=\"ltr-token\">D B C<\/bdi><\/p>", "<p>فقط <bdi class=\"ltr-token nowrap\">مخرب<\/bdi> <bdi class=\"ltr-token nowrap\">D<\/bdi> اجرا می‌شود<\/p>"], "feedbacks": ["", "", "", ""], "question": "<p>با توجه به تعاریف <bdi class=\"ltr-token nowrap\">کلاس<\/bdi> زیر. هنگامی که یک <bdi class=\"ltr-token nowrap\">شیء<\/bdi> از نوع <bdi class=\"ltr-token nowrap\">D<\/bdi> را از بین می‌بریم، <bdi class=\"ltr-token nowrap\">مخرب<\/bdi>‌های <bdi class=\"ltr-token nowrap\">کلاس<\/bdi> به چه ترتیبی اجرا می‌شوند؟<\/p><pre class=\"prettyprint linenums\">class A: public B { };\nclass C: public B { };\nclass D: public C { };<\/pre>"}, "correct_response": ["a"], "section": "", "question_plain": "Given the class declarations below. In what order are the class destructors executed when we destroy an object of type D?class A: public B { };\nclass C: public B { };\nclass D: public C { };", "related_lectures": []}], "quiz_description": null};
+            const quizData = {"quiz_id": 4399308, "quiz_title": "آزمون بخش ۱۵", "questions": [{"_class": "assessment", "id": 2653972, "assessment_type": "multiple-choice", "prompt": {"question": "<p>اصطلاح ________ زمانی به کار می‌رود که یک کلاس مشتق جدید از یک کلاس پایه موجود مشتق شود.<\/p>", "relatedLectureIds": "", "answers": ["<p>چندریختی<\/p>", "<p>شامل‌سازی<\/p>", "<p>سربارگذاری<\/p>", "<p>وراثت<\/p>"], "feedbacks": ["این گزینه نادرست است؛ چندریختی به رفتار پویای توابع اشاره دارد.", "این گزینه نادرست است؛ این عبارت ارتباطی با تعریف استاندارد ندارد.", "این گزینه نادرست است؛ سربارگذاری مربوط به توابع یا عملگرها است.", "این گزینه درست است؛ وراثت مکانیزمی است که به کمک آن می‌توان کلاسی جدید از روی کلاس موجود ساخت."], "explanation": "مفهوم وراثت در برنامه‌نویسی شیءگرا به شما اجازه می‌دهد ویژگی‌ها و رفتارهای یک کلاس پایه را در یک کلاس مشتق بازاستفاده کنید."}, "correct_response": ["d"], "section": "", "question_plain": "________ is when you derive a new class from an existing class.", "related_lectures": []}, {"_class": "assessment", "id": 2653974, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ اعضای خصوصی به ارث برده می‌شوند اما مستقیماً قابل دسترسی نیستند.", "این گزینه نادرست است؛ تنها شامل اعضای عمومی نمی‌شود.", "این گزینه نادرست است؛ شامل تمام موارد است.", "این گزینه درست است؛ تمام اعضای کلاس پایه (خواه <bdi class=\"ltr-token nowrap\">private<\/bdi>، <bdi class=\"ltr-token nowrap\">public<\/bdi> یا <bdi class=\"ltr-token nowrap\">protected<\/bdi>) به ارث برده می‌شوند، هرچند دسترسی به همه آن‌ها از داخل کلاس مشتق ممکن نیست."], "answers": ["<p>خصوصی (<bdi class=\"ltr-token nowrap\">private<\/bdi>)<\/p>", "<p>عمومی (<bdi class=\"ltr-token nowrap\">public<\/bdi>)<\/p>", "<p>حفاظت‌شده (<bdi class=\"ltr-token nowrap\">protected<\/bdi>)<\/p>", "<p>همه موارد بالا<\/p>"], "question": "<p>اعضای کلاس پایه زیر همیشه توسط یک کلاس مشتق به ارث برده می‌شوند.<\/p>", "explanation": "تمام اعضای یک کلاس پایه همواره به ارث برده می‌شوند، اما حق دسترسی به آن‌ها در کلاس مشتق به سطح دسترسی اولیه و نوع وراثت بستگی دارد."}, "correct_response": ["d"], "section": "", "question_plain": "The following base class members are always inherited by a derived class.", "related_lectures": []}, {"_class": "assessment", "id": 2653976, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>شامل‌سازی<\/p>", "<p>سربارگذاری<\/p>", "<p>وراثت چندگانه<\/p>", "<p>چندریختی<\/p>"], "question": "<p>اصطلاح ________ زمانی به کار می‌رود که یک کلاس مشتق دارای ۲ یا چند کلاس پایه باشد.<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ ارتباطی با چند پایه ندارد.", "این گزینه نادرست است؛ مربوط به بازتعریف متدهاست.", "این گزینه درست است؛ وراثت چندگانه یعنی یک کلاس ویژگی‌های بیش از یک کلاس پایه را به ارث ببرد.", "این گزینه نادرست است؛ چندریختی مفهوم متفاوتی در شیءگرایی است."], "explanation": "در زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi> امکان پیاده‌سازی وراثت چندگانه وجود دارد که طی آن یک کلاس مشتق از چندین کلاس پایه ارث‌بری می‌کند."}, "correct_response": ["c"], "section": "", "question_plain": "________ is when a derived class has 2 or more base classes.", "related_lectures": []}, {"_class": "assessment", "id": 2653978, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>خصوصی (<bdi class=\"ltr-token nowrap\">private<\/bdi>)<\/p>", "<p>عمومی (<bdi class=\"ltr-token nowrap\">public<\/bdi>)<\/p>", "<p>حفاظت‌شده (<bdi class=\"ltr-token nowrap\">protected<\/bdi>)<\/p>", "<p>غیرقابل دسترسی<\/p>"], "feedbacks": ["این گزینه نادرست است؛ دسترسی عمومی تغییر نمی‌کند.", "این گزینه درست است؛ با وراثت عمومی، اعضای <bdi class=\"ltr-token nowrap\">public<\/bdi> کلاس پایه در کلاس مشتق نیز <bdi class=\"ltr-token nowrap\">public<\/bdi> باقی می‌مانند.", "این گزینه نادرست است؛ تبدیل به حفاظت‌شده نمی‌شود.", "این گزینه نادرست است؛ کاملاً قابل دسترسی است."], "relatedLectureIds": "", "question": "<p>یک عضو داده عمومی از یک کلاس پایه هنگام استفاده از وراثت عمومی، در کلاس مشتق به صورت ________ در می‌آید.<\/p>", "explanation": "نوع وراثت (مانند <bdi class=\"ltr-token nowrap\">public<\/bdi>) تعیین می‌کند که سطح دسترسی اعضای به ارث رسیده چگونه در کلاس مشتق بازتعریف شود."}, "correct_response": ["b"], "section": "", "question_plain": "A public data member of a base class is ________ in its derived class when using public inheritance.", "related_lectures": []}, {"_class": "assessment", "id": 2653980, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ هرچند ارث برده می‌شود اما مستقیماً در کلاس مشتق خصوصی نیست بلکه غیرقابل دسترسی است.", "این گزینه نادرست است؛ اعضای خصوصی هرگز عمومی نمی‌شوند.", "این گزینه نادرست است؛ به صورت حفاظت‌شده تبدیل نمی‌شود.", "این گزینه درست است؛ اعضای <bdi class=\"ltr-token nowrap\">private<\/bdi> کلاس پایه در کلاس مشتق به ارث برده می‌شوند اما مستقیماً غیرقابل دسترسی هستند."], "answers": ["<p>خصوصی (<bdi class=\"ltr-token nowrap\">private<\/bdi>)<\/p>", "<p>عمومی (<bdi class=\"ltr-token nowrap\">public<\/bdi>)<\/p>", "<p>حفاظت‌شده (<bdi class=\"ltr-token nowrap\">protected<\/bdi>)<\/p>", "<p>غیرقابل دسترسی<\/p>"], "question": "<p>یک عضو داده خصوصی از یک کلاس پایه هنگام استفاده از وراثت عمومی، در کلاس مشتق به صورت ________ در می‌آید.<\/p>", "explanation": "اعضای <bdi class=\"ltr-token nowrap\">private<\/bdi> در کلاس پایه همچنان به ارث برده می‌شوند، اما کدهای داخل کلاس مشتق اجازه دسترسی مستقیم به آن‌ها را ندارند."}, "correct_response": ["d"], "section": "", "question_plain": "A private data member of a base class is ________ in its derived class when using public inheritance.", "related_lectures": []}, {"_class": "assessment", "id": 2653982, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>مجموعه‌ای از کلاس‌ها که از طریق روابط <bdi class=\"ltr-token nowrap\">inheritance<\/bdi> به یکدیگر مرتبط هستند، چه نامیده می‌شود؟<\/p>", "answers": ["<p>هرم وراثت (<bdi class=\"ltr-token nowrap\">inheritance hierarchy<\/bdi>)<\/p>", "<p>مجموعه کلاس (<bdi class=\"ltr-token nowrap\">class collection<\/bdi>)<\/p>", "<p>مجموعه وراثت (<bdi class=\"ltr-token nowrap\">inheritance set<\/bdi>)<\/p>", "<p>رابطه وراثت (<bdi class=\"ltr-token nowrap\">inheritance relationship<\/bdi>)<\/p>"], "feedbacks": ["این گزینه صحیح است؛ به مجموعه‌ای از کلاس‌ها که از طریق روابط وراثت به هم مرتبط هستند، هرم وراثت گفته می‌شود.", "این گزینه نادرست است؛ اصطلاح استاندارد برای این مجموعه، هرم وراثت است.", "این گزینه نادرست است؛ اصطلاح صحیح مجموعه وراثت نیست.", "این گزینه نادرست است؛ این عبارت به خود رابطه اشاره دارد نه به مجموعه کلاس‌ها."], "explanation": "در برنامه‌نویسی شیءگرا، به ساختار درختی و سلسله‌مراتبی کلاس‌ها که از طریق وراثت به هم متصل شده‌اند، هرم وراثت گفته می‌شود."}, "correct_response": ["a"], "section": "", "question_plain": "A collection of classes related with via inheritance relationships is called a(n) ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653986, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "answers": ["<p>کلاس <bdi class=\"ltr-token nowrap\">D<\/bdi> یک <bdi class=\"ltr-token nowrap\">B<\/bdi> است<\/p>", "<p>کلاس <bdi class=\"ltr-token nowrap\">A<\/bdi> یک <bdi class=\"ltr-token nowrap\">B<\/bdi> است<\/p>", "<p>کلاس <bdi class=\"ltr-token nowrap\">A<\/bdi> یک <bdi class=\"ltr-token nowrap\">C<\/bdi> است<\/p>", "<p>کلاس <bdi class=\"ltr-token nowrap\">A<\/bdi> یک <bdi class=\"ltr-token nowrap\">B<\/bdi> است<\/p>"], "question": "<p>با توجه به تعاریف کلاس زیر، کدام دستور همیشه درست <strong>نیست<\/strong>؟<\/p>\n\n<pre dir=\"ltr\" class=\"prettyprint linenums\">class A: public B { };\nclass C: public B { };\nclass D: public C { };<\/pre>", "feedbacks": ["این گزینه نادرست نیست (بلکه درست است)، زیرا <bdi class=\"ltr-token nowrap\">D<\/bdi> از <bdi class=\"ltr-token nowrap\">C<\/bdi> و <bdi class=\"ltr-token nowrap\">C<\/bdi> از <bdi class=\"ltr-token nowrap\">B<\/bdi> ارث‌بری می‌کند، بنابراین <bdi class=\"ltr-token nowrap\">D<\/bdi> نوعی <bdi class=\"ltr-token nowrap\">B<\/bdi> محسوب می‌شود.", "این گزینه نیز درست است، زیرا <bdi class=\"ltr-token nowrap\">A<\/bdi> به صورت عمومی از <bdi class=\"ltr-token nowrap\">B<\/bdi> ارث‌بری کرده است.", "این گزینه صحیح است (عبارت نادرست است)، زیرا هیچ رابطه وراثتی بین <bdi class=\"ltr-token nowrap\">A<\/bdi> و <bdi class=\"ltr-token nowrap\">C<\/bdi> وجود ندارد.", "این گزینه نادرست نیست (بلکه درست است)، زیرا <bdi class=\"ltr-token nowrap\">A<\/bdi> از <bdi class=\"ltr-token nowrap\">B<\/bdi> ارث‌بری کرده است."], "explanation": "با توجه به ساختار وراثت، کلاس <bdi class=\"ltr-token nowrap\">A<\/bdi> ارتباطی با کلاس <bdi class=\"ltr-token nowrap\">C<\/bdi> ندارد و نمی‌توان گفت <bdi class=\"ltr-token nowrap\">A<\/bdi> یک <bdi class=\"ltr-token nowrap\">C<\/bdi> است."}, "correct_response": ["c"], "section": "", "question_plain": "Which statement is NOT always true given the class declarations below?\n\nclass A: public B { };\nclass C: public B { };\nclass D: public C { };", "related_lectures": []}, {"_class": "assessment", "id": 2653988, "assessment_type": "multiple-choice", "prompt": {"question": "<p>کدام مورد درباره <bdi class=\"ltr-token nowrap\">inheritance<\/bdi> نادرست است؟<\/p>", "feedbacks": ["این گزینه درست است؛ وراثت یکی از روش‌های اصلی بازاستفاده از کد است.", "این گزینه درست است؛ وراثت به انتزاع مفاهیم در برنامه‌نویسی شیءگرا کمک می‌کند.", "این گزینه صحیح است (عبارت نادرست است)؛ استفاده نادرست یا بیش از حد از وراثت می‌تواند طراحی را پیچیده و ضعیف کند.", "این گزینه درست است؛ وراثت ابزار قدرتمندی است اما پیچیدگی‌های خاص خود را دارد."], "answers": ["<p>وراثت یک مکانیزم بازاستفاده است.<\/p>", "<p>وراثت یک مکانیزم انتوع‌سازی (یا انتزاع) است.<\/p>", "<p>وراثت همیشه کیفیت طراحی را بهبود می‌بخشد.<\/p>", "<p>وراثت می‌تواند قدرتمند و در عین حال پیچیده باشد.<\/p>"], "relatedLectureIds": "", "explanation": "اگرچه وراثت ابزاری قدرتمند برای بازاستفاده و انتزاع است، اما لزوماً همیشه کیفیت طراحی را بهبود نمی‌دهد و استفاده نادرست از آن می‌تواند مشکل‌ساز شود."}, "correct_response": ["c"], "section": "", "question_plain": "Which statement below is NOT true about inheritance?", "related_lectures": []}, {"_class": "assessment", "id": 2653990, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>با توجه به تعاریف کلاس زیر، هنگام ایجاد یک شیء از نوع <bdi class=\"ltr-token nowrap\">D<\/bdi>، سازنده‌ها به چه ترتیبی اجرا می‌شوند؟<\/p>\n\n<pre dir=\"ltr\" class=\"prettyprint linenums\">class A: public B { };\nclass C: public B { };\nclass D: public C { };<\/pre>", "answers": ["<p><bdi class=\"ltr-token\">D C B<\/bdi><\/p>", "<p><bdi class=\"ltr-token\">B C D<\/bdi><\/p>", "<p><bdi class=\"ltr-token\">D B C<\/bdi><\/p>", "<p>فقط سازنده <bdi class=\"ltr-token nowrap\">D<\/bdi> اجرا می‌شود<\/p>"], "feedbacks": ["این گزینه نادرست است؛ سازنده‌ها از کلاس پایه به کلاس مشتق اجرا می‌شوند.", "این گزینه صحیح است؛ ابتدا سازنده کلاس پایه نهایی (<bdi class=\"ltr-token nowrap\">B<\/bdi>)، سپس <bdi class=\"ltr-token nowrap\">C<\/bdi> و در نهایت <bdi class=\"ltr-token nowrap\">D<\/bdi> اجرا می‌شود.", "این گزینه نادرست است؛ ترتیب اجرای سازنده‌ها از پایه به مشتق است.", "این گزینه نادرست است؛ سازنده‌های کلاس‌های پایه نیز به ترتیب فراخوانی می‌شوند."], "explanation": "در <bdi class=\"ltr-token nowrap\">C++<\/bdi>، سازنده‌های کلاس‌های پایه همیشه قبل از سازنده کلاس مشتق اجرا می‌شوند تا ابتدا اجزای پایه مقداردهی اولیه شوند."}, "correct_response": ["b"], "section": "", "question_plain": "Given the class declarations below. In what order are the class constructors executed when we create an object of type D?\n\nclass A: public B { };\nclass C: public B { };\nclass D: public C { };", "related_lectures": []}, {"_class": "assessment", "id": 2653992, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "answers": ["<p><bdi class=\"ltr-token\">D C B<\/bdi><\/p>", "<p><bdi class=\"ltr-token\">B C D<\/bdi><\/p>", "<p><bdi class=\"ltr-token\">D B C<\/bdi><\/p>", "<p>فقط مخرب <bdi class=\"ltr-token nowrap\">D<\/bdi> اجرا می‌شود<\/p>"], "feedbacks": ["این گزینه صحیح است؛ تخریب اشیاء در جهت عکس سازنده‌ها انجام می‌شود، یعنی ابتدا <bdi class=\"ltr-token nowrap\">D<\/bdi>، سپس <bdi class=\"ltr-token nowrap\">C<\/bdi> و در نهایت <bdi class=\"ltr-token nowrap\">B<\/bdi>.", "این گزینه نادرست است؛ این ترتیب مربوط به سازنده‌ها است نه مخرب‌ها.", "این گزینه نادرست است؛ ترتیب مخرب‌ها برعکس سازنده‌ها است.", "این گزینه نادرست است؛ مخرب‌های کلاس‌های پایه نیز پس از مخرب کلاس مشتق اجرا می‌شوند."], "question": "<p>با توجه به تعاریف کلاس زیر، هنگام نابود کردن یک شیء از نوع <bdi class=\"ltr-token nowrap\">D<\/bdi>، مخرب‌ها به چه ترتیبی اجرا می‌شوند؟<\/p><pre dir=\"ltr\" class=\"prettyprint linenums\">class A: public B { };\nclass C: public B { };\nclass D: public C { };<\/pre>", "explanation": "ترتیب اجرای مخرب‌ها دقیقاً برعکس سازنده‌ها است؛ یعنی ابتدا مخرب کلاس مشتق و سپس به ترتیب مخرب‌های کلاس‌های پایه اجرا می‌شوند."}, "correct_response": ["a"], "section": "", "question_plain": "Given the class declarations below. In what order are the class destructors executed when we destroy an object of type D?class A: public B { };\nclass C: public B { };\nclass D: public C { };", "related_lectures": []}], "quiz_description": null};
             let correct = new Set();
             let incorrect = new Set();
             let formattedQuestions = [];
@@ -1509,8 +1562,19 @@
             }
 
             function main() {
-                if (quizContainerElement.innerHTML.trim() !== "") return;
+                if (!quizContainerElement || quizContainerElement.innerHTML.trim() !== "") return;
                 buildQuizQuestions();
+            }
+
+            function parseCorrectIndex(rawCode) {
+                if (typeof rawCode === "number" && Number.isInteger(rawCode) && rawCode >= 0) {
+                    return rawCode;
+                }
+                const s = String(rawCode == null ? "" : rawCode).toLowerCase().trim();
+                if (!s) return -1;
+                if (/^\d+$/.test(s)) return parseInt(s, 10);
+                const code = s.charCodeAt(0) - 97;
+                return code >= 0 && code < 26 ? code : -1;
             }
 
             function buildQuizQuestions() {
@@ -1518,21 +1582,25 @@
                 correct.clear();
                 incorrect.clear();
 
-                const quizTitle = quizData.quiz_title || "آزمون خودارزیابی";
-                document.title = quizTitle.replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
+                const quizTitle = quizData.quiz_title || quizData.title || "آزمون خودارزیابی";
+                document.title = String(quizTitle).replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
                 quizTitleElement.innerHTML = quizTitle;
 
-                if (quizData.quiz_description && String(quizData.quiz_description).trim() !== "" && String(quizData.quiz_description) !== "null") {
-                    quizDescriptionElement.innerHTML = quizData.quiz_description;
+                const descVal = quizData.quiz_description || quizData.description;
+                if (descVal && String(descVal).trim() !== "" && String(descVal) !== "null") {
+                    quizDescriptionElement.innerHTML = descVal;
                     quizDescriptionElement.hidden = false;
                 }
 
-                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent) !== "null") {
+                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent).trim() !== "" && String(quizData.pass_percent).trim().toLowerCase() !== "null") {
                     document.getElementById("pass-percent").textContent = toFaDigits(quizData.pass_percent) + "٪";
                     document.getElementById("pass-percent-wrapper").hidden = false;
                 }
 
-                const rawQuestions = Array.isArray(quizData.questions) ? [...quizData.questions] : [];
+                const sourceList = Array.isArray(quizData.questions)
+                    ? quizData.questions
+                    : (Array.isArray(quizData.assessments) ? quizData.assessments : []);
+                const rawQuestions = [...sourceList];
                 document.getElementById("total-questions-count").textContent = toFaDigits(rawQuestions.length);
 
                 formattedQuestions = rawQuestions.map(function(q, idx) { return formatSingleQuestionData(q, idx + 1); });
@@ -1547,9 +1615,15 @@
                 const prompt = singleQuizData.prompt || {};
                 const rawAnswers = Array.isArray(prompt.answers) ? prompt.answers : [];
                 const rawFeedbacks = Array.isArray(prompt.feedbacks) ? prompt.feedbacks : [];
-                const correctResp = Array.isArray(singleQuizData.correct_response) ? singleQuizData.correct_response : ["a"];
+                const correctResp = Array.isArray(singleQuizData.correct_response) && singleQuizData.correct_response.length > 0
+                    ? singleQuizData.correct_response
+                    : ["a"];
                 const correctIndices = new Set(
-                    correctResp.map(function(c) { return String(c).toLowerCase().trim().charCodeAt(0) - 97; })
+                    correctResp.map(parseCorrectIndex).filter(function(i) { return i >= 0; })
+                );
+                const isMulti = (
+                    String(singleQuizData.assessment_type || "").toLowerCase() === "multi-select" ||
+                    correctIndices.size > 1
                 );
 
                 const optionItems = rawAnswers.map(function(ansHtml, i) {
@@ -1572,16 +1646,57 @@
                     id: String(singleQuizData.id || seqNum),
                     question: prompt.question || "",
                     explanation: prompt.explanation || "",
+                    isMulti: isMulti,
                     options: optionItems
                 };
             }
 
+            function handleOptionBoxClick(ev, optionId, isMulti) {
+                if (ev && ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "LABEL" || ev.target.closest("label") || ev.target.closest("a"))) {
+                    return;
+                }
+                const inp = document.getElementById(optionId);
+                if (!inp) return;
+                if (isMulti) {
+                    inp.checked = !inp.checked;
+                } else {
+                    inp.checked = true;
+                }
+            }
+
+            function isLtrQuizOption(optHtml) {
+                const raw = String(optHtml || "");
+                if (/<pre\b|class=["'][^"']*quiz-code-option/i.test(raw)) return true;
+                const tmp = document.createElement("div");
+                tmp.innerHTML = raw;
+                const txt = (tmp.textContent || "").replace(/\u00a0/g, " ").trim();
+                if (!txt) return false;
+                if (/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(txt)) return false;
+                return /[A-Za-z0-9+\-\u2013\u2014\u2212*/%&|^~!<>=(){}\[\];:'"`\\@#$]/.test(txt);
+            }
+
             function renderSingleQuestion(qObj, qIdx) {
+                const inputType = qObj.isMulti ? "checkbox" : "radio";
+                const multiTag = qObj.isMulti ? ' <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">(چندگزینه‌ای)</span>' : "";
+                const allOptionsLtr = qObj.options.length > 0 && qObj.options.every(function(opt) {
+                    return isLtrQuizOption(opt.html);
+                });
                 const optionsHTML = qObj.options.map(function(opt, optIdx) {
                     const optionId = "q_" + qObj.id + "_opt_" + optIdx;
+                    const isPreOpt = /<pre\b/i.test(opt.html || "");
+                    const isLtrOpt = allOptionsLtr || isLtrQuizOption(opt.html);
+                    let rowCls = "question-lable";
+                    if (allOptionsLtr) {
+                        rowCls += " is-ltr-row";
+                    } else if (isLtrOpt) {
+                        rowCls += " is-ltr-option";
+                    }
+                    if (isPreOpt) {
+                        rowCls += " is-code-block-option";
+                    }
                     return (
-                        '<div class="question-lable" data-opt-idx="' + optIdx + '" onclick="document.getElementById('' + optionId + '').checked = true;">' +
-                            '<input type="radio" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" />' +
+                        '<div class="' + rowCls + '" data-opt-idx="' + optIdx + '" data-option-id="' + optionId + '">' +
+                            '<input type="' + inputType + '" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" style="width:20px;height:20px;margin-top:4px;accent-color:var(--brand-primary);flex-shrink:0;cursor:pointer;" />' +
                             '<label for="' + optionId + '">' + opt.html + '</label>' +
                         '</div>'
                     );
@@ -1591,7 +1706,7 @@
                 container.innerHTML =
                     '<form data-q-index="' + qIdx + '" class="single-question-container" onsubmit="submitButtonListener(event)">' +
                         '<div class="question-header-row">' +
-                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + '</span>' +
+                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + multiTag + '</span>' +
                             '<button type="button" onclick="renderExplanation(' + qIdx + ')" class="explanation-btn">راهنمای گزینه‌ها</button>' +
                         '</div>' +
                         '<div class="question-body-text">' + qObj.question + '</div>' +
@@ -1599,6 +1714,13 @@
                         '<div id="feedback-box-' + qObj.id + '" class="inline-feedback-box"></div>' +
                         '<div><button type="submit" class="pro-submit-btn">ثبت و بررسی پاسخ</button></div>' +
                     '</form>';
+
+                container.querySelectorAll(".question-lable").forEach(function(rowEl) {
+                    const optId = rowEl.getAttribute("data-option-id");
+                    rowEl.addEventListener("click", function(ev) {
+                        handleOptionBoxClick(ev, optId, qObj.isMulti);
+                    });
+                });
                 quizContainerElement.appendChild(container);
             }
 
@@ -1607,18 +1729,27 @@
                 const form = e.target;
                 const qIdx = Number(form.dataset.qIndex);
                 const qObj = formattedQuestions[qIdx];
-                const selectedRadio = form.querySelector('input[type="radio"]:checked');
+                const checkedInputs = Array.from(form.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked'));
 
-                if (!selectedRadio) {
+                if (checkedInputs.length === 0) {
                     if (typeof proShowToast === 'function') {
                         proShowToast("لطفاً ابتدا یکی از گزینه‌ها را انتخاب کنید");
                     }
                     return;
                 }
 
-                const chosenOptIdx = Number(selectedRadio.value);
-                const chosenOpt = qObj.options[chosenOptIdx];
-                const isCorrect = Boolean(chosenOpt && chosenOpt.isCorrect);
+                const chosenSet = new Set(checkedInputs.map(function(inp) { return Number(inp.value); }));
+                const correctSet = new Set();
+                qObj.options.forEach(function(opt, idx) {
+                    if (opt.isCorrect) correctSet.add(idx);
+                });
+
+                let isCorrect = (chosenSet.size === correctSet.size);
+                if (isCorrect) {
+                    chosenSet.forEach(function(i) {
+                        if (!correctSet.has(i)) isCorrect = false;
+                    });
+                }
 
                 if (isCorrect) {
                     correct.add(qObj.id);
@@ -1632,13 +1763,21 @@
                 form.querySelectorAll(".question-lable").forEach(function(el) {
                     el.classList.remove("correct-answer", "incorrect-answer");
                 });
-                selectedRadio.closest(".question-lable").classList.add(isCorrect ? "correct-answer" : "incorrect-answer");
+                checkedInputs.forEach(function(inp) {
+                    const idx = Number(inp.value);
+                    const optOk = Boolean(qObj.options[idx] && qObj.options[idx].isCorrect);
+                    const row = inp.closest(".question-lable");
+                    if (row) row.classList.add(optOk ? "correct-answer" : "incorrect-answer");
+                });
 
                 const fbBox = document.getElementById("feedback-box-" + qObj.id);
                 if (fbBox) {
                     const statusPrefix = isCorrect ? "<strong>پاسخ صحیح:</strong> " : "<strong>پاسخ نادرست:</strong> ";
-                    const fbText = (chosenOpt && chosenOpt.feedback) ? chosenOpt.feedback : (qObj.explanation || "");
-                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "این گزینه صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
+                    const chosenFeedbacks = Array.from(chosenSet)
+                        .map(function(i) { return (qObj.options[i] && qObj.options[i].feedback) ? qObj.options[i].feedback : ""; })
+                        .filter(Boolean);
+                    const fbText = chosenFeedbacks.length > 0 ? chosenFeedbacks.join("<br>") : (qObj.explanation || "");
+                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "پاسخ انتخابی کامل یا صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
                     fbBox.className = "inline-feedback-box " + (isCorrect ? "show-correct" : "show-incorrect");
                 }
             }
@@ -1656,10 +1795,12 @@
                     if (!qObj) return;
                     form.querySelectorAll(".question-lable").forEach(function(el, idx) {
                         el.classList.remove("correct-answer", "incorrect-answer");
+                        const inp = el.querySelector('input[type="radio"], input[type="checkbox"]');
                         if (qObj.options[idx] && qObj.options[idx].isCorrect) {
                             el.classList.add("correct-answer");
-                            const radio = el.querySelector('input[type="radio"]');
-                            if (radio) radio.checked = true;
+                            if (inp) inp.checked = true;
+                        } else if (inp) {
+                            inp.checked = false;
                         }
                     });
                 });
@@ -1670,25 +1811,40 @@
                 if (!qObj) return;
 
                 let htmlParts = [];
-                if (qObj.explanation && String(qObj.explanation).trim() !== "") {
-                    htmlParts.push('<div style="margin-bottom:12px;">' + qObj.explanation + '</div>');
+                if (qObj.explanation && String(qObj.explanation).trim() !== "" && String(qObj.explanation).trim().toLowerCase() !== "null") {
+                    htmlParts.push(
+                        '<div style="margin-bottom:14px;padding:12px 14px;border-radius:10px;background:var(--brand-soft);border-inline-start:3px solid var(--brand-primary);line-height:1.8;">' +
+                        '<div style="font-size:0.8rem;font-weight:800;color:var(--brand-primary);margin-bottom:4px;">تحلیل کلی سوال</div>' +
+                        '<div>' + qObj.explanation + '</div>' +
+                        '</div>'
+                    );
                 }
 
                 const optionFeedbacks = qObj.options
                     .map(function(opt, idx) {
-                        if (!opt.feedback && !opt.isCorrect) return "";
+                        const cleanFb = (opt.feedback && String(opt.feedback).trim().toLowerCase() !== "null") ? String(opt.feedback).trim() : "";
                         const badge = opt.isCorrect
                             ? '<span style="color:var(--success-text);font-weight:800;">[گزینه صحیح]</span>'
-                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ']</span>';
-                        return '<div style="padding:10px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + opt.html + '<div style="margin-top:4px;color:var(--text-muted);font-size:0.85rem;">' + (opt.feedback || "") + '</div></div>';
-                    })
-                    .filter(Boolean);
+                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ' — نادرست]</span>';
+                        const fbHtml = cleanFb
+                            ? '<div style="margin-top:6px;color:var(--text-muted);font-size:0.88rem;line-height:1.75;">' + cleanFb + '</div>'
+                            : '<div style="margin-top:4px;color:var(--text-muted);font-size:0.84rem;opacity:0.75;">' + (opt.isCorrect ? 'این گزینه پاسخ صحیح سوال است.' : 'این گزینه صحیح نیست.') + '</div>';
+                        const optIsLtr = isLtrQuizOption(opt.html);
+                        const optIsBlock = /<pre\b/i.test(opt.html || "");
+                        const optSpan = optIsLtr
+                            ? (optIsBlock
+                                ? '<div dir="ltr" style="direction:ltr;text-align:left;unicode-bidi:isolate;margin-top:6px;">' + opt.html + '</div>'
+                                : '<span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;">' + opt.html + '</span>')
+                            : '<span>' + opt.html + '</span>';
+                        return '<div style="padding:11px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + optSpan + fbHtml + '</div>';
+                    });
 
                 if (optionFeedbacks.length > 0) {
                     htmlParts.push(optionFeedbacks.join(""));
                 }
 
                 modalTextElement.innerHTML = htmlParts.length > 0 ? htmlParts.join("") : "توضیح بیشتری برای این سوال ثبت نشده است.";
+                if (typeof enhanceAllCodeBlocks === 'function') enhanceAllCodeBlocks();
                 dialog.showModal();
             }
 
@@ -1971,8 +2127,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

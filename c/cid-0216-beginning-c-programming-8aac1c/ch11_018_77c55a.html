@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="15.27 Using Pass by Reference - Print a Guest List-farsi.html">
-    <title>استفاده از ارسال با ارجاع - چاپ فهرست مهمانان | آکادمی پرو پرمیوم</title>
+    <title>استفاده از ارسال با ارجاع - چاپ لیست مهمانان | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "استفاده از ارسال با ارجاع - چاپ فهرست مهمانان", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین، تمرین قبلی <strong><em><bdi class=\"ltr-token nowrap\">Guest List<\/bdi><\/em><\/strong> را بازنویسی خواهید کرد، با این تفاوت که این بار از متغیرهای ارجاع استفاده می‌شود.<\/p><p>در این تمرین، برنامه‌ای ایجاد می‌کنید که برای <code>print<\/code> کردن <code>guest list<\/code> یک رویداد و سپس <code>clear<\/code> کردن <code>guest list<\/code> پس از پایان رویداد استفاده می‌شود.<\/p><p>با تکمیل پروتوتایپ‌های تابع <code>print_guest_list<\/code> و <code>clear_guest_list<\/code> که هر دو سه متغیر <code>string<\/code> از نوع <code>reference<\/code> به آن‌ها <code>passed<\/code> می‌شود، شروع کنید. اطمینان حاصل کنید که متغیرها درون تابع <code>print_guest_list<\/code> با استفاده از کلیدواژه <code>const<\/code> در فهرست پارامترها قابل تغییر نباشند.<\/p><p>اکنون که پروتوتایپ‌های تابع اعلان شده‌اند، در انتهای فایل هر دو تابع را تعریف کنید.<\/p><p>به هر دو تابع <code>print_guest_list<\/code> و <code>clear_guest_list<\/code> آرگومان‌های رشته‌ای <code>guest_1<\/code>، <code>guest_2<\/code> و <code>guest_3<\/code> که همه در اختیار شما قرار داده شده‌اند، ارسال خواهد شد.<\/p><p>تابع <code>print_guest_list<\/code> باید <code>guest list<\/code> را به ترتیب <code>guest_1<\/code>، <code>guest_2<\/code> و <code>guest_3<\/code> چاپ کند، به طوری که هر ورودی در یک خط جدید چاپ شود. برای اهداف تستی، لطفاً اطمینان حاصل کنید که یک کاراکتر خط جدید بعد از <code>guest_3<\/code> یا از طریق استفاده از <code>endl؛<\/code> یا کاراکتر خط جدید <code>\"\\n\"<\/code> چاپ شود.<\/p><p>تابع <code>clear_guest_list<\/code> باید مقادیر رشته‌ای موجود در <code>guest_1<\/code>، <code>guest_2<\/code> و <code>guest_3<\/code> را با مقدار رشته‌ای <code>\" \"<\/code> که یک فاصله خالی است، جایگزین کند.<\/p><p>اکنون، از بدنه تابع <code>event_guest_list<\/code>، فراخوانی‌های تابع زیر را به همین ترتیب انجام دهید:<\/p><p> <code>print_guest_list<\/code><\/p><p> <code>clear_guest_list<\/code><\/p><p> <code>print_guest_list<\/code> <\/p><p>و در هر فراخوانی تابع، <code>guest_1<\/code>، <code>guest_2<\/code> و <code>guest_3<\/code> را ارسال کنید.<\/p><p>شما می‌توانید راه حل من را با کلیک بر روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورت گیر کردن جدی، راه حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n#include <string>\nusing namespace std;\n\nvoid event_guest_list();\nstring print_guest_list(const string&, const string&, const string&);\nvoid clear_guest_list(string&, string&, string&);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\n\nTEST_F(Evaluate, ExampleTest) {\n    string test {\"T\"};\n    EXPECT_EQ(\"NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE\", print_guest_list(test,test,test));\n    \n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(event_guest_list());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Larry\\nMoe\\nCurly\\n \\n \\n \\n\", stdout);\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.024334540719805453}], "solutions": [{"content": "#include <iostream>\n#include <string>\n#include <typeinfo>\nusing namespace std;\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION PROTOTYPES BELOW THIS LINE----\n\nstring print_guest_list(const string&, const string&, const string&);//----WRITE THE FUNCTION PARAMETER LIST                                                                                WITHIN THE ROUND BRACKETS\n\nvoid clear_guest_list(string&, string&, string&);//----WRITE THE FUNCTION PARAMETER LIST WITHIN THE ROUND BRACKETS\n\n//----WRITE THE FUNCTION PROTOTYPES ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n\nvoid event_guest_list() {\n\n    string guest_1 {\"Larry\"};\n    string guest_2 {\"Moe\"};\n    string guest_3 {\"Curly\"};\n\n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE THE FUNCTION CALLS BELOW THIS LINE----\n\n    print_guest_list(guest_1, guest_2, guest_3);\n    clear_guest_list(guest_1, guest_2, guest_3);\n    print_guest_list(guest_1, guest_2, guest_3);\n\n    //----WRITE THE FUNCTION CALLS ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION DEFINITION BELOW THIS LINE----\n\nstring print_guest_list(const string &guest_1, const string &guest_2, const string &guest_3) {//----WRITE THE                                                                                                        FUNCTION                                                                                                         PARAMETER LIST                                                                                                   WITHIN THE PARENTHESES\n    //----WRITE THE FUNCTION BODY BELOW THIS LINE----                                               \n    \n    cout << guest_1 << \"\\n\" << guest_2 << \"\\n\" << guest_3 << endl;\n    \n    //----WRITE THE FUNCTION BODY ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    string test_1 = typeid(guest_1).name(), test_2 = typeid(guest_2).name(), test_3 = typeid(guest_3).name();\n    return test_1 + test_2 + test_3;\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION DEFINITION BELOW THIS LINE----\n\nvoid clear_guest_list(string &guest_1, string &guest_2, string &guest_3) {//----WRITE THE FUNCTION PARAMETER LIST                                                                                WITHIN THE PARENTHESES\n    //----WRITE THE FUNCTION BODY BELOW THIS LINE----\n    \n    guest_1 = guest_2 = guest_3 = \" \";\n        \n    //----WRITE THE FUNCTION BODY ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n}", "file_name": "exercise.cpp", "key": 0.4575693012677151}, {"content": "//", "file_name": "solution.txt", "key": 0.08214541716077206}]};
+            const quizData = {"title": "استفاده از ارسال با ارجاع - چاپ لیست مهمانان", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین، تمرین قبلی <strong><em>لیست مهمانان<\/em><\/strong> را این بار با استفاده از متغیرهای <bdi class=\"ltr-token nowrap\">reference<\/bdi> (ارجاع) بازنویسی خواهید کرد.<\/p><p>در این تمرین برنامه‌ای ایجاد خواهید کرد که برای <code>print<\/code> کردن <bdi class=\"ltr-token nowrap\">guest list<\/bdi> (لیست مهمانان) یک رویداد و سپس <code>clear<\/code> کردن آن پس از پایان رویداد استفاده می‌شود.<\/p><p>کار را با تکمیل پروتوتایپ‌های تابع <code>print_guest_list<\/code> و <code>clear_guest_list<\/code> آغاز کنید که هر دو به عنوان <bdi class=\"ltr-token\">three string <strong>reference<\/strong> variables<\/bdi> (سه متغیر ارجاعی رشته‌ای) ارسال می‌شوند. مطمئن شوید که با استفاده از ک کلیدواژه <code>const<\/code> در لیست پارامترها، نتوان متغیرها را در تابع <code>print_guest_list<\/code> تغییر داد.<\/p><p>اکنون که پروتوتایپ‌های تابع اعلان شده‌اند، هر دو تابع را در انتهای فایل تعریف کنید.<\/p><p>به هر دو تابع <code>print_guest_list<\/code> و <bdi class=\"ltr-token nowrap\">clear_guest_list<\/bdi> آرگومان‌های رشته‌ای <code>guest_1<\/code>، <code>guest_2<\/code> و <code>guest_3<\/code> که همه در اختیار شما قرار گرفته‌اند، ارسال خواهند شد.<\/p><p>تابع <code>print_guest_list<\/code> باید <bdi class=\"ltr-token nowrap\">guest list<\/bdi> را به ترتیب <code>guest_1<\/code>، <code>guest_2<\/code> و <code>guest_3<\/code> چاپ کند و هر ورودی در یک خط جدید چاپ شود. برای اهداف تستی، لطفاً اطمینان حاصل کنید که یک نویسه خط جدید پس از <code>guest_3<\/code> با استفاده از <code>endl;<\/code> یا کاراکتر خط جدید <code>\"\\n\"<\/code> چاپ می‌شود.<\/p><p>تابع <code>clear_guest_list<\/code> باید مقادیر رشته‌ای موجود در <code>guest_1<\/code>، <code>guest_2<\/code> و <code>guest_3<\/code> را با مقدار رشته‌ای <code>\" \"<\/code> (یک فاصله خالی) جایگزین کند.<\/p><p>اکنون، از بدنه تابع <code>event_guest_list<\/code>، فراخوانی‌های تابع زیر را به این ترتیب انجام دهید:<\/p><p><code>print_guest_list<\/code><\/p><p><code>clear_guest_list<\/code><\/p><p><code>print_guest_list<\/code><\/p><p>و در هر فراخوانی تابع، <code>guest_1<\/code>، <code>guest_2<\/code> و <code>guest_3<\/code> را ارسال کنید.<\/p><p>شما می‌توانید راه حل من را با کلیک بر روی فایل <bdi class=\"ltr-token nowrap\">solution.txt<\/bdi> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده و فقط در صورت گیر افتادن واقعی، راه حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n#include <string>\nusing namespace std;\n\nvoid event_guest_list();\nstring print_guest_list(const string&, const string&, const string&);\nvoid clear_guest_list(string&, string&, string&);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\n\nTEST_F(Evaluate, ExampleTest) {\n    string test {\"T\"};\n    EXPECT_EQ(\"NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE\", print_guest_list(test,test,test));\n    \n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(event_guest_list());\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Larry\\nMoe\\nCurly\\n \\n \\n \\n\", stdout);\n}\n\n}  // namespace\n", "file_name": "evaluate.cpp", "key": 0.024334540719805453}], "solutions": [{"content": "#include <iostream>\n#include <string>\n#include <typeinfo>\nusing namespace std;\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION PROTOTYPES BELOW THIS LINE----\n\nstring print_guest_list(const string&, const string&, const string&);//----WRITE THE FUNCTION PARAMETER LIST                                                                                WITHIN THE ROUND BRACKETS\n\nvoid clear_guest_list(string&, string&, string&);//----WRITE THE FUNCTION PARAMETER LIST WITHIN THE ROUND BRACKETS\n\n//----WRITE THE FUNCTION PROTOTYPES ABOVE THIS LINE----\n//----DO NOT MODIFY THE CODE BELOW THIS LINE----\n\nvoid event_guest_list() {\n\n    string guest_1 {\"Larry\"};\n    string guest_2 {\"Moe\"};\n    string guest_3 {\"Curly\"};\n\n    //----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n    //----WRITE THE FUNCTION CALLS BELOW THIS LINE----\n\n    print_guest_list(guest_1, guest_2, guest_3);\n    clear_guest_list(guest_1, guest_2, guest_3);\n    print_guest_list(guest_1, guest_2, guest_3);\n\n    //----WRITE THE FUNCTION CALLS ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION DEFINITION BELOW THIS LINE----\n\nstring print_guest_list(const string &guest_1, const string &guest_2, const string &guest_3) {//----WRITE THE                                                                                                        FUNCTION                                                                                                         PARAMETER LIST                                                                                                   WITHIN THE PARENTHESES\n    //----WRITE THE FUNCTION BODY BELOW THIS LINE----                                               \n    \n    cout << guest_1 << \"\\n\" << guest_2 << \"\\n\" << guest_3 << endl;\n    \n    //----WRITE THE FUNCTION BODY ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    string test_1 = typeid(guest_1).name(), test_2 = typeid(guest_2).name(), test_3 = typeid(guest_3).name();\n    return test_1 + test_2 + test_3;\n}\n\n//----DO NOT MODIFY THE CODE ABOVE THIS LINE----\n//----WRITE THE FUNCTION DEFINITION BELOW THIS LINE----\n\nvoid clear_guest_list(string &guest_1, string &guest_2, string &guest_3) {//----WRITE THE FUNCTION PARAMETER LIST                                                                                WITHIN THE PARENTHESES\n    //----WRITE THE FUNCTION BODY BELOW THIS LINE----\n    \n    guest_1 = guest_2 = guest_3 = \" \";\n        \n    //----WRITE THE FUNCTION BODY ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n}", "file_name": "exercise.cpp", "key": 0.4575693012677151}, {"content": "//", "file_name": "solution.txt", "key": 0.08214541716077206}], "quiz_title": "Using Pass by Reference - Print a Guest List"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

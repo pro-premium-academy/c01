@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="9.30 Swap Values using Pointers-farsi.html">
-    <title>جابجایی مقادیر با استفاده از اشاره‌گرها | آکادمی پرو پرمیوم</title>
+    <title>تعویض مقادیر با استفاده از اشاره‌گرها | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "جابجایی مقادیر با استفاده از اشاره‌گرها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>مشخصات:<\/strong><\/p><p>یک تابع <bdi class=\"ltr-token nowrap\">C++<\/bdi> به نام <code>swap_pointers<\/code> بنویسید که دو اشاره‌گر به <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi> را به عنوان ورودی دریافت کرده و مقادیری را که به آن‌ها اشاره می‌کنند با یکدیگر جابجا کند. در صورت تمایل می‌توانید از یک <bdi class=\"ltr-token nowrap\">متغیر (Variable)<\/bdi> موقت استفاده کنید، اما سعی کنید این کار را بدون استفاده از هیچ متغیر موقتی انجام دهید.<\/p><p><strong>امضای تابع:<\/strong><\/p><pre class=\"prettyprint linenums\">void swap_pointers(int* ptr1, int* ptr2);<\/pre><p><strong>ورودی:<\/strong><\/p><ul><li><p><code>ptr1<\/code>: یک اشاره‌گر به یک <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi>.<\/p><\/li><li><p><code>ptr2<\/code>: یک اشاره‌گر به یک <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi>.<\/p><\/li><\/ul><p><strong>خروجی:<\/strong><\/p><p>تابع باید مقادیر ذخیره‌شده در مکان‌های حافظه‌ای را که توسط <code>ptr1<\/code> و <code>ptr2<\/code> اشاره می‌شوند تغییر دهد و به‌طور مؤثر مقادیر آن‌ها را با هم جابجا کند.<\/p><p><strong>مثال:<\/strong><\/p><pre class=\"prettyprint linenums\">int a {5};\nint b {10};\n\nint* ptrA = &amp;a;\nint* ptrB = &amp;b;\n\nswap_pointers(ptrA, ptrB);\n\n// پس از فراخوانی تابع، مقادیر باید جابجا شده باشند.\n// a == 10, b == 5\n<\/pre><p><strong>نکته:<\/strong><\/p><ul><li><p>فرض کنید که هر دو اشاره‌گر ورودی معتبر هستند و به مکان‌های حافظه معتبری اشاره می‌کنند.<\/p><\/li><\/ul>", "tests": [{"file_name": "evaluate.cpp", "content": "#include <gtest/gtest.h>\nvoid swapPointers(int* ptr1, int* ptr2);\n\n\nTEST(SwapPointers, PositiveTest) {\n    int a = 5;\n    int b = 10;\n    int* ptrA = &a;\n    int* ptrB = &b;\n    swapPointers(ptrA, ptrB);\n    EXPECT_EQ(*ptrA, 10) << \"Values not swapped correctly\";\n    EXPECT_EQ(*ptrB, 5) << \"Values not swapped correctly\";\n}\n\nTEST(SwapPointers, NegativeTest) {\n    int a = 5;\n    int b = 10;\n    int* ptrA = &a;\n    int* ptrB = &b;\n    swapPointers(ptrA, ptrB);\n    EXPECT_NE(*ptrA, 5) << \"Values not swapped correctly\";\n    EXPECT_NE(*ptrB, 10) << \"Values not swapped correctly\";\n}\n\nTEST(SwapPointers, ZeroTest) {\n    int a = 0;\n    int b = 0;\n    int* ptrA = &a;\n    int* ptrB = &b;\n    swapPointers(ptrA, ptrB);\n    EXPECT_EQ(*ptrA, 0) << \"Values not swapped correctly\";\n    EXPECT_EQ(*ptrB, 0) << \"Values not swapped correctly\";\n}\n\nTEST(SwapPointers, LargeValuesTest) {\n    int a = 1000000;\n    int b = 999999;\n\n    int* ptrA = &a;\n    int* ptrB = &b;\n    swapPointers(ptrA, ptrB);\n    EXPECT_EQ(*ptrA, 999999) << \"Values not swapped correctly\";\n    EXPECT_EQ(*ptrB, 1000000) << \"Values not swapped correctly\";\n}\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "void swapPointers(int* ptr1, int* ptr2) {\n//-- Write your code below this inline\n    \n    *ptr1 = *ptr1 + *ptr2;\n    *ptr2 = *ptr1 - *ptr2;\n    *ptr1 = *ptr1 - *ptr2;\n    \n//-- Write your code above this line\n}\n"}, {"file_name": "solution.txt", "content": "// You do NOT have to write a main() function. The main() function is written by me\n// behind the scenes to call your function and test your code.\n\n// You can also solve this coding exercise by creating a temporary variable and\n// swap the values that way. \n\nvoid swapPointers(int* ptr1, int* ptr2) {\n//-- Write your code below this inline\n    \n    *ptr1 = *ptr1 + *ptr2;\n    *ptr2 = *ptr1 - *ptr2;\n    *ptr1 = *ptr1 - *ptr2;\n    \n//-- Write your code above this line\n}\n"}]};
+            const quizData = {"title": "تعویض مقادیر با استفاده از اشاره‌گرها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>مشخصات:<\/strong><\/p><p>یک تابع در <bdi class=\"ltr-token nowrap\">C++<\/bdi> به نام <code>swap_pointers<\/code> بنویسید که دو اشاره‌گر به اعداد صحیح را به عنوان ورودی دریافت کرده و مقادیری را که به آن‌ها اشاره می‌کنند با یکدیگر جابه‌جا کند. می‌توانید در صورت تمایل از یک متغیر موقت استفاده کنید، اما سعی کنید این کار را بدون استفاده از هیچ متغیر موقتی انجام دهید.<\/p><p><strong>امضای تابع:<\/strong><\/p><pre class=\"prettyprint linenums\">void swap_pointers(int* ptr1, int* ptr2);<\/pre><p><strong>ورودی:<\/strong><\/p><ul><li><p><code>ptr1<\/code>: یک اشاره‌گر به یک عدد صحیح.<\/p><\/li><li><p><code>ptr2<\/code>: یک اشاره‌گر به یک عدد صحیح.<\/p><\/li><\/ul><p><strong>خروجی:<\/strong><\/p><p>این تابع باید مقادیر ذخیره‌شده در مکان‌های حافظه‌ای را که توسط <code>ptr1<\/code> و <code>ptr2<\/code> اشاره می‌شوند تغییر دهد و به‌طور مؤثر مقادیر آن‌ها را جابه‌جا کند.<\/p><p><strong>مثال:<\/strong><\/p><pre class=\"prettyprint linenums\">int a {5};\nint b {10};\n\nint* ptrA = &amp;a;\nint* ptrB = &amp;b;\n\nswap_pointers(ptrA, ptrB);\n\n// پس از فراخوانی تابع، مقادیرباید جابه‌جا شده باشند.\n// a == 10, b == 5\n<\/pre><p><strong>نکته:<\/strong><\/p><ul><li><p>فرض کنید هر دو اشاره‌گر ورودی معتبر هستند و به مکان‌های حافظه معتبری اشاره می‌کنند.<\/p><\/li><\/ul>", "tests": [{"file_name": "evaluate.cpp", "content": "#include <gtest/gtest.h>\nvoid swapPointers(int* ptr1, int* ptr2);\n\n\nTEST(SwapPointers, PositiveTest) {\n    int a = 5;\n    int b = 10;\n    int* ptrA = &a;\n    int* ptrB = &b;\n    swapPointers(ptrA, ptrB);\n    EXPECT_EQ(*ptrA, 10) << \"Values not swapped correctly\";\n    EXPECT_EQ(*ptrB, 5) << \"Values not swapped correctly\";\n}\n\nTEST(SwapPointers, NegativeTest) {\n    int a = 5;\n    int b = 10;\n    int* ptrA = &a;\n    int* ptrB = &b;\n    swapPointers(ptrA, ptrB);\n    EXPECT_NE(*ptrA, 5) << \"Values not swapped correctly\";\n    EXPECT_NE(*ptrB, 10) << \"Values not swapped correctly\";\n}\n\nTEST(SwapPointers, ZeroTest) {\n    int a = 0;\n    int b = 0;\n    int* ptrA = &a;\n    int* ptrB = &b;\n    swapPointers(ptrA, ptrB);\n    EXPECT_EQ(*ptrA, 0) << \"Values not swapped correctly\";\n    EXPECT_EQ(*ptrB, 0) << \"Values not swapped correctly\";\n}\n\nTEST(SwapPointers, LargeValuesTest) {\n    int a = 1000000;\n    int b = 999999;\n\n    int* ptrA = &a;\n    int* ptrB = &b;\n    swapPointers(ptrA, ptrB);\n    EXPECT_EQ(*ptrA, 999999) << \"Values not swapped correctly\";\n    EXPECT_EQ(*ptrB, 1000000) << \"Values not swapped correctly\";\n}\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "void swapPointers(int* ptr1, int* ptr2) {\n//-- Write your code below this inline\n    \n    *ptr1 = *ptr1 + *ptr2;\n    *ptr2 = *ptr1 - *ptr2;\n    *ptr1 = *ptr1 - *ptr2;\n    \n//-- Write your code above this line\n}\n"}, {"file_name": "solution.txt", "content": "// You do NOT have to write a main() function. The main() function is written by me\n// behind the scenes to call your function and test your code.\n\n// You can also solve this coding exercise by creating a temporary variable and\n// swap the values that way. \n\nvoid swapPointers(int* ptr1, int* ptr2) {\n//-- Write your code below this inline\n    \n    *ptr1 = *ptr1 + *ptr2;\n    *ptr2 = *ptr1 - *ptr2;\n    *ptr1 = *ptr1 - *ptr2;\n    \n//-- Write your code above this line\n}\n"}], "quiz_title": "Swap Values using Pointers"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

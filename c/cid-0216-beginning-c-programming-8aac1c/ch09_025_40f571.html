@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="23.18 Nested Loops - Sum of the Product of all Pairs of Vector Elements-farsi.html">
-    <title>حلقه‌های تودرتو - مجموع حاصل‌ضرب تمام جفت‌های عناصر vector | آکادمی پرو پرمیوم</title>
+    <title>حلقه‌های تودرتو - مجموع حاصل‌ضرب تمام جفت‌های عناصر std::vector | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "حلقه‌های تودرتو - مجموع حاصل‌ضرب تمام جفت‌های عناصر <bdi class=\"ltr-token nowrap\">vector<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>با داشتن یک <bdi class=\"ltr-token nowrap\">vector<\/bdi> از <bdi class=\"ltr-token nowrap\">integer<\/bdi>ها به نام <bdi class=\"ltr-token nowrap\"><code>vec<\/code><\/bdi> که برای شما فراهم شده است، مجموع حاصل‌ضرب تمام جفت‌های عناصر <bdi class=\"ltr-token nowrap\">vector<\/bdi> را پیدا کنید.<br>شما باید یک متغیر <bdi class=\"ltr-token nowrap\">integer<\/bdi> به نام <bdi class=\"ltr-token nowrap\"><code>result<\/code><\/bdi> را <strong>اعلان کردن<\/strong> و حاصل نهایی را در این متغیر ذخیره کنید.<\/p><p>برای مثال، با داشتن <bdi class=\"ltr-token nowrap\">vector<\/bdi> به نام <bdi class=\"ltr-token nowrap\"><code>vec<\/code><\/bdi> برابر با <bdi class=\"ltr-token\"><code>{1, 2 , 3}<\/code><\/bdi>، جفت‌های ممکن عبارتند از <bdi class=\"ltr-token\"><code>(1,2), (1,3), and (2,3)<\/code><\/bdi>.<br>بنابراین نتیجه برابر خواهد بود با <bdi class=\"ltr-token\"><code>(1*2) + (1*3) + (2*3)<\/code><\/bdi> که می‌شود <bdi class=\"ltr-token nowrap\"><code> 11<\/code><\/bdi>.<\/p><p>مثال دیگر:<br>با داشتن <bdi class=\"ltr-token nowrap\">vector<\/bdi> به نام <bdi class=\"ltr-token nowrap\"><code>vec<\/code><\/bdi> برابر با <bdi class=\"ltr-token\"><code> {2, 4, 6, 8}<\/code><\/bdi>، جفت‌های ممکن عبارتند از <bdi class=\"ltr-token\"><code>(2,4), (2,6), (2,8), (4,6), (4,8), and (6,8)<\/code><\/bdi>.<br>بنابراین نتیجه برابر خواهد بود با <bdi class=\"ltr-token\">(2*4) + (2*6) + (2*8) + (4*6) + (4*8) + (6*8)<\/bdi> که می‌شود <bdi class=\"ltr-token nowrap\"><code>140<\/code><\/bdi>.<\/p><p>اگر <bdi class=\"ltr-token nowrap\">vector<\/bdi> <strong>خالی<\/strong> باشد یا فقط دارای <bdi class=\"ltr-token nowrap\"><code>1<\/code><\/bdi> عنصر باشد، آنگاه <bdi class=\"ltr-token nowrap\"><code>result<\/code><\/bdi> باید <bdi class=\"ltr-token nowrap\"><code> 0<\/code><\/bdi> باشد.<\/p><p>شما می‌توانید راه حل مرا با کلیک کردن روی فایل <bdi class=\"ltr-token nowrap\"><strong>solution.txt<\/strong><\/bdi> در پنل سمت چپ پیدا کنید. اما لطفاً مطمئن شوید که ابتدا خودتان آن را امتحان کرده‌اید و فقط در صورت گیر کردن واقعی، راه حل را بررسی کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n#include <vector>\n\nint calculate_pairs(std::vector<int> vec);\n\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, Test1) {\n    std::vector<int> vec {1,2,3};\n    EXPECT_EQ(11, calculate_pairs(vec)) << \"Testcase: {1,2,3}\";\n}\n\nTEST_F(Evaluate, Test2) {\n    std::vector<int> vec {2,4,6,8};\n    EXPECT_EQ(140, calculate_pairs(vec)) << \"Testcase: {2,4,6,8} expected 140\";\n}\n\nTEST_F(Evaluate, Test3) {\n    std::vector<int> vec {1,3,5,7};\n    EXPECT_EQ(86, calculate_pairs(vec)) << \"Testcase: {1,3,5,7} expected 86\";\n}\n\nTEST_F(Evaluate, Test4) {\n    std::vector<int> vec {1};\n    EXPECT_EQ(0, calculate_pairs(vec)) << \"Testcase: {1} expected 0\";\n}\n\nTEST_F(Evaluate, Test5) {\n    std::vector<int> vec {1,2};\n    EXPECT_EQ(2, calculate_pairs(vec)) << \"Testcase: {1,2} expected 2\";\n}\n\nTEST_F(Evaluate, Test6) {\n    std::vector<int> vec {};\n    EXPECT_EQ(0, calculate_pairs(vec)) << \"Testcase: {} expected 0\";\n}\n\nTEST_F(Evaluate, Test7) {\n    std::vector<int> vec {10,20,30,40};\n    EXPECT_EQ(3500, calculate_pairs(vec)) << \"Testcase: {10,20,30,40} expected 3500\";\n}\n\nTEST_F(Evaluate, Test8) {\n    std::vector<int> vec {-1,-2,-3,-4};\n    EXPECT_EQ(35, calculate_pairs(vec)) << \"Testcase: {-1,-2,-3,-4} expected 35\";\n}\n\nTEST_F(Evaluate, Test9) {\n    std::vector<int> vec {-1,2,-3,4};\n    EXPECT_EQ(-13, calculate_pairs(vec)) << \"Testcase: {-1,2,-3,4} expected -13\";\n}\n\nTEST_F(Evaluate, Test10) {\n    std::vector<int> vec {2,2,3,2};\n    EXPECT_EQ(30, calculate_pairs(vec)) << \"Testcase: {2,2,3,2} expected 30\";\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <vector>\nusing namespace std;\n\nint calculate_pairs(vector<int> vec) {\n    //----WRITE YOUR CODE BELOW THIS LINE----\n    int result{};\n    \n    for (size_t i=0; i< vec.size(); ++i)\n       for (size_t j=i+1; j< vec.size(); ++j) \n            result = result + vec.at(i) * vec.at(j);\n    \n    //----WRITE YOUR CODE ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    return result;\n}\n\n"}, {"file_name": "solution.txt", "content": "//"}]};
+            const quizData = {"title": "حلقه‌های تودرتو - مجموع حاصل‌ضرب تمام جفت‌های عناصر <bdi class=\"ltr-token nowrap\">std::vector<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>با داشتن یک <bdi class=\"ltr-token nowrap\">std::vector<\/bdi> از اعداد صحیح به نام <code>vec<\/code> که برای شما فراهم شده است، مجموع حاصل‌ضرب تمام جفت‌های عناصر <bdi class=\"ltr-token nowrap\">std::vector<\/bdi> را پیدا کنید.<br>شما باید یک متغیر عدد صحیح (<bdi class=\"ltr-token nowrap\">Integer<\/bdi>) به نام <code>result<\/code> <strong>اعلان کردن<\/strong> و نتیجه نهایی را در این متغیر ذخیره کنید.<\/p><p>برای مثال، با داشتن <bdi class=\"ltr-token nowrap\">std::vector<\/bdi> به نام <code>vec<\/code> با مقادیر <code>{1, 2 , 3}<\/code>، جفت‌های ممکن عبارتند از <code>(1,2), (1,3), and (2,3)<\/code>.<br>بنابراین نتیجه برابر خواهد بود با <code>(1*2) + (1*3) + (2*3)<\/code> که برابر با <code>11<\/code> است.<\/p><p>مثال دیگر:<br>با داشتن <bdi class=\"ltr-token nowrap\">std::vector<\/bdi> به نام <code>vec<\/code> با مقادیر <code>{2, 4, 6, 8}<\/code>، جفت‌های ممکن عبارتند از <code>(2,4), (2,6), (2,8), (4,6), (4,8), and (6,8)<\/code>.<br>بنابراین نتیجه برابر خواهد بود با (2*4) + (2*6) + (2*8) + (4*6) + (4*8) + (6*8) که برابر با <code>140<\/code> است.<\/p><p>اگر <bdi class=\"ltr-token nowrap\">std::vector<\/bdi> <strong>خالی<\/strong> باشد یا تنها دارای <code>1<\/code> عنصر باشد، مقدار <code>result<\/code> باید برابر با <code>0<\/code> باشد.<\/p><p>شما می‌توانید راه حل من را با کلیک بر روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً ابتدا حتماً خودتان آن را امتحان کنید و فقط در صورتی که واقعاً گیر کردید، راه حل را بررسی کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n#include <vector>\n\nint calculate_pairs(std::vector<int> vec);\n\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\nTEST_F(Evaluate, Test1) {\n    std::vector<int> vec {1,2,3};\n    EXPECT_EQ(11, calculate_pairs(vec)) << \"Testcase: {1,2,3}\";\n}\n\nTEST_F(Evaluate, Test2) {\n    std::vector<int> vec {2,4,6,8};\n    EXPECT_EQ(140, calculate_pairs(vec)) << \"Testcase: {2,4,6,8} expected 140\";\n}\n\nTEST_F(Evaluate, Test3) {\n    std::vector<int> vec {1,3,5,7};\n    EXPECT_EQ(86, calculate_pairs(vec)) << \"Testcase: {1,3,5,7} expected 86\";\n}\n\nTEST_F(Evaluate, Test4) {\n    std::vector<int> vec {1};\n    EXPECT_EQ(0, calculate_pairs(vec)) << \"Testcase: {1} expected 0\";\n}\n\nTEST_F(Evaluate, Test5) {\n    std::vector<int> vec {1,2};\n    EXPECT_EQ(2, calculate_pairs(vec)) << \"Testcase: {1,2} expected 2\";\n}\n\nTEST_F(Evaluate, Test6) {\n    std::vector<int> vec {};\n    EXPECT_EQ(0, calculate_pairs(vec)) << \"Testcase: {} expected 0\";\n}\n\nTEST_F(Evaluate, Test7) {\n    std::vector<int> vec {10,20,30,40};\n    EXPECT_EQ(3500, calculate_pairs(vec)) << \"Testcase: {10,20,30,40} expected 3500\";\n}\n\nTEST_F(Evaluate, Test8) {\n    std::vector<int> vec {-1,-2,-3,-4};\n    EXPECT_EQ(35, calculate_pairs(vec)) << \"Testcase: {-1,-2,-3,-4} expected 35\";\n}\n\nTEST_F(Evaluate, Test9) {\n    std::vector<int> vec {-1,2,-3,4};\n    EXPECT_EQ(-13, calculate_pairs(vec)) << \"Testcase: {-1,2,-3,4} expected -13\";\n}\n\nTEST_F(Evaluate, Test10) {\n    std::vector<int> vec {2,2,3,2};\n    EXPECT_EQ(30, calculate_pairs(vec)) << \"Testcase: {2,2,3,2} expected 30\";\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "#include <vector>\nusing namespace std;\n\nint calculate_pairs(vector<int> vec) {\n    //----WRITE YOUR CODE BELOW THIS LINE----\n    int result{};\n    \n    for (size_t i=0; i< vec.size(); ++i)\n       for (size_t j=i+1; j< vec.size(); ++j) \n            result = result + vec.at(i) * vec.at(j);\n    \n    //----WRITE YOUR CODE ABOVE THIS LINE----\n    //----DO NOT MODIFY THE CODE BELOW THIS LINE----\n    return result;\n}\n\n"}, {"file_name": "solution.txt", "content": "//"}], "quiz_title": "Nested Loops - Sum of the Product of all Pairs of Vector Elements"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

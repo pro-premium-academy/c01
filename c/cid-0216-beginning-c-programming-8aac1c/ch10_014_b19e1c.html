@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- PRO_QUIZ_ENGINE_V11_8 -->
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -111,6 +112,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +972,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1492,7 +1545,7 @@
         </dialog>
 
         <script>
-            const quizData = {"quiz_id": 4399296, "quiz_title": "آزمون بخش ۱۰", "questions": [{"_class": "assessment", "id": 2653724, "assessment_type": "multiple-choice", "prompt": {"question": "<p>رشته‌های به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> با یک ________ پایان می‌یابند. <\/p>", "answers": ["<p>کاراکتر خط جدید <code>\\n<\/code><\/p>", "<p><code>nullptr<\/code><\/p>", "<p>کاراکتر تهی <code>\\0<\/code><\/p>", "<p>یک فضای خالی <\/p>"], "relatedLectureIds": "", "feedbacks": ["", "", "", ""]}, "correct_response": ["c"], "section": "", "question_plain": "C-style strings are terminated with a(n) ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653728, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>تابعی که می‌توانیم از آن برای کپی کردن یک رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> در رشته‌ای دیگر استفاده کنیم چیست؟ ________<\/p>", "feedbacks": ["", "", "", ""], "answers": ["<p><code>strlen<\/code><\/p>", "<p><code>strcpy<\/code><\/p>", "<p><code>strcat<\/code><\/p>", "<p><code>copy_string<\/code><\/p>"]}, "correct_response": ["b"], "section": "", "question_plain": "The function we can use to copy one C-style string to another is ________.?", "related_lectures": []}, {"_class": "assessment", "id": 2653730, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "answers": ["<p><code>\"cstring\"<\/code><\/p>", "<p><code>&lt;ctype&gt;<\/code><\/p>", "<p><code>&lt;string&gt;<\/code><\/p>", "<p><code>&lt;cstring&gt;<\/code><\/p>"], "feedbacks": ["", "", "", ""], "question": "<p>برای استفاده از عملکردهای رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi>، باید <bdi class=\"ltr-token nowrap\">#include<\/bdi> را برای ________ انجام دهیم.<\/p>"}, "correct_response": ["d"], "section": "", "question_plain": "In order to use C-style string functions we must #include ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653736, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>برای تبدیل یک <bdi class=\"ltr-token nowrap\">Character<\/bdi> به معادل حروف بزرگ آن، می‌توانیم از تابع ________ استفاده کنیم.<\/p>", "answers": ["<p><code>uppercase<\/code><\/p>", "<p><code>makeupper<\/code><\/p>", "<p><code>toupper<\/code><\/p>", "<p><code>isupper<\/code>  <\/p>"], "feedbacks": ["", "", "", ""]}, "correct_response": ["c"], "section": "", "question_plain": "To convert a char to its upper case equivalent we can use the ________ function.", "related_lectures": []}, {"_class": "assessment", "id": 2653742, "assessment_type": "multiple-choice", "prompt": {"question": "<p>رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> به نام <bdi class=\"ltr-token nowrap\">name[6]<\/bdi> می‌تواند ________.<\/p>", "feedbacks": ["", "", "", ""], "answers": ["<p>شامل نام «<bdi class=\"ltr-token nowrap\">Curly<\/bdi>» باشد<\/p>", "<p>شامل نام «<bdi class=\"ltr-token nowrap\">Buster<\/bdi>» باشد<\/p>", "<p>با دستور <code>name = “Larry”;<\/code> مقداردهی شود<\/p>", "<p>در صورت نیاز از نظر اندازه رشد کند<\/p>"], "relatedLectureIds": ""}, "correct_response": ["a"], "section": "", "question_plain": "The C-style string name[6] can ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653744, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>به منظور استفاده از یک شیء رشته <bdi class=\"ltr-token nowrap\">C++<\/bdi>، باید <bdi class=\"ltr-token nowrap\">#include<\/bdi> را برای ________ انجام دهیم.<\/p>", "answers": ["<p><code>&lt;cstring&gt;<\/code><\/p>", "<p><code>&lt;ctype&gt;<\/code><\/p>", "<p><code>&lt;string&gt;<\/code><\/p>", "<p><code>&lt;cstring&gt;<\/code><\/p>"], "feedbacks": ["", "", "", ""]}, "correct_response": ["c"], "section": "", "question_plain": "In order to use a C++ string object, we must #include ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653748, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>جمع کنیم (<bdi class=\"ltr-token nowrap\">add<\/bdi>)<\/p>", "<p>بزرگ‌نویسی کنیم (<bdi class=\"ltr-token nowrap\">capitalize<\/bdi>)<\/p>", "<p>به هم بچسبانیم (<bdi class=\"ltr-token nowrap\">concatenate<\/bdi>)<\/p>", "<p>توان‌دار کنیم (<bdi class=\"ltr-token nowrap\">superscript<\/bdi>)<\/p>"], "feedbacks": ["", "", "", ""], "relatedLectureIds": "", "question": "<p>عملگر <code>+<\/code> به ما اجازه می‌دهد تا دو رشته <bdi class=\"ltr-token nowrap\">C++<\/bdi> را ________.<\/p>"}, "correct_response": ["c"], "section": "", "question_plain": "The + operator allows us to ________ two C++ strings.", "related_lectures": []}, {"_class": "assessment", "id": 2653750, "assessment_type": "multiple-choice", "prompt": {"question": "<p>برای یافتن ایندکس یک زیررشته در داخل یک رشته <bdi class=\"ltr-token nowrap\">C++<\/bdi>، می‌توانیم از متد ________ استفاده کنیم.<\/p>", "feedbacks": ["", "", "", ""], "relatedLectureIds": "", "answers": ["<p><code>locate<\/code><\/p>", "<p><code>find<\/code><\/p>", "<p><code>inspect<\/code><\/p>", "<p><code>substring<\/code><\/p>"]}, "correct_response": ["b"], "section": "", "question_plain": "In order to find the index of a substring within a C++ string, we can use the ________ method.", "related_lectures": []}, {"_class": "assessment", "id": 2653754, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>تابع <code>strcmp<\/code><\/p>", "<p>تابع <code>is_equal_to<\/code><\/p>", "<p>آزمون (<bdi class=\"ltr-token nowrap\">test<\/bdi>)<\/p>", "<p>عملگر <code>==<\/code><\/p>"], "question": "<p>ما می‌توانیم دو رشته <bdi class=\"ltr-token nowrap\">C++<\/bdi> را با استفاده از ________ با هم مقایسه کنیم.<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", "", ""]}, "correct_response": ["d"], "section": "", "question_plain": "We can compare two C++ strings using the ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653760, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["", "", "", "", ""], "answers": ["<p>رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> شیء هستند<\/p>", "<p>رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> دارای مجموعه غنی از متدهای عضو هستند<\/p>", "<p>رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> بر رشته‌های به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> ترجیح داده می‌شوند<\/p>", "<p>رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> می‌توانند به صورت پویا تغییر اندازه دهند<\/p>", "<p>همه موارد بالا<\/p>"], "relatedLectureIds": "", "question": "<p>کدام‌یک از موارد زیر در مورد رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> صحیح است؟<\/p>"}, "correct_response": ["e"], "section": "", "question_plain": "Which of the following are true about C++ strings?", "related_lectures": []}], "quiz_description": null};
+            const quizData = {"quiz_id": 4399296, "quiz_title": "آزمون بخش ۱۰", "questions": [{"_class": "assessment", "id": 2653724, "assessment_type": "multiple-choice", "prompt": {"question": "<p>رشته‌های به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> با یک ________ خاتمه می‌یابند.<\/p>", "answers": ["<p>کاراکتر جدید خط <bdi class=\"ltr-token nowrap\">\\n<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">nullptr<\/bdi><\/p>", "<p>کاراکتر تهی <bdi class=\"ltr-token nowrap\">\\0<\/bdi><\/p>", "<p>یک فضای خالی<\/p>"], "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ کاراکتر جدید خط برای رفتن به سطر بعد استفاده می‌شود و نشانگر پایان رشته نیست.", "این گزینه نادرست است؛ <bdi class=\"ltr-token nowrap\">nullptr<\/bdi> برای اشاره‌گرهای تهی استفاده می‌شود، نه پایان‌دهنده رشته‌های به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi>.", "این گزینه درست است؛ رشته‌های به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> همیشه با یک کاراکتر تهی (<bdi class=\"ltr-token nowrap\">\\0<\/bdi>) پایان می‌یابند تا طول رشته مشخص شود.", "این گزینه نادرست است؛ فضای خالی یک کاراکتر معتبر در متن است و به عنوان پایان‌دهنده رشته شناخته نمی‌شود."], "explanation": "رشته‌های به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> در زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi> آرایه‌ای از کاراکترها هستند که همیشه با یک کاراکتر تهی (<bdi class=\"ltr-token nowrap\">\\0<\/bdi>) خاتمه می‌یابند تا توابع پردازش رشته بتوانند انتهای آن را تشخیص دهند."}, "correct_response": ["c"], "section": "", "question_plain": "C-style strings are terminated with a(n) ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653728, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>تابعی که می‌توانیم برای کپی کردن یک رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> در رشته‌ای دیگر استفاده کنیم کدام است؟<\/p>", "feedbacks": ["این گزینه نادرست است؛ تابع <bdi class=\"ltr-token nowrap\">strlen<\/bdi> برای محاسبه طول رشته به کار می‌رود.", "این گزینه درست است؛ تابع <bdi class=\"ltr-token nowrap\">strcpy<\/bdi> برای کپی کردن محتوای یک رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> در یک رشته دیگر استفاده می‌شود.", "این گزینه نادرست است؛ تابع <bdi class=\"ltr-token nowrap\">strcat<\/bdi> برای الحاق یا چسباندن دو رشته به یکدیگر کاربرد دارد.", "این گزینه نادرست است؛ چنین تابعی در کتابخانه استاندارد رشته‌های به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> وجود ندارد."], "answers": ["<p><bdi class=\"ltr-token nowrap\">strlen<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">strcpy<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">strcat<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">copy_string<\/bdi><\/p>"], "explanation": "برای عملیات کپی کردن رشته‌های به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> در کتابخانه استاندارد <bdi class=\"ltr-token nowrap\">C<\/bdi>، از تابع <bdi class=\"ltr-token nowrap\">strcpy<\/bdi> استفاده می‌شود که نیازمند دقت به ظرفیت حافظه مقصد است."}, "correct_response": ["b"], "section": "", "question_plain": "The function we can use to copy one C-style string to another is ________.?", "related_lectures": []}, {"_class": "assessment", "id": 2653730, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "answers": ["<code class=\"quiz-code-option\" dir=\"ltr\">\"cstring\"<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">&lt;ctype&gt;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">&lt;string&gt;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">&lt;cstring&gt;<\/code>"], "feedbacks": ["این گزینه نادرست است؛ استفاده از گیومه برای فایل‌های هدر استاندارد کتابخانه معمولاً استاندارد نیست و باید از علامت‌های زاویه‌دار استفاده شود.", "این گزینه نادرست است؛ هدر &lt;<bdi class=\"ltr-token nowrap\">ctype<\/bdi>&gt; برای بررسی و تغییر نوع کاراکترهاست، نه توابع اصلی رشته‌ها.", "این گزینه نادرست است؛ هدر &lt;<bdi class=\"ltr-token nowrap\">string<\/bdi>&gt; برای کلاس <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">string<\/bdi> در <bdi class=\"ltr-token nowrap\">C++<\/bdi> است.", "این گزینه درست است؛ برای دسترسی به توابع رشته‌ای به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> مانند <bdi class=\"ltr-token nowrap\">strcpy<\/bdi> و <bdi class=\"ltr-token nowrap\">strlen<\/bdi> باید هدر &lt;<bdi class=\"ltr-token nowrap\">cstring<\/bdi>&gt; را وارد کنیم."], "question": "<p>به منظور استفاده از توابع رشته‌ای به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> باید ________ را الحاق (<bdi class=\"ltr-token nowrap\">#include<\/bdi>) کنیم.<\/p>", "explanation": "توابع کار با رشته‌های به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> در کتابخانه استاندارد <bdi class=\"ltr-token nowrap\">C<\/bdi> قرار دارند و در <bdi class=\"ltr-token nowrap\">C++<\/bdi> از طریق فایل هدر &lt;<bdi class=\"ltr-token nowrap\">cstring<\/bdi>&gt; قابل دسترس هستند."}, "correct_response": ["d"], "section": "", "question_plain": "In order to use C-style string functions we must #include ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653736, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>برای تبدیل یک کاراکتر به معادل حروف بزرگ آن می‌توانیم از تابع ________ استفاده کنیم.<\/p>", "answers": ["<p><bdi class=\"ltr-token nowrap\">uppercase<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">makeupper<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">toupper<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">isupper<\/bdi><\/p>"], "feedbacks": ["این گزینه نادرست است؛ چنین تابعی در کتابخانه استاندارد وجود ندارد.", "این گزینه نادرست است؛ نام این تابع در کتابخانه استاندارد نیست.", "این گزینه درست است؛ تابع <bdi class=\"ltr-token nowrap\">toupper<\/bdi> یک کاراکتر را دریافت کرده و در صورت امکان معادل حروف بزرگ آن را برمی‌گرداند.", "این گزینه نادرست است؛ تابع <bdi class=\"ltr-token nowrap\">isupper<\/bdi> برای بررسی بزرگ بودن یک کاراکتر استفاده می‌شود، نه تبدیل آن."], "explanation": "تابع <bdi class=\"ltr-token nowrap\">toupper<\/bdi> که در هدر &lt;<bdi class=\"ltr-token nowrap\">cctype<\/bdi>&gt; تعریف شده است، برای تبدیل کاراکترهای تکی به حروف بزرگ استفاده می‌شود."}, "correct_response": ["c"], "section": "", "question_plain": "To convert a char to its upper case equivalent we can use the ________ function.", "related_lectures": []}, {"_class": "assessment", "id": 2653742, "assessment_type": "multiple-choice", "prompt": {"question": "<p>رشته به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> با نام <bdi class=\"ltr-token nowrap\">name[6]<\/bdi> می‌تواند ________.<\/p>", "feedbacks": ["این گزینه درست است؛ نام “<bdi class=\"ltr-token nowrap\">Curly<\/bdi>” دارای ۵ کاراکتر است و به همراه کاراکتر تهی (<bdi class=\"ltr-token nowrap\">\\0<\/bdi>) دقیقا به ۶ خانه حافظه نیاز دارد که در <bdi class=\"ltr-token nowrap\">name[6]<\/bdi> جا می‌شود.", "این گزینه نادرست است؛ نام “<bdi class=\"ltr-token nowrap\">Buster<\/bdi>” دارای ۶ کاراکتر است و با احتساب کاراکتر تهی به ۷ خانه نیاز دارد که باعث سرریز حافظه می‌شود.", "این گزینه نادرست است؛ آرایه‌های به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> را نمی‌توان پس از اعلان با عملگر انتساب (=) به این شکل مقداردهی کرد.", "این گزینه نادرست است؛ آرایه‌های با طول ثابت در <bdi class=\"ltr-token nowrap\">C++<\/bdi> قابلیت تغییر اندازه خودکار ندارند."], "answers": ["<p>حاوی نام “<bdi class=\"ltr-token nowrap\">Curly<\/bdi>” باشد<\/p>", "<p>حاوی نام “<bdi class=\"ltr-token nowrap\">Buster<\/bdi>” باشد<\/p>", "<p>با دستور <code dir=\"ltr\">name = “Larry”;<\/code> مقداردهی شود<\/p>", "<p>به صورت خودکار بر اساس نیاز رشد کند<\/p>"], "relatedLectureIds": "", "explanation": "در آرایه‌های کاراکتری با طول ثابت مانند <bdi class=\"ltr-token nowrap\">name[6]<\/bdi>، فضای کل شامل کاراکترهای رشته به انضمام یک کاراکتر تهی پایانی است؛ بنابراین حداکثر ۵ کاراکتر مفید می‌توان در آن ذخیره کرد."}, "correct_response": ["a"], "section": "", "question_plain": "The C-style string name[6] can ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653744, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>برای استفاده از یک شیء <bdi class=\"ltr-token nowrap\">C++ string<\/bdi>، باید کتابخانه ________ را <bdi class=\"ltr-token nowrap\">#include<\/bdi> کنیم.<\/p>", "answers": ["<code class=\"quiz-code-option\" dir=\"ltr\">&lt;cstring&gt;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">&lt;ctype&gt;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">&lt;string&gt;<\/code>", "<code class=\"quiz-code-option\" dir=\"ltr\">&lt;cstring&gt;<\/code>"], "feedbacks": ["این گزینه نادرست است؛ هدر <cstring> برای توابع رشته‌ای به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> استفاده می‌شود.", "این گزینه نادرست است؛ هدر <ctype> برای بررسی کاراکترها به کار می‌رود.", "این گزینه درست است؛ هدر <string> برای کار با کلاس <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">string<\/bdi> الزامی است.", "این گزینه نادرست است؛ هدر <cstring> مربوط به رشته‌های سنتی <bdi class=\"ltr-token nowrap\">C<\/bdi> است."], "explanation": "برای کار با رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> لازم است هدر استاندارد <string> را به برنامه اضافه کنیم تا به کلاس <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">string<\/bdi> و امکانات آن دسترسی داشته باشیم."}, "correct_response": ["c"], "section": "", "question_plain": "In order to use a C++ string object, we must #include ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653748, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>جمع<\/p>", "<p>بزرگ‌نویس<\/p>", "<p>الحاق یا ترکیب<\/p>", "<p>بالانویس<\/p>"], "feedbacks": ["این گزینه نادرست است؛ عملگر + برای مقادیر عددی عمل جمع را انجام می‌دهد اما روی رشته‌ها به معنای جمع ریاضی نیست.", "این گزینه نادرست است؛ عملگر + تاثیری روی بزرگ‌نویسی حروف ندارد.", "این گزینه درست است؛ عملگر + برای الحاق (چسباندن) دو رشته <bdi class=\"ltr-token nowrap\">C++<\/bdi> به یکدیگر استفاده می‌شود.", "این گزینه نادرست است؛ عملگر + ربطی به بالانویس کردن ندارد."], "relatedLectureIds": "", "question": "<p>عملگر + به ما اجازه می‌دهد دو رشته <bdi class=\"ltr-token nowrap\">C++<\/bdi> را ________ کنیم.<\/p>", "explanation": "در <bdi class=\"ltr-token nowrap\">C++<\/bdi>، عملگر سربارگذاری شده‌ی + برای الحاق (<bdi class=\"ltr-token nowrap\">Concatenation<\/bdi>) رشته‌ها استفاده می‌شود تا بتوان دو یا چند رشته را به هم متصل کرد."}, "correct_response": ["c"], "section": "", "question_plain": "The + operator allows us to ________ two C++ strings.", "related_lectures": []}, {"_class": "assessment", "id": 2653750, "assessment_type": "multiple-choice", "prompt": {"question": "<p>برای پیدا کردن اندیس یک زیررشته در داخل یک رشته <bdi class=\"ltr-token nowrap\">C++<\/bdi>، می‌توانیم از متد ________ استفاده کنیم.<\/p>", "feedbacks": ["این گزینه نادرست است؛ متدی به نام <bdi class=\"ltr-token nowrap\">locate<\/bdi> در کلاس رشته وجود ندارد.", "این گزینه درست است؛ متد <bdi class=\"ltr-token nowrap\">find<\/bdi> برای جستجوی زیررشته و بازگرداندن اندیس آن به کار می‌رود.", "این گزینه نادرست است؛ متدی به نام <bdi class=\"ltr-token nowrap\">inspect<\/bdi> برای این منظور تعریف نشده است.", "این گزینه نادرست است؛ متد <bdi class=\"ltr-token nowrap\">substring<\/bdi> برای استخراج بخش فرعی از رشته استفاده می‌شود نه جستجوی آن."], "relatedLectureIds": "", "answers": ["<p><bdi class=\"ltr-token nowrap\">locate<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">find<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">inspect<\/bdi><\/p>", "<p><bdi class=\"ltr-token nowrap\">substring<\/bdi><\/p>"], "explanation": "متد <bdi class=\"ltr-token nowrap\">find<\/bdi> در کلاس <bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">string<\/bdi> ابزاری استاندارد برای یافتن موقعیت و اندیس اولیه یک زیررشته درون رشته اصلی است."}, "correct_response": ["b"], "section": "", "question_plain": "In order to find the index of a substring within a C++ string, we can use the ________ method.", "related_lectures": []}, {"_class": "assessment", "id": 2653754, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>تابع <bdi class=\"ltr-token nowrap\">strcmp<\/bdi><\/p>", "<p>تابع <bdi class=\"ltr-token nowrap\">is_equal_to<\/bdi><\/p>", "<p>آزمون<\/p>", "<p>عملگر ==<\/p>"], "question": "<p>ما می‌توانیم دو رشته <bdi class=\"ltr-token nowrap\">C++<\/bdi> را با استفاده از ________ با هم مقایسه کنیم.<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ تابع <bdi class=\"ltr-token nowrap\">strcmp<\/bdi> برای رشته‌های به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> استفاده می‌شود نه رشته‌های شیءگرای <bdi class=\"ltr-token nowrap\">C++<\/bdi>.", "این گزینه نادرست است؛ چنین تابعی به این نام در کتابخانه استاندارد وجود ندارد.", "این گزینه نادرست است و مفهوم معتبری در زبان ندارد.", "این گزینه درست است؛ عملگرهای مقایسه‌ای مانند == به راحتی برای مقایسه رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> قابل استفاده هستند."], "explanation": "بر خلاف رشته‌های سنتی <bdi class=\"ltr-token nowrap\">C<\/bdi>، رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> از عملگرهای مقایسه‌ای استاندارد مانند ==، !=، < و غیره پشتیبانی می‌کنند."}, "correct_response": ["d"], "section": "", "question_plain": "We can compare two C++ strings using the ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653760, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["این مورد صحیح است، اما گزینه کامل‌تری نیز وجود دارد.", "این مورد صحیح است، اما گزینه کامل‌تری نیز وجود دارد.", "این مورد صحیح است، اما گزینه کامل‌تری نیز وجود دارد.", "این مورد صحیح است، اما گزینه کامل‌تری نیز وجود دارد.", "این گزینه درست است؛ تمام ویژگی‌های ذکر شده در مورد رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> صدق می‌کند."], "answers": ["<p>رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> شیء هستند<\/p>", "<p>رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> دارای مجموعه غنی از متدهای عضو هستند<\/p>", "<p>رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> بر رشته‌های به سبک <bdi class=\"ltr-token nowrap\">C<\/bdi> ترجیح داده می‌شوند<\/p>", "<p>رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> می‌توانند به صورت پویا تغییر اندازه دهند<\/p>", "<p>همه موارد بالا<\/p>"], "relatedLectureIds": "", "question": "<p>کدام‌یک از موارد زیر در مورد رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> صحیح است؟<\/p>", "explanation": "رشته‌های <bdi class=\"ltr-token nowrap\">C++<\/bdi> (<bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">string<\/bdi>) به عنوان اشیایی قدرتمند، امن، دارای متدهای متنوع و قابلیت تغییر اندازه پویا، انتخاب اصلی و ترجیح داده شده در برنامه‌نویسی مدرن هستند."}, "correct_response": ["e"], "section": "", "question_plain": "Which of the following are true about C++ strings?", "related_lectures": []}], "quiz_description": null};
             let correct = new Set();
             let incorrect = new Set();
             let formattedQuestions = [];
@@ -1509,8 +1562,19 @@
             }
 
             function main() {
-                if (quizContainerElement.innerHTML.trim() !== "") return;
+                if (!quizContainerElement || quizContainerElement.innerHTML.trim() !== "") return;
                 buildQuizQuestions();
+            }
+
+            function parseCorrectIndex(rawCode) {
+                if (typeof rawCode === "number" && Number.isInteger(rawCode) && rawCode >= 0) {
+                    return rawCode;
+                }
+                const s = String(rawCode == null ? "" : rawCode).toLowerCase().trim();
+                if (!s) return -1;
+                if (/^\d+$/.test(s)) return parseInt(s, 10);
+                const code = s.charCodeAt(0) - 97;
+                return code >= 0 && code < 26 ? code : -1;
             }
 
             function buildQuizQuestions() {
@@ -1518,21 +1582,25 @@
                 correct.clear();
                 incorrect.clear();
 
-                const quizTitle = quizData.quiz_title || "آزمون خودارزیابی";
-                document.title = quizTitle.replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
+                const quizTitle = quizData.quiz_title || quizData.title || "آزمون خودارزیابی";
+                document.title = String(quizTitle).replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
                 quizTitleElement.innerHTML = quizTitle;
 
-                if (quizData.quiz_description && String(quizData.quiz_description).trim() !== "" && String(quizData.quiz_description) !== "null") {
-                    quizDescriptionElement.innerHTML = quizData.quiz_description;
+                const descVal = quizData.quiz_description || quizData.description;
+                if (descVal && String(descVal).trim() !== "" && String(descVal) !== "null") {
+                    quizDescriptionElement.innerHTML = descVal;
                     quizDescriptionElement.hidden = false;
                 }
 
-                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent) !== "null") {
+                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent).trim() !== "" && String(quizData.pass_percent).trim().toLowerCase() !== "null") {
                     document.getElementById("pass-percent").textContent = toFaDigits(quizData.pass_percent) + "٪";
                     document.getElementById("pass-percent-wrapper").hidden = false;
                 }
 
-                const rawQuestions = Array.isArray(quizData.questions) ? [...quizData.questions] : [];
+                const sourceList = Array.isArray(quizData.questions)
+                    ? quizData.questions
+                    : (Array.isArray(quizData.assessments) ? quizData.assessments : []);
+                const rawQuestions = [...sourceList];
                 document.getElementById("total-questions-count").textContent = toFaDigits(rawQuestions.length);
 
                 formattedQuestions = rawQuestions.map(function(q, idx) { return formatSingleQuestionData(q, idx + 1); });
@@ -1547,9 +1615,15 @@
                 const prompt = singleQuizData.prompt || {};
                 const rawAnswers = Array.isArray(prompt.answers) ? prompt.answers : [];
                 const rawFeedbacks = Array.isArray(prompt.feedbacks) ? prompt.feedbacks : [];
-                const correctResp = Array.isArray(singleQuizData.correct_response) ? singleQuizData.correct_response : ["a"];
+                const correctResp = Array.isArray(singleQuizData.correct_response) && singleQuizData.correct_response.length > 0
+                    ? singleQuizData.correct_response
+                    : ["a"];
                 const correctIndices = new Set(
-                    correctResp.map(function(c) { return String(c).toLowerCase().trim().charCodeAt(0) - 97; })
+                    correctResp.map(parseCorrectIndex).filter(function(i) { return i >= 0; })
+                );
+                const isMulti = (
+                    String(singleQuizData.assessment_type || "").toLowerCase() === "multi-select" ||
+                    correctIndices.size > 1
                 );
 
                 const optionItems = rawAnswers.map(function(ansHtml, i) {
@@ -1572,16 +1646,57 @@
                     id: String(singleQuizData.id || seqNum),
                     question: prompt.question || "",
                     explanation: prompt.explanation || "",
+                    isMulti: isMulti,
                     options: optionItems
                 };
             }
 
+            function handleOptionBoxClick(ev, optionId, isMulti) {
+                if (ev && ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "LABEL" || ev.target.closest("label") || ev.target.closest("a"))) {
+                    return;
+                }
+                const inp = document.getElementById(optionId);
+                if (!inp) return;
+                if (isMulti) {
+                    inp.checked = !inp.checked;
+                } else {
+                    inp.checked = true;
+                }
+            }
+
+            function isLtrQuizOption(optHtml) {
+                const raw = String(optHtml || "");
+                if (/<pre\b|class=["'][^"']*quiz-code-option/i.test(raw)) return true;
+                const tmp = document.createElement("div");
+                tmp.innerHTML = raw;
+                const txt = (tmp.textContent || "").replace(/\u00a0/g, " ").trim();
+                if (!txt) return false;
+                if (/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(txt)) return false;
+                return /[A-Za-z0-9+\-\u2013\u2014\u2212*/%&|^~!<>=(){}\[\];:'"`\\@#$]/.test(txt);
+            }
+
             function renderSingleQuestion(qObj, qIdx) {
+                const inputType = qObj.isMulti ? "checkbox" : "radio";
+                const multiTag = qObj.isMulti ? ' <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">(چندگزینه‌ای)</span>' : "";
+                const allOptionsLtr = qObj.options.length > 0 && qObj.options.every(function(opt) {
+                    return isLtrQuizOption(opt.html);
+                });
                 const optionsHTML = qObj.options.map(function(opt, optIdx) {
                     const optionId = "q_" + qObj.id + "_opt_" + optIdx;
+                    const isPreOpt = /<pre\b/i.test(opt.html || "");
+                    const isLtrOpt = allOptionsLtr || isLtrQuizOption(opt.html);
+                    let rowCls = "question-lable";
+                    if (allOptionsLtr) {
+                        rowCls += " is-ltr-row";
+                    } else if (isLtrOpt) {
+                        rowCls += " is-ltr-option";
+                    }
+                    if (isPreOpt) {
+                        rowCls += " is-code-block-option";
+                    }
                     return (
-                        '<div class="question-lable" data-opt-idx="' + optIdx + '" onclick="document.getElementById('' + optionId + '').checked = true;">' +
-                            '<input type="radio" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" />' +
+                        '<div class="' + rowCls + '" data-opt-idx="' + optIdx + '" data-option-id="' + optionId + '">' +
+                            '<input type="' + inputType + '" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" style="width:20px;height:20px;margin-top:4px;accent-color:var(--brand-primary);flex-shrink:0;cursor:pointer;" />' +
                             '<label for="' + optionId + '">' + opt.html + '</label>' +
                         '</div>'
                     );
@@ -1591,7 +1706,7 @@
                 container.innerHTML =
                     '<form data-q-index="' + qIdx + '" class="single-question-container" onsubmit="submitButtonListener(event)">' +
                         '<div class="question-header-row">' +
-                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + '</span>' +
+                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + multiTag + '</span>' +
                             '<button type="button" onclick="renderExplanation(' + qIdx + ')" class="explanation-btn">راهنمای گزینه‌ها</button>' +
                         '</div>' +
                         '<div class="question-body-text">' + qObj.question + '</div>' +
@@ -1599,6 +1714,13 @@
                         '<div id="feedback-box-' + qObj.id + '" class="inline-feedback-box"></div>' +
                         '<div><button type="submit" class="pro-submit-btn">ثبت و بررسی پاسخ</button></div>' +
                     '</form>';
+
+                container.querySelectorAll(".question-lable").forEach(function(rowEl) {
+                    const optId = rowEl.getAttribute("data-option-id");
+                    rowEl.addEventListener("click", function(ev) {
+                        handleOptionBoxClick(ev, optId, qObj.isMulti);
+                    });
+                });
                 quizContainerElement.appendChild(container);
             }
 
@@ -1607,18 +1729,27 @@
                 const form = e.target;
                 const qIdx = Number(form.dataset.qIndex);
                 const qObj = formattedQuestions[qIdx];
-                const selectedRadio = form.querySelector('input[type="radio"]:checked');
+                const checkedInputs = Array.from(form.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked'));
 
-                if (!selectedRadio) {
+                if (checkedInputs.length === 0) {
                     if (typeof proShowToast === 'function') {
                         proShowToast("لطفاً ابتدا یکی از گزینه‌ها را انتخاب کنید");
                     }
                     return;
                 }
 
-                const chosenOptIdx = Number(selectedRadio.value);
-                const chosenOpt = qObj.options[chosenOptIdx];
-                const isCorrect = Boolean(chosenOpt && chosenOpt.isCorrect);
+                const chosenSet = new Set(checkedInputs.map(function(inp) { return Number(inp.value); }));
+                const correctSet = new Set();
+                qObj.options.forEach(function(opt, idx) {
+                    if (opt.isCorrect) correctSet.add(idx);
+                });
+
+                let isCorrect = (chosenSet.size === correctSet.size);
+                if (isCorrect) {
+                    chosenSet.forEach(function(i) {
+                        if (!correctSet.has(i)) isCorrect = false;
+                    });
+                }
 
                 if (isCorrect) {
                     correct.add(qObj.id);
@@ -1632,13 +1763,21 @@
                 form.querySelectorAll(".question-lable").forEach(function(el) {
                     el.classList.remove("correct-answer", "incorrect-answer");
                 });
-                selectedRadio.closest(".question-lable").classList.add(isCorrect ? "correct-answer" : "incorrect-answer");
+                checkedInputs.forEach(function(inp) {
+                    const idx = Number(inp.value);
+                    const optOk = Boolean(qObj.options[idx] && qObj.options[idx].isCorrect);
+                    const row = inp.closest(".question-lable");
+                    if (row) row.classList.add(optOk ? "correct-answer" : "incorrect-answer");
+                });
 
                 const fbBox = document.getElementById("feedback-box-" + qObj.id);
                 if (fbBox) {
                     const statusPrefix = isCorrect ? "<strong>پاسخ صحیح:</strong> " : "<strong>پاسخ نادرست:</strong> ";
-                    const fbText = (chosenOpt && chosenOpt.feedback) ? chosenOpt.feedback : (qObj.explanation || "");
-                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "این گزینه صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
+                    const chosenFeedbacks = Array.from(chosenSet)
+                        .map(function(i) { return (qObj.options[i] && qObj.options[i].feedback) ? qObj.options[i].feedback : ""; })
+                        .filter(Boolean);
+                    const fbText = chosenFeedbacks.length > 0 ? chosenFeedbacks.join("<br>") : (qObj.explanation || "");
+                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "پاسخ انتخابی کامل یا صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
                     fbBox.className = "inline-feedback-box " + (isCorrect ? "show-correct" : "show-incorrect");
                 }
             }
@@ -1656,10 +1795,12 @@
                     if (!qObj) return;
                     form.querySelectorAll(".question-lable").forEach(function(el, idx) {
                         el.classList.remove("correct-answer", "incorrect-answer");
+                        const inp = el.querySelector('input[type="radio"], input[type="checkbox"]');
                         if (qObj.options[idx] && qObj.options[idx].isCorrect) {
                             el.classList.add("correct-answer");
-                            const radio = el.querySelector('input[type="radio"]');
-                            if (radio) radio.checked = true;
+                            if (inp) inp.checked = true;
+                        } else if (inp) {
+                            inp.checked = false;
                         }
                     });
                 });
@@ -1670,25 +1811,40 @@
                 if (!qObj) return;
 
                 let htmlParts = [];
-                if (qObj.explanation && String(qObj.explanation).trim() !== "") {
-                    htmlParts.push('<div style="margin-bottom:12px;">' + qObj.explanation + '</div>');
+                if (qObj.explanation && String(qObj.explanation).trim() !== "" && String(qObj.explanation).trim().toLowerCase() !== "null") {
+                    htmlParts.push(
+                        '<div style="margin-bottom:14px;padding:12px 14px;border-radius:10px;background:var(--brand-soft);border-inline-start:3px solid var(--brand-primary);line-height:1.8;">' +
+                        '<div style="font-size:0.8rem;font-weight:800;color:var(--brand-primary);margin-bottom:4px;">تحلیل کلی سوال</div>' +
+                        '<div>' + qObj.explanation + '</div>' +
+                        '</div>'
+                    );
                 }
 
                 const optionFeedbacks = qObj.options
                     .map(function(opt, idx) {
-                        if (!opt.feedback && !opt.isCorrect) return "";
+                        const cleanFb = (opt.feedback && String(opt.feedback).trim().toLowerCase() !== "null") ? String(opt.feedback).trim() : "";
                         const badge = opt.isCorrect
                             ? '<span style="color:var(--success-text);font-weight:800;">[گزینه صحیح]</span>'
-                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ']</span>';
-                        return '<div style="padding:10px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + opt.html + '<div style="margin-top:4px;color:var(--text-muted);font-size:0.85rem;">' + (opt.feedback || "") + '</div></div>';
-                    })
-                    .filter(Boolean);
+                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ' — نادرست]</span>';
+                        const fbHtml = cleanFb
+                            ? '<div style="margin-top:6px;color:var(--text-muted);font-size:0.88rem;line-height:1.75;">' + cleanFb + '</div>'
+                            : '<div style="margin-top:4px;color:var(--text-muted);font-size:0.84rem;opacity:0.75;">' + (opt.isCorrect ? 'این گزینه پاسخ صحیح سوال است.' : 'این گزینه صحیح نیست.') + '</div>';
+                        const optIsLtr = isLtrQuizOption(opt.html);
+                        const optIsBlock = /<pre\b/i.test(opt.html || "");
+                        const optSpan = optIsLtr
+                            ? (optIsBlock
+                                ? '<div dir="ltr" style="direction:ltr;text-align:left;unicode-bidi:isolate;margin-top:6px;">' + opt.html + '</div>'
+                                : '<span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;">' + opt.html + '</span>')
+                            : '<span>' + opt.html + '</span>';
+                        return '<div style="padding:11px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + optSpan + fbHtml + '</div>';
+                    });
 
                 if (optionFeedbacks.length > 0) {
                     htmlParts.push(optionFeedbacks.join(""));
                 }
 
                 modalTextElement.innerHTML = htmlParts.length > 0 ? htmlParts.join("") : "توضیح بیشتری برای این سوال ثبت نشده است.";
+                if (typeof enhanceAllCodeBlocks === 'function') enhanceAllCodeBlocks();
                 dialog.showModal();
             }
 
@@ -1971,8 +2127,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

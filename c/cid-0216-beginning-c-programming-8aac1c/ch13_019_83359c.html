@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="15.39 Add an Overloaded Constructor to an Existing Class-farsi.html">
-    <title>اضافه کردن یک سازنده بارگذاری‌شده به یک کلاس موجود | آکادمی پرو پرمیوم</title>
+    <title>افزودن سازنده بارگذاری‌شده به یک کلاس موجود | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "اضافه کردن یک سازنده بارگذاری‌شده به یک کلاس موجود", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>با توجه به کلاس <code>Dog<\/code> تعریف‌شده در <code><bdi class=\"ltr-token nowrap\">Dog.h<\/bdi><\/code>، یک سازنده بارگذاری‌شده اضافه کنید که یک <bdi class=\"ltr-token nowrap\"><code>std::string<\/code><\/bdi> و یک <bdi class=\"ltr-token nowrap\"><code>int<\/code><\/bdi> را به عنوان پارامتر دریافت کند.<\/p><p>این سازنده باید به ما اجازه دهد تا شیءهای <bdi class=\"ltr-token nowrap\"><code>Dog<\/code><\/bdi> را به شکل زیر ایجاد کنیم:<\/p><pre class=\"prettyprint linenums\">Dog fido {\"Fido\", 4};\nDog spot {\"Spot\", 5};<\/pre><p>لطفاً کد خود را به فایل <code><bdi class=\"ltr-token nowrap\">Dog.h<\/bdi><\/code> اضافه کنید.<\/p><p>شما می‌توانید راه حل من را با کلیک بر روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً ابتدا مطمئن شوید که خودتان آن را امتحان کرده‌اید و تنها در صورت گیر افتادن کامل، راه حل را بررسی کنید.<\/p>", "tests": [{"content": "\n#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\n#include \"Dog.h\"\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\n\nTEST_F(Evaluate, ExampleTest) {\n    // TODO\n    Dog t {\"Spot\", 5};\n    EXPECT_EQ(\"Spot\", t.get_name());    \n    EXPECT_EQ(5, t.get_age());\n    \n    Dog t1 {\"Fido\", 3};\n    EXPECT_EQ(\"Fido\", t1.get_name());    \n    EXPECT_EQ(3, t1.get_age());\n    \n}\n\n}  // namespace\n", "key": 0.7275816909609396, "file_name": "evaluate.cpp"}], "solutions": [{"content": "// THIS FILE IS EMPTY----", "key": 0.19550860738030118, "file_name": "exercise.cpp"}, {"content": "\n#ifndef __DOG_H__\n#define __DOG_H__\n#include <string>\n\nclass Dog {\nprivate:\n    std::string name;\n    int age;\npublic:\n\n//---- WRITE YOUR OVERLOADED CONSTRUCTOR BELOW THIS LINE----\n\n    Dog(std::string n, int a) {\n        name = n;\n        age = a;\n    }\n\n//---- WRITE YOUR OVERLOADED CONSTRUCTOR ABOVE THIS LINE----\n    std::string get_name() {return name; }\n    void set_name(std::string n) {name = n; }\n    int get_age() {return age; }\n    void set_age(int a) { age = a;}\n    int get_dog_years() { return age * 7; }\n    std::string speak() { return \"Woof\";}\n};\n#endif\n", "key": 0.022393798419708455, "file_name": "Dog.h"}, {"content": "//", "key": 0.68819938320544, "file_name": "solution.txt"}]};
+            const quizData = {"title": "افزودن سازنده بارگذاری‌شده به یک کلاس موجود", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>با توجه به کلاس <code>Dog<\/code> که در فایل <bdi class=\"ltr-token nowrap\">Dog.h<\/bdi> تعریف شده است، یک سازنده بارگذاری‌شده (<bdi class=\"ltr-token nowrap\">Overloaded Constructor<\/bdi>) اضافه کنید که مقادیر <bdi class=\"ltr-token nowrap\">std::string<\/bdi> و <bdi class=\"ltr-token nowrap\">int<\/bdi> را به عنوان پارامتر دریافت کند.<\/p><p>این سازنده باید به ما اجازه دهد تا اشیاء <bdi class=\"ltr-token nowrap\">Dog<\/bdi> را به شکل زیر ایجاد کنیم:<\/p><pre class=\"prettyprint linenums\">Dog fido {\"Fido\", 4};\nDog spot {\"Spot\", 5};<\/pre><p>لطفاً کد خود را به فایل <bdi class=\"ltr-token nowrap\">Dog.h<\/bdi> اضافه کنید.<\/p><p>شما می‌توانید راه حل من را با کلیک بر روی فایل <bdi class=\"ltr-token nowrap\">solution.txt<\/bdi> در پنل سمت چپ پیدا کنید. اما لطفاً ابتدا خودتان آن را امتحان کنید و تنها در صورت گیر افتادن، راه حل را بررسی کنید.<\/p>", "tests": [{"content": "\n#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\n#include \"Dog.h\"\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\n\nTEST_F(Evaluate, ExampleTest) {\n    // TODO\n    Dog t {\"Spot\", 5};\n    EXPECT_EQ(\"Spot\", t.get_name());    \n    EXPECT_EQ(5, t.get_age());\n    \n    Dog t1 {\"Fido\", 3};\n    EXPECT_EQ(\"Fido\", t1.get_name());    \n    EXPECT_EQ(3, t1.get_age());\n    \n}\n\n}  // namespace\n", "key": 0.7275816909609396, "file_name": "evaluate.cpp"}], "solutions": [{"content": "// THIS FILE IS EMPTY----", "key": 0.19550860738030118, "file_name": "exercise.cpp"}, {"content": "\n#ifndef __DOG_H__\n#define __DOG_H__\n#include <string>\n\nclass Dog {\nprivate:\n    std::string name;\n    int age;\npublic:\n\n//---- WRITE YOUR OVERLOADED CONSTRUCTOR BELOW THIS LINE----\n\n    Dog(std::string n, int a) {\n        name = n;\n        age = a;\n    }\n\n//---- WRITE YOUR OVERLOADED CONSTRUCTOR ABOVE THIS LINE----\n    std::string get_name() {return name; }\n    void set_name(std::string n) {name = n; }\n    int get_age() {return age; }\n    void set_age(int a) { age = a;}\n    int get_dog_years() { return age * 7; }\n    std::string speak() { return \"Woof\";}\n};\n#endif\n", "key": 0.022393798419708455, "file_name": "Dog.h"}, {"content": "//", "key": 0.68819938320544, "file_name": "solution.txt"}], "quiz_title": "Add an Overloaded Constructor to an Existing Class"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

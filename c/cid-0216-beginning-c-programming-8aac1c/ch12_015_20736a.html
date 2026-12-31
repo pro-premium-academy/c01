@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="13.31 Passing a Pointer to a Function-farsi.html">
-    <title>ارسال اشاره‌گر به یک تابع | آکادمی پرو پرمیوم</title>
+    <title>ارسال اشاره‌گر به تابع | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "ارسال اشاره‌گر به یک تابع", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>صورت مسئله:<\/strong><\/p><p><bdi class=\"ltr-token nowrap\">اشاره‌گر<\/bdi>ها جنبه‌ای بنیادی از <bdi class=\"ltr-token nowrap\">C++<\/bdi> هستند. آن‌ها با فراهم کردن دسترسی مستقیم به حافظه، برنامه‌نویسی انعطاف‌پذیر و کارآمدی را امکان‌پذیر می‌سازند. شما باید تابعی بنویسید که از یک <bdi class=\"ltr-token nowrap\">اشاره‌گر<\/bdi> برای ضرب کردن یک مقدار <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi> استفاده کند.<\/p><p>یک تابع بنویسید:<\/p><pre class=\"prettyprint linenums\">void multiply_with_pointer(int* ptr, int multiplier);<\/pre><p><br><\/p><p><strong>ورودی:<\/strong><\/p><ul><li><p>یک <bdi class=\"ltr-token nowrap\">اشاره‌گر<\/bdi> به یک <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi> (<code>int* ptr<\/code>). این <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi> بین ۱ تا ۱۰۰ (شامل خود آن‌ها) خواهد بود.<\/p><\/li><li><p>یک <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi> (<code>int multiplier<\/code>) که ضریب است. این <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi> بین ۱ تا ۱۰۰ (شامل خود آن‌ها) خواهد بود.<\/p><\/li><\/ul><p><strong>خروجی:<\/strong><\/p><p>این تابع باید <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi> موجود در <bdi class=\"ltr-token nowrap\">آدرس حافظه<\/bdi>‌ای که <code>ptr<\/code> به آن اشاره می‌کند را در <code>multiplier<\/code> ضرب کند.<\/p><p><br><\/p><p><strong>امضای تابع:<\/strong><\/p><pre class=\"prettyprint linenums\">void multiply_with_pointer(int* ptr, int multiplier);<\/pre><p><br><\/p><p><strong>محدودیت‌ها:<\/strong><\/p><ul><li><p>تمام مقادیر اکیداً مثبت هستند و در محدوده <bdi class=\"ltr-token\">عدد صحیح (Integer)<\/bdi> مشخص‌شده قرار دارند.<\/p><\/li><\/ul>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid multiply_with_pointer(int* ptr, int multiplier);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {\n\nprotected:\n    Evaluate() {\n        // You can do set-up work for each test here.\n    }\n\n    virtual ~Evaluate() {\n        // You can do clean-up work that doesn't throw exceptions here.\n    }\n\n    // Objects declared here can be used by all tests in the test case for Foo.\n};\n\nTEST_F(Evaluate, Test1) {\n  int a = 5;\n  multiply_with_pointer(&a, 2);\n  EXPECT_EQ(a, 10);\n\n}\n\nTEST_F(Evaluate, Test2) {\n    int a = 20;\n  multiply_with_pointer(&a, 5);\n  EXPECT_EQ(a, 100);\n\n}\n\nTEST_F(Evaluate, Test3) {\n    int a = 50;\n  multiply_with_pointer(&a, 1);\n  EXPECT_EQ(a, 50);\n\n}\nTEST_F(Evaluate, Test4) {\n    int a = 100;\n  multiply_with_pointer(&a, 100);\n  EXPECT_EQ(a, 10000);\n\n}\n\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "void multiply_with_pointer(int* ptr, int multiplier) {\n    *ptr *= multiplier;\n}\n"}, {"file_name": "solution.txt", "content": "void multiply_with_pointer(int* ptr, int multiplier) {\n    *ptr *= multiplier;\n}\n"}]};
+            const quizData = {"title": "ارسال اشاره‌گر به تابع", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>صورت مسئله:<\/strong><\/p><p>اشاره‌گرها یکی از جنبه‌های اساسی در <bdi class=\"ltr-token nowrap\">C++<\/bdi> هستند. آن‌ها با فراهم کردن دسترسی مستقیم به حافظه، برنامه‌نویسی انعطاف‌پذیر و کارآمدی را ممکن می‌سازند. وظیفه شما این است که تابعی بنویسید که از یک اشاره‌گر برای ضرب کردن یک مقدار عدد صحیح (<bdi class=\"ltr-token nowrap\">Integer<\/bdi>) استفاده کند.<\/p><p>تابعی بنویسید:<\/p><pre class=\"prettyprint linenums\">void multiply_with_pointer(int* ptr, int multiplier);<\/pre><p><br><\/p><p><strong>ورودی:<\/strong><\/p><ul><li><p>یک اشاره‌گر به یک عدد صحیح (<code>int* ptr<\/code>). این عدد صحیح بین ۱ تا ۱۰۰ (شامل خود آن‌ها) خواهد بود.<\/p><\/li><li><p>یک عدد صحیح (<code>int multiplier<\/code>) که ضریب است. این عدد صحیح بین ۱ تا ۱۰۰ (شامل خود آن‌ها) خواهد بود.<\/p><\/li><\/ul><p><strong>خروجی:<\/strong><\/p><p>این تابع باید عدد صحیح موجود در آدرس حافظه‌ای که <code>ptr<\/code> به آن اشاره می‌کند را در <code>multiplier<\/code> ضرب کند.<\/p><p><br><\/p><p><strong>امضای تابع:<\/strong><\/p><pre class=\"prettyprint linenums\">void multiply_with_pointer(int* ptr, int multiplier);<\/pre><p><br><\/p><p><strong>محدودیت‌ها:<\/strong><\/p><ul><li><p>تمام مقادیر کاملاً مثبت و در محدوده عدد صحیح (<bdi class=\"ltr-token nowrap\">Integer<\/bdi>) مشخص‌شده هستند.<\/p><\/li><\/ul>", "tests": [{"file_name": "evaluate.cpp", "content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\nvoid multiply_with_pointer(int* ptr, int multiplier);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {\n\nprotected:\n    Evaluate() {\n        // You can do set-up work for each test here.\n    }\n\n    virtual ~Evaluate() {\n        // You can do clean-up work that doesn't throw exceptions here.\n    }\n\n    // Objects declared here can be used by all tests in the test case for Foo.\n};\n\nTEST_F(Evaluate, Test1) {\n  int a = 5;\n  multiply_with_pointer(&a, 2);\n  EXPECT_EQ(a, 10);\n\n}\n\nTEST_F(Evaluate, Test2) {\n    int a = 20;\n  multiply_with_pointer(&a, 5);\n  EXPECT_EQ(a, 100);\n\n}\n\nTEST_F(Evaluate, Test3) {\n    int a = 50;\n  multiply_with_pointer(&a, 1);\n  EXPECT_EQ(a, 50);\n\n}\nTEST_F(Evaluate, Test4) {\n    int a = 100;\n  multiply_with_pointer(&a, 100);\n  EXPECT_EQ(a, 10000);\n\n}\n\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "content": "void multiply_with_pointer(int* ptr, int multiplier) {\n    *ptr *= multiplier;\n}\n"}, {"file_name": "solution.txt", "content": "void multiply_with_pointer(int* ptr, int multiplier) {\n    *ptr *= multiplier;\n}\n"}], "quiz_title": "Passing a Pointer to a Function"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

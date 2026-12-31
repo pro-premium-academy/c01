@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- PRO_QUIZ_ENGINE_V11_8 -->
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="24.8 Section 11 Quiz-farsi.html">
-    <title>جزوه و راهنمای جلسه | آکادمی پرو پرمیوم</title>
+    <title>آزمون بخش ۱۱ | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +112,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +972,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1443,176 +1496,373 @@
     
     <main id="pro-main-content" class="pro-page-shell">
         <article class="pro-lesson-article">
-            <div class="pro-lesson-meta"><span>جزوه و راهنمای جلسه</span></div>
+            <div class="pro-lesson-meta"><span>آزمون خودارزیابی</span><span class="pro-meta-dot" aria-hidden="true">•</span><span>زمان مطالعه: ۱۰ دقیقه</span></div>
             <div class="content-wrapper">
-<main>
-      <section id="quiz-meta-container">
-        <h1 id="quiz-title"></h1>
-        <p id="quiz-description"></p>
-      </section>
-      <section id="score-stats-container">
-        <div id="score-card">
-          نمره: <span id="current-score">999</span> از
-          <span id="pass-percent">999%</span>
+
+        <section id="quiz-meta-container">
+            <h1 id="quiz-title"></h1>
+            <p id="quiz-description" hidden></p>
+        </section>
+
+        <section id="score-stats-container" aria-label="آمار پاسخگویی">
+            <div class="quiz-stat-item">
+                <span>امتیاز</span>
+                <span id="current-score" class="quiz-stat-val">۰٪</span>
+            </div>
+            <div class="quiz-stat-item">
+                <span>پاسخ صحیح</span>
+                <span id="correct-answers" class="quiz-stat-val stat-badge-ok">۰</span>
+            </div>
+            <div class="quiz-stat-item">
+                <span>پاسخ نادرست</span>
+                <span id="wrong-answers" class="quiz-stat-val stat-badge-err">۰</span>
+            </div>
+            <div class="quiz-stat-item">
+                <span>کل سوالات</span>
+                <span id="total-questions-count" class="quiz-stat-val">۰</span>
+            </div>
+        </section>
+
+        <div id="pass-percent-wrapper" class="pro-lesson-meta" hidden>
+            <span>حد نصاب قبولی: <strong id="pass-percent"></strong></span>
         </div>
-        <div>صحیح: <span id="correct-answers">999</span></div>
-        <div>غلط: <span id="wrong-answers">999</span></div>
-      </section>
 
-      <section id="quiz-container"></section>
-
-      <dialog id="modal" class="modal-container">
-        <div id="modal-content">
-          <p id="modal-text"></p>
+        <div class="quiz-actions-bar">
+            <button type="button" class="pro-secondary-btn" onclick="resetEntireQuiz()">شروع مجدد آزمون</button>
+            <button type="button" class="pro-secondary-btn" onclick="revealAllCorrectAnswers()">نمایش پاسخ‌های صحیح</button>
         </div>
-      </dialog>
-    </main>
 
-    <script>
-      const quizData = {"quiz_id":4399298,"quiz_title":"آزمون بخش ۱۱","questions":[{"_class":"assessment","id":2653788,"assessment_type":"multiple-choice","prompt":{"relatedLectureIds":"","feedbacks":["","","",""],"question":"<p>یک <bdi class="ltr-token nowrap">function</bdi> می‌تواند ________ <bdi class="ltr-token nowrap">parameter</bdi> داشته باشد.</p>","answers":["<p>حداکثر پنج</p>","<p>فقط یک</p>","<p>صفر یا بیشتر</p>","<p>یک فضای خالی</p>"]},"correct_response":["c"],"section":"","question_plain":"A function can have ________ parameters.","related_lectures":[]},{"_class":"assessment","id":2653792,"assessment_type":"multiple-choice","prompt":{"question":"<p><bdi class="ltr-token nowrap">variable</bdi>هایی که در بدنه یک <bdi class="ltr-token nowrap">function</bdi> تعریف می‌شوند و فقط برای همان <bdi class="ltr-token nowrap">function</bdi> قابل مشاهده هستند، ________ نامیده می‌شوند.</p>","answers":["<p>محلی (<bdi class="ltr-token nowrap">local</bdi>)</p>","<p>سراسری (<bdi class="ltr-token nowrap">global</bdi>)</p>","<p>توابعی</p>","<p>خاص</p>"],"feedbacks":["","","",""],"relatedLectureIds":""},"correct_response":["a"],"section":"","question_plain":"Variables defined in the body of a function that are visible only to the function are called ________ variables.","related_lectures":[]},{"_class":"assessment","id":2653796,"assessment_type":"multiple-choice","prompt":{"question":"<p><bdi class="ltr-token nowrap">variable</bdi>هایی که در <bdi class="ltr-token nowrap">function</bdi>ها تعریف می‌شوند و مقادیر آن‌ها از هر بار فراخوانی تا فراخوانی بعدی حفظ می‌شود، ________ نامیده می‌شوند.</p>","relatedLectureIds":"","feedbacks":["","","",""],"answers":["<p>سراسری (<bdi class="ltr-token nowrap">global</bdi>)</p>","<p>استاتیک (<bdi class="ltr-token nowrap">static</bdi>)</p>","<p>توابعی</p>","<p>خاص</p>"]},"correct_response":["b"],"section":"","question_plain":"Variables defined in functions whose values persist from call to call are called ________ variables.","related_lectures":[]},{"_class":"assessment","id":2653802,"assessment_type":"multiple-choice","prompt":{"relatedLectureIds":"","answers":["<p>ارسال با ارجاع (<bdi class="ltr-token nowrap">pass-by-reference</bdi>)</p>","<p>ارسال با نام (<bdi class="ltr-token nowrap">pass-by-name</bdi>)</p>","<p>ارسال با اشاره‌گر (<bdi class="ltr-token nowrap">pass-by-pointer</bdi>)</p>","<p>ارسال با مقدار (<bdi class="ltr-token nowrap">pass-by-value</bdi>)</p>"],"question":"<p>روش پیش‌فرض در <bdi class="ltr-token nowrap">C++</bdi> برای ارسال <bdi class="ltr-token nowrap">parameter</bdi>ها به <bdi class="ltr-token nowrap">function</bdi>ها عبارت است از ________.</p>","feedbacks":["","","",""]},"correct_response":["d"],"section":"","question_plain":"The default manner in which passing parameters to functions is achieved in C++ ________.","related_lectures":[]},{"_class":"assessment","id":2653808,"assessment_type":"multiple-choice","prompt":{"feedbacks":["","","",""],"relatedLectureIds":"","question":"<p>کد زیر چه چیزی را چاپ می‌کند؟</p>\n\n<pre dir=\"ltr\"><code class=\"language-cpp\">#include &lt;iostream&gt;\nusing namespace std;\n\nvoid func(int x, int y, int z) {\n   x = y + z;\n   y = 10;\n   x = 20;\n}\n \nint main() {\n   int a = 10, b = 20, c = 30;\n   func(a, b, c);\n   cout &lt;&lt; a &lt;&lt; \" \" &lt;&lt; b &lt;&lt; \" \" &lt;&lt;  c &lt;&lt; endl;\n   return 0;\n}</code></pre>","answers":["<p>10 20 30</p>","<p>50 30 80</p>","<p>10 30 80</p>","<p>80 30</p>"]},"correct_response":["a"],"section":"","question_plain":"What is displayed by the following code?\n\n#include &lt;iostream&gt;\nusing namespace std;\n\nvoid func(int x, int y, int z) {\n   x = y + z;\n   y = 10;\n   x = 20;\n}\n \nint main() {\n   int a = 10, b = 20, c = 30;\n   func(a, b, c);\n   cout &lt;&lt; a &lt;&lt; \" \" &lt;&lt; b &lt;&lt; \" \" &lt;&lt;  c &lt;&lt; endl;\n   return 0;\n}","related_lectures":[]},{"_class":"assessment","id":2653816,"assessment_type":"multiple-choice","prompt":{"answers":["<p>10 20 30</p>","<p>20 10 30</p>","<p>10 30 80</p>","<p>80 30</p>"],"question":"<p>کد زیر چه چیزی را چاپ می‌کند؟</p>\n\n<pre dir=\"ltr\"><code class=\"language-cpp\">#include &lt;iostream&gt;\nusing namespace std;\n\nvoid func(int &amp;x, int &amp;y, int &amp;z) {\n   x = y + z;\n   y = 10;\n   x = 20;\n}\n \nint main() {\n   int a = 10, b = 20, c = 30;\n   func(a, b, c);\n   cout &lt;&lt; a &lt;&lt; \" \" &lt;&lt; b &lt;&lt; \" \" &lt;&lt;  c &lt;&lt; endl;\n   return 0;\n}</code></pre>","feedbacks":["","","",""],"relatedLectureIds":""},"correct_response":["b"],"section":"","question_plain":"What is displayed by the following code?\n\n#include &lt;iostream&gt;\nusing namespace std;\n\nvoid func(int &amp;x, int &amp;y, int &amp;z) {\n   x = y + z;\n   y = 10;\n   x = 20;\n}\n \nint main() {\n   int a = 10, b = 20, c = 30;\n   func(a, b, c);\n   cout &lt;&lt; a &lt;&lt; \" \" &lt;&lt; b &lt;&lt; \" \" &lt;&lt;  c &lt;&lt; endl;\n   return 0;\n}","related_lectures":[]},{"_class":"assessment","id":2653818,"assessment_type":"multiple-choice","prompt":{"question":"<p>________ <bdi class="ltr-token nowrap">argument</bdi>ها را می‌توان به طور خودکار به یک <bdi class="ltr-token nowrap">function</bdi> تامین کرد وقتی که هیچ <bdi class="ltr-token nowrap">argument</bdi>ی هنگام فراخوانی تابع ارائه نمی‌شود.</p>","feedbacks":["","","",""],"relatedLectureIds":"","answers":["<p>محلی</p>","<p>ارجاعی</p>","<p>معمولی</p>","<p>پیش‌فرض (<bdi class="ltr-token nowrap">default</bdi>)</p>"]},"correct_response":["d"],"section":"","question_plain":"________ arguments can be automatically supplied to a function when no arguments are provided when the function is called.","related_lectures":[]},{"_class":"assessment","id":2653822,"assessment_type":"multiple-choice","prompt":{"relatedLectureIds":"","feedbacks":["","","",""],"answers":["<p>خود-فراخوان</p>","<p>حلقه بی‌نهایت (<bdi class="ltr-token nowrap">infinite loop</bdi>)</p>","<p>بازگشت (<bdi class="ltr-token nowrap">recursion</bdi>)</p>","<p>پروتوتایپ تابع (<bdi class="ltr-token nowrap">function prototype</bdi>)</p>"],"question":"<p>هنگامی که یک <bdi class="ltr-token nowrap">function</bdi> خودش را مستقیماً یا غیرمستقیم فراخوانی می‌کند، به عنوان ________ تعریف می‌شود.</p>"},"correct_response":["c"],"section":"","question_plain":"When a function calls itself, either directly or indirectly, this is defined as ________.","related_lectures":[]},{"_class":"assessment","id":2653826,"assessment_type":"multiple-choice","prompt":{"relatedLectureIds":"","question":"<p>قبل از اینکه بتوانیم یک <bdi class="ltr-token nowrap">function</bdi> را در <bdi class="ltr-token nowrap">C++</bdi> فراخوانی کنیم، باید تعریف شود یا یک ________ برای آن فراهم شده باشد.</p>","feedbacks":["","","",""],"answers":["<p>پروتوتایپ (<bdi class="ltr-token nowrap">prototype</bdi>)</p>","<p>پیش‌فرض</p>","<p>تابع سربارگذاری شده</p>","<p>فضای نام (<bdi class="ltr-token nowrap">namespace</bdi>)</p>"]},"correct_response":["a"],"section":"","question_plain":"Before we can call a function in C++, it must be defined or have a ________ provided.","related_lectures":[]},{"_class":"assessment","id":2653830,"assessment_type":"multiple-choice","prompt":{"question":"<p>ایجاد چندین نسخه از یک نام <bdi class="ltr-token nowrap">function</bdi> یکسان که <bdi class="ltr-token nowrap">parameter</bdi>های متفاوتی را می‌پذیرند، ________ نامیده می‌شود.</p>","answers":["<p>پیش‌فرض‌سازی تابع</p>","<p>پروتوتایپ‌سازی تابع</p>","<p>سربارگذاری توابع (<bdi class="ltr-token nowrap">function overloading</bdi>)</p>","<p>افزایش تابع</p>"],"relatedLectureIds":"","feedbacks":["","","",""]},"correct_response":["c"],"section":"","question_plain":"Creating multiple versions of the same function name that accepts different parameters is called ________.","related_lectures":[]}]};
-      let correct = new Set();
-      let incorrect = new Set();
-      let totalNumberOfQuestions = 0;
-      const quizTitle = quizData.quiz_title;
-      const quizDescription = quizData.quiz_description;
-      const questionData = quizData.questions;
-      const passPercent = quizData.pass_percent;
-      const modalTextElement = document.getElementById('modal-text');
-      const quizContainerElement = document.getElementById('quiz-container');
+        <section id="quiz-container"></section>
 
-      const dialog = document.querySelector('dialog');
-      const showButton = document.getElementById('view-explanatin');
-      const closeButton = document.getElementById('close-modal-btn');
-      const quizTitleElement = document.getElementById('quiz-title');
-      const quizDescriptionElement = document.getElementById('quiz-description');
+        <dialog id="modal" class="pro-dialog" aria-label="راهنما و تحلیل گزینه‌ها">
+            <div id="modal-content" class="pro-dialog-body">
+                <div class="pro-dialog-header">
+                    <strong>راهنما و تحلیل گزینه‌ها</strong>
+                    <button type="button" class="pro-dialog-close" onclick="document.getElementById('modal').close()">بستن ✕</button>
+                </div>
+                <div id="modal-text"></div>
+            </div>
+        </dialog>
 
-      function main() {
-        document.title = quizTitle;
-        quizTitleElement.innerHTML = quizTitle;
-        quizDescriptionElement.innerHTML = quizDescription;
+        <script>
+            const quizData = {"quiz_id": 4399298, "quiz_title": "آزمون بخش ۱۱", "questions": [{"_class": "assessment", "id": 2653788, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ تعداد پارامترهای یک تابع محدودیتی ندارد.", "این گزینه نادرست است؛ یک تابع می‌تواند چندین پارامتر داشته باشد یا اصلاً هیچ پارامتری نداشته باشد.", "این گزینه صحیح است؛ یک تابع در <bdi class=\"ltr-token nowrap\">C++<\/bdi> می‌تواند هیچ پارامتر یا هر تعداد پارامتر مورد نیازی داشته باشد.", "این گزینه نادرست است و ربطی به تعداد پارامترهای تابع ندارد."], "question": "<p>یک تابع می‌تواند ________ پارامتر داشته باشد.<\/p>", "answers": ["<p>حداکثر پنج<\/p>", "<p>فقط یکی<\/p>", "<p>صفر یا بیشتر<\/p>", "<p>یک فضای خالی<\/p>"], "explanation": "توابع در زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi> می‌توانند بدون پارامتر باشند (صفر) یا به تعداد دلخواه پارامتر دریافت کنند."}, "correct_response": ["c"], "section": "", "question_plain": "A function can have ________ parameters.", "related_lectures": []}, {"_class": "assessment", "id": 2653792, "assessment_type": "multiple-choice", "prompt": {"question": "<p>متغیرهایی که در بدنه یک تابع تعریف می‌شوند و فقط برای همان تابع قابل‌مشاهده هستند، متغیرهای ________ نامیده می‌شوند.<\/p>", "answers": ["<p>محلی (<bdi class=\"ltr-token nowrap\">local<\/bdi>)<\/p>", "<p>سراسری (<bdi class=\"ltr-token nowrap\">global<\/bdi>)<\/p>", "<p>تابع (<bdi class=\"ltr-token nowrap\">function<\/bdi>)<\/p>", "<p>خاص (<bdi class=\"ltr-token nowrap\">special<\/bdi>)<\/p>"], "feedbacks": ["این گزینه صحیح است؛ متغیرهای محلی درون بدنه تابع تعریف شده و تنها در همان محدوده قابل‌دسترسی هستند.", "این گزینه نادرست است؛ متغیرهای سراسری خارج از توابع تعریف می‌شوند.", "این گزینه نادرست است؛ اصطلاح فنی استاندارد برای این متغیرها <bdi class=\"ltr-token nowrap\">local<\/bdi> است.", "این گزینه نادرست است و از اصطلاحات استاندارد <bdi class=\"ltr-token nowrap\">C++<\/bdi> نمی‌باشد."], "relatedLectureIds": "", "explanation": "متغیرهای محلی درون یک تابع یا بلوک کُد تعریف می‌شوند و عمر آن‌ها محدود به زمان اجرای همان حوزه (<bdi class=\"ltr-token nowrap\">scope<\/bdi>) است."}, "correct_response": ["a"], "section": "", "question_plain": "Variables defined in the body of a function that are visible only to the function are called ________ variables.", "related_lectures": []}, {"_class": "assessment", "id": 2653796, "assessment_type": "multiple-choice", "prompt": {"question": "<p>متغیرهایی که در توابع تعریف می‌شوند و مقادیر آن‌ها از یک فراخوانی به فراخوانی دیگر حفظ می‌شود، متغیرهای ________ نامیده می‌شوند.<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ متغیرهای سراسری در کل برنامه قابل‌دسترسی هستند اما منظور این سوال نیست.", "این گزینه صحیح است؛ متغیرهای <bdi class=\"ltr-token nowrap\">static<\/bdi> مقدار خود را بین فراخوانی‌های مختلف تابع حفظ می‌کنند.", "این گزینه نادرست است و نام اصطلاحی در <bdi class=\"ltr-token nowrap\">C++<\/bdi> نیست.", "این گزینه نادرست است."], "answers": ["<p>سراسری (<bdi class=\"ltr-token nowrap\">global<\/bdi>)<\/p>", "<p>ایستا (<bdi class=\"ltr-token nowrap\">static<\/bdi>)<\/p>", "<p>تابع (<bdi class=\"ltr-token nowrap\">function<\/bdi>)<\/p>", "<p>خاص (<bdi class=\"ltr-token nowrap\">special<\/bdi>)<\/p>"], "explanation": "با استفاده از کلمه کلیدی <bdi class=\"ltr-token nowrap\">static<\/bdi> می‌توان متغیرهایی در توابع ساخت که مقدارشان پس از خروج از تابع از بین نرود و در فراخوانی‌های بعدی حفظ شود."}, "correct_response": ["b"], "section": "", "question_plain": "Variables defined in functions whose values persist from call to call are called ________ variables.", "related_lectures": []}, {"_class": "assessment", "id": 2653802, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "answers": ["<p>انتقال با ارجاع (<bdi class=\"ltr-token nowrap\">pass-by-reference<\/bdi>)<\/p>", "<p>انتقال با نام (<bdi class=\"ltr-token nowrap\">pass-by-name<\/bdi>)<\/p>", "<p>انتقال با اشاره‌گر (<bdi class=\"ltr-token nowrap\">pass-by-pointer<\/bdi>)<\/p>", "<p>انتقال با مقدار (<bdi class=\"ltr-token nowrap\">pass-by-value<\/bdi>)<\/p>"], "question": "<p>روش پیش‌فرض برای انتقال پارامترها به توابع در زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi> عبارت است از ________.<\/p>", "feedbacks": ["این گزینه نادرست است؛ انتقال با ارجاع مستلزم استفاده از علامت & است.", "این گزینه نادرست است و چنین مکانیزمی در <bdi class=\"ltr-token nowrap\">C++<\/bdi> وجود ندارد.", "این گزینه نادرست است؛ انتقال با اشاره‌گر نیازمند ارسال آدرس و استفاده از علامت * است.", "این گزینه صحیح است؛ به طور پیش‌فرض، پارامترها در <bdi class=\"ltr-token nowrap\">C++<\/bdi> به صورت مقدار (<bdi class=\"ltr-token nowrap\">pass-by-value<\/bdi>) به توابع منتقل می‌شوند."], "explanation": "در زبان <bdi class=\"ltr-token nowrap\">C++<\/bdi> به صورت پیش‌فرض کپی مقادیر به تابع فرستاده می‌شود که به آن انتقال با مقدار یا <bdi class=\"ltr-token nowrap\">pass-by-value<\/bdi> می‌گویند."}, "correct_response": ["d"], "section": "", "question_plain": "The default manner in which passing parameters to functions is achieved in C++ ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653808, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["این گزینه صحیح است؛ چون پارامترها با مقدار (<bdi class=\"ltr-token nowrap\">pass-by-value<\/bdi>) به تابع ارسال شده‌اند، تغییرات روی متغیرهای محلی تابع تاثیری روی مقادیر اصلی <bdi class=\"ltr-token nowrap\">a<\/bdi> و <bdi class=\"ltr-token nowrap\">b<\/bdi> و <bdi class=\"ltr-token nowrap\">c<\/bdi> در <bdi class=\"ltr-token nowrap\">main()<\/bdi> نمی‌گذارد.", "این گزینه نادرست است زیرا تغییرات درون تابع به متغیرهای اصلی بازگردانده نمی‌شوند.", "این گزینه نادرست است.", "این گزینه نادرست است."], "relatedLectureIds": "", "question": "<p>خروجی کُد زیر چیست؟<\/p>\n\n<pre dir=\"ltr\" class=\"prettyprint linenums\">#include &lt;iostream&gt;\nusing namespace std;\n\nvoid func(int x, int y, int z) {\n   x = y + z;\n   y = 10;\n   x = 20;\n}\n \nint main() {\n   int a = 10, b = 20, c = 30;\n   func(a, b, c);\n   cout &lt;&lt; a &lt;&lt; \" \" &lt;&lt; b &lt;&lt; \" \" &lt;&lt;  c &lt;&lt; endl;\n   return 0;\n}<\/pre>", "answers": ["<p>10 20 30<\/p>", "<p>50 30 80<\/p>", "<p>10 30 80<\/p>", "<p>80 30 <\/p>"], "explanation": "از آنجایی که انتقال به صورت پیش‌فرض (<bdi class=\"ltr-token nowrap\">pass-by-value<\/bdi>) انجام شده است، متغیرهای <bdi class=\"ltr-token nowrap\">a<\/bdi> و <bdi class=\"ltr-token nowrap\">b<\/bdi> و <bdi class=\"ltr-token nowrap\">c<\/bdi> بدون تغییر باقی می‌مانند و مقادیر اولیه 10 20 30 چاپ می‌شوند."}, "correct_response": ["a"], "section": "", "question_plain": "What is displayed by the following code?\n\n#include &lt;iostream&gt;\nusing namespace std;\n\nvoid func(int x, int y, int z) {\n   x = y + z;\n   y = 10;\n   x = 20;\n}\n \nint main() {\n   int a = 10, b = 20, c = 30;\n   func(a, b, c);\n   cout &lt;&lt; a &lt;&lt; \" \" &lt;&lt; b &lt;&lt; \" \" &lt;&lt;  c &lt;&lt; endl;\n   return 0;\n}", "related_lectures": []}, {"_class": "assessment", "id": 2653816, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>10 20 30<\/p>", "<p>20 10 30<\/p>", "<p>10 30 80<\/p>", "<p>80 30<\/p>"], "question": "<p>خروجی کد زیر چه خواهد بود؟<\/p>\n\n<pre dir=\"ltr\" class=\"prettyprint linenums\">#include &lt;iostream&gt;\nusing namespace std;\n\nvoid func(int &amp;x, int &amp;y, int &amp;z) {\n   x = y + z;\n   y = 10;\n   x = 20;\n}\n \nint main() {\n   int a = 10, b = 20, c = 30;\n   func(a, b, c);\n   cout &lt;&lt; a &lt;&lt; \" \" &lt;&lt; b &lt;&lt; \" \" &lt;&lt;  c &lt;&lt; endl;\n   return 0;\n}<\/pre>", "feedbacks": ["این گزینه نادرست است زیرا متغیرها با استفاده از ارجاع منتقل شده و مقادیرشان تغییر می‌کند.", "این گزینه درست است؛ مقادیر نهایی متغیرهای <bdi class=\"ltr-token nowrap\">a<\/bdi>، <bdi class=\"ltr-token nowrap\">b<\/bdi> و <bdi class=\"ltr-token nowrap\">c<\/bdi> به ترتیب 20، 10 و 30 می‌شوند.", "این گزینه نادرست است زیرا محاسبات و تغییرات به درستی اعمال نشده‌اند.", "این گزینه نادرست است و تعداد مقادیر خروجی با متغیرها همخوانی ندارد."], "relatedLectureIds": "", "explanation": "هنگامی که پارامترها به صورت ارجاع (<bdi class=\"ltr-token nowrap\">reference<\/bdi>) به تابع ارسال می‌شوند، تغییرات اعمال شده روی آن‌ها در تابع اصلی (<bdi class=\"ltr-token nowrap\">main<\/bdi>) نیز منعکس می‌گردد."}, "correct_response": ["b"], "section": "", "question_plain": "What is displayed by the following code?\n\n#include &lt;iostream&gt;\nusing namespace std;\n\nvoid func(int &amp;x, int &amp;y, int &amp;z) {\n   x = y + z;\n   y = 10;\n   x = 20;\n}\n \nint main() {\n   int a = 10, b = 20, c = 30;\n   func(a, b, c);\n   cout &lt;&lt; a &lt;&lt; \" \" &lt;&lt; b &lt;&lt; \" \" &lt;&lt;  c &lt;&lt; endl;\n   return 0;\n}", "related_lectures": []}, {"_class": "assessment", "id": 2653818, "assessment_type": "multiple-choice", "prompt": {"question": "<p>آرگومان‌های ________ می‌توانند به صورت خودکار به یک تابع ارسال شوند زمانی که هیچ آرگومان صریحی هنگام فراخوانی تابع ارائه نشود.<\/p>", "feedbacks": ["این گزینه نادرست است، آرگومان‌های محلی مفهوم دیگری در محدوده متغیرها دارند.", "این گزینه نادرست است، ارجاع برای ارسال آدرس یا تغییر مقدار متغیر استفاده می‌شود.", "این گزینه نادرست است، آرگومان‌های معمول نیاز به مقداردهی صریح دارند.", "این گزینه درست است؛ آرگومان‌های پیش‌فرض در صورت عدم ارسال مقدار توسط کاربر، مقدار از پیش تعیین‌شده را می‌گیرند."], "relatedLectureIds": "", "answers": ["<p>محلی (<bdi class=\"ltr-token nowrap\">local<\/bdi>)<\/p>", "<p>ارجاع (<bdi class=\"ltr-token nowrap\">reference<\/bdi>)<\/p>", "<p>معمول (<bdi class=\"ltr-token nowrap\">regular<\/bdi>)<\/p>", "<p>پیش‌فرض (<bdi class=\"ltr-token nowrap\">default<\/bdi>)<\/p>"], "explanation": "پارامترها و آرگومان‌های پیش‌فرض در <bdi class=\"ltr-token nowrap\">C++<\/bdi> به برنامه‌نویس اجازه می‌دهند مقادیر ثابتی را برای پارامترهای تابع در نظر بگیرد تا در صورت خالی ماندن فراخوانی، از آن‌ها استفاده شود."}, "correct_response": ["d"], "section": "", "question_plain": "________ arguments can be automatically supplied to a function when no arguments are provided when the function is called.", "related_lectures": []}, {"_class": "assessment", "id": 2653822, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "feedbacks": ["این گزینه اصطلاح دقیقی در استاندارد زبان نیست.", "این گزینه نادرست است، حلقه بی‌نهایت مربوط به ساختارهای تکرار مانند <bdi class=\"ltr-token nowrap\">while<\/bdi> یا <bdi class=\"ltr-token nowrap\">for<\/bdi> است.", "این گزینه درست است؛ بازگشت (<bdi class=\"ltr-token nowrap\">recursion<\/bdi>) به تابعی اطلاق می‌شود که خودش را فراخوانی می‌کند.", "این گزینه نادرست است، پروتوتایپ برای اعلام اولیه امضای تابع استفاده می‌شود."], "answers": ["<p>فراخوانی خود <bdi class=\"ltr-token nowrap\">C++ (self-calling)<\/bdi><\/p>", "<p>حلقه بی‌نهایت (<bdi class=\"ltr-token nowrap\">infinite loop<\/bdi>)<\/p>", "<p>بازگشت (<bdi class=\"ltr-token nowrap\">recursion<\/bdi>)<\/p>", "<p>پروتوتایپ تابع (<bdi class=\"ltr-token nowrap\">function prototype<\/bdi>)<\/p>"], "question": "<p>هنگامی که یک تابع خودش را به صورت مستقیم یا غیرمستقیم فراخوانی می‌کند، این پدیده به عنوان ________ تعریف می‌شود.<\/p>", "explanation": "تابعی که خودش را فراخوانی می‌کند بازگشتی نامیده می‌شود و باید حتماً دارای یک شرط پایه باشد تا از اجرای بی‌نهایت جلوگیری شود."}, "correct_response": ["c"], "section": "", "question_plain": "When a function calls itself, either directly or indirectly, this is defined as ________.", "related_lectures": []}, {"_class": "assessment", "id": 2653826, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "question": "<p>قبل از اینکه بتوانیم تابعی را در <bdi class=\"ltr-token nowrap\">C++<\/bdi> فراخوانی کنیم، باید تعریف شده باشد یا یک ________ از آن ارائه شده باشد.<\/p>", "feedbacks": ["این گزینه درست است؛ پروتوتایپ تابع قبل از تابع <bdi class=\"ltr-token nowrap\">main<\/bdi> به کامپایلر معرفی می‌کند که چنین تابعی وجود دارد.", "این گزینه نادرست است، مقدار پیش‌فرض برای آرگومان‌هاست.", "این گزینه نادرست است، سربارگذاری روشی برای داشتن چند تابع با یک نام است.", "این گزینه نادرست است، فضای نام برای جلوگیری از تداخل نام‌گذاری استفاده می‌شود."], "answers": ["<p>پروتوتایپ (<bdi class=\"ltr-token nowrap\">prototype<\/bdi>)<\/p>", "<p>مقدار پیش‌فرض (<bdi class=\"ltr-token nowrap\">default<\/bdi>)<\/p>", "<p>تابع سربارگذاری‌شده (<bdi class=\"ltr-token nowrap\">overloaded function<\/bdi>)<\/p>", "<p>فضای نام (<bdi class=\"ltr-token nowrap\">namespace<\/bdi>)<\/p>"], "explanation": "پروتوتایپ تابع به کامپایلر اطمینان می‌دهد که نوع خروجی و پارامترهای ورودی تابع قبل از فراخوانی آن شناخته شده‌اند."}, "correct_response": ["a"], "section": "", "question_plain": "Before we can call a function in C++, it must be defined or have a ________ provided.", "related_lectures": []}, {"_class": "assessment", "id": 2653830, "assessment_type": "multiple-choice", "prompt": {"question": "<p>ایجاد چندین نسخه از یک نام تابع که پارامترهای متفاوتی را می‌پذیرند، ________ نامیده می‌شود.<\/p>", "answers": ["<p>پیش‌فرض‌سازی تابع (<bdi class=\"ltr-token nowrap\">function defaulting<\/bdi>)<\/p>", "<p>پروتوتایپ‌سازی تابع (<bdi class=\"ltr-token nowrap\">function prototyping<\/bdi>)<\/p>", "<p>سربارگذاری توابع (<bdi class=\"ltr-token nowrap\">function overloading<\/bdi>)<\/p>", "<p>افزایش تابع (<bdi class=\"ltr-token nowrap\">function augmenting<\/bdi>)<\/p>"], "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است.", "این گزینه نادرست است، این مفهوم برای معرفی امضای تابع است.", "این گزینه درست است؛ سربارگذاری توابع اجازه می‌دهد چندین تابع با نام یکسان اما پارامترهای متفاوت داشته باشیم.", "این گزینه نادرست است و اصطلاح رایجی در این زمینه محسوب نمی‌شود."], "explanation": "سربارگذاری توابع (<bdi class=\"ltr-token nowrap\">function overloading<\/bdi>) به شما امکان می‌دهد توابعی با نام یکسان تعریف کنید مشروط بر اینکه نوع یا تعداد پارامترهای ورودی آن‌ها با یکدیگر متفاوت باشد."}, "correct_response": ["c"], "section": "", "question_plain": "Creating multiple versions of the same function name that accepts different parameters is called ________.", "related_lectures": []}], "quiz_description": null};
+            let correct = new Set();
+            let incorrect = new Set();
+            let formattedQuestions = [];
 
-        const passPercentElement = document.getElementById('pass-percent');
-        passPercentElement.innerHTML = passPercent + '%';
-        totalNumberOfQuestions = questionData.length;
-        for (let i = questionData.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [questionData[i], questionData[j]] = [questionData[j], questionData[i]];
-        }
+            const quizTitleElement = document.getElementById("quiz-title");
+            const quizDescriptionElement = document.getElementById("quiz-description");
+            const quizContainerElement = document.getElementById("quiz-container");
+            const dialog = document.getElementById("modal");
+            const modalTextElement = document.getElementById("modal-text");
 
-        let formattedQuestions = questionData.map(formatSingleQuestionData);
-        updateScore();
-        formattedQuestions.forEach((question, idx) => {
-          renderSingleQuestion(question, idx + 1);
-        });
-      }
+            function toFaDigits(val) {
+                const fa = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+                return String(val).replace(/[0-9]/g, function(w) { return fa[+w]; });
+            }
 
-      function formatSingleQuestionData(singleQuizData = null) {
-        const { prompt, correct_response, id } = singleQuizData;
-        const questionText = prompt.question;
-        const answers = prompt.answers;
-        const correctAnswer = correct_response[0];
-        const correctAnswerText = answers[correctAnswer.toLowerCase().charCodeAt(0) - 97];
-        const questionObj = {
-          id: id,
-          question: questionText,
-          answers: answers,
-          correctAnswer,
-          explanation: prompt?.explanation || '',
-        };
-        return questionObj;
-      }
+            function main() {
+                if (!quizContainerElement || quizContainerElement.innerHTML.trim() !== "") return;
+                buildQuizQuestions();
+            }
 
-      const renderSingleQuestion = (singleQuestionData = {}, rootIndex = 1) => {
-        const { id, explanation, answers, correctAnswer, question } = singleQuestionData;
-        const alphabet = 'abcdefghijklmnopqrstuvwxyz'.split('');
-        const optionsHTML = answers
-          .map((option, index) => {
-            const optionId = `${id}_${index}`;
+            function parseCorrectIndex(rawCode) {
+                if (typeof rawCode === "number" && Number.isInteger(rawCode) && rawCode >= 0) {
+                    return rawCode;
+                }
+                const s = String(rawCode == null ? "" : rawCode).toLowerCase().trim();
+                if (!s) return -1;
+                if (/^\d+$/.test(s)) return parseInt(s, 10);
+                const code = s.charCodeAt(0) - 97;
+                return code >= 0 && code < 26 ? code : -1;
+            }
 
-            return `
-        <div class="question-lable">
-          <input type="radio" id="${optionId}" name="${'answer'}" value="${alphabet[index]}" />
-          <label for="${optionId}">${option}</label>
-        </div>
-      `;
-          })
+            function buildQuizQuestions() {
+                quizContainerElement.innerHTML = "";
+                correct.clear();
+                incorrect.clear();
 
-          .join('');
+                const quizTitle = quizData.quiz_title || quizData.title || "آزمون خودارزیابی";
+                document.title = String(quizTitle).replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
+                quizTitleElement.innerHTML = quizTitle;
 
-        const container = document.createElement('div');
-        container.innerHTML = `
-        <form data-correct-answer="${correctAnswer}" data-question-id="${id}" class="single-question-container" onsubmit="submitButtonListener(event)">
-          <div style="display: flex;justify-content: space-between;">
-            <p style="font-weight: 600">سوال ${rootIndex}:</p>
-            <button type="button" onclick="renderExplanation(event)" id="${`explanation-${id}`}" data-explanation="${'tt'}" data-explanation-id=${id} class="explanation-btn">مشاهده توضیح</button>
-          </div>
-          <p style="margin-bottom: 8px;line-height: 1.5">${question}</p>
-          <div class="options-container">
-            ${optionsHTML}
-          </div>
-          <div style="display: flex; gap: 8px;">
-            <button type="submit" id="submit-button" class="button">ارسال پاسخ</button>
-          </div>
-        </form>
-      `;
-        quizContainerElement.appendChild(container);
-      };
+                const descVal = quizData.quiz_description || quizData.description;
+                if (descVal && String(descVal).trim() !== "" && String(descVal) !== "null") {
+                    quizDescriptionElement.innerHTML = descVal;
+                    quizDescriptionElement.hidden = false;
+                }
 
-      function updateScore() {
-        const currentParcentageElement = document.getElementById('current-score');
-        const correctAnswerElement = document.getElementById('correct-answers');
-        const wrongAnswerElement = document.getElementById('wrong-answers');
-        correctAnswerElement.innerHTML = correct.size;
-        wrongAnswerElement.innerHTML = incorrect.size;
-        const score = Number((correct.size / totalNumberOfQuestions) * 100).toFixed(2);
-        currentParcentageElement.innerHTML = score;
-      }
+                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent).trim() !== "" && String(quizData.pass_percent).trim().toLowerCase() !== "null") {
+                    document.getElementById("pass-percent").textContent = toFaDigits(quizData.pass_percent) + "٪";
+                    document.getElementById("pass-percent-wrapper").hidden = false;
+                }
 
-      const submitButtonListener = e => {
-        e.preventDefault();
-        const formData = new FormData(e.target);
-        const form = e.target;
-        const selectedOption = e.target.querySelector('input[type="radio"]:checked');
-        if (!selectedOption) {
-          alert('لطفاً یک پاسخ انتخاب کنید!');
-          return;
-        }
+                const sourceList = Array.isArray(quizData.questions)
+                    ? quizData.questions
+                    : (Array.isArray(quizData.assessments) ? quizData.assessments : []);
+                const rawQuestions = [...sourceList];
+                document.getElementById("total-questions-count").textContent = toFaDigits(rawQuestions.length);
 
-        let isCorrect = false;
-        const { answer: userAnswer } = Object.fromEntries(formData.entries());
-        const correctAnswer = e.target.dataset.correctAnswer;
-        const questionId = e.target.dataset.questionId;
-        if (userAnswer == correctAnswer) {
-          correct.add(questionId);
-          incorrect.delete(questionId);
-          isCorrect = true;
-        } else {
-          incorrect.add(e.target.dataset.questionId);
-          correct.delete(questionId);
-        }
-        updateScore();
+                formattedQuestions = rawQuestions.map(function(q, idx) { return formatSingleQuestionData(q, idx + 1); });
+                updateScore();
+                formattedQuestions.forEach(function(qObj, idx) { renderSingleQuestion(qObj, idx); });
+                if (typeof enhanceAllCodeBlocks === 'function') enhanceAllCodeBlocks();
+                if (typeof bindLinkCopyButtons === 'function') bindLinkCopyButtons();
+                if (typeof bindImageLightbox === 'function') bindImageLightbox();
+            }
 
-        const resultClass = isCorrect ? 'correct-answer' : 'incorrect-answer';
+            function formatSingleQuestionData(singleQuizData, seqNum) {
+                const prompt = singleQuizData.prompt || {};
+                const rawAnswers = Array.isArray(prompt.answers) ? prompt.answers : [];
+                const rawFeedbacks = Array.isArray(prompt.feedbacks) ? prompt.feedbacks : [];
+                const correctResp = Array.isArray(singleQuizData.correct_response) && singleQuizData.correct_response.length > 0
+                    ? singleQuizData.correct_response
+                    : ["a"];
+                const correctIndices = new Set(
+                    correctResp.map(parseCorrectIndex).filter(function(i) { return i >= 0; })
+                );
+                const isMulti = (
+                    String(singleQuizData.assessment_type || "").toLowerCase() === "multi-select" ||
+                    correctIndices.size > 1
+                );
 
-        form.querySelectorAll('.question-lable').forEach(label => {
-          label.classList.remove('correct-answer', 'incorrect-answer');
-        });
-        selectedOption.closest('.question-lable').classList.add(resultClass);
-      };
+                const optionItems = rawAnswers.map(function(ansHtml, i) {
+                    return {
+                        origIndex: i,
+                        html: ansHtml,
+                        feedback: rawFeedbacks[i] || "",
+                        isCorrect: correctIndices.has(i)
+                    };
+                });
 
-      function renderExplanation(ev) {
-        const dataid = ev.target.dataset.explanationId;
-        const quiz = quizData.questions.find(q => q.id === Number(dataid));
-        modalTextElement.innerHTML =
-          quiz && quiz.prompt.explanation ? quiz.prompt.explanation : 'توضیحی یافت نشد';
-        dialog.showModal();
-        dialog.addEventListener('click', event => {
-          if (event.target === dialog) {
-            dialog.close();
-          }
-        });
-      }
-    </script>
+                for (let i = optionItems.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    const tmp = optionItems[i];
+                    optionItems[i] = optionItems[j];
+                    optionItems[j] = tmp;
+                }
+
+                return {
+                    id: String(singleQuizData.id || seqNum),
+                    question: prompt.question || "",
+                    explanation: prompt.explanation || "",
+                    isMulti: isMulti,
+                    options: optionItems
+                };
+            }
+
+            function handleOptionBoxClick(ev, optionId, isMulti) {
+                if (ev && ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "LABEL" || ev.target.closest("label") || ev.target.closest("a"))) {
+                    return;
+                }
+                const inp = document.getElementById(optionId);
+                if (!inp) return;
+                if (isMulti) {
+                    inp.checked = !inp.checked;
+                } else {
+                    inp.checked = true;
+                }
+            }
+
+            function isLtrQuizOption(optHtml) {
+                const raw = String(optHtml || "");
+                if (/<pre\b|class=["'][^"']*quiz-code-option/i.test(raw)) return true;
+                const tmp = document.createElement("div");
+                tmp.innerHTML = raw;
+                const txt = (tmp.textContent || "").replace(/\u00a0/g, " ").trim();
+                if (!txt) return false;
+                if (/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(txt)) return false;
+                return /[A-Za-z0-9+\-\u2013\u2014\u2212*/%&|^~!<>=(){}\[\];:'"`\\@#$]/.test(txt);
+            }
+
+            function renderSingleQuestion(qObj, qIdx) {
+                const inputType = qObj.isMulti ? "checkbox" : "radio";
+                const multiTag = qObj.isMulti ? ' <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">(چندگزینه‌ای)</span>' : "";
+                const allOptionsLtr = qObj.options.length > 0 && qObj.options.every(function(opt) {
+                    return isLtrQuizOption(opt.html);
+                });
+                const optionsHTML = qObj.options.map(function(opt, optIdx) {
+                    const optionId = "q_" + qObj.id + "_opt_" + optIdx;
+                    const isPreOpt = /<pre\b/i.test(opt.html || "");
+                    const isLtrOpt = allOptionsLtr || isLtrQuizOption(opt.html);
+                    let rowCls = "question-lable";
+                    if (allOptionsLtr) {
+                        rowCls += " is-ltr-row";
+                    } else if (isLtrOpt) {
+                        rowCls += " is-ltr-option";
+                    }
+                    if (isPreOpt) {
+                        rowCls += " is-code-block-option";
+                    }
+                    return (
+                        '<div class="' + rowCls + '" data-opt-idx="' + optIdx + '" data-option-id="' + optionId + '">' +
+                            '<input type="' + inputType + '" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" style="width:20px;height:20px;margin-top:4px;accent-color:var(--brand-primary);flex-shrink:0;cursor:pointer;" />' +
+                            '<label for="' + optionId + '">' + opt.html + '</label>' +
+                        '</div>'
+                    );
+                }).join("");
+
+                const container = document.createElement("div");
+                container.innerHTML =
+                    '<form data-q-index="' + qIdx + '" class="single-question-container" onsubmit="submitButtonListener(event)">' +
+                        '<div class="question-header-row">' +
+                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + multiTag + '</span>' +
+                            '<button type="button" onclick="renderExplanation(' + qIdx + ')" class="explanation-btn">راهنمای گزینه‌ها</button>' +
+                        '</div>' +
+                        '<div class="question-body-text">' + qObj.question + '</div>' +
+                        '<div class="options-container">' + optionsHTML + '</div>' +
+                        '<div id="feedback-box-' + qObj.id + '" class="inline-feedback-box"></div>' +
+                        '<div><button type="submit" class="pro-submit-btn">ثبت و بررسی پاسخ</button></div>' +
+                    '</form>';
+
+                container.querySelectorAll(".question-lable").forEach(function(rowEl) {
+                    const optId = rowEl.getAttribute("data-option-id");
+                    rowEl.addEventListener("click", function(ev) {
+                        handleOptionBoxClick(ev, optId, qObj.isMulti);
+                    });
+                });
+                quizContainerElement.appendChild(container);
+            }
+
+            function submitButtonListener(e) {
+                e.preventDefault();
+                const form = e.target;
+                const qIdx = Number(form.dataset.qIndex);
+                const qObj = formattedQuestions[qIdx];
+                const checkedInputs = Array.from(form.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked'));
+
+                if (checkedInputs.length === 0) {
+                    if (typeof proShowToast === 'function') {
+                        proShowToast("لطفاً ابتدا یکی از گزینه‌ها را انتخاب کنید");
+                    }
+                    return;
+                }
+
+                const chosenSet = new Set(checkedInputs.map(function(inp) { return Number(inp.value); }));
+                const correctSet = new Set();
+                qObj.options.forEach(function(opt, idx) {
+                    if (opt.isCorrect) correctSet.add(idx);
+                });
+
+                let isCorrect = (chosenSet.size === correctSet.size);
+                if (isCorrect) {
+                    chosenSet.forEach(function(i) {
+                        if (!correctSet.has(i)) isCorrect = false;
+                    });
+                }
+
+                if (isCorrect) {
+                    correct.add(qObj.id);
+                    incorrect.delete(qObj.id);
+                } else {
+                    incorrect.add(qObj.id);
+                    correct.delete(qObj.id);
+                }
+                updateScore();
+
+                form.querySelectorAll(".question-lable").forEach(function(el) {
+                    el.classList.remove("correct-answer", "incorrect-answer");
+                });
+                checkedInputs.forEach(function(inp) {
+                    const idx = Number(inp.value);
+                    const optOk = Boolean(qObj.options[idx] && qObj.options[idx].isCorrect);
+                    const row = inp.closest(".question-lable");
+                    if (row) row.classList.add(optOk ? "correct-answer" : "incorrect-answer");
+                });
+
+                const fbBox = document.getElementById("feedback-box-" + qObj.id);
+                if (fbBox) {
+                    const statusPrefix = isCorrect ? "<strong>پاسخ صحیح:</strong> " : "<strong>پاسخ نادرست:</strong> ";
+                    const chosenFeedbacks = Array.from(chosenSet)
+                        .map(function(i) { return (qObj.options[i] && qObj.options[i].feedback) ? qObj.options[i].feedback : ""; })
+                        .filter(Boolean);
+                    const fbText = chosenFeedbacks.length > 0 ? chosenFeedbacks.join("<br>") : (qObj.explanation || "");
+                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "پاسخ انتخابی کامل یا صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
+                    fbBox.className = "inline-feedback-box " + (isCorrect ? "show-correct" : "show-incorrect");
+                }
+            }
+
+            function resetEntireQuiz() {
+                buildQuizQuestions();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function revealAllCorrectAnswers() {
+                const forms = quizContainerElement.querySelectorAll("form.single-question-container");
+                forms.forEach(function(form) {
+                    const qIdx = Number(form.dataset.qIndex);
+                    const qObj = formattedQuestions[qIdx];
+                    if (!qObj) return;
+                    form.querySelectorAll(".question-lable").forEach(function(el, idx) {
+                        el.classList.remove("correct-answer", "incorrect-answer");
+                        const inp = el.querySelector('input[type="radio"], input[type="checkbox"]');
+                        if (qObj.options[idx] && qObj.options[idx].isCorrect) {
+                            el.classList.add("correct-answer");
+                            if (inp) inp.checked = true;
+                        } else if (inp) {
+                            inp.checked = false;
+                        }
+                    });
+                });
+            }
+
+            function renderExplanation(qIdx) {
+                const qObj = formattedQuestions[qIdx];
+                if (!qObj) return;
+
+                let htmlParts = [];
+                if (qObj.explanation && String(qObj.explanation).trim() !== "" && String(qObj.explanation).trim().toLowerCase() !== "null") {
+                    htmlParts.push(
+                        '<div style="margin-bottom:14px;padding:12px 14px;border-radius:10px;background:var(--brand-soft);border-inline-start:3px solid var(--brand-primary);line-height:1.8;">' +
+                        '<div style="font-size:0.8rem;font-weight:800;color:var(--brand-primary);margin-bottom:4px;">تحلیل کلی سوال</div>' +
+                        '<div>' + qObj.explanation + '</div>' +
+                        '</div>'
+                    );
+                }
+
+                const optionFeedbacks = qObj.options
+                    .map(function(opt, idx) {
+                        const cleanFb = (opt.feedback && String(opt.feedback).trim().toLowerCase() !== "null") ? String(opt.feedback).trim() : "";
+                        const badge = opt.isCorrect
+                            ? '<span style="color:var(--success-text);font-weight:800;">[گزینه صحیح]</span>'
+                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ' — نادرست]</span>';
+                        const fbHtml = cleanFb
+                            ? '<div style="margin-top:6px;color:var(--text-muted);font-size:0.88rem;line-height:1.75;">' + cleanFb + '</div>'
+                            : '<div style="margin-top:4px;color:var(--text-muted);font-size:0.84rem;opacity:0.75;">' + (opt.isCorrect ? 'این گزینه پاسخ صحیح سوال است.' : 'این گزینه صحیح نیست.') + '</div>';
+                        const optIsLtr = isLtrQuizOption(opt.html);
+                        const optIsBlock = /<pre\b/i.test(opt.html || "");
+                        const optSpan = optIsLtr
+                            ? (optIsBlock
+                                ? '<div dir="ltr" style="direction:ltr;text-align:left;unicode-bidi:isolate;margin-top:6px;">' + opt.html + '</div>'
+                                : '<span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;">' + opt.html + '</span>')
+                            : '<span>' + opt.html + '</span>';
+                        return '<div style="padding:11px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + optSpan + fbHtml + '</div>';
+                    });
+
+                if (optionFeedbacks.length > 0) {
+                    htmlParts.push(optionFeedbacks.join(""));
+                }
+
+                modalTextElement.innerHTML = htmlParts.length > 0 ? htmlParts.join("") : "توضیح بیشتری برای این سوال ثبت نشده است.";
+                if (typeof enhanceAllCodeBlocks === 'function') enhanceAllCodeBlocks();
+                dialog.showModal();
+            }
+
+            dialog.addEventListener("click", function(event) {
+                if (event.target === dialog) dialog.close();
+            });
+
+            function updateScore() {
+                const total = formattedQuestions.length || 1;
+                document.getElementById("correct-answers").textContent = toFaDigits(correct.size);
+                document.getElementById("wrong-answers").textContent = toFaDigits(incorrect.size);
+                const score = Number((correct.size / total) * 100).toFixed(0);
+                document.getElementById("current-score").textContent = toFaDigits(score) + "٪";
+            }
+
+            window.addEventListener("DOMContentLoaded", main);
+        </script>
+    
             </div>
 
     <div class="pro-lesson-end-nav online-only">
@@ -1877,8 +2127,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

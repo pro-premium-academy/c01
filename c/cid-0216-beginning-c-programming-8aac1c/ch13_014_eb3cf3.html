@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="10.37 Add more public methods to an existing class-farsi.html">
-    <title>افزودن متدهای عمومی بیشتر به یک کلاس موجود | آکادمی پرو پرمیوم</title>
+    <title>اضافه کردن متدهای عمومی بیشتر به یک کلاس موجود | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "افزودن متدهای عمومی بیشتر به یک کلاس موجود", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>با توجه به وجود یک کلاس <bdi class=\"ltr-token nowrap\"><code>Dog<\/code><\/bdi> در فایل <bdi class=\"ltr-token nowrap\"><code>Dog.h<\/code><\/bdi>، متد عمومی زیر را به آن اضافه کنید:<\/p><p><bdi class=\"ltr-token nowrap\"><code>get_human_years()<\/code><\/bdi> سن سگ را ضرب در ۷ برمی‌گرداند<\/p><p><bdi class=\"ltr-token nowrap\"><code>speak()<\/code><\/bdi> یک <bdi class=\"ltr-token nowrap\"><code>std::string<\/code><\/bdi> با مقدار <bdi class=\"ltr-token nowrap\"><code>\"Woof\"<\/code><\/bdi> برمی‌گرداند<\/p><p>لطفاً کد خود را در فایل <bdi class=\"ltr-token nowrap\"><code>Dog.h<\/code><\/bdi> اضافه کنید.<\/p><p>شما می‌توانید راه حل من را با کلیک روی فایل <bdi class=\"ltr-token nowrap\"><strong>solution.txt<\/strong><\/bdi> در پنل سمت چپ پیدا کنید. اما لطفاً ابتدا خودتان تلاش کنید و فقط زمانی که واقعاً گیر کردید، راه حل را بررسی کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "key": 0.16555427090704455, "content": "\n\n#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\n#include \"Dog.h\"\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\n\nTEST_F(Evaluate, ExampleTest) {\n    \n    Dog t;\n    t.set_name(\"Spot\");\n    t.set_age(5);\n    EXPECT_EQ(35, t.get_human_years()) << \"Human years should be 35 when age is 5\";\n    EXPECT_EQ(\"Woof\", t.speak()) << \"The dog should say 'Woof'\";\n    \n    // EXPECT_EQ(\"Spot\", t.get_name()) << \"It looks like you changed the name attribute, it sould be 'Spot'\";\n    //EXPECT_EQ(5, t.get_age()) << \"It looks like you changed the age attribute, it should be 5\";\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "key": 0.7797896238888469, "content": "// THIS FILE IS EMPTY----"}, {"file_name": "Dog.h", "key": 0.44025132962701674, "content": "#ifndef __DOG_H__\n#define __DOG_H__\n#include <string>\nusing namespace std;\n\nclass Dog {\nprivate:\n    string name;\n    int age;\npublic:\n\n    string get_name() {return name; }\n    void set_name(string n) {name = n; }\n    int get_age() {return age; }\n    void set_age(int a) { age = a;}\n    //---- WRITE YOUR CLASS FUNCTIONS BELOW THIS LINE----\n\n    int get_human_years() {\n        return age * 7;\n    }\n    \n    string speak() {\n        return string(\"Woof\");\n    }\n    \n    //---- WRITE YOUR CLASS FUNCTIONS ABOVE THIS LINE----\n};\n#endif "}, {"file_name": "solution.txt", "key": 0.4670054155073218, "content": "//"}]};
+            const quizData = {"title": "اضافه کردن متدهای عمومی بیشتر به یک کلاس موجود", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>با داشتن یک کلاس <bdi class=\"ltr-token nowrap\">Dog<\/bdi> موجود در فایل <bdi class=\"ltr-token nowrap\">Dog.h<\/bdi>, متد عمومی زیر را به کلاس اضافه کنید:<\/p><p>متد <bdi class=\"ltr-token nowrap\">get_human_years()<\/bdi> سن سگ ضرب در ۷ را برمی‌گرداند.<\/p><p>متد <bdi class=\"ltr-token nowrap\">speak()<\/bdi> مقدار رشته‌ای <bdi class=\"ltr-token nowrap\">\"Woof\"<\/bdi> را برمی‌گرداند.<\/p><p>لطفاً کد خود را در فایل <bdi class=\"ltr-token nowrap\">Dog.h<\/bdi> اضافه کنید.<\/p><p>شما می‌توانید راه حل من را با کلیک بر روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً ابتدا خودتان آن را امتحان کنید و فقط در صورت گیر افتادن واقعی، راه حل را بررسی کنید.<\/p>", "tests": [{"file_name": "evaluate.cpp", "key": 0.16555427090704455, "content": "\n\n#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n\n#include \"Dog.h\"\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\n\nTEST_F(Evaluate, ExampleTest) {\n    \n    Dog t;\n    t.set_name(\"Spot\");\n    t.set_age(5);\n    EXPECT_EQ(35, t.get_human_years()) << \"Human years should be 35 when age is 5\";\n    EXPECT_EQ(\"Woof\", t.speak()) << \"The dog should say 'Woof'\";\n    \n    // EXPECT_EQ(\"Spot\", t.get_name()) << \"It looks like you changed the name attribute, it sould be 'Spot'\";\n    //EXPECT_EQ(5, t.get_age()) << \"It looks like you changed the age attribute, it should be 5\";\n}\n\n}  // namespace\n"}], "solutions": [{"file_name": "exercise.cpp", "key": 0.7797896238888469, "content": "// THIS FILE IS EMPTY----"}, {"file_name": "Dog.h", "key": 0.44025132962701674, "content": "#ifndef __DOG_H__\n#define __DOG_H__\n#include <string>\nusing namespace std;\n\nclass Dog {\nprivate:\n    string name;\n    int age;\npublic:\n\n    string get_name() {return name; }\n    void set_name(string n) {name = n; }\n    int get_age() {return age; }\n    void set_age(int a) { age = a;}\n    //---- WRITE YOUR CLASS FUNCTIONS BELOW THIS LINE----\n\n    int get_human_years() {\n        return age * 7;\n    }\n    \n    string speak() {\n        return string(\"Woof\");\n    }\n    \n    //---- WRITE YOUR CLASS FUNCTIONS ABOVE THIS LINE----\n};\n#endif "}, {"file_name": "solution.txt", "key": 0.4670054155073218, "content": "//"}], "quiz_title": "Add more public methods to an existing class"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

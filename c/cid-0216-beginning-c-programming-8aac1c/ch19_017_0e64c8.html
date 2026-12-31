@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "خواندن یک فایل متنی", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>لطفاً کد موجود در تابع <bdi class=\"ltr-token nowrap\"><code>read_file<\/code><\/bdi> را تکمیل کنید.<\/p><p>نام فایل توسط سیستم تست به تابع ارسال خواهد شد. <\/p><p>سعی کنید فایل ارائه شده را برای خواندن باز کنید و هر کلمه را از فایل بخوانید و آن را در <bdi class=\"ltr-token nowrap\"><code>cout<\/code><\/bdi> به همراه یک <bdi class=\"ltr-token nowrap\"><code>std::endl<\/code><\/bdi> نمایش دهید.<br>حتماً بررسی کنید که آیا فایل با موفقیت باز شده است یا خیر.<\/p><p>اگر فایل باز نشد، لطفاً عبارت \"<strong><bdi class=\"ltr-token\">Error opening file<\/bdi><\/strong>\" را در <strong><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">cerr<\/bdi><\/strong> و به دنبال آن <strong><bdi class=\"ltr-token nowrap\">std<\/bdi>::<bdi class=\"ltr-token nowrap\">endl<\/bdi><\/strong> نمایش دهید.<\/p><p>می‌توانید پاسخ من را با کلیک بر روی فایل <strong><bdi class=\"ltr-token nowrap\">solution.txt<\/bdi><\/strong> در پنل سمت چپ پیدا کنید. اما لطفاً ابتدا خودتان آن را امتحان کنید و فقط در صورت گیر کردن جدی، راه حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n#include <string>\n\nvoid read_file(std::string);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\n\nTEST_F(Evaluate, Message1) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(read_file(\"data.txt\"));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Larry\\nMoe\\nCurly\\n\", stdout) << \"Expected output is Larry\\nMoe\\nCurly\\n\";\n}\nTEST_F(Evaluate, Message2) {\n    std::pair<std::string, std::string> output1 = CAPTURE_OUTPUT(read_file(\"data1.txt\"));\n    std::string stderr = output1.second;\n    EXPECT_EQ(\"Error opening file\\n\", stderr) << \"Make sure you check that the file was opened successfully and if not display the required error message to std::cerr\";\n}\n\n}  // namespace\n", "key": 0.9111135426915915, "file_name": "evaluate.cpp"}], "solutions": [{"content": "#include <iostream>\n#include <fstream>\n\nvoid read_file(std::string file_name) {\n     //---- YOU WRITE YOUR CODE BELOW THIS LINE----\n   \n    std::ifstream in_file {file_name};\n    if (!in_file)\n        std::cerr <<  \"Error opening file\" << std::endl;\n    else {\n        std::string word;\n        while (in_file >> word) {\n            std::cout << word << std::endl;\n         }\n        in_file.close();\n    }\n    \n    //---- YOU WRITE YOUR CODE ABOVE THIS LINE----\n\n}", "key": 0.9100326855186587, "file_name": "exercise.cpp"}, {"content": "Larry\nMoe\nCurly", "key": 0.16585875726072818, "file_name": "data.txt"}, {"content": "//", "key": 0.13415437958499843, "file_name": "solution.txt"}]};
+            const quizData = {"title": "خواندن یک فایل متنی", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>لطفاً کد موجود در تابع <code>read_file<\/code> را کامل کنید.<\/p><p>نام فایل توسط سیستم ارزیابی به تابع ارسال خواهد شد.<\/p><p>تلاش کنید فایلی را که با نام مشخص‌شده ارائه شده است برای خواندن باز کنید، سپس هر کلمه را از فایل بخوانید و آن را در <bdi class=\"ltr-token nowrap\"><code>cout<\/code><\/bdi> به همراه یک <bdi class=\"ltr-token nowrap\"><code>std::endl<\/code><\/bdi> نمایش دهید.<br>حتماً بررسی کنید که آیا فایل با موفقیت باز شده است یا خیر.<\/p><p>اگر فایل باز نشد، لطفاً عبارت \"<strong><bdi class=\"ltr-token\">Error opening file<\/bdi><\/strong>\" را در <bdi class=\"ltr-token nowrap\"><strong>std::cerr<\/strong><\/bdi> به همراه <bdi class=\"ltr-token nowrap\"><strong>std::endl<\/strong><\/bdi> نمایش دهید.<\/p><p>شما می‌توانید راه حل من را با کلیک بر روی فایل <bdi class=\"ltr-token nowrap\"><strong>solution.txt<\/strong><\/bdi> در پنل سمت چپ پیدا کنید. اما لطفاً ابتدا مطمئن شوید که خودتان آن را امتحان کرده‌اید و فقط در صورتی که واقعاً گیر کردید، راه حل را بررسی کنید.<\/p>", "tests": [{"content": "#include \"gtest/gtest.h\"\n#include \"helpers/iohelper.h\"\n#include <string>\n\nvoid read_file(std::string);\n\nnamespace {\n\nclass Evaluate : public ::testing::Test {};\n\n\nTEST_F(Evaluate, Message1) {\n    std::pair<std::string, std::string> output = CAPTURE_OUTPUT(read_file(\"data.txt\"));\n    std::string stdout = output.first;\n    EXPECT_EQ(\"Larry\\nMoe\\nCurly\\n\", stdout) << \"Expected output is Larry\\nMoe\\nCurly\\n\";\n}\nTEST_F(Evaluate, Message2) {\n    std::pair<std::string, std::string> output1 = CAPTURE_OUTPUT(read_file(\"data1.txt\"));\n    std::string stderr = output1.second;\n    EXPECT_EQ(\"Error opening file\\n\", stderr) << \"Make sure you check that the file was opened successfully and if not display the required error message to std::cerr\";\n}\n\n}  // namespace\n", "key": 0.9111135426915915, "file_name": "evaluate.cpp"}], "solutions": [{"content": "#include <iostream>\n#include <fstream>\n\nvoid read_file(std::string file_name) {\n     //---- YOU WRITE YOUR CODE BELOW THIS LINE----\n   \n    std::ifstream in_file {file_name};\n    if (!in_file)\n        std::cerr <<  \"Error opening file\" << std::endl;\n    else {\n        std::string word;\n        while (in_file >> word) {\n            std::cout << word << std::endl;\n         }\n        in_file.close();\n    }\n    \n    //---- YOU WRITE YOUR CODE ABOVE THIS LINE----\n\n}", "key": 0.9100326855186587, "file_name": "exercise.cpp"}, {"content": "Larry\nMoe\nCurly", "key": 0.16585875726072818, "file_name": "data.txt"}, {"content": "//", "key": 0.13415437958499843, "file_name": "solution.txt"}], "quiz_title": "Reading a text file"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';
