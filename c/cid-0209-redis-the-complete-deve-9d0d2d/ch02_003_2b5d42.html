@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- PRO_QUIZ_ENGINE_V11_8 -->
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="3.1 Essentials of Commands-farsi.html">
-    <title>مبانی دستورات | آکادمی پرو پرمیوم</title>
+    <title>اصول دستورات | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +112,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +972,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1492,7 +1545,7 @@
         </dialog>
 
         <script>
-            const quizData = {"quiz_id": 5587922, "quiz_title": "مبانی دستورات", "questions": [{"_class": "assessment", "id": 48107612, "assessment_type": "multiple-choice", "prompt": {"question": "<p>از دستورات برای چه منظوری استفاده می‌شود؟<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", ""], "answers": ["<p>ذخیره و بازیابی اطلاعات<\/p>", "<p>نصب <bdi class=\"ltr-token nowrap\">ردیس (<bdi>Redis<\/bdi>)<\/bdi> از طریق ترمینال<\/p>", "<p>دستورات در <bdi class=\"ltr-token nowrap\">ردیس (<bdi>Redis<\/bdi>)<\/bdi> در واقع <bdi class=\"ltr-token nowrap\">کوئری (Query)<\/bdi> نامیده می‌شوند<\/p>"]}, "correct_response": ["a"], "section": "", "question_plain": "Commands are used to...", "related_lectures": []}, {"_class": "assessment", "id": 48107616, "assessment_type": "multiple-choice", "prompt": {"question": "<p>دستور <code>SET city Amsterdam<\/code> یک جفت کلید-مقدار ایجاد می‌کند.<\/p><p>کدام یک از موارد زیر صحیح است؟<\/p>", "relatedLectureIds": "", "feedbacks": ["", "", ""], "answers": ["<p>کلید برابر با <code>city<\/code> و مقدار برابر با <code>Amsterdam<\/code> است <\/p>", "<p>کلید برابر با <code>Amsterdam<\/code> و مقدار برابر با <code>city<\/code> است <\/p>", "<p>این دستور یک جفت کلید-مقدار ایجاد نمی‌کند.<\/p>"]}, "correct_response": ["a"], "section": "", "question_plain": "The command SET city Amsterdam creates a key-value pair.Which of the following is true?", "related_lectures": []}, {"_class": "assessment", "id": 48107624, "assessment_type": "multiple-choice", "prompt": {"question": "<p>مستندات رسمی برای دستور <bdi class=\"ltr-token nowrap\">GETEX<\/bdi> شامل موارد زیر است:<\/p><pre class=\"prettyprint linenums\">GETEX key [EX seconds|PX milliseconds|EXAT unix-time-seconds|PXAT unix-time-milliseconds|PERSIST]<\/pre><p>با در نظر داشتن این موضوع، آیا دستور زیر معتبر است؟<\/p><pre class=\"prettyprint linenums\">GETEX key EX 5 PX 1000<\/pre><p><em>(راهنمایی: سعی کنید این دستور را در <bdi class=\"ltr-token nowrap\">RBook<\/bdi> اجرا کنید)<\/em><\/p>", "relatedLectureIds": "", "feedbacks": ["", "", ""], "answers": ["<p>بله، دستور معتبر است<\/p>", "<p>خیر، معتبر نیست. گزینه‌های <code>EX<\/code> و <code>PX<\/code> در یک کروشه قرار دارند، به این معنی که <em>یا<\/em> باید <code>EX<\/code> <em>یا<\/em> <code>PX<\/code> ارائه شود، نه هر دو.<\/p>", "<p>دستور تنها در صورتی معتبر است که <code>EX<\/code> ، <code>PX<\/code> ، <code>EXAT<\/code> و <em>همچنین<\/em> <code>PERSIST<\/code> همگی ارائه شوند<\/p>"]}, "correct_response": ["b"], "section": "", "question_plain": "The official documentation for the GETEX command contains the following:GETEX key [EX seconds|PX milliseconds|EXAT unix-time-seconds|PXAT unix-time-milliseconds|PERSIST]With that in mind, is the following command valid?GETEX key EX 5 PX 1000(Hint: try to run this command in RBook)", "related_lectures": []}], "quiz_description": null};
+            const quizData = {"quiz_id": 5587922, "quiz_title": "اصول دستورات", "questions": [{"_class": "assessment", "id": 48107612, "assessment_type": "multiple-choice", "prompt": {"question": "<p>دستورات برای چه منظوری استفاده می‌شوند؟<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه صحیح است زیرا دستورات برای ذخیره‌سازی و بازیابی داده‌ها در <bdi class=\"ltr-token nowrap\">Redis<\/bdi> به کار می‌روند.", "این گزینه نادرست است؛ دستورات برای مدیریت داده‌ها هستند و برای نصب استفاده نمی‌شوند.", "این گزینه نادرست است؛ دستورات با <bdi class=\"ltr-token nowrap\">query<\/bdi>ها تفاوت دارند و در <bdi class=\"ltr-token nowrap\">Redis<\/bdi> به عنوان دستور شناخته می‌شوند."], "answers": ["<p>ذخیره و بازیابی اطلاعات<\/p>", "<p>نصب <bdi class=\"ltr-token nowrap\">Redis<\/bdi> از طریق ترمینال<\/p>", "<p>دستورات در <bdi class=\"ltr-token nowrap\">Redis<\/bdi> در واقع <bdi class=\"ltr-token nowrap\">query<\/bdi> نامیده می‌شوند<\/p>"], "explanation": "دستورات <bdi class=\"ltr-token nowrap\">Redis<\/bdi> ابزارهای اصلی برای تعامل با پایگاه داده و انجام عملیاتی مانند ذخیره و بازیابی اطلاعات هستند."}, "correct_response": ["a"], "section": "", "question_plain": "Commands are used to...", "related_lectures": []}, {"_class": "assessment", "id": 48107616, "assessment_type": "multiple-choice", "prompt": {"question": "<p>دستور <code>SET city Amsterdam<\/code> یک جفت کلید-مقدار ایجاد می‌کند.<\/p>\n<p>کدام یک از موارد زیر صحیح است؟<\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه صحیح است زیرا در دستور <bdi class=\"ltr-token nowrap\">SET<\/bdi>، اولین آرگومان کلید و دومین آرگومان مقدار است.", "این گزینه نادرست است؛ ترتیب کلید و مقدار در دستور جابجا در نظر گرفته شده است.", "این گزینه نادرست است زیرا دستور <bdi class=\"ltr-token nowrap\">SET<\/bdi> دقیقاً یک جفت کلید-مقدار می‌سازد."], "answers": ["<p>کلید برابر با <code>city<\/code> و مقدار برابر با <code>Amsterdam<\/code> است<\/p>", "<p>کلید برابر با <code>Amsterdam<\/code> و مقدار برابر با <code>city<\/code> است<\/p>", "<p>این دستور هیچ جفت کلید-مقداری ایجاد نمی‌کند.<\/p>"], "explanation": "در ساختار دستورات <bdi class=\"ltr-token nowrap\">Redis<\/bdi>، دستور <bdi class=\"ltr-token nowrap\">SET<\/bdi> ابتدا کلید و سپس مقدار متناظر با آن را دریافت می‌کند."}, "correct_response": ["a"], "section": "", "question_plain": "The command SET city Amsterdam creates a key-value pair.Which of the following is true?", "related_lectures": []}, {"_class": "assessment", "id": 48107624, "assessment_type": "multiple-choice", "prompt": {"question": "<p>مستندات رسمی دستور <code>GETEX<\/code> شامل موارد زیر است:<\/p><pre dir=\"ltr\" class=\"prettyprint linenums\">GETEX key [EX seconds|PX milliseconds|EXAT unix-time-seconds|PXAT unix-time-milliseconds|PERSIST]<\/pre><p>با توجه به این موضوع، آیا دستور زیر معتبر است؟<\/p><pre dir=\"ltr\" class=\"prettyprint linenums\">GETEX key EX 5 PX 1000<\/pre><p><em>(راهنمایی: سعی کنید این دستور را در <bdi class=\"ltr-token nowrap\">RBook<\/bdi> اجرا کنید)<\/em><\/p>", "relatedLectureIds": "", "feedbacks": ["این گزینه نادرست است؛ امکان استفاده همزمان از گزینه‌های متوالی انحصاری وجود ندارد.", "این گزینه صحیح است زیرا گزینه‌هایی که با علامت پایپ (|) در یک کروشه جدا شده‌اند، به صورت جایگزین (یا این یا آن) هستند و نمی‌توان همزمان از آن‌ها استفاده کرد.", "این گزینه نادرست است؛ نیازی به ارائه همزمان تمام گزینه‌ها نیست."], "answers": ["<p>بله، دستور معتبر است<\/p>", "<p>خیر، معتبر نیست. گزینه‌های <code>EX<\/code> و <code>PX<\/code> در یک کروشه قرار دارند که به این معناست که یا باید <code>EX<\/code> و یا <code>PX<\/code> ارائه شود، نه هر دو با هم.<\/p>", "<p>این دستور تنها زمانی معتبر است که <code>EX<\/code> ، <code>PX<\/code> ، <code>EXAT<\/code> و <code>PERSIST<\/code> همگی ارائه شوند<\/p>"], "explanation": "در مستندات دستوری، آرگومان‌هایی که با کاراکتر `|` از هم جدا شده و درون یک جفت کروشه قرار می‌گیرند، گزینه‌های متقابلاً انحصاری هستند."}, "correct_response": ["b"], "section": "", "question_plain": "The official documentation for the GETEX command contains the following:GETEX key [EX seconds|PX milliseconds|EXAT unix-time-seconds|PXAT unix-time-milliseconds|PERSIST]With that in mind, is the following command valid?GETEX key EX 5 PX 1000(Hint: try to run this command in RBook)", "related_lectures": []}], "quiz_description": null};
             let correct = new Set();
             let incorrect = new Set();
             let formattedQuestions = [];
@@ -1509,8 +1562,19 @@
             }
 
             function main() {
-                if (quizContainerElement.innerHTML.trim() !== "") return;
+                if (!quizContainerElement || quizContainerElement.innerHTML.trim() !== "") return;
                 buildQuizQuestions();
+            }
+
+            function parseCorrectIndex(rawCode) {
+                if (typeof rawCode === "number" && Number.isInteger(rawCode) && rawCode >= 0) {
+                    return rawCode;
+                }
+                const s = String(rawCode == null ? "" : rawCode).toLowerCase().trim();
+                if (!s) return -1;
+                if (/^\d+$/.test(s)) return parseInt(s, 10);
+                const code = s.charCodeAt(0) - 97;
+                return code >= 0 && code < 26 ? code : -1;
             }
 
             function buildQuizQuestions() {
@@ -1518,21 +1582,25 @@
                 correct.clear();
                 incorrect.clear();
 
-                const quizTitle = quizData.quiz_title || "آزمون خودارزیابی";
-                document.title = quizTitle.replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
+                const quizTitle = quizData.quiz_title || quizData.title || "آزمون خودارزیابی";
+                document.title = String(quizTitle).replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
                 quizTitleElement.innerHTML = quizTitle;
 
-                if (quizData.quiz_description && String(quizData.quiz_description).trim() !== "" && String(quizData.quiz_description) !== "null") {
-                    quizDescriptionElement.innerHTML = quizData.quiz_description;
+                const descVal = quizData.quiz_description || quizData.description;
+                if (descVal && String(descVal).trim() !== "" && String(descVal) !== "null") {
+                    quizDescriptionElement.innerHTML = descVal;
                     quizDescriptionElement.hidden = false;
                 }
 
-                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent) !== "null") {
+                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent).trim() !== "" && String(quizData.pass_percent).trim().toLowerCase() !== "null") {
                     document.getElementById("pass-percent").textContent = toFaDigits(quizData.pass_percent) + "٪";
                     document.getElementById("pass-percent-wrapper").hidden = false;
                 }
 
-                const rawQuestions = Array.isArray(quizData.questions) ? [...quizData.questions] : [];
+                const sourceList = Array.isArray(quizData.questions)
+                    ? quizData.questions
+                    : (Array.isArray(quizData.assessments) ? quizData.assessments : []);
+                const rawQuestions = [...sourceList];
                 document.getElementById("total-questions-count").textContent = toFaDigits(rawQuestions.length);
 
                 formattedQuestions = rawQuestions.map(function(q, idx) { return formatSingleQuestionData(q, idx + 1); });
@@ -1547,9 +1615,15 @@
                 const prompt = singleQuizData.prompt || {};
                 const rawAnswers = Array.isArray(prompt.answers) ? prompt.answers : [];
                 const rawFeedbacks = Array.isArray(prompt.feedbacks) ? prompt.feedbacks : [];
-                const correctResp = Array.isArray(singleQuizData.correct_response) ? singleQuizData.correct_response : ["a"];
+                const correctResp = Array.isArray(singleQuizData.correct_response) && singleQuizData.correct_response.length > 0
+                    ? singleQuizData.correct_response
+                    : ["a"];
                 const correctIndices = new Set(
-                    correctResp.map(function(c) { return String(c).toLowerCase().trim().charCodeAt(0) - 97; })
+                    correctResp.map(parseCorrectIndex).filter(function(i) { return i >= 0; })
+                );
+                const isMulti = (
+                    String(singleQuizData.assessment_type || "").toLowerCase() === "multi-select" ||
+                    correctIndices.size > 1
                 );
 
                 const optionItems = rawAnswers.map(function(ansHtml, i) {
@@ -1572,16 +1646,57 @@
                     id: String(singleQuizData.id || seqNum),
                     question: prompt.question || "",
                     explanation: prompt.explanation || "",
+                    isMulti: isMulti,
                     options: optionItems
                 };
             }
 
+            function handleOptionBoxClick(ev, optionId, isMulti) {
+                if (ev && ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "LABEL" || ev.target.closest("label") || ev.target.closest("a"))) {
+                    return;
+                }
+                const inp = document.getElementById(optionId);
+                if (!inp) return;
+                if (isMulti) {
+                    inp.checked = !inp.checked;
+                } else {
+                    inp.checked = true;
+                }
+            }
+
+            function isLtrQuizOption(optHtml) {
+                const raw = String(optHtml || "");
+                if (/<pre\b|class=["'][^"']*quiz-code-option/i.test(raw)) return true;
+                const tmp = document.createElement("div");
+                tmp.innerHTML = raw;
+                const txt = (tmp.textContent || "").replace(/\u00a0/g, " ").trim();
+                if (!txt) return false;
+                if (/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(txt)) return false;
+                return /[A-Za-z0-9+\-\u2013\u2014\u2212*/%&|^~!<>=(){}\[\];:'"`\\@#$]/.test(txt);
+            }
+
             function renderSingleQuestion(qObj, qIdx) {
+                const inputType = qObj.isMulti ? "checkbox" : "radio";
+                const multiTag = qObj.isMulti ? ' <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">(چندگزینه‌ای)</span>' : "";
+                const allOptionsLtr = qObj.options.length > 0 && qObj.options.every(function(opt) {
+                    return isLtrQuizOption(opt.html);
+                });
                 const optionsHTML = qObj.options.map(function(opt, optIdx) {
                     const optionId = "q_" + qObj.id + "_opt_" + optIdx;
+                    const isPreOpt = /<pre\b/i.test(opt.html || "");
+                    const isLtrOpt = allOptionsLtr || isLtrQuizOption(opt.html);
+                    let rowCls = "question-lable";
+                    if (allOptionsLtr) {
+                        rowCls += " is-ltr-row";
+                    } else if (isLtrOpt) {
+                        rowCls += " is-ltr-option";
+                    }
+                    if (isPreOpt) {
+                        rowCls += " is-code-block-option";
+                    }
                     return (
-                        '<div class="question-lable" data-opt-idx="' + optIdx + '" onclick="document.getElementById('' + optionId + '').checked = true;">' +
-                            '<input type="radio" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" />' +
+                        '<div class="' + rowCls + '" data-opt-idx="' + optIdx + '" data-option-id="' + optionId + '">' +
+                            '<input type="' + inputType + '" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" style="width:20px;height:20px;margin-top:4px;accent-color:var(--brand-primary);flex-shrink:0;cursor:pointer;" />' +
                             '<label for="' + optionId + '">' + opt.html + '</label>' +
                         '</div>'
                     );
@@ -1591,7 +1706,7 @@
                 container.innerHTML =
                     '<form data-q-index="' + qIdx + '" class="single-question-container" onsubmit="submitButtonListener(event)">' +
                         '<div class="question-header-row">' +
-                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + '</span>' +
+                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + multiTag + '</span>' +
                             '<button type="button" onclick="renderExplanation(' + qIdx + ')" class="explanation-btn">راهنمای گزینه‌ها</button>' +
                         '</div>' +
                         '<div class="question-body-text">' + qObj.question + '</div>' +
@@ -1599,6 +1714,13 @@
                         '<div id="feedback-box-' + qObj.id + '" class="inline-feedback-box"></div>' +
                         '<div><button type="submit" class="pro-submit-btn">ثبت و بررسی پاسخ</button></div>' +
                     '</form>';
+
+                container.querySelectorAll(".question-lable").forEach(function(rowEl) {
+                    const optId = rowEl.getAttribute("data-option-id");
+                    rowEl.addEventListener("click", function(ev) {
+                        handleOptionBoxClick(ev, optId, qObj.isMulti);
+                    });
+                });
                 quizContainerElement.appendChild(container);
             }
 
@@ -1607,18 +1729,27 @@
                 const form = e.target;
                 const qIdx = Number(form.dataset.qIndex);
                 const qObj = formattedQuestions[qIdx];
-                const selectedRadio = form.querySelector('input[type="radio"]:checked');
+                const checkedInputs = Array.from(form.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked'));
 
-                if (!selectedRadio) {
+                if (checkedInputs.length === 0) {
                     if (typeof proShowToast === 'function') {
                         proShowToast("لطفاً ابتدا یکی از گزینه‌ها را انتخاب کنید");
                     }
                     return;
                 }
 
-                const chosenOptIdx = Number(selectedRadio.value);
-                const chosenOpt = qObj.options[chosenOptIdx];
-                const isCorrect = Boolean(chosenOpt && chosenOpt.isCorrect);
+                const chosenSet = new Set(checkedInputs.map(function(inp) { return Number(inp.value); }));
+                const correctSet = new Set();
+                qObj.options.forEach(function(opt, idx) {
+                    if (opt.isCorrect) correctSet.add(idx);
+                });
+
+                let isCorrect = (chosenSet.size === correctSet.size);
+                if (isCorrect) {
+                    chosenSet.forEach(function(i) {
+                        if (!correctSet.has(i)) isCorrect = false;
+                    });
+                }
 
                 if (isCorrect) {
                     correct.add(qObj.id);
@@ -1632,13 +1763,21 @@
                 form.querySelectorAll(".question-lable").forEach(function(el) {
                     el.classList.remove("correct-answer", "incorrect-answer");
                 });
-                selectedRadio.closest(".question-lable").classList.add(isCorrect ? "correct-answer" : "incorrect-answer");
+                checkedInputs.forEach(function(inp) {
+                    const idx = Number(inp.value);
+                    const optOk = Boolean(qObj.options[idx] && qObj.options[idx].isCorrect);
+                    const row = inp.closest(".question-lable");
+                    if (row) row.classList.add(optOk ? "correct-answer" : "incorrect-answer");
+                });
 
                 const fbBox = document.getElementById("feedback-box-" + qObj.id);
                 if (fbBox) {
                     const statusPrefix = isCorrect ? "<strong>پاسخ صحیح:</strong> " : "<strong>پاسخ نادرست:</strong> ";
-                    const fbText = (chosenOpt && chosenOpt.feedback) ? chosenOpt.feedback : (qObj.explanation || "");
-                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "این گزینه صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
+                    const chosenFeedbacks = Array.from(chosenSet)
+                        .map(function(i) { return (qObj.options[i] && qObj.options[i].feedback) ? qObj.options[i].feedback : ""; })
+                        .filter(Boolean);
+                    const fbText = chosenFeedbacks.length > 0 ? chosenFeedbacks.join("<br>") : (qObj.explanation || "");
+                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "پاسخ انتخابی کامل یا صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
                     fbBox.className = "inline-feedback-box " + (isCorrect ? "show-correct" : "show-incorrect");
                 }
             }
@@ -1656,10 +1795,12 @@
                     if (!qObj) return;
                     form.querySelectorAll(".question-lable").forEach(function(el, idx) {
                         el.classList.remove("correct-answer", "incorrect-answer");
+                        const inp = el.querySelector('input[type="radio"], input[type="checkbox"]');
                         if (qObj.options[idx] && qObj.options[idx].isCorrect) {
                             el.classList.add("correct-answer");
-                            const radio = el.querySelector('input[type="radio"]');
-                            if (radio) radio.checked = true;
+                            if (inp) inp.checked = true;
+                        } else if (inp) {
+                            inp.checked = false;
                         }
                     });
                 });
@@ -1670,25 +1811,40 @@
                 if (!qObj) return;
 
                 let htmlParts = [];
-                if (qObj.explanation && String(qObj.explanation).trim() !== "") {
-                    htmlParts.push('<div style="margin-bottom:12px;">' + qObj.explanation + '</div>');
+                if (qObj.explanation && String(qObj.explanation).trim() !== "" && String(qObj.explanation).trim().toLowerCase() !== "null") {
+                    htmlParts.push(
+                        '<div style="margin-bottom:14px;padding:12px 14px;border-radius:10px;background:var(--brand-soft);border-inline-start:3px solid var(--brand-primary);line-height:1.8;">' +
+                        '<div style="font-size:0.8rem;font-weight:800;color:var(--brand-primary);margin-bottom:4px;">تحلیل کلی سوال</div>' +
+                        '<div>' + qObj.explanation + '</div>' +
+                        '</div>'
+                    );
                 }
 
                 const optionFeedbacks = qObj.options
                     .map(function(opt, idx) {
-                        if (!opt.feedback && !opt.isCorrect) return "";
+                        const cleanFb = (opt.feedback && String(opt.feedback).trim().toLowerCase() !== "null") ? String(opt.feedback).trim() : "";
                         const badge = opt.isCorrect
                             ? '<span style="color:var(--success-text);font-weight:800;">[گزینه صحیح]</span>'
-                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ']</span>';
-                        return '<div style="padding:10px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + opt.html + '<div style="margin-top:4px;color:var(--text-muted);font-size:0.85rem;">' + (opt.feedback || "") + '</div></div>';
-                    })
-                    .filter(Boolean);
+                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ' — نادرست]</span>';
+                        const fbHtml = cleanFb
+                            ? '<div style="margin-top:6px;color:var(--text-muted);font-size:0.88rem;line-height:1.75;">' + cleanFb + '</div>'
+                            : '<div style="margin-top:4px;color:var(--text-muted);font-size:0.84rem;opacity:0.75;">' + (opt.isCorrect ? 'این گزینه پاسخ صحیح سوال است.' : 'این گزینه صحیح نیست.') + '</div>';
+                        const optIsLtr = isLtrQuizOption(opt.html);
+                        const optIsBlock = /<pre\b/i.test(opt.html || "");
+                        const optSpan = optIsLtr
+                            ? (optIsBlock
+                                ? '<div dir="ltr" style="direction:ltr;text-align:left;unicode-bidi:isolate;margin-top:6px;">' + opt.html + '</div>'
+                                : '<span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;">' + opt.html + '</span>')
+                            : '<span>' + opt.html + '</span>';
+                        return '<div style="padding:11px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + optSpan + fbHtml + '</div>';
+                    });
 
                 if (optionFeedbacks.length > 0) {
                     htmlParts.push(optionFeedbacks.join(""));
                 }
 
                 modalTextElement.innerHTML = htmlParts.length > 0 ? htmlParts.join("") : "توضیح بیشتری برای این سوال ثبت نشده است.";
+                if (typeof enhanceAllCodeBlocks === 'function') enhanceAllCodeBlocks();
                 dialog.showModal();
             }
 
@@ -1971,8 +2127,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';
