@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="5. Step 3 Make the API Request-farsi.html">
-    <title>گام ۳: ارسال درخواست API | آکادمی پرو پرمیوم</title>
+    <title>جزوه و راهنمای جلسه | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1445,48 +1497,32 @@
         <article class="pro-lesson-article">
             <div class="pro-lesson-meta"><span>جزوه و راهنمای جلسه</span><span class="pro-meta-dot" aria-hidden="true">•</span><span>زمان مطالعه: ۱ دقیقه</span></div>
             <div class="content-wrapper">
-<h1>گام ۳: ارسال درخواست <bdi class="ltr-token nowrap">API</bdi></h1>
-
-<p>با استفاده از آموخته‌های خود در ماژول‌های قبلی، آخرین قیمت ۱ بیت‌کوین (<bdi class="ltr-token nowrap">BTC</bdi>) را به دلار آمریکا (<bdi class="ltr-token nowrap">USD</bdi>) <strong dir="rtl">نمایش دهید</strong>.</p>
-
-<p>برای انجام این کار به <bdi class="ltr-token nowrap">API</bdi> سایت <bdi class="ltr-token nowrap">coinapi.io</bdi> جهت دریافت <bdi class="ltr-token nowrap">Exchange Rate</bdi> (نرخ تبدیل) نیاز دارید:</p>
-
+<p>از مطالبی که در ماژول‌های قبلی آموخته‌اید، برای <strong>نمایش </strong>آخرین قیمت ۱ بیت‌کوین (<bdi class="ltr-token nowrap">BTC</bdi>) به دلار آمریکا (<bdi class="ltr-token nowrap">USD</bdi>) استفاده کنید.</p>
+<p>برای انجام این کار به <bdi class="ltr-token nowrap">API</bdi> مربوط به <bdi class="ltr-token nowrap">coinapi.io</bdi> برای نرخ تبدیل (<bdi class="ltr-token nowrap">Exchange Rate</bdi>) نیاز دارید:</p>
 <div class="resource-link-card"><a href="https://docs.coinapi.io/#get-specific-rate" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">docs.coinapi.io</span><span class="resource-link-url" dir="ltr">https://docs.coinapi.io/#get-specific-rate</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://docs.coinapi.io/#get-specific-rate" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
-
 <p>پیش از ادامه، بهتر است نگاهی به مستندات <bdi class="ltr-token nowrap">API</bdi> بیندازید.</p>
-
-<p>مقداری که در این <bdi class="ltr-token nowrap">API</bdi> به آن نیاز داریم، فیلد <code>rate</code> (نرخ) بیت‌کوین بر حسب <bdi class="ltr-token nowrap">USD</bdi> است.</p>
-
+<p>مقداری که از <bdi class="ltr-token nowrap">API</bdi> مدنظر داریم، فیلد <code class="language-swift">rate</code> مربوط به بیت‌کوین بر حسب <bdi class="ltr-token nowrap">USD</bdi> است.</p>
 <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/7bff62b6c0286e8a.png"></figure>
-
 <ul>
   <li>
-    <p>با استفاده از مرورگر (مانند کروم)، نحوه ساختن <bdi class="ltr-token nowrap">URL</bdi> نهایی به صورت <bdi class="ltr-token nowrap">String</bdi> را بر اساس واحد پول انتخاب‌شده توسط کاربر پیدا کنید.</p>
+    <p>با استفاده از مرورگر (مثلاً <bdi class="ltr-token nowrap">Chrome</bdi>) بررسی کنید که چگونه می‌توان بر اساس ارز انتخاب‌شده توسط کاربر، رشته <bdi class="ltr-token nowrap">URL</bdi> نهایی را ساخت.</p>
   </li>
   <li>
-    <p>نگاهی به نحوه استفاده از شیء (<bdi class="ltr-token nowrap">Object</bdi>) <bdi class="ltr-token nowrap">URLSession</bdi> برای ارسال درخواست شبکه‌سازی (<bdi class="ltr-token nowrap">Networking</bdi>) به سرورهای <bdi class="ltr-token nowrap">openweathermap</bdi> بیندازید. بررسی کنید که آیا می‌توانید آن را برای اپلیکیشن بیت‌کوین خود تطبیق دهید تا قادر به چاپ داده‌های دریافتی از درخواست شبکه‌سازی باشد یا خیر.</p>
+    <p>نگاهی به نحوه استفاده ما از شیء <bdi class="ltr-token nowrap">URLSession</bdi> برای ارسال درخواست شبکه‌سازی به سرورهای <bdi class="ltr-token nowrap">openweathermap</bdi> بیندازید. بررسی کنید که آیا می‌توانید آن را برای اپلیکیشن <bdi class="ltr-token nowrap">ByteCoin</bdi> خود تطبیق دهید تا قادر به چاپ داده‌های دریافتی از درخواست شبکه‌سازی باشد.</p>
   </li>
 </ul>
-
 <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/26f25bf3ad0d7955.png"></figure>
-
-<h2>هدف</h2>
-
+<p><strong>هدف</strong></p>
 <figure><img src="https://img-c.udemycdn.com/redactor/raw/2019-09-17_16-24-20-93595ca1bcdd151af4b07e219299ce41.gif"></figure>
-
 <aside class="callout callout-tip">
-  <strong>راهنمایی:</strong> نگران متد (<bdi class="ltr-token nowrap">Method</bdi>) نماینده (<bdi class="ltr-token nowrap">Delegate</bdi>) یا تجزیه داده (<bdi class="ltr-token nowrap">Parsing</bdi>) <bdi class="ltr-token nowrap">JSON</bdi> نباشید؛ ما این کار را در گام‌های بعدی انجام خواهیم داد.
+  <strong>راهنمایی:</strong> نگران متد <bdi class="ltr-token nowrap">Delegate</bdi> یا تجزیه داده <bdi class="ltr-token nowrap">JSON</bdi> نباشید، این موارد را در مراحل بعدی انجام خواهیم داد.
 </aside>
-
 <aside class="callout callout-tip">
-  <strong>راهنمایی ۲:</strong> برای تبدیل یک شیء داده <bdi class="ltr-token nowrap">Swift</bdi> به یک <bdi class="ltr-token nowrap">String</bdi> (رشته (<bdi class="ltr-token nowrap">String</bdi>))، می‌توانید از مقداردهی اولیه <bdi class="ltr-token nowrap">String</bdi> استفاده کنید که یک شیء داده را به عنوان ورودی می‌پذیرد:
+  <strong>راهنمایی ۲:</strong> برای تبدیل یک شیء <bdi class="ltr-token nowrap">Data</bdi> در زبان <bdi class="ltr-token nowrap">Swift</bdi> به یک رشته <bdi class="ltr-token nowrap">String</bdi>، می‌توانید از سازنده‌ای (<bdi class="ltr-token nowrap">Initializer</bdi>) استفاده کنید که یک شیء <bdi class="ltr-token nowrap">Data</bdi> را به عنوان ورودی دریافت می‌کند:
 
 <div class="resource-link-card"><a href="https://stackoverflow.com/questions/39616821/swift-3-0-data-to-string" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">stackoverflow.com</span><span class="resource-link-url" dir="ltr">https://stackoverflow.com/questions/39616821/swift-3-0-data-to-string</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://stackoverflow.com/questions/39616821/swift-3-0-data-to-string" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div></aside>
-
-<h2>راه حل</h2>
-
-<p>با کلون کردن (<bdi class="ltr-token nowrap">Cloning</bdi>) پروژه از لینک زیر، راه حل این چالش را بررسی کنید:</p>
-
+<p><strong>راه‌حل</strong></p>
+<p>با کلون کردن (<bdi class="ltr-token nowrap">Cloning</bdi>) پروژه از لینک زیر، راه‌حل این مرحله از تمرین را بررسی کنید:</p>
 <div class="resource-link-card"><a href="https://github.com/appbrewery/ByteCoin-iOS13-Completed/tree/Step-3-Solution" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">github.com</span><span class="resource-link-url" dir="ltr">https://github.com/appbrewery/ByteCoin-iOS13-Completed/tree/Step-3-Solution</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://github.com/appbrewery/ByteCoin-iOS13-Completed/tree/Step-3-Solution" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
             </div>
 
@@ -1752,8 +1788,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

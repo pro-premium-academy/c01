@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="5.10 Coding Exercise Structures-farsi.html">
-    <title>[تکرین کدنویسی] استراکت‌ها (Structures) | آکادمی پرو پرمیوم</title>
+    <title>[تمرین برنامه‌نویسی] استراکت‌ها | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "[تکرین کدنویسی] استراکت‌ها (<bdi class=\"ltr-token nowrap\">Structures<\/bdi>)", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>شما در آستانه ساخت اپلیکیشن شبکه‌سازی اجتماعی بزرگ بعدی، مختص رهبران کسب‌وکار به نام <bdi class=\"ltr-token nowrap\">KingPin<\/bdi> هستید.<\/p><p><strong>تعریف یک استراکت (<bdi class=\"ltr-token nowrap\">Structure<\/bdi>)<\/strong><\/p><p>به عنوان بخشی از این اپلیکیشن، باید یک استراکت به نام <code>User<\/code> برای نمایش یک کاربر تعریف کنید.<\/p><p>این استراکت باید نام کاربر، ایمیل (آپشنال)، تعداد فالوورها و وضعیت فعال بودن یا نبودن او را در خود نگه دارد. استراکت <code>User<\/code> باید دارای ویژگی‌های زیر باشد:<\/p><ul><li><p><code>name<\/code><\/p><\/li><li><p><code>email<\/code>?<\/p><\/li><li><p><code>followers<\/code><\/p><\/li><li><p><code>isActive<\/code><\/p><\/li><\/ul><p>همچنین این استراکت باید متدی به نام <code>logStatus()<\/code> داشته باشد. اگر کاربر فعال باشد، این متد باید عبارت «<bdi class=\"ltr-token\">XXX is working hard<\/bdi>» را چاپ کند. در غیر این صورت، باید عبارت «<bdi class=\"ltr-token\">XXX has left earth<\/bdi>» را چاپ کند (که در آن <bdi class=\"ltr-token nowrap\">XXX<\/bdi> نام کاربر است).<\/p><p><strong>مقداردهی اولیه استراکت (<bdi class=\"ltr-token nowrap\">Structure<\/bdi>)<\/strong><\/p><p>پس از تعریف استراکت، یک کاربر به نام «<bdi class=\"ltr-token nowrap\">Richard<\/bdi>» با ۰ فالوور ایجاد کنید که فعال نیست. سپس وضعیت این کاربر را با استفاده از <code>logStatus()<\/code> در کُنسول (<bdi class=\"ltr-token nowrap\">Console<\/bdi>) چاپ کنید.<\/p><p>برای موفقیت در این چالش، کُنسول (<bdi class=\"ltr-token nowrap\">Console<\/bdi>) باید موارد زیر را بخواند:<\/p><pre class=\"prettyprint linenums\">Richard has left earth\n\nDiagnostic code (i.e., Challenge Hint):\nElon is working hard\nContacting Elon on elon@tesla.com ...\nElon has 2001 followers\nElon has left earth<\/pre>", "tests": [{"file_name": "Evaluate.swift", "content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func testExample() {\n        self.prepareStdOut()\n        exercise()\n        XCTAssertEqual(self.getOutput(),\n                       \"Richard has left earth\\n\\nDiagnostic code (i.e., Challenge Hint):\\nElon is working hard\\nContacting Elon on elon@tesla.com ...\\nElon has 2001 followers\\nElon has left earth\\n\",\n                       \"You should print 'Hello World'\")\n    }\n}\n"}], "solutions": [{"file_name": "Exercise.swift", "content": "func exercise() {\n\n    // Define a struct\n    struct User {\n        var name: String\n        var email: String?\n        var followers: Int\n        var isActive: Bool\n        \n        func logStatus() {\n            if (isActive) {\n                print(\"\\(name) is working hard\")\n            } else {\n                print(\"\\(name) has left earth\")\n            }\n        }\n    }\n    \n    // Initialise a struct\n    var branson = User(name: \"Richard\", email: nil, followers: 0, isActive: false)\n    branson.logStatus()\n    \n    \n    // Diagnostic code - do not change this code\n    print(\"\\nDiagnostic code (i.e., Challenge Hint):\")\n    var musk = User(name: \"Elon\", email: \"elon@tesla.com\", followers: 2001, isActive: true)\n    musk.logStatus()\n    print(\"Contacting \\(musk.name) on \\(musk.email!) ...\")\n    print(\"\\(musk.name) has \\(musk.followers) followers\")\n    // sometime later\n    musk.isActive = false\n    musk.logStatus()\n\n}"}]};
+            const quizData = {"title": "[تمرین برنامه‌نویسی] استراکت‌ها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>شما در آستانه ساخت اپلیکیشن شبکه‌سازی اجتماعی بزرگ بعدی به نام <bdi class=\"ltr-token nowrap\">KingPin<\/bdi> هستید که مختص رهبران کسب‌وکار است.<\/p><p><strong>تعریف یک استراکت<\/strong><\/p><p>به عنوان بخشی از این اپلیکیشن، باید یک <bdi class=\"ltr-token nowrap\">struct<\/bdi> به نام <code>User<\/code> برای نمایش یک کاربر تعریف کنید.<\/p><p>این استراکت باید نام کاربر، ایمیل (<bdi class=\"ltr-token nowrap\">optional<\/bdi>)، تعداد فالوورها و فعال بودن یا نبودن او را نگهداری کند. استراکت <bdi class=\"ltr-token nowrap\">User<\/bdi> باید دارای ویژگی‌های زیر باشد:<\/p><ul><li><p><code>name<\/code><\/p><\/li><li><p><code>email<\/code>?<\/p><\/li><li><p><code>followers<\/code><\/p><\/li><li><p><code>isActive<\/code><\/p><\/li><\/ul><p>این استراکت همچنین باید متدی به نام <code>logStatus()<\/code> داشته باشد. اگر کاربر فعال باشد، متد باید عبارت «<bdi class=\"ltr-token\">XXX is working hard<\/bdi>» را چاپ کند. در غیر این صورت، باید عبارت «<bdi class=\"ltr-token\">XXX has left earth<\/bdi>» را چاپ کند (که در آن <bdi class=\"ltr-token nowrap\">XXX<\/bdi> نام کاربر است).<\/p><p><strong>مقداردهی اولیه استراکت<\/strong><\/p><p>پس از تعریف استراکت، کاربری با نام «<bdi class=\"ltr-token nowrap\">Richard<\/bdi>»، با ۰ فالوور و غیرفعال ایجاد کنید. سپس وضعیت این کاربر را با استفاده از <code>logStatus()<\/code> در کُنسول چاپ کنید.<\/p><p>برای موفقیت در این چالش، کُنسول باید خروجی زیر را بخواند:<\/p><pre class=\"prettyprint linenums\">Richard has left earth\n\nDiagnostic code (i.e., Challenge Hint):\nElon is working hard\nContacting Elon on elon@tesla.com ...\nElon has 2001 followers\nElon has left earth<\/pre>", "tests": [{"file_name": "Evaluate.swift", "content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func testExample() {\n        self.prepareStdOut()\n        exercise()\n        XCTAssertEqual(self.getOutput(),\n                       \"Richard has left earth\\n\\nDiagnostic code (i.e., Challenge Hint):\\nElon is working hard\\nContacting Elon on elon@tesla.com ...\\nElon has 2001 followers\\nElon has left earth\\n\",\n                       \"You should print 'Hello World'\")\n    }\n}\n"}], "solutions": [{"file_name": "Exercise.swift", "content": "func exercise() {\n\n    // Define a struct\n    struct User {\n        var name: String\n        var email: String?\n        var followers: Int\n        var isActive: Bool\n        \n        func logStatus() {\n            if (isActive) {\n                print(\"\\(name) is working hard\")\n            } else {\n                print(\"\\(name) has left earth\")\n            }\n        }\n    }\n    \n    // Initialise a struct\n    var branson = User(name: \"Richard\", email: nil, followers: 0, isActive: false)\n    branson.logStatus()\n    \n    \n    // Diagnostic code - do not change this code\n    print(\"\\nDiagnostic code (i.e., Challenge Hint):\")\n    var musk = User(name: \"Elon\", email: \"elon@tesla.com\", followers: 2001, isActive: true)\n    musk.logStatus()\n    print(\"Contacting \\(musk.name) on \\(musk.email!) ...\")\n    print(\"\\(musk.name) has \\(musk.followers) followers\")\n    // sometime later\n    musk.isActive = false\n    musk.logStatus()\n\n}"}], "quiz_title": "[Coding Exercise] Structures"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

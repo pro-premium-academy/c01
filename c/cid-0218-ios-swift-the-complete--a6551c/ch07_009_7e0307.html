@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="8.5 Coding Exercise Functions Part 2-farsi.html">
-    <title>[تمرین برنامه‌نویسی] Functions بخش ۲ | آکادمی پرو پرمیوم</title>
+    <title>[تمرین برنامه‌نویسی] توابع بخش ۲ | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "[تمرین برنامه‌نویسی] <bdi class=\"ltr-token nowrap\">Functions<\/bdi> بخش ۲", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین برنامه‌نویسی، قرار است یک ماشین حساب ساده بسازید. شما باید <strong>۴ تابع<\/strong> ایجاد کنید تا وقتی کد را اجرا می‌کنید، مقادیر <bdi class=\"ltr-token nowrap\">a<\/bdi> و <bdi class=\"ltr-token nowrap\">b<\/bdi> با هم جمع، تفریق، ضرب و تقسیم شوند.<\/p><p>برای تست کردن کد خود، می‌توانید با استفاده از دکمه‌ای که در گوشه بالا سمت راست کُنسول قرار دارد، مقادیر ورودی اضافه کنید؛ همان‌طور که در مثال زیر نشان داده شده است:<\/p><p>این بخش از شما مقادیر ورودی می‌خواهد. مقادیر باید از نوع عدد باشند و به عنوان متغیرهای <code>a<\/code> و <code>b<\/code> در کد شما جایگذاری خواهند شد. اعداد باید در خطوط جداگانه قرار گیرند.<\/p><p>به عنوان مثال، اگر:<\/p><p><code>a = 3<\/code> و <code>b = 4<\/code><\/p><p>نتایجی که انتظار دارید توسط ماشین حساب چاپ شود به شرح زیر است:<\/p><pre class=\"prettyprint linenums\">7\n-1\n12\n0.75<\/pre><p>چون:<\/p><p>۳ + ۴ = ۷<\/p><p>۳ - ۴ = ۱-<\/p><p>۳ × ۴ = ۱۲<\/p><p>۳ ÷ ۴ = ۰.۷۵<\/p><p>می‌توانید کد خود را در این آدرس آزمایش کنید: <a href=\"https://repl.it/@appbrewery/functions-2-exercise#main.swift\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">https://repl.it/@appbrewery/functions-2-exercise#main.swift<\/a><\/p><p>نکته: برای اینکه راه‌حل شما تست‌ها را با موفقیت پشت سر بگذارد، نباید هیچ‌کدام از کدهای موجود در زیر را تغییر دهید. مقادیر <code>a<\/code> و <code>b<\/code> از کد تست دریافت خواهند شد. شما نباید آن‌ها را در اینجا تغییر دهید. تمام کاری که باید انجام دهید این است که ۴ تابع را بنویسید. همچنین، طبق مثال بالا، نباید هیچ چیز دیگری به جز ۴ پاسخ در کُنسول چاپ شود.<\/p><p><br><\/p><p>آیا برای آخرین مقدار عدد ۰ را دریافت کردید؟ راهنمایی: باید انواع داده <bdi class=\"ltr-token nowrap\">Swift<\/bdi> را به خاطر بیاورید و <a href=\"https://www.google.com/search?ei=VAIeXbqUO-Gj1fAPk9eLuAo&amp;q=convert+an+Int+to+Double+Swift+stackoverflow&amp;oq=convert+an+Int+to+Double+Swift+stackoverflow\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">شاید این لینک در گوگل به شما کمک کند.<\/a><\/p><p><br><\/p><p><br><\/p>", "tests": [{"content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func test1() {\n        self.prepareStdOut()\n        let str = \"3\\n4\"\n        self.setStdInput(input:str)\n        calculator()\n        XCTAssertEqual(self.getOutput(),\n                       \"7\\n-1\\n12\\n0.75\\n\",\n                       \"For a=3, b =4, The result should be 7\\n-1\\n12\\n0.75\")\n    }\n    func test2() {\n        self.prepareStdOut()\n        let str = \"5\\n2\"\n        self.setStdInput(input:str)\n        calculator()\n        XCTAssertEqual(self.getOutput(),\n                       \"7\\n3\\n10\\n2.5\\n\",\n                       \"For a=3, b =4, The result should be 7\\n3\\n10\\n2.5\")\n    }\n}\n", "file_name": "Evaluate.swift"}], "solutions": [{"content": "//Don't change this code:\nfunc calculator() {\n  let a = Int(readLine()!)! //First input\n  let b = Int(readLine()!)! //Second input\n  \n  add(n1: a, n2: b)\n  subtract(n1: a, n2: b)\n  multiply(n1: a, n2: b)\n  divide(n1: a, n2: b)\n  \n}\n\n\n\n//Write your code below this line to make the above function calls work.\n\nfunc add(n1: Int, n2: Int) {\n  print(n1 + n2)\n}\n\nfunc subtract(n1: Int, n2: Int) {\n  print(n1 - n2)\n}\n\nfunc multiply(n1: Int, n2: Int) {\n  print(n1 * n2)\n}\n\nfunc divide(n1: Int, n2: Int) {\n  let decimalN1 = Double(n1)\n  let decimalN2 = Double(n2)\n  print(decimalN1 / decimalN2)\n}\n\n", "file_name": "Exercise.swift"}]};
+            const quizData = {"title": "[تمرین برنامه‌نویسی] توابع بخش ۲", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>در این تمرین برنامه‌نویسی، شما یک ماشین‌حساب ساده ایجاد خواهید کرد. شما باید <strong>۴ تابع<\/strong> بسازید تا وقتی کد را اجرا می‌کنید، مقادیر <bdi class=\"ltr-token nowrap\">a<\/bdi> و <bdi class=\"ltr-token nowrap\">b<\/bdi> با یکدیگر جمع، تفریق، ضرب و تقسیم شوند.<\/p><p>برای تست کد خود، می‌توانید با استفاده از دکمه موجود در گوشه بالا سمت راست <bdi class=\"ltr-token nowrap\">کُنسول<\/bdi> (همان‌طور که در مثال زیر نشان داده شده است) مقادیری را به عنوان ورودی اضافه کنید:<\/p><p>این بخش از شما مقادیر ورودی درخواست می‌کند. مقادیر باید از نوع عدد باشند و به عنوان متغیرهای <bdi class=\"ltr-token nowrap\">a<\/bdi> و <bdi class=\"ltr-token nowrap\">b<\/bdi> در کد شما جایگزین خواهند شد. اعداد باید در خطوط جداگانه قرار گیرند.<\/p><p>به عنوان مثال، اگر<\/p><p><code>a = 3<\/code> و <code>b = 4<\/code><\/p><p>این خروجی است که انتظار دارید از ماشین‌حساب چاپ شود:<\/p><pre class=\"prettyprint linenums\">7\n-1\n12\n0.75<\/pre><p>زیرا:<\/p><p>3 + 4 = 7,<\/p><p>3 - 4 = <bdi class=\"ltr-token nowrap\">-1<\/bdi>,<\/p><p>3 <bdi class=\"ltr-token nowrap\">x 4<\/bdi> = 12,<\/p><p>3 ÷ 4 = 0.75<\/p><p>می‌توانید کد خود را در این آدرس امتحان کنید: <a href=\"https://repl.it/@appbrewery/functions-2-exercise#main.swift\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">https://repl.it/@appbrewery/functions-2-exercise#main.swift<\/a><\/p><p>نکته: برای اینکه راه حل شما تست‌ها را با موفقیت پشت سر بگذارد، نمی‌توانید هیچ‌یک از کدهای موجود در زیر را تغییر دهید. مقادیر <bdi class=\"ltr-token nowrap\">a<\/bdi> و <bdi class=\"ltr-token nowrap\">b<\/bdi> از طریق کد تست تامین خواهند شد. شما نباید آن‌ها را در اینجا تغییر دهید. تمام کاری که باید انجام دهید این است که ۴ تابع را بنویسید. همچنین، نباید هیچ چیز دیگری به جز ۴ مقدار خروجی ذکر شده در مثال بالا در <bdi class=\"ltr-token nowrap\">کُنسول<\/bdi> چاپ شود.<\/p><p><br><\/p><p>آیا برای مقدار آخر عدد 0 را دریافت کردید؟ راهنمایی: باید انواع داده <bdi class=\"ltr-token nowrap\">Swift<\/bdi> را مرور کنید و <a href=\"https://www.google.com/search?ei=VAIeXbqUO-Gj1fAPk9eLuAo&amp;q=convert+an+Int+to+Double+Swift+stackoverflow&amp;oq=convert+an+Int+to+Double+Swift+stackoverflow\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">شاید این لینک در گوگل به شما کمک کند.<\/a><\/p><p><br><\/p><p><br><\/p>", "tests": [{"content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func test1() {\n        self.prepareStdOut()\n        let str = \"3\\n4\"\n        self.setStdInput(input:str)\n        calculator()\n        XCTAssertEqual(self.getOutput(),\n                       \"7\\n-1\\n12\\n0.75\\n\",\n                       \"For a=3, b =4, The result should be 7\\n-1\\n12\\n0.75\")\n    }\n    func test2() {\n        self.prepareStdOut()\n        let str = \"5\\n2\"\n        self.setStdInput(input:str)\n        calculator()\n        XCTAssertEqual(self.getOutput(),\n                       \"7\\n3\\n10\\n2.5\\n\",\n                       \"For a=3, b =4, The result should be 7\\n3\\n10\\n2.5\")\n    }\n}\n", "file_name": "Evaluate.swift"}], "solutions": [{"content": "//Don't change this code:\nfunc calculator() {\n  let a = Int(readLine()!)! //First input\n  let b = Int(readLine()!)! //Second input\n  \n  add(n1: a, n2: b)\n  subtract(n1: a, n2: b)\n  multiply(n1: a, n2: b)\n  divide(n1: a, n2: b)\n  \n}\n\n\n\n//Write your code below this line to make the above function calls work.\n\nfunc add(n1: Int, n2: Int) {\n  print(n1 + n2)\n}\n\nfunc subtract(n1: Int, n2: Int) {\n  print(n1 - n2)\n}\n\nfunc multiply(n1: Int, n2: Int) {\n  print(n1 * n2)\n}\n\nfunc divide(n1: Int, n2: Int) {\n  let decimalN1 = Double(n1)\n  let decimalN2 = Double(n2)\n  print(decimalN1 / decimalN2)\n}\n\n", "file_name": "Exercise.swift"}], "quiz_title": "[Coding Exercise] Functions Part 2"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

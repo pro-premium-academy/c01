@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="6. Bug Hint Thread 1 signal SIGABRT and Not Key Value Coding Compliant-farsi.html">
-    <title>نخستین رشته راهنمایی باگ: سیگنال SIGABRT و خطای Not Key Value Coding Compliant | آکادمی پرو پرمیوم</title>
+    <title>جزوه و راهنمای جلسه | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1445,30 +1497,33 @@
         <article class="pro-lesson-article">
             <div class="pro-lesson-meta"><span>جزوه و راهنمای جلسه</span><span class="pro-meta-dot" aria-hidden="true">•</span><span>زمان مطالعه: ۱ دقیقه</span></div>
             <div class="content-wrapper">
-<h1>نخستین رشته راهنمایی باگ: سیگنال <bdi class="ltr-token nowrap">SIGABRT</bdi> و خطای <bdi class="ltr-token">Not Key Value Coding Compliant</bdi></h1>
-
-<p>اگر اپلیکیشن شما از کار افتاد (<bdi class="ltr-token nowrap">crashed</bdi>) و در ناحیه دیباگ خطایی با عنوان <bdi class="ltr-token nowrap">"Signal SIGABRT"</bdi> و پیامی درباره <bdi class="ltr-token">"Terminating with uncaught exception"</bdi> مشابه تصویر زیر دریافت کردید:</p>
+<p>اگر اپلیکیشن شما از کار افتاد (<bdi class="ltr-token nowrap">کرَش</bdi> کرد) و در ناحیه اشکال‌زدایی خطایی با عنوان <bdi class="ltr-token nowrap">"Signal SIGABRT"</bdi> و پیامی درباره <bdi class="ltr-token">"Terminating with uncaught exception"</bdi> مشابه تصویر زیر دریافت کردید:</p>
 
 <figure><img src="https://img-c.udemycdn.com/redactor/raw/2019-11-26_14-41-19-75132b60c6a09a8cc251ad7fb54852b1.png"></figure>
 
-<p>می‌توانید این مشکل را با استفاده از مراحل زیر حل کنید:</p>
+<p>می‌توانید با استفاده از مراحل زیر این مشکل را برطرف کنید:</p>
 
-<p><strong>۱. به بالای ناحیه پیام‌های دیباگ اسکرول کنید.</strong></p>
+<p><strong>۱. به بالای ناحیه پیام‌های اشکال‌زدایی اسکرول کنید.</strong></p>
+
 <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/13fafdd47a9fa1a1.gif"></figure>
 
-<p><strong>۲. دلیل کرَش <bdi class="ltr-token nowrap">(Crash)</bdi> را بررسی کنید:</strong></p>
+<p><strong>۲. دلیل بروز <bdi class="ltr-token nowrap">کرَش</bdi> را بررسی کنید:</strong></p>
+
 <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/649cccc9d1e319a2.png"></figure>
 
 <p><strong>۳. اگر پیام عبارت <bdi class="ltr-token">"this class is not key value coding-compliant"</bdi> را نشان داد، به مرحله ۴ ادامه دهید. اگر متن دیگری بود، سعی کنید دلیل خطا را کپی کرده و در گوگل جستجو کنید.</strong></p>
+
 <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/d7315ae3618e8af7.png"></figure>
 
-<p><strong>۴. روی تمام عناصر <bdi class="ltr-token nowrap">UI</bdi> در فایل <bdi class="ltr-token nowrap">Main.storyboard</bdi> کلیک راست کنید تا اتصالی که پیام خطا به آن اشاره می‌کند را پیدا کنید:</strong></p>
+<p><strong>۴. روی تمام عناصر <bdi class="ltr-token nowrap">UI</bdi> در فایل <bdi class="ltr-token nowrap">Main.storyboard</bdi> راست‌کلیک کنید تا اتصالی که پیام خطا به آن اشاره می‌کند را پیدا کنید:</strong></p>
+
 <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/ed90935c763a65d8.png"></figure>
 
-<p><strong>۵. روی علامت ضربدر (<bdi class="ltr-token nowrap">x</bdi>) کنار اتصال کلیک کنید تا قطع شود.</strong></p>
+<p><strong>۵. روی علامت ضربدر (<bdi class="ltr-token nowrap">x</bdi>) کنار اتصال کلیک کنید تا آن را قطع کنید.</strong></p>
+
 <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/4e383e3d95c18e2a.gif"></figure>
 
-<p><strong>۶. هرگونه <bdi class="ltr-token nowrap">IBOutlet</bdi> یا <bdi class="ltr-token nowrap">IBAction</bdi> مورد نیاز خود را با کشیدن و رها کردن (<bdi class="ltr-token">drag and dropping</bdi>) مجدداً ایجاد کنید.</strong></p>
+<p><strong>۶. هرگونه <bdi class="ltr-token nowrap">IBOutlet</bdi> یا <bdi class="ltr-token nowrap">IBAction</bdi> مورد نیاز خود را با استفاده از روش کشیدن و رها کردن (<bdi class="ltr-token">dragging and dropping</bdi>) دوباره ایجاد کنید.</strong></p>
             </div>
 
     <div class="pro-lesson-end-nav online-only">
@@ -1733,8 +1788,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

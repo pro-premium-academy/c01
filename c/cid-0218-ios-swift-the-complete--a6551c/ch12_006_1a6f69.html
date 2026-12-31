@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="5. Step 4 Figure out how much Tip to Apply-farsi.html">
-    <title>راه حل | آکادمی پرو پرمیوم</title>
+    <title>جزوه و راهنمای جلسه | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1445,36 +1497,36 @@
         <article class="pro-lesson-article">
             <div class="pro-lesson-meta"><span>جزوه و راهنمای جلسه</span><span class="pro-meta-dot" aria-hidden="true">•</span><span>زمان مطالعه: ۱ دقیقه</span></div>
             <div class="content-wrapper">
-<div>
-  <ul>
-    <li>
-      <p>شما می‌توانید از یک <bdi class="ltr-token nowrap">Property</bdi> به نام <bdi class="ltr-token nowrap">isSelected</bdi> استفاده کنید تا یک دکمه پس‌زمینه داشته باشد و به حالت انتخاب‌شده (<bdi class="ltr-token nowrap">Selected</bdi>) درآید. سعی کنید این کد را در <bdi class="ltr-token nowrap">IBAction</bdi> مربوط به تغییر انعام (<bdi class="ltr-token nowrap">tipChanged</bdi>) اضافه کرده و برنامه را اجرا کنید. وقتی روی هر کدام از دکمه‌های انعام <bdi class="ltr-token nowrap">Tap</bdi> می‌کنید، دکمه صفر درصد باید به حالت انتخاب‌شده درآید.</p>
-    </li>
-  </ul>
-  <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/ec6497e8d563f9ba.png"></figure>
-  
-  <ul>
-    <li>
-      <p>پیدا کنید که چگونه دکمه انعام (صفر / ده / بیست درصد) را که کاربر فشار داده است، به دکمه انتخاب‌شده تبدیل کنید و سایر دکمه‌ها را از حالت انتخاب خارج کنید.</p>
-    </li>
-  </ul>
-  <p>به عنوان مثال:</p>
-  <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/d0c735e149156fbf.gif"></figure>
-  
-  <ul>
-    <li>
-      <p>پیدا کنید که چگونه مقدار انعامِ تپ‌شده توسط کاربر را هنگامی که دکمه محاسبه (<bdi class="ltr-token nowrap">Calculate</bdi>) فشرده می‌شود، در <bdi class="ltr-token nowrap">Console</bdi> چاپ کنید. درصد انعام باید به صورت یک عدد اعشاری بیان شود.</p>
-    </li>
-  </ul>
-  <p>به عنوان مثال: روی دکمه <bdi class="ltr-token nowrap">20%</bdi> تپ کنید، دکمه <bdi class="ltr-token nowrap">20%</bdi> انتخاب می‌شود.</p>
-  <p>سپس روی دکمه محاسبه (<bdi class="ltr-token nowrap">Calculate</bdi>) تپ کنید، مقدار <bdi class="ltr-token nowrap">0.2</bdi> در <bdi class="ltr-token nowrap">Console</bdi> چاپ می‌شود.</p>
-  
-  <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/36b9c2c8550ff02d.gif"></figure>
-  
-  <h2>راه حل</h2>
-  <p>راه‌حل این مرحله از چالش را با <bdi class="ltr-token nowrap">Cloning</bdi> پروژه از لینک زیر بررسی کنید:</p>
-  <div class="resource-link-card"><a href="https://github.com/appbrewery/Tipsy-iOS13-Completed/tree/08a4e59c04dd1c9c82c4affde353b5b8bb1eb759" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">github.com</span><span class="resource-link-url" dir="ltr">https://github.com/appbrewery/Tipsy-iOS13-Completed/tree/08a4e59c04dd1c9c82c4affde353b5b8bb1eb759</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://github.com/appbrewery/Tipsy-iOS13-Completed/tree/08a4e59c04dd1c9c82c4affde353b5b8bb1eb759" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
-</div>
+<ul>
+  <li>
+    <p>می‌توانید از یک <bdi class="ltr-token nowrap">Property (ویژگی)</bdi> به نام <bdi class="ltr-token nowrap">isSelected</bdi> استفاده کنید تا یک دکمه پس‌زمینه داشته باشد و به صورت انتخاب‌شده نمایش داده شود. سعی کنید این کد را در <bdi class="ltr-token nowrap">IBAction</bdi> مربوط به <bdi class="ltr-token nowrap">tipChanged</bdi> اضافه کرده و برنامه را اجرا کنید. هنگامی که روی هر یک از دکمه‌های انعام تَپ می‌کنید، دکمه صفر درصد باید به حالت انتخاب‌شده درآید.</p>
+  </li>
+</ul>
+<figure>
+  <img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/ec6497e8d563f9ba.png">
+</figure>
+<ul>
+  <li>
+    <p>پیدا کنید چگونه کاری کنید دکمه انعام (صفر / ده / بیست) که کاربر روی آن فشار داده است به عنوان دکمه انتخاب‌شده درآید و بقیه دکمه‌ها از حالت انتخاب خارج شوند.</p>
+  </li>
+</ul>
+<p>به عنوان مثال:</p>
+<figure>
+  <img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/d0c735e149156fbf.gif">
+</figure>
+<ul>
+  <li>
+    <p>پیدا کنید چگونه هنگام فشردن دکمه <bdi class="ltr-token nowrap">Calculate</bdi>، مقدار انعام انتخابی کاربر را در <bdi class="ltr-token nowrap">Console (کُنسول)</bdi> چاپ کنید. درصد انعام باید به صورت اعشاری بیان شود.</p>
+  </li>
+</ul>
+<p>به عنوان مثال: روی دکمه ۲۰٪ تَپ کنید، دکمه ۲۰٪ انتخاب می‌شود.</p>
+<p>سپس روی دکمه <bdi class="ltr-token nowrap">Calculate</bdi> تَپ کنید، مقدار <bdi class="ltr-token nowrap">0.2</bdi> در <bdi class="ltr-token nowrap">Console (کُنسول)</bdi> چاپ می‌شود.</p>
+<figure>
+  <img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/36b9c2c8550ff02d.gif">
+</figure>
+<p><strong>راه حل</strong></p>
+<p>با کلون کردن پروژه از لینک زیر، راه حل این مرحله از چالش را بررسی کنید:</p>
+<div class="resource-link-card"><a href="https://github.com/appbrewery/Tipsy-iOS13-Completed/tree/08a4e59c04dd1c9c82c4affde353b5b8bb1eb759" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">github.com</span><span class="resource-link-url" dir="ltr">https://github.com/appbrewery/Tipsy-iOS13-Completed/tree/08a4e59c04dd1c9c82c4affde353b5b8bb1eb759</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://github.com/appbrewery/Tipsy-iOS13-Completed/tree/08a4e59c04dd1c9c82c4affde353b5b8bb1eb759" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
             </div>
 
     <div class="pro-lesson-end-nav online-only">
@@ -1739,8 +1791,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

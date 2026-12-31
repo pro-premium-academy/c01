@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="11.9 Coding Exercise Optionals-farsi.html">
-    <title>[تمرین برنامه‌نویسی] آپشنال‌ها (Optionals) | آکادمی پرو پرمیوم</title>
+    <title>[تمرین کدنویسی] آپشنال‌ها (Optionals) | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "[تمرین برنامه‌نویسی] آپشنال‌ها (<bdi class=\"ltr-token nowrap\">Optionals<\/bdi>)", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>اگر یک دیکشنری (<bdi class=\"ltr-token nowrap\">Dictionary<\/bdi>) با <bdi class=\"ltr-token nowrap\">3<\/bdi> نام از دانشجویان و نمرات آزمون آن‌ها داشته باشید، آیا می‌توانید بالاترین نمره را چاپ کنید؟<br><\/p><p>به عنوان مثال، اگر<\/p><pre class=\"prettyprint linenums\">studentsAndscores = [\"Amy\": 88, \"James\": 55, \"Helen\": 99]<\/pre><p>آن‌گاه تابع (<bdi class=\"ltr-token nowrap\">Function<\/bdi>) شما باید مقدار <code>99<\/code> را چاپ کند.<\/p><p>اما شما نمی‌دانید نمرات چه چیزی هستند، بنابراین برنامه‌تان باید تمامی احتمالات را مدیریت کند!<\/p><p><em>راهنمایی<\/em>: هنگامی که مقدار را از یک دیکشنری (<bdi class=\"ltr-token nowrap\">Dictionary<\/bdi>) با استفاده از یک کلید دریافت می‌کنید، مقداری که خارج می‌شود از نوع آپشنال (<bdi class=\"ltr-token nowrap\">Optional<\/bdi>) است!<\/p><p>حتماً کد خود را با استفاده از ورودی‌های نمونه تست کنید و کد خود را در اینجا امتحان کنید: <a href=\"https://repl.it/@appbrewery/optionals-exercise#main.swift\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">https://repl.it/@appbrewery/optionals-exercise#main.swift<\/a><br><br><\/p>", "tests": [{"file_name": "Evaluate.swift", "key": 0.20516403278356843, "content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func test1() {\n        self.setStdInput(input:\"67\\n63\\n86\")\n        self.prepareStdOut()\n        highestScore(scores: studentsAndScores)\n        XCTAssertEqual(self.getOutput(),\n                       \"86\\n\",\n                       \"If the scores were 67,63,86 then the highest should be '86'.\")\n    }\n}\n"}], "solutions": [{"file_name": "Exercise.swift", "key": 0.8632372564226782, "content": "\n//Don't change this\nvar studentsAndScores = [\"Amy\": Int(readLine()!)!, \"James\": Int(readLine()!)!, \"Helen\": Int(readLine()!)!]\n\nfunc highestScore(scores: [String: Int]) {\n  \n  //Write your code here.\n  let a = studentsAndScores[\"Amy\"]!\n  let b = studentsAndScores[\"James\"]!\n  let c = studentsAndScores[\"Helen\"]!\n  \n  var temp = 0\n  //If a is greater than b\n  if a > temp {\n    //And a is also greater than c\n    temp = a\n  }\n    \n  if b > temp {\n    temp = b\n  }\n  \n  if c > temp {\n    temp = c\n  }\n  \n  print(temp)\n  \n  \n}\n"}]};
+            const quizData = {"title": "[تمرین کدنویسی] آپشنال‌ها (<bdi class=\"ltr-token nowrap\">Optionals<\/bdi>)", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>اگر یک <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi> شامل نام <strong>۳<\/strong> دانش‌آموز و نمرات آزمون آن‌ها داشته باشید، آیا می‌توانید بالاترین نمره را چاپ کنید؟<br><\/p><p>برای مثال اگر<\/p><pre class=\"prettyprint linenums\">studentsAndscores = [\"Amy\": 88, \"James\": 55, \"Helen\": 99]<\/pre><p>آنگاه تابع شما باید مقدار <code>99<\/code> را چاپ کند.<\/p><p>اما شما از مقادیر نمرات مطلع نیستید، بنابراین برنامه‌تان باید تمامی احتمالات را مدیریت کند!<\/p><p><em>راهنمایی<\/em>: هنگامی که مقداری را با استفاده از یک کلید از <bdi class=\"ltr-token nowrap\">Dictionary<\/bdi> بیرون می‌کشید، مقدار خروجی یک <bdi class=\"ltr-token nowrap\">Optional<\/bdi> است!<\/p><p>حتماً کد خود را با استفاده از ورودی‌های نمونه تست کرده و آن را در این لینک امتحان کنید: <a href=\"https://repl.it/@appbrewery/optionals-exercise#main.swift\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">https://repl.it/@appbrewery/optionals-exercise#main.swift<\/a><br><br><\/p>", "tests": [{"file_name": "Evaluate.swift", "key": 0.20516403278356843, "content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func test1() {\n        self.setStdInput(input:\"67\\n63\\n86\")\n        self.prepareStdOut()\n        highestScore(scores: studentsAndScores)\n        XCTAssertEqual(self.getOutput(),\n                       \"86\\n\",\n                       \"If the scores were 67,63,86 then the highest should be '86'.\")\n    }\n}\n"}], "solutions": [{"file_name": "Exercise.swift", "key": 0.8632372564226782, "content": "\n//Don't change this\nvar studentsAndScores = [\"Amy\": Int(readLine()!)!, \"James\": Int(readLine()!)!, \"Helen\": Int(readLine()!)!]\n\nfunc highestScore(scores: [String: Int]) {\n  \n  //Write your code here.\n  let a = studentsAndScores[\"Amy\"]!\n  let b = studentsAndScores[\"James\"]!\n  let c = studentsAndScores[\"Helen\"]!\n  \n  var temp = 0\n  //If a is greater than b\n  if a > temp {\n    //And a is also greater than c\n    temp = a\n  }\n    \n  if b > temp {\n    temp = b\n  }\n  \n  if c > temp {\n    temp = c\n  }\n  \n  print(temp)\n  \n  \n}\n"}], "quiz_title": "[Coding Exercise] Optionals"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

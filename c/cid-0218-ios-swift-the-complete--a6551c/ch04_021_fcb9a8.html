@@ -113,6 +113,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
         html[data-offline="true"] .online-only {
             display: none;
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1447,22 +1499,22 @@
             <div class="content-wrapper">
 <figure><img src="https://img-c.udemycdn.com/redactor/raw/article_lecture/2023-11-01_12-47-52-529ce089b4a530926ac58e4203ff2c52.png"></figure>
 
-<p>سلام بچه‌ها،</p>
+<p>سلام دوستان،</p>
 
-<p>هر ماه می‌نشینم و یک <strong>نامه دست‌نویس و اختصاصی</strong> برای دانشجویانم می‌نویسم. این نامه معمولاً حاوی آخرین چیزهایی است که یاد گرفته‌ام یا کشف کرده‌ام. هدف این است که شما را در مسیر تبدیل شدن به یک برنامه‌نویس، الهام‌بخش و باانگیزه نگه دارم.</p>
+<p>هر ماه می‌نشینم و یک <strong>نامه دست‌نویس و اختصاصی</strong> برای دانشجویانم می‌نویسم. این نامه معمولاً حاوی جدیدترین مطالبی است که یاد گرفته‌ام یا کشف کرده‌ام. هدف این است که شما را در طول مسیر تبدیل شدن به یک توسعه‌دهنده، الهام‌بخش و باانگیزه نگه دارم.</p>
 
-<p>من گاهی درباره چالش‌ها و سختی‌هایم به عنوان یک برنامه‌نویس صحبت می‌کنم. اغلب درباره پروژه‌های شخصی جانبی که روی آن‌ها کار می‌کنم حرف می‌زنم. بیشتر دوستان من در حوزه فناوری کار می‌کنند، بنابراین اغلب مکالماتم را با سرمایه‌گذاران خطرپذیر (<bdi class="ltr-token nowrap">VC</bdi>ها)، بنیان‌گذاران و مدیران عامل (<bdi class="ltr-token nowrap">CEO</bdi>ها) درباره موضوعاتی مانند روندهای استک فناوری، نکات محرمانه و ترفندهای زندگی ثبت می‌کنم.</p>
+<p>من گاهی اوقات درباره چالش‌هایم به عنوان یک برنامه‌نویس صحبت می‌کنم. اغلب درباره پروژه‌های جانبی که روی آن‌ها کار می‌کنم حرف می‌زنم. بیشتر دوستان من در حوزه فناوری کار می‌کنند، بنابراین اغلب مکالماتم را با سرمایه‌گذاران خطرپذیر (<bdi class="ltr-token nowrap">VC</bdi>ها)، بنیان‌گذاران و مدیران عامل درباره مواردی مانند روندهای <bdi class="ltr-token nowrap">tech stack</bdi>، نکات محرمانه و ترفندهای زندگی نیز در آن جای می‌دهم.</p>
 
-<p>علاوه بر این، دنیای فناوری بسیار سریع حرکت می‌کند و حفظ تسلط بر تمام تحولات، ابزارها و مهارت‌های جدید دشوار است. بنابراین در هر شماره از گزارش <bdi class="ltr-token nowrap">L.A.B.</bdi>، ۳ موردی را که در آن ماه مطالعه کرده‌ام کشف خواهید کرد. من زیاد مطالعه می‌کنم و تلاش می‌کنم سه مورد برتر را که در موضوعاتی مانند طراحی، برنامه‌نویسی، بهره‌وری، رشد استارتاپ و موارد دیگر کشف کرده‌ام، گلچین کنم.</p>
+<p>علاوه بر این، دنیای فناوری بسیار سریع حرکت می‌کند و پیگیری تمام تحولات، ابزارها و مهارت‌های جدید دشوار است. بنابراین در هر شماره از گزارش <bdi class="ltr-token nowrap">L.A.B.</bdi>، با ۳ مورد از مطالبی که در آن ماه مطالعه کرده‌ام آشنا خواهید شد. من مطالب زیادی مطالعه می‌کنم و تلاش می‌کنم تا سه مورد برتر کشف‌شده در موضوعاتی مانند طراحی، برنامه‌نویسی، بهره‌وری، رشد استارتاپ و موارد دیگر را گلچین کنم.</p>
 
-<p>می‌توانید یک نمونه را <a href="https://www.appbrewery.co/p/newsletter/" rel="noopener noreferrer" target="_blank" class="pro-inline-link">اینجا</a> ببینید و تصمیم بگیرید که آیا این چیزی است که تمایل دارید ماهی یک بار دریافت کنید یا خیر.</p>
+<p>می‌توانید نمونه‌ای را در این قسمت <a href="https://www.appbrewery.co/p/newsletter/" rel="noopener noreferrer" target="_blank" class="pro-inline-link">مشاهده کنید</a> و تصمیم بگیرید که آیا این چیزی است که دوست دارید ماهی یک‌بار دریافت کنید یا خیر.</p>
 
-<p>از آنجا که ارسال این ایمیل‌ها مستلزم صرف هزینه است، اگر فکر می‌کنید این موضوع برای شما مفید خواهد بود و <strong><em>فقط</em></strong> اگر <strong>واقعاً</strong> آن را می‌خواهید، می‌توانید از طریق لینک زیر ثبت‌نام کنید:</p>
-
-<div class="resource-link-card"><a href="https://londonappbrewery.com/sendy/subscription?f=m7Xj2bDOCQnlJ27yezLEAtJi1mhUIxOaJcJGZYMLLX6wx5MZd0b2FunBI8dOomNt" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">londonappbrewery.com</span><span class="resource-link-url" dir="ltr">Sign Up Link for Udemy Students</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://londonappbrewery.com/sendy/subscription?f=m7Xj2bDOCQnlJ27yezLEAtJi1mhUIxOaJcJGZYMLLX6wx5MZd0b2FunBI8dOomNt" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
+<aside class="callout callout-tip"><strong>نکته:</strong> از آنجا که ارسال این ایمیل‌ها هزینه‌بر است، اگر فکر می‌کنید برای شما مفید خواهد بود و <strong><em>تنها</em></strong> اگر <strong>واقعاً</strong> آن را می‌خواهید، می‌توانید از طریق لینک زیر ثبت‌نام کنید:
+<div class="resource-link-card"><a href="https://londonappbrewery.com/sendy/subscription?f=m7Xj2bDOCQnlJ27yezLEAtJi1mhUIxOaJcJGZYMLLX6wx5MZd0b2FunBI8dOomNt" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">londonappbrewery.com</span><span class="resource-link-url" dir="ltr">لینک ثبت‌نام برای دانشجویان یودمی</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://londonappbrewery.com/sendy/subscription?f=m7Xj2bDOCQnlJ27yezLEAtJi1mhUIxOaJcJGZYMLLX6wx5MZd0b2FunBI8dOomNt" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div></aside>
 
 <p>با بهترین آرزوها،</p>
-<p>مربی شما، آنجلا</p>
+
+<p>مدرس شما، <bdi class="ltr-token nowrap">Angela</bdi></p>
             </div>
 
     <div class="pro-lesson-end-nav online-only">
@@ -1727,8 +1779,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

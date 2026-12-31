@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="1. What You&#x27;ll Create-farsi.html">
-    <title>آنچه خواهید ساخت | آکادمی پرو پرمیوم</title>
+    <title>هدف ما | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1445,13 +1497,11 @@
         <article class="pro-lesson-article">
             <div class="pro-lesson-meta"><span>جزوه و راهنمای جلسه</span><span class="pro-meta-dot" aria-hidden="true">•</span><span>زمان مطالعه: ۱ دقیقه</span></div>
             <div class="content-wrapper">
-<h1>آنچه خواهید ساخت</h1>
-
 <h2>هدف ما</h2>
-<p>هدف از این چالش این است که شما را با پیاده‌سازی الگوی طراحی <bdi class="ltr-token nowrap">MVC</bdi> و تفکر درباره <bdi class="ltr-token nowrap">وضعیت (State)</bdi> اپلیکیشن‌تان راحت کند. علاوه بر این، مفهوم استراکت‌های <bdi class="ltr-token nowrap">Swift</bdi> (<bdi class="ltr-token nowrap">Struct</bdi>) را مرور خواهید کرد و از آن‌ها برای جدا کردن <bdi class="ltr-token nowrap">Model</bdi> از <bdi class="ltr-token nowrap">Controller</bdi> بهره خواهید برد.</p>
+<p>هدف از این چالش این است که شما با پیاده‌سازی <bdi class="ltr-token">الگوی طراحی (Design Pattern)</bdi> مدل-نما-کنترلر (<bdi class="ltr-token nowrap">MVC</bdi>) و تفکر درباره <bdi class="ltr-token nowrap">وضعیت (State)</bdi> اپلیکیشن خود راحت شوید. علاوه بر این، مفهوم <bdi class="ltr-token nowrap">استراکت (Struct)</bdi>های زبان <bdi class="ltr-token nowrap">Swift</bdi> را مرور کرده و از آن برای جداسازی بخش مدل (<bdi class="ltr-token nowrap">Model</bdi>) از کنترلر (<bdi class="ltr-token nowrap">Controller</bdi>) استفاده خواهید کرد.</p>
 
 <h2>آنچه خواهید ساخت</h2>
-<p>در این اپلیکیشن، یک بازی «داستان تعاملی» (<bdi class="ltr-token">choose your own adventure</bdi>) مشابه اپلیکیشن پرطرفدار اپ استور به نام <bdi class="ltr-token nowrap">«Life Line»</bdi> خواهید ساخت. این اپلیکیشن بسته به انتخاب کاربر، داستانی را روایت می‌کند و می‌توان آن را توسعه داد و تغییر داد تا یک تجربه داستان‌سرایی جذاب فراهم شود.</p>
+<p>در این اپلیکیشن، شما یک بازی «داستان تعاملی» (شبیه به بازی محبوب «<bdi class="ltr-token nowrap">Life Line</bdi>» در <bdi class="ltr-token nowrap">App Store</bdi>) را خواهید ساخت. این اپلیکیشن بسته به انتخاب‌های کاربر، داستانی را روایت می‌کند و می‌توان آن را گسترش داد و سفارشی‌سازی کرد تا یک تجربه داستان‌سرایی جذاب را فراهم کند.</p>
 
 <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/fff47a1ab8ede6df.gif"></figure>
             </div>
@@ -1718,8 +1768,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

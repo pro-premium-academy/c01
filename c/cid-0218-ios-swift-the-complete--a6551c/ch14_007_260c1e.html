@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="6. Step 4 Parse the JSON Data-farsi.html">
-    <title>مرحله ۴: تجزیه داده JSON | آکادمی پرو پرمیوم</title>
+    <title>گام ۴: تجزیه داده JSON | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1445,22 +1497,37 @@
         <article class="pro-lesson-article">
             <div class="pro-lesson-meta"><span>جزوه و راهنمای جلسه</span><span class="pro-meta-dot" aria-hidden="true">•</span><span>زمان مطالعه: ۱ دقیقه</span></div>
             <div class="content-wrapper">
-<h2>مرحله ۴: تجزیه داده <bdi class="ltr-token nowrap">JSON</bdi></h2>
-<p>اکنون باید از آموخته‌های خود درباره تجزیه داده <bdi class="ltr-token nowrap">JSON</bdi> استفاده کنیم تا داده‌های <bdi class="ltr-token nowrap">JSON</bdi> دریافتی از وب‌سایت <bdi class="ltr-token nowrap">coinbase.io</bdi> را به یک <bdi class="ltr-token nowrap">Swift</bdi> <bdi class="ltr-token nowrap">Object</bdi> واقعی تبدیل کنیم.</p>
+<h1>گام ۴: تجزیه داده <bdi class="ltr-token nowrap">JSON</bdi></h1>
+
+<p>اکنون باید از آموخته‌های خود درباره تجزیه داده <bdi class="ltr-token nowrap">JSON</bdi> استفاده کنیم تا داده‌های <bdi class="ltr-token nowrap">JSON</bdi> دریافتی از وب‌سایت <bdi class="ltr-token nowrap">coinbase.io</bdi> را به یک شیء (<bdi class="ltr-token nowrap">Object</bdi>) واقعی در <bdi class="ltr-token nowrap">Swift</bdi> تبدیل کنیم.</p>
+
 <ul>
   <li>
-    <p>نگاهی به نحوه پیاده‌سازی تجزیه داده <bdi class="ltr-token nowrap">JSON</bdi> در پروژه‌ی <bdi class="ltr-token nowrap">Clima</bdi> (که در ادامه آمده است) بیندازید. بررسی کنید که آیا می‌توانید آن را برای اپلیکیشن <bdi class="ltr-token nowrap">ByteCoin</bdi> خود تطبیق دهید و آخرین قیمت بیت‌کوین را برای ارزهای مختلف در <bdi class="ltr-token nowrap">Console</bdi> چاپ کنید.</p>
+    <p>به نحوه پیاده‌سازی تجزیه داده <bdi class="ltr-token nowrap">JSON</bdi> در پروژه <bdi class="ltr-token nowrap">Clima</bdi> (که در ادامه آمده است) نگاهی بیندازید. بررسی کنید که آیا می‌توانید آن را برای اپلیکیشن <bdi class="ltr-token nowrap">ByteCoin</bdi> خود تطبیق دهید و آخرین قیمت بیت‌کوین را برای ارزهای مختلف در کُنسول (<bdi class="ltr-token nowrap">Console</bdi>) چاپ کنید.</p>
   </li>
 </ul>
+
 <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/1a2e2b0d137bd495.png"></figure>
+
 <p><em>راهنمایی ۱</em>: به یاد داشته باشید که می‌توانید <bdi class="ltr-token nowrap">URL</bdi> را در نوار آدرس مرورگر خود وارد کنید تا نحوه قالب‌بندی <bdi class="ltr-token nowrap">JSON</bdi> را مشاهده کنید:</p>
-<p><em>راهنمایی ۲: ما فقط به آخرین قیمت بیت‌کوین علاقه‌مند هستیم.</em></p>
-<p><em>راهنمایی ۳: برای رمزگشایی داده‌های بیت‌کوین، باید یک فایل <bdi class="ltr-token nowrap">CoinData</bdi> ایجاد کنید. این کاری است که ما در اپلیکیشن <bdi class="ltr-token nowrap">Clima</bdi> انجام دادیم:</em></p>
+
+<p><em>راهنمایی ۲: ما فقط به آخرین (<bdi class="ltr-token nowrap">last</bdi>) قیمت بیت‌کوین علاقه‌مند هستیم.</em></p>
+
+<p><em>راهنمایی ۳: شما باید یک فایل <bdi class="ltr-token nowrap">CoinData</bdi> برای دیکد کردن داده‌های بیت‌کوین ایجاد کنید. این کار را در اپلیکیشن <bdi class="ltr-token nowrap">Clima</bdi> به شکل زیر انجام دادیم:</em></p>
+
 <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/99379f1cf943f846.png"></figure>
-<h3>هدف</h3>
+
+<aside class="callout callout-tip">
+  <strong>هدف (<bdi class="ltr-token nowrap">GOAL</bdi>)</strong>
+  <p>اپلیکیشن را طوری تکمیل کنید که بتواند نرخ ارزهای مختلف را به صورت زنده دریافت و تجزیه کند.</p>
+</aside>
+
 <figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/8f9fee1548837e73.gif"></figure>
-<h3>راه‌حل</h3>
+
+<h2>راه‌حل (<bdi class="ltr-token nowrap">SOLUTION</bdi>)</h2>
+
 <p>با کلون کردن (<bdi class="ltr-token nowrap">Cloning</bdi>) پروژه از لینک زیر، راه‌حل این مرحله از چالش را بررسی کنید:</p>
+
 <div class="resource-link-card"><a href="https://github.com/appbrewery/ByteCoin-iOS13-Completed/tree/Step-4-Solution" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">github.com</span><span class="resource-link-url" dir="ltr">https://github.com/appbrewery/ByteCoin-iOS13-Completed/tree/Step-4-Solution</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://github.com/appbrewery/ByteCoin-iOS13-Completed/tree/Step-4-Solution" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
             </div>
 
@@ -1726,8 +1793,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

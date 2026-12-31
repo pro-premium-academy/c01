@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="1. What You Will Create-farsi.html">
-    <title>Our Goal | آکادمی پرو پرمیوم</title>
+    <title>Our Goal (هدف ما) | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1445,17 +1497,13 @@
         <article class="pro-lesson-article">
             <div class="pro-lesson-meta"><span>جزوه و راهنمای جلسه</span><span class="pro-meta-dot" aria-hidden="true">•</span><span>زمان مطالعه: ۱ دقیقه</span></div>
             <div class="content-wrapper">
-<section>
-  <h2><bdi class="ltr-token nowrap">Our Goal</bdi></h2>
-  <p>هدف از این چالش، به کارگیری مهارت‌هایی است که در آموزش <bdi class="ltr-token nowrap">Dicee</bdi> آموخته‌اید و ساخت یک اپلیکیشن با قابلیت <bdi class="ltr-token nowrap">functionality</bdi> کامل به‌صورت کاملاً مستقل است. هیچ مفهوم جدیدی در اینجا وجود ندارد. اما این بار شما به‌تنهایی پرواز می‌کنید! بیشتر مهارت‌های برنامه‌نویسی در دل چالش‌ها به دست می‌آیند تا آموزش‌ها. این زمانی است که از مهارت‌های برنامه‌نویسی تازه‌آموخته‌ی خود برای خم کردن اپلیکیشن به اراده‌ی خود استفاده می‌کنید و به عنوان یک توسعه‌دهنده واقعاً سطح خود را بالا می‌برید.</p>
+<h2><bdi class="ltr-token nowrap">Our Goal</bdi> (هدف ما)</h2>
+<p>هدف از این چالش این است که مهارت‌هایی را که در آموزش <bdi class="ltr-token nowrap">Dicee</bdi> آموخته‌اید، به کار ببرید و خودتان به تنهایی اپلیکیشنی با قابلیت‌های کامل بسازید. در اینجا هیچ مفهوم جدیدی وجود ندارد. اما این بار به تنهایی پرواز می‌کنید! بیشتر مهارت‌های برنامه‌نویسی به جای آموزش‌ها، در طول انجام چالش‌ها به دست می‌آیند. هنگامی که از مهارت‌های برنامه‌نویسی تازه‌آموخته‌تان برای شکل‌دهی اپلیکیشن به دلخواه خود استفاده می‌کنید، به عنوان یک توسعه‌دهنده واقعاً در حال ارتقای سطح خود هستید.</p>
 
-  <h2>چه چیزی خواهید ساخت</h2>
-  <p>ما قصد داریم یک اپلیکیشن جادویی <bdi class="ltr-token">Magic 8 Ball</bdi> بسازیم. شما می‌توانید از این اپلیکیشن بخواهید تمام تصمیمات سخت شما را بگیرد. آیا باید یک بوریتوی گوشت سفارش دهم یا پیتزای پپرونی با پنیر اضافی؟ آیا باید <bdi class="ltr-token nowrap">Stranger Things</bdi> را تماشا کنم یا <bdi class="ltr-token">Game of Thrones</bdi> را؟ با داشتن این اپلیکیشن در جیب خود، همیشه پاسخی برای معماهای فراوان زندگی خواهید داشت!</p>
+<h2>آنچه خواهید ساخت (<bdi class="ltr-token">What You Will Create</bdi>)</h2>
+<p>ما قصد داریم یک اپلیکیشن «توپ جادویی ۸» (<bdi class="ltr-token">Magic 8 Ball</bdi>) بسازیم. شما می‌توانید از این اپلیکیشن بخواهید تا در تصمیم‌گیری‌های دشوار به شما کمک کند. آیا باید یک بوریتوی گوشت سفارش دهم یا پیتزای پپرونی با پنیر اضافه؟ آیا باید سریال <bdi class="ltr-token nowrap">Stranger Things</bdi> را تماشا کنم یا <bdi class="ltr-token">Game of Thrones</bdi> را؟ با داشتن این اپلیکیشن در جیب خود، همیشه پاسخی برای معماهای فراوان زندگی خواهید داشت!</p>
 
-  <figure>
-    <img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/fbd6e0f11f894f79.gif">
-  </figure>
-</section>
+<figure><img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/fbd6e0f11f894f79.gif"></figure>
             </div>
 
     <div class="pro-lesson-end-nav online-only">
@@ -1720,8 +1768,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

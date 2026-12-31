@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="4.6 Coding Exercise IFELSE-farsi.html">
-    <title>[تمرین برنامه‌نویسی] IF/ELSE | آکادمی پرو پرمیوم</title>
+    <title>[تمرین برنامه‌نویسی] دستورات شرطی IF/ELSE | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "[تمرین برنامه‌نویسی] <bdi class=\"ltr-token nowrap\">IF/ELSE<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><strong>هر ۴ سال یک‌بار<\/strong>، سال کبیسه رخ می‌دهد. سال‌های کبیسه یک روز اضافی در ماه فوریه دارند تا تعداد کل روزها به جای ۳۶۵ روز، به ۳۶۶ روز افزایش یابد.<\/p><p>۳ شرط برای اینکه یک سال مشخص، سال کبیسه باشد عبارتند از:<\/p><ol><li><p>سال دقیقاً <strong>بر چهار بخش‌پذیر<\/strong> باشد (بدون باقی‌مانده)، در این صورت <strong>سال کبیسه<\/strong> است، <strong>مگر اینکه<\/strong>:<\/p><\/li><li><p>اگر آن سال <strong>بر ۱۰۰ نیز بخش‌پذیر<\/strong> باشد (سال‌هایی که به دو صفر ختم می‌شوند)، در این صورت <strong>سال کبیسه نیست<\/strong>، <strong>به استثنای<\/strong> اینکه<\/p><\/li><li><p><strong>بر ۴۰۰ نیز بخش‌پذیر<\/strong> باشد (در این صورت <strong>سال کبیسه<\/strong> خواهد بود).<\/p><\/li><\/ol><p>راهنمایی: می‌توانید شرایط را به زبان مادری خود در <a href=\"https://en.wikipedia.org/wiki/Leap_year\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">ویکی‌پدیا<\/a> بررسی کنید.<\/p><p>برای مثال، سال ۱۹۹۷ کبیسه نیست، اما ۱۹۹۶ کبیسه است. سال ۱۹۰۰ کبیسه نیست، اما ۲۰۰۰ کبیسه است.<\/p><p>اگر شک دارید، می‌توانید سال موردنظر را در این وب‌سایت بررسی کنید:<\/p><div class=\"resource-link-card\"><a href=\"http://time-and-calendar.com/leap-years\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"resource-link-anchor\" dir=\"ltr\"><span class=\"resource-link-content\"><span class=\"resource-link-domain\" dir=\"ltr\">time-and-calendar.com<\/span><span class=\"resource-link-url\" dir=\"ltr\">http://time-and-calendar.com/leap-years<\/span><\/span><span class=\"resource-link-open-icon\" aria-hidden=\"true\"><svg class=\"pro-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"><\/path><polyline points=\"15 3 21 3 21 9\"><\/polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"><\/line><\/svg><\/span><\/a><button type=\"button\" class=\"copy-link-btn\" data-copy-url=\"http://time-and-calendar.com/leap-years\" aria-label=\"کپی کردن آدرس لینک\" title=\"کپی لینک\"><svg class=\"pro-icon icon-copy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\" ry=\"2\"><\/rect><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"><\/path><\/svg><svg class=\"pro-icon icon-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"><\/polyline><\/svg><\/button><\/div><p>تابع <code>isLeap()<\/code> را کامل کنید تا اگر ورودی سال کبیسه بود عبارت <strong>\"<bdi class=\"ltr-token nowrap\">YES<\/bdi>\"<\/strong> و اگر سال ورودی کبیسه نبود عبارت <strong>\"<bdi class=\"ltr-token nowrap\">NO<\/bdi>\"<\/strong> را چاپ کند.<\/p><p>می‌توانید برای آزمایش کد خود از این <bdi class=\"ltr-token nowrap\">Repl.it<\/bdi> استفاده کنید: <a href=\"https://repl.it/@appbrewery/if-else-exercise#main.swift\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">https://repl.it/@appbrewery/if-else-exercise#main.swift<\/a><\/p><p>راهنمایی: برای کمک به خود به عملگر باقیمانده <bdi class=\"ltr-token nowrap\">Swift<\/bdi> نیاز خواهید داشت، می‌توانید درباره آن در این آدرس مطالعه کنید:<\/p><div class=\"resource-link-card\"><a href=\"http://time-and-calendar.com/leap-years\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"resource-link-anchor\" dir=\"ltr\"><span class=\"resource-link-content\"><span class=\"resource-link-domain\" dir=\"ltr\">time-and-calendar.com<\/span><span class=\"resource-link-url\" dir=\"ltr\">https://docs.swift.org/swift-book/LanguageGuide/BasicOperators.html#ID64<\/span><\/span><span class=\"resource-link-open-icon\" aria-hidden=\"true\"><svg class=\"pro-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"><\/path><polyline points=\"15 3 21 3 21 9\"><\/polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"><\/line><\/svg><\/span><\/a><button type=\"button\" class=\"copy-link-btn\" data-copy-url=\"http://time-and-calendar.com/leap-years\" aria-label=\"کپی کردن آدرس لینک\" title=\"کپی لینک\"><svg class=\"pro-icon icon-copy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\" ry=\"2\"><\/rect><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"><\/path><\/svg><svg class=\"pro-icon icon-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"><\/polyline><\/svg><\/button><\/div><p>توجه: مطمئن شوید که خط ۲ را در فایل <bdi class=\"ltr-token nowrap\">Exercise.swift<\/bdi> تغییر ندیده اید و نیازی نیست تابع <code>isLeap()<\/code> را در انتهای کد فراخوانی کنید، در غیر این صورت ممکن است تست‌ها به درستی اجرا نشوند. به یاد داشته باشید، تنها بخشی از فایل <bdi class=\"ltr-token nowrap\">Exercise.swift<\/bdi> که باید تغییر دهید داخل تابع <code>isLeap()<\/code> است.<\/p>", "tests": [{"key": 0.3994944609487845, "file_name": "Evaluate.swift", "content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func test1() {\n        self.prepareStdOut()\n        let year = 1300\n        self.setStdInput(input:String(year))\n        isLeap(year: year)\n        XCTAssertEqual(self.getOutput(),\n                       \"NO\\n\",\n                       \"Year 1300 is not a leap year, so it should print 'NO'\")\n    }\n    func test2() {\n        self.prepareStdOut()\n        let year = 1200\n        self.setStdInput(input:String(year))\n        isLeap(year: year)\n        XCTAssertEqual(self.getOutput(),\n                       \"YES\\n\",\n                       \"Year 1200 is a leap year, so it should print 'YES'\")\n    }\n    func test3() {\n        self.prepareStdOut()\n        let year = 3000\n        self.setStdInput(input:String(year))\n        isLeap(year: year)\n        XCTAssertEqual(self.getOutput(),\n                       \"NO\\n\",\n                       \"Year 3000 is not a leap year, so it should print 'NO'\")\n    }\n    func test4() {\n        self.prepareStdOut()\n        let year = 2048\n        self.setStdInput(input:String(year))\n        isLeap(year: year)\n        XCTAssertEqual(self.getOutput(),\n                       \"YES\\n\",\n                       \"Year 2048 is a leap year, so it should print 'YES'\")\n    }\n}\n"}], "solutions": [{"key": 0.48501260655653744, "file_name": "Exercise.swift", "content": "var aYear =  Int(readLine()!)!\n\nfunc isLeap(year: Int) {\n    \n    var leap = \"NO\"\n    \n    //IF divisible by 4 with no remainders.\n    if year % 4 == 0 {\n        leap = \"YES\"\n        //Is leap year, unless:\n    }\n    if year % 100 == 0 {\n        leap = \"NO\"\n        //Is not leap year, unless:\n    }\n    if year % 400 == 0 {\n        leap = \"YES\"\n        //Is leap year.\n    }\n    \n    print(leap)\n    \n}\n"}]};
+            const quizData = {"title": "[تمرین برنامه‌نویسی] دستورات شرطی <bdi class=\"ltr-token nowrap\">IF/ELSE<\/bdi>", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>هر <strong>۴ سال یک‌بار<\/strong>، یک سال کبیسه وجود دارد. سال‌های کبیسه یک روز اضافی در ماه فوریه دارند تا تعداد کل روزها به جای ۳۶۵ روز، به ۳۶۶ روز برسد.<\/p><p>۳ شرط برای اینکه یک سال مشخص، سال کبیسه باشد عبارتند از:<\/p><ol><li><p>سال مورد نظر باید دقیقاً <strong>بر ۴ بخش‌پذیر باشد<\/strong> (بدون باقیمانده)، در این صورت <strong>کبیسه است<\/strong>، <strong>مگر اینکه<\/strong>:<\/p><\/li><li><p>اگر سال مورد نظر <strong>بر ۱۰۰ نیز بخش‌پذیر باشد<\/strong> (سال‌هایی که به دو صفر ختم می‌شوند)، در این صورت <strong>کبیسه نیست<\/strong>، <strong>به جز<\/strong> در حالتی که:<\/p><\/li><li><p>آن سال <strong>بر ۴۰۰ نیز بخش‌پذیر باشد<\/strong> (در این صورت <strong>کبیسه خواهد بود<\/strong>).<\/p><\/li><\/ul><p>راهنمایی: می‌توانید شرایط را به زبان مادری خود در <a href=\"https://en.wikipedia.org/wiki/Leap_year\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">ویکی‌پدیا<\/a> بررسی کنید.<\/p><p>برای مثال، سال ۱۹۹۷ کبیسه نیست، اما ۱۹۹۶ کبیسه است. سال ۱۹۰۰ کبیسه نیست، اما ۲۰۰۰ کبیسه است.<\/p><p>اگر شک دارید، می‌توانید سال مورد نظر را در این وب‌سایت بررسی کنید:<\/p><div class=\"resource-link-card\"><a href=\"http://time-and-calendar.com/leap-years\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"resource-link-anchor\" dir=\"ltr\"><span class=\"resource-link-content\"><span class=\"resource-link-domain\" dir=\"ltr\">time-and-calendar.com<\/span><span class=\"resource-link-url\" dir=\"ltr\">http://time-and-calendar.com/leap-years<\/span><\/span><span class=\"resource-link-open-icon\" aria-hidden=\"true\"><svg class=\"pro-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"><\/path><polyline points=\"15 3 21 3 21 9\"><\/polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"><\/line><\/svg><\/span><\/a><button type=\"button\" class=\"copy-link-btn\" data-copy-url=\"http://time-and-calendar.com/leap-years\" aria-label=\"کپی کردن آدرس لینک\" title=\"کپی لینک\"><svg class=\"pro-icon icon-copy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\" ry=\"2\"><\/rect><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"><\/path><\/svg><svg class=\"pro-icon icon-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"><\/polyline><\/svg><\/button><\/div><p>تابع <code>isLeap()<\/code> را به‌گونه‌ای تکمیل کنید که اگر ورودی یک سال کبیسه بود، عبارت <strong>\"<bdi class=\"ltr-token nowrap\">YES<\/bdi>\"<\/strong> و اگر سال ورودی کبیسه نبود، عبارت <strong>\"<bdi class=\"ltr-token nowrap\">NO<\/bdi>\"<\/strong> را چاپ کند.<\/p><p>می‌توانید از این محیط <bdi class=\"ltr-token nowrap\">Repl.it<\/bdi> برای تست کد خود استفاده کنید: <a href=\"https://repl.it/@appbrewery/if-else-exercise#main.swift\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">https://repl.it/@appbrewery/if-else-exercise#main.swift<\/a><\/p><p>راهنمایی: برای این کار به عملگر باقیمانده <bdi class=\"ltr-token nowrap\">Swift<\/bdi> نیاز خواهید داشت، می‌توانید درباره آن در اینجا مطالعه کنید:<\/p><div class=\"resource-link-card\"><a href=\"http://time-and-calendar.com/leap-years\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"resource-link-anchor\" dir=\"ltr\"><span class=\"resource-link-content\"><span class=\"resource-link-domain\" dir=\"ltr\">time-and-calendar.com<\/span><span class=\"resource-link-url\" dir=\"ltr\">https://docs.swift.org/swift-book/LanguageGuide/BasicOperators.html#ID64<\/span><\/span><span class=\"resource-link-open-icon\" aria-hidden=\"true\"><svg class=\"pro-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"><\/path><polyline points=\"15 3 21 3 21 9\"><\/polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"><\/line><\/svg><\/span><\/a><button type=\"button\" class=\"copy-link-btn\" data-copy-url=\"http://time-and-calendar.com/leap-years\" aria-label=\"کپی کردن آدرس لینک\" title=\"کپی لینک\"><svg class=\"pro-icon icon-copy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\" ry=\"2\"><\/rect><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"><\/path><\/svg><svg class=\"pro-icon icon-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"><\/polyline><\/svg><\/button><\/div><p>نکته: مطمئن شوید که خط ۲ را در فایل <bdi class=\"ltr-token nowrap\">Exercise.swift<\/bdi> تغییر ندهید و نیازی نیست تابع <code>isLeap()<\/code> را در پایین فراخوانی کنید، در غیر این صورت ممکن است تست‌ها به درستی اجرا نشوند. به یاد داشته باشید، تنها بخشی از فایل <bdi class=\"ltr-token nowrap\">Exercise.swift<\/bdi> که باید تغییر دهید، درون تابع <code>isLeap()<\/code> است.<\/p>", "tests": [{"key": 0.3994944609487845, "file_name": "Evaluate.swift", "content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func test1() {\n        self.prepareStdOut()\n        let year = 1300\n        self.setStdInput(input:String(year))\n        isLeap(year: year)\n        XCTAssertEqual(self.getOutput(),\n                       \"NO\\n\",\n                       \"Year 1300 is not a leap year, so it should print 'NO'\")\n    }\n    func test2() {\n        self.prepareStdOut()\n        let year = 1200\n        self.setStdInput(input:String(year))\n        isLeap(year: year)\n        XCTAssertEqual(self.getOutput(),\n                       \"YES\\n\",\n                       \"Year 1200 is a leap year, so it should print 'YES'\")\n    }\n    func test3() {\n        self.prepareStdOut()\n        let year = 3000\n        self.setStdInput(input:String(year))\n        isLeap(year: year)\n        XCTAssertEqual(self.getOutput(),\n                       \"NO\\n\",\n                       \"Year 3000 is not a leap year, so it should print 'NO'\")\n    }\n    func test4() {\n        self.prepareStdOut()\n        let year = 2048\n        self.setStdInput(input:String(year))\n        isLeap(year: year)\n        XCTAssertEqual(self.getOutput(),\n                       \"YES\\n\",\n                       \"Year 2048 is a leap year, so it should print 'YES'\")\n    }\n}\n"}], "solutions": [{"key": 0.48501260655653744, "file_name": "Exercise.swift", "content": "var aYear =  Int(readLine()!)!\n\nfunc isLeap(year: Int) {\n    \n    var leap = \"NO\"\n    \n    //IF divisible by 4 with no remainders.\n    if year % 4 == 0 {\n        leap = \"YES\"\n        //Is leap year, unless:\n    }\n    if year % 100 == 0 {\n        leap = \"NO\"\n        //Is not leap year, unless:\n    }\n    if year % 400 == 0 {\n        leap = \"YES\"\n        //Is leap year.\n    }\n    \n    print(leap)\n    \n}\n"}], "quiz_title": "[Coding Exercise] IF/ELSE"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

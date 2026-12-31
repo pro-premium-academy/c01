@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- PRO_QUIZ_ENGINE_V11_8 -->
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -111,6 +112,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +972,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1340,7 +1393,7 @@
     <!-- PRO_THEME_CSS_END -->
     
 </head>
-<body>
+<body onload="main()">
 
     <a class="pro-skip-link" href="#pro-main-content">پرش به محتوای اصلی</a>
 
@@ -1443,153 +1496,373 @@
     
     <main id="pro-main-content" class="pro-page-shell">
         <article class="pro-lesson-article">
-            <div class="pro-lesson-meta"><span>جزوه و راهنمای جلسه</span><span class="pro-meta-dot" aria-hidden="true">•</span><span>زمان مطالعه: ۱ دقیقه</span></div>
+            <div class="pro-lesson-meta"><span>آزمون خودارزیابی</span><span class="pro-meta-dot" aria-hidden="true">•</span><span>زمان مطالعه: ۹ دقیقه</span></div>
             <div class="content-wrapper">
-<section id="quiz-meta-container">
-  <h1 id="quiz-title">آزمون سطوح دسترسی در <bdi class="ltr-token nowrap">Swift</bdi></h1>
-  <p id="quiz-description">دانش خود را درباره سطوح دسترسی در زبان <bdi class="ltr-token nowrap">Swift</bdi> با پاسخ به این پرسش‌ها ارزیابی کنید.</p>
-</section>
 
-<section id="quiz-container">
-  <div class="single-question-container">
-    <h2>پرسش ۱</h2>
-    <p>مرحله ۲</p>
-    <div class="options-container">
-      <div class="question-lable">
-        <input type="radio" id="q1_0" name="answer" value="a" />
-        <label for="q1_0">ممکن است</label>
-      </div>
-      <div class="question-lable">
-        <input type="radio" id="q1_1" name="answer" value="b" />
-        <label for="q1_1">ممکن نیست</label>
-      </div>
-    </div>
-  </div>
+        <section id="quiz-meta-container">
+            <h1 id="quiz-title"></h1>
+            <p id="quiz-description" hidden></p>
+        </section>
 
-  <div class="single-question-container">
-    <h2>پرسش ۲</h2>
-    <p>مرحله ۳</p>
-    <div class="options-container">
-      <div class="question-lable">
-        <input type="radio" id="q2_0" name="answer" value="a" />
-        <label for="q2_0">ممکن است</label>
-      </div>
-      <div class="question-lable">
-        <input type="radio" id="q2_1" name="answer" value="b" />
-        <label for="q2_1">ممکن نیست</label>
-      </div>
-    </div>
-  </div>
+        <section id="score-stats-container" aria-label="آمار پاسخگویی">
+            <div class="quiz-stat-item">
+                <span>امتیاز</span>
+                <span id="current-score" class="quiz-stat-val">۰٪</span>
+            </div>
+            <div class="quiz-stat-item">
+                <span>پاسخ صحیح</span>
+                <span id="correct-answers" class="quiz-stat-val stat-badge-ok">۰</span>
+            </div>
+            <div class="quiz-stat-item">
+                <span>پاسخ نادرست</span>
+                <span id="wrong-answers" class="quiz-stat-val stat-badge-err">۰</span>
+            </div>
+            <div class="quiz-stat-item">
+                <span>کل سوالات</span>
+                <span id="total-questions-count" class="quiz-stat-val">۰</span>
+            </div>
+        </section>
 
-  <div class="single-question-container">
-    <h2>پرسش ۳</h2>
-    <p>مرحله ۴</p>
-    <div class="options-container">
-      <div class="question-lable">
-        <input type="radio" id="q3_0" name="answer" value="a" />
-        <label for="q3_0">ممکن است</label>
-      </div>
-      <div class="question-lable">
-        <input type="radio" id="q3_1" name="answer" value="b" />
-        <label for="q3_1">ممکن نیست</label>
-      </div>
-    </div>
-  </div>
+        <div id="pass-percent-wrapper" class="pro-lesson-meta" hidden>
+            <span>حد نصاب قبولی: <strong id="pass-percent"></strong></span>
+        </div>
 
-  <div class="single-question-container">
-    <h2>پرسش ۴</h2>
-    <p>مرحله ۵</p>
-    <div class="options-container">
-      <div class="question-lable">
-        <input type="radio" id="q4_0" name="answer" value="a" />
-        <label for="q4_0">ممکن است</label>
-      </div>
-      <div class="question-lable">
-        <input type="radio" id="q4_1" name="answer" value="b" />
-        <label for="q4_1">ممکن نیست</label>
-      </div>
-    </div>
-  </div>
+        <div class="quiz-actions-bar">
+            <button type="button" class="pro-secondary-btn" onclick="resetEntireQuiz()">شروع مجدد آزمون</button>
+            <button type="button" class="pro-secondary-btn" onclick="revealAllCorrectAnswers()">نمایش پاسخ‌های صحیح</button>
+        </div>
 
-  <div class="single-question-container">
-    <h2>پرسش ۵</h2>
-    <p>مرحله ۶</p>
-    <div class="options-container">
-      <div class="question-lable">
-        <input type="radio" id="q5_0" name="answer" value="a" />
-        <label for="q5_0">ممکن است</label>
-      </div>
-      <div class="question-lable">
-        <input type="radio" id="q5_1" name="answer" value="b" />
-        <label for="q5_1">ممکن نیست</label>
-      </div>
-    </div>
-  </div>
+        <section id="quiz-container"></section>
 
-  <div class="single-question-container">
-    <h2>پرسش ۶</h2>
-    <p>مرحله ۷</p>
-    <div class="options-container">
-      <div class="question-lable">
-        <input type="radio" id="q6_0" name="answer" value="a" />
-        <label for="q6_0">ممکن است</label>
-      </div>
-      <div class="question-lable">
-        <input type="radio" id="q6_1" name="answer" value="b" />
-        <label for="q6_1">ممکن نیست</label>
-      </div>
-    </div>
-  </div>
+        <dialog id="modal" class="pro-dialog" aria-label="راهنما و تحلیل گزینه‌ها">
+            <div id="modal-content" class="pro-dialog-body">
+                <div class="pro-dialog-header">
+                    <strong>راهنما و تحلیل گزینه‌ها</strong>
+                    <button type="button" class="pro-dialog-close" onclick="document.getElementById('modal').close()">بستن ✕</button>
+                </div>
+                <div id="modal-text"></div>
+            </div>
+        </dialog>
 
-  <div class="single-question-container">
-    <h2>پرسش ۷</h2>
-    <p>مرحله ۸</p>
-    <div class="options-container">
-      <div class="question-lable">
-        <input type="radio" id="q7_0" name="answer" value="a" />
-        <label for="q7_0">ممکن است</label>
-      </div>
-      <div class="question-lable">
-        <input type="radio" id="q7_1" name="answer" value="b" />
-        <label for="q7_1">ممکن نیست</label>
-      </div>
-    </div>
-  </div>
+        <script>
+            const quizData = {"quiz_id": 4503600, "quiz_title": "آزمون سطوح دسترسی در <bdi class=\"ltr-token nowrap\">Swift<\/bdi>", "questions": [{"_class": "assessment", "id": 5129610, "assessment_type": "multiple-choice", "prompt": {"question": "<p>مرحله ۲<\/p>", "relatedLectureIds": "", "feedbacks": ["متغیرهای محلی فقط در دامنه دیدی که در آن تعریف شده‌اند، یعنی در تابع ()<bdi class=\"ltr-token nowrap\">methodA<\/bdi>، قابل دسترس هستند.", "این گزینه صحیح است زیرا متغیرهای محلی خارج از دامنه دید تعریف‌شده خود قابل دسترسی نیستند."], "answers": ["<p>ممکن است<\/p>", "<p>ممکن نیست<\/p>"], "explanation": "متغیرهای محلی (<bdi class=\"ltr-token nowrap\">Local Variables<\/bdi>) فقط در محدوده بلوک کدی که در آن اعلان شده‌اند قابل دسترس هستند."}, "correct_response": ["b"], "section": "", "question_plain": "Step 2", "related_lectures": []}, {"_class": "assessment", "id": 5129612, "assessment_type": "multiple-choice", "prompt": {"relatedLectureIds": "", "feedbacks": ["این گزینه صحیح است زیرا <bdi class=\"ltr-token nowrap\">aPrivateProperty<\/bdi> یک ویژگی سراسری است و بنابراین در کل کلاس قابل دسترس می‌باشد.", "این گزینه نادرست است زیرا ویژگی مذکور در سراسر کلاس قابل دسترسی است."], "answers": ["<p>ممکن است<\/p>", "<p>ممکن نیست<\/p>"], "question": "<p>مرحله ۳<\/p>", "explanation": "ویژگی‌های تعریف شده در سطح کلاس در سراسر آن کلاس قابل دسترسی هستند."}, "correct_response": ["a"], "section": "", "question_plain": "Step 3", "related_lectures": []}, {"_class": "assessment", "id": 5129614, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>ممکن است<\/p>", "<p>ممکن نیست<\/p>"], "relatedLectureIds": "", "question": "<p>مرحله ۴<\/p>", "feedbacks": ["این گزینه صحیح است زیرا <bdi class=\"ltr-token nowrap\">aPrivateProperty<\/bdi> یک متغیر سراسری است و در کل کلاس قابل دسترسی می‌باشد.", "این گزینه نادرست است زیرا دسترسی به این ویژگی در سطح کلاس مجاز است."], "explanation": "متغیرهای سراسری سطح کلاس در تمامی متدهای همان کلاس قابل دسترسی هستند."}, "correct_response": ["a"], "section": "", "question_plain": "Step 4", "related_lectures": []}, {"_class": "assessment", "id": 5129616, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>ممکن است<\/p>", "<p>ممکن نیست<\/p>"], "question": "<p>مرحله ۵<\/p>", "feedbacks": ["این گزینه نادرست است زیرا سطح دسترسی <bdi class=\"ltr-token nowrap\">private<\/bdi> مانع از دسترسی خارج از دامنه تعریف‌شده می‌شود.", "ویژگی <bdi class=\"ltr-token nowrap\">aPrivateProperty<\/bdi> دارای سطح دسترسی <bdi class=\"ltr-token nowrap\">private<\/bdi> است، بنابراین فقط در دامنه دیدی که در آن اعلان شده است، یعنی کلاس <bdi class=\"ltr-token nowrap\">AClass<\/bdi>، قابل دسترس است."], "relatedLectureIds": "", "explanation": "سطح دسترسی <bdi class=\"ltr-token nowrap\">private<\/bdi> باعث می‌شود تا ویژگی‌ها فقط در همان محفظه یا نوع داده‌ای که تعریف شده‌اند قابل دسترسی باشند."}, "correct_response": ["b"], "section": "", "question_plain": "Step 5", "related_lectures": []}, {"_class": "assessment", "id": 5129618, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["این گزینه صحیح است زیرا <bdi class=\"ltr-token nowrap\">aFilePrivateProperty<\/bdi> در سراسر فایل <bdi class=\"ltr-token nowrap\">AFile.swift<\/bdi> قابل دسترس است.", "این گزینه نادرست است زیرا ویژگی‌های <bdi class=\"ltr-token nowrap\">fileprivate<\/bdi> در کل فایل مبدأ قابل دسترسی هستند."], "answers": ["<p>ممکن است<\/p>", "<p>ممکن نیست<\/p>"], "relatedLectureIds": "", "question": "<p>مرحله ۶<\/p>", "explanation": "سطح دسترسی <bdi class=\"ltr-token nowrap\">fileprivate<\/bdi> به کدهای درون همان فایل سورس اجازه دسترسی می‌دهد."}, "correct_response": ["a"], "section": "", "question_plain": "Step 6", "related_lectures": []}, {"_class": "assessment", "id": 5129620, "assessment_type": "multiple-choice", "prompt": {"answers": ["<p>ممکن<\/p>", "<p>ناممکن<\/p>"], "question": "<p>مرحله ۷<\/p>", "feedbacks": ["این گزینه صحیح است زیرا ویژگی <bdi class=\"ltr-token nowrap\">fileprivate<\/bdi> در تمام طول همان فایل قابل دسترسی است.", "ویژگی <bdi class=\"ltr-token nowrap\">aFilePrivateProperty<\/bdi> در سرتاسر فایل یعنی <bdi class=\"ltr-token nowrap\">AFile.swift<\/bdi> قابل دسترسی است."], "relatedLectureIds": "", "explanation": "سطوح دسترسی در <bdi class=\"ltr-token nowrap\">Swift<\/bdi> مشخص می‌کنند که کدهای شما از چه مکان‌هایی قابل دسترسی هستند. سطح دسترسی <bdi class=\"ltr-token nowrap\">fileprivate<\/bdi> دسترسی به یک موجودیت را به همان فایل منبعی که در آن تعریف شده است محدود می‌کند."}, "correct_response": ["a"], "section": "", "question_plain": "Step 7", "related_lectures": []}, {"_class": "assessment", "id": 5129622, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["ویژگی <bdi class=\"ltr-token nowrap\">aFilePrivateProperty<\/bdi> در سرتاسر فایل یعنی <bdi class=\"ltr-token nowrap\">AFile.swift<\/bdi> قابل دسترسی است.", "این گزینه صحیح است زیرا دسترسی به ویژگی <bdi class=\"ltr-token nowrap\">fileprivate<\/bdi> خارج از فایل تعریف شده امکان‌پذیر نیست."], "answers": ["<p>ممکن<\/p>", "<p>ناممکن<\/p>"], "relatedLectureIds": "", "question": "<p>مرحله ۸<\/p>", "explanation": "سطح دسترسی <bdi class=\"ltr-token nowrap\">fileprivate<\/bdi> مانع از دسترسی به ویژگی یا متد در خارج از فایل منبع مربوطه می‌شود و از کپسوله‌سازی درون فایل پشتیبانی می‌کند."}, "correct_response": ["b"], "section": "", "question_plain": "Step 8", "related_lectures": []}, {"_class": "assessment", "id": 5129624, "assessment_type": "multiple-choice", "prompt": {"feedbacks": ["این گزینه صحیح است زیرا ویژگی <bdi class=\"ltr-token nowrap\">internal<\/bdi> در هر نقطه‌ای از کل ماژول برنامه قابل دسترسی است.", "ویژگی <bdi class=\"ltr-token nowrap\">anInternalProperty<\/bdi> در هر نقطه‌ای از کل ماژول برنامه قابل دسترسی است."], "answers": ["<p>ممکن<\/p>", "<p>ناممکن<\/p>"], "relatedLectureIds": "", "question": "<p>مرحله ۹<\/p>", "explanation": "سطح دسترسی پیش‌فرض در <bdi class=\"ltr-token nowrap\">Swift<\/bdi> برابر با <bdi class=\"ltr-token nowrap\">internal<\/bdi> است که به کد اجازه می‌دهد از هر فایلی درون همان ماژول (مانند هدف اپلیکیشن یا فریم‌ورک) مورد استفاده قرار گیرد."}, "correct_response": ["a"], "section": "", "question_plain": "Step 9", "related_lectures": []}, {"_class": "assessment", "id": 5129626, "assessment_type": "multiple-choice", "prompt": {"question": "<p>مرحله ۱۰<\/p>", "feedbacks": ["این گزینه صحیح است زیرا ویژگی‌های با سطح دسترسی <bdi class=\"ltr-token nowrap\">internal<\/bdi> در سراسر ماژول قابل استفاده هستند.", "ویژگی <bdi class=\"ltr-token nowrap\">anInternalProperty<\/bdi> در هر نقطه‌ای از کل ماژول برنامه قابل دسترسی است."], "relatedLectureIds": "", "answers": ["<p>ممکن<\/p>", "<p>ناممکن<\/p>"], "explanation": "سطح دسترسی <bdi class=\"ltr-token nowrap\">internal<\/bdi> باعث می‌شود که موجودیت‌ها در تمام فایلهای ماژول خودی قابل دسترسی باشند اما از خارج از ماژول پنهان بمانند."}, "correct_response": ["a"], "section": "", "question_plain": "Step 10", "related_lectures": []}], "quiz_description": null};
+            let correct = new Set();
+            let incorrect = new Set();
+            let formattedQuestions = [];
 
-  <div class="single-question-container">
-    <h2>پرسش ۸</h2>
-    <p>مرحله ۹</p>
-    <div class="options-container">
-      <div class="question-lable">
-        <input type="radio" id="q8_0" name="answer" value="a" />
-        <label for="q8_0">ممکن است</label>
-      </div>
-      <div class="question-lable">
-        <input type="radio" id="q8_1" name="answer" value="b" />
-        <label for="q8_1">ممکن نیست</label>
-      </div>
-    </div>
-  </div>
+            const quizTitleElement = document.getElementById("quiz-title");
+            const quizDescriptionElement = document.getElementById("quiz-description");
+            const quizContainerElement = document.getElementById("quiz-container");
+            const dialog = document.getElementById("modal");
+            const modalTextElement = document.getElementById("modal-text");
 
-  <div class="single-question-container">
-    <h2>پرسش ۹</h2>
-    <p>مرحله ۱۰</p>
-    <div class="options-container">
-      <div class="question-lable">
-        <input type="radio" id="q9_0" name="answer" value="a" />
-        <label for="q9_0">ممکن است</label>
-      </div>
-      <div class="question-lable">
-        <input type="radio" id="q9_1" name="answer" value="b" />
-        <label for="q9_1">ممکن نیست</label>
-      </div>
-    </div>
-  </div>
-</section>
+            function toFaDigits(val) {
+                const fa = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+                return String(val).replace(/[0-9]/g, function(w) { return fa[+w]; });
+            }
 
-<aside class="callout callout-tip">
-  <strong>نکته آموزشی:</strong> متغیرهای محلی (<bdi class="ltr-token nowrap">Local Variables</bdi>) فقط در دامنه‌دیدی که در آن تعریف شده‌اند قابل دسترسی هستند.
-</aside>
+            function main() {
+                if (!quizContainerElement || quizContainerElement.innerHTML.trim() !== "") return;
+                buildQuizQuestions();
+            }
+
+            function parseCorrectIndex(rawCode) {
+                if (typeof rawCode === "number" && Number.isInteger(rawCode) && rawCode >= 0) {
+                    return rawCode;
+                }
+                const s = String(rawCode == null ? "" : rawCode).toLowerCase().trim();
+                if (!s) return -1;
+                if (/^\d+$/.test(s)) return parseInt(s, 10);
+                const code = s.charCodeAt(0) - 97;
+                return code >= 0 && code < 26 ? code : -1;
+            }
+
+            function buildQuizQuestions() {
+                quizContainerElement.innerHTML = "";
+                correct.clear();
+                incorrect.clear();
+
+                const quizTitle = quizData.quiz_title || quizData.title || "آزمون خودارزیابی";
+                document.title = String(quizTitle).replace(/<[^>]*>?/gm, '') + " | آکادمی پرو پرمیوم";
+                quizTitleElement.innerHTML = quizTitle;
+
+                const descVal = quizData.quiz_description || quizData.description;
+                if (descVal && String(descVal).trim() !== "" && String(descVal) !== "null") {
+                    quizDescriptionElement.innerHTML = descVal;
+                    quizDescriptionElement.hidden = false;
+                }
+
+                if (quizData.pass_percent !== null && quizData.pass_percent !== undefined && String(quizData.pass_percent).trim() !== "" && String(quizData.pass_percent).trim().toLowerCase() !== "null") {
+                    document.getElementById("pass-percent").textContent = toFaDigits(quizData.pass_percent) + "٪";
+                    document.getElementById("pass-percent-wrapper").hidden = false;
+                }
+
+                const sourceList = Array.isArray(quizData.questions)
+                    ? quizData.questions
+                    : (Array.isArray(quizData.assessments) ? quizData.assessments : []);
+                const rawQuestions = [...sourceList];
+                document.getElementById("total-questions-count").textContent = toFaDigits(rawQuestions.length);
+
+                formattedQuestions = rawQuestions.map(function(q, idx) { return formatSingleQuestionData(q, idx + 1); });
+                updateScore();
+                formattedQuestions.forEach(function(qObj, idx) { renderSingleQuestion(qObj, idx); });
+                if (typeof enhanceAllCodeBlocks === 'function') enhanceAllCodeBlocks();
+                if (typeof bindLinkCopyButtons === 'function') bindLinkCopyButtons();
+                if (typeof bindImageLightbox === 'function') bindImageLightbox();
+            }
+
+            function formatSingleQuestionData(singleQuizData, seqNum) {
+                const prompt = singleQuizData.prompt || {};
+                const rawAnswers = Array.isArray(prompt.answers) ? prompt.answers : [];
+                const rawFeedbacks = Array.isArray(prompt.feedbacks) ? prompt.feedbacks : [];
+                const correctResp = Array.isArray(singleQuizData.correct_response) && singleQuizData.correct_response.length > 0
+                    ? singleQuizData.correct_response
+                    : ["a"];
+                const correctIndices = new Set(
+                    correctResp.map(parseCorrectIndex).filter(function(i) { return i >= 0; })
+                );
+                const isMulti = (
+                    String(singleQuizData.assessment_type || "").toLowerCase() === "multi-select" ||
+                    correctIndices.size > 1
+                );
+
+                const optionItems = rawAnswers.map(function(ansHtml, i) {
+                    return {
+                        origIndex: i,
+                        html: ansHtml,
+                        feedback: rawFeedbacks[i] || "",
+                        isCorrect: correctIndices.has(i)
+                    };
+                });
+
+                for (let i = optionItems.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    const tmp = optionItems[i];
+                    optionItems[i] = optionItems[j];
+                    optionItems[j] = tmp;
+                }
+
+                return {
+                    id: String(singleQuizData.id || seqNum),
+                    question: prompt.question || "",
+                    explanation: prompt.explanation || "",
+                    isMulti: isMulti,
+                    options: optionItems
+                };
+            }
+
+            function handleOptionBoxClick(ev, optionId, isMulti) {
+                if (ev && ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "LABEL" || ev.target.closest("label") || ev.target.closest("a"))) {
+                    return;
+                }
+                const inp = document.getElementById(optionId);
+                if (!inp) return;
+                if (isMulti) {
+                    inp.checked = !inp.checked;
+                } else {
+                    inp.checked = true;
+                }
+            }
+
+            function isLtrQuizOption(optHtml) {
+                const raw = String(optHtml || "");
+                if (/<pre\b|class=["'][^"']*quiz-code-option/i.test(raw)) return true;
+                const tmp = document.createElement("div");
+                tmp.innerHTML = raw;
+                const txt = (tmp.textContent || "").replace(/\u00a0/g, " ").trim();
+                if (!txt) return false;
+                if (/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(txt)) return false;
+                return /[A-Za-z0-9+\-\u2013\u2014\u2212*/%&|^~!<>=(){}\[\];:'"`\\@#$]/.test(txt);
+            }
+
+            function renderSingleQuestion(qObj, qIdx) {
+                const inputType = qObj.isMulti ? "checkbox" : "radio";
+                const multiTag = qObj.isMulti ? ' <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">(چندگزینه‌ای)</span>' : "";
+                const allOptionsLtr = qObj.options.length > 0 && qObj.options.every(function(opt) {
+                    return isLtrQuizOption(opt.html);
+                });
+                const optionsHTML = qObj.options.map(function(opt, optIdx) {
+                    const optionId = "q_" + qObj.id + "_opt_" + optIdx;
+                    const isPreOpt = /<pre\b/i.test(opt.html || "");
+                    const isLtrOpt = allOptionsLtr || isLtrQuizOption(opt.html);
+                    let rowCls = "question-lable";
+                    if (allOptionsLtr) {
+                        rowCls += " is-ltr-row";
+                    } else if (isLtrOpt) {
+                        rowCls += " is-ltr-option";
+                    }
+                    if (isPreOpt) {
+                        rowCls += " is-code-block-option";
+                    }
+                    return (
+                        '<div class="' + rowCls + '" data-opt-idx="' + optIdx + '" data-option-id="' + optionId + '">' +
+                            '<input type="' + inputType + '" id="' + optionId + '" name="answer_' + qObj.id + '" value="' + optIdx + '" style="width:20px;height:20px;margin-top:4px;accent-color:var(--brand-primary);flex-shrink:0;cursor:pointer;" />' +
+                            '<label for="' + optionId + '">' + opt.html + '</label>' +
+                        '</div>'
+                    );
+                }).join("");
+
+                const container = document.createElement("div");
+                container.innerHTML =
+                    '<form data-q-index="' + qIdx + '" class="single-question-container" onsubmit="submitButtonListener(event)">' +
+                        '<div class="question-header-row">' +
+                            '<span class="question-number-badge">سوال ' + toFaDigits(qIdx + 1) + multiTag + '</span>' +
+                            '<button type="button" onclick="renderExplanation(' + qIdx + ')" class="explanation-btn">راهنمای گزینه‌ها</button>' +
+                        '</div>' +
+                        '<div class="question-body-text">' + qObj.question + '</div>' +
+                        '<div class="options-container">' + optionsHTML + '</div>' +
+                        '<div id="feedback-box-' + qObj.id + '" class="inline-feedback-box"></div>' +
+                        '<div><button type="submit" class="pro-submit-btn">ثبت و بررسی پاسخ</button></div>' +
+                    '</form>';
+
+                container.querySelectorAll(".question-lable").forEach(function(rowEl) {
+                    const optId = rowEl.getAttribute("data-option-id");
+                    rowEl.addEventListener("click", function(ev) {
+                        handleOptionBoxClick(ev, optId, qObj.isMulti);
+                    });
+                });
+                quizContainerElement.appendChild(container);
+            }
+
+            function submitButtonListener(e) {
+                e.preventDefault();
+                const form = e.target;
+                const qIdx = Number(form.dataset.qIndex);
+                const qObj = formattedQuestions[qIdx];
+                const checkedInputs = Array.from(form.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked'));
+
+                if (checkedInputs.length === 0) {
+                    if (typeof proShowToast === 'function') {
+                        proShowToast("لطفاً ابتدا یکی از گزینه‌ها را انتخاب کنید");
+                    }
+                    return;
+                }
+
+                const chosenSet = new Set(checkedInputs.map(function(inp) { return Number(inp.value); }));
+                const correctSet = new Set();
+                qObj.options.forEach(function(opt, idx) {
+                    if (opt.isCorrect) correctSet.add(idx);
+                });
+
+                let isCorrect = (chosenSet.size === correctSet.size);
+                if (isCorrect) {
+                    chosenSet.forEach(function(i) {
+                        if (!correctSet.has(i)) isCorrect = false;
+                    });
+                }
+
+                if (isCorrect) {
+                    correct.add(qObj.id);
+                    incorrect.delete(qObj.id);
+                } else {
+                    incorrect.add(qObj.id);
+                    correct.delete(qObj.id);
+                }
+                updateScore();
+
+                form.querySelectorAll(".question-lable").forEach(function(el) {
+                    el.classList.remove("correct-answer", "incorrect-answer");
+                });
+                checkedInputs.forEach(function(inp) {
+                    const idx = Number(inp.value);
+                    const optOk = Boolean(qObj.options[idx] && qObj.options[idx].isCorrect);
+                    const row = inp.closest(".question-lable");
+                    if (row) row.classList.add(optOk ? "correct-answer" : "incorrect-answer");
+                });
+
+                const fbBox = document.getElementById("feedback-box-" + qObj.id);
+                if (fbBox) {
+                    const statusPrefix = isCorrect ? "<strong>پاسخ صحیح:</strong> " : "<strong>پاسخ نادرست:</strong> ";
+                    const chosenFeedbacks = Array.from(chosenSet)
+                        .map(function(i) { return (qObj.options[i] && qObj.options[i].feedback) ? qObj.options[i].feedback : ""; })
+                        .filter(Boolean);
+                    const fbText = chosenFeedbacks.length > 0 ? chosenFeedbacks.join("<br>") : (qObj.explanation || "");
+                    fbBox.innerHTML = statusPrefix + (fbText || (isCorrect ? "گزینه انتخابی شما کاملاً درست است." : "پاسخ انتخابی کامل یا صحیح نیست. دوباره تلاش کنید یا راهنمای گزینه‌ها را ببینید."));
+                    fbBox.className = "inline-feedback-box " + (isCorrect ? "show-correct" : "show-incorrect");
+                }
+            }
+
+            function resetEntireQuiz() {
+                buildQuizQuestions();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function revealAllCorrectAnswers() {
+                const forms = quizContainerElement.querySelectorAll("form.single-question-container");
+                forms.forEach(function(form) {
+                    const qIdx = Number(form.dataset.qIndex);
+                    const qObj = formattedQuestions[qIdx];
+                    if (!qObj) return;
+                    form.querySelectorAll(".question-lable").forEach(function(el, idx) {
+                        el.classList.remove("correct-answer", "incorrect-answer");
+                        const inp = el.querySelector('input[type="radio"], input[type="checkbox"]');
+                        if (qObj.options[idx] && qObj.options[idx].isCorrect) {
+                            el.classList.add("correct-answer");
+                            if (inp) inp.checked = true;
+                        } else if (inp) {
+                            inp.checked = false;
+                        }
+                    });
+                });
+            }
+
+            function renderExplanation(qIdx) {
+                const qObj = formattedQuestions[qIdx];
+                if (!qObj) return;
+
+                let htmlParts = [];
+                if (qObj.explanation && String(qObj.explanation).trim() !== "" && String(qObj.explanation).trim().toLowerCase() !== "null") {
+                    htmlParts.push(
+                        '<div style="margin-bottom:14px;padding:12px 14px;border-radius:10px;background:var(--brand-soft);border-inline-start:3px solid var(--brand-primary);line-height:1.8;">' +
+                        '<div style="font-size:0.8rem;font-weight:800;color:var(--brand-primary);margin-bottom:4px;">تحلیل کلی سوال</div>' +
+                        '<div>' + qObj.explanation + '</div>' +
+                        '</div>'
+                    );
+                }
+
+                const optionFeedbacks = qObj.options
+                    .map(function(opt, idx) {
+                        const cleanFb = (opt.feedback && String(opt.feedback).trim().toLowerCase() !== "null") ? String(opt.feedback).trim() : "";
+                        const badge = opt.isCorrect
+                            ? '<span style="color:var(--success-text);font-weight:800;">[گزینه صحیح]</span>'
+                            : '<span style="color:var(--danger-text);font-weight:700;">[گزینه ' + toFaDigits(idx + 1) + ' — نادرست]</span>';
+                        const fbHtml = cleanFb
+                            ? '<div style="margin-top:6px;color:var(--text-muted);font-size:0.88rem;line-height:1.75;">' + cleanFb + '</div>'
+                            : '<div style="margin-top:4px;color:var(--text-muted);font-size:0.84rem;opacity:0.75;">' + (opt.isCorrect ? 'این گزینه پاسخ صحیح سوال است.' : 'این گزینه صحیح نیست.') + '</div>';
+                        const optIsLtr = isLtrQuizOption(opt.html);
+                        const optIsBlock = /<pre\b/i.test(opt.html || "");
+                        const optSpan = optIsLtr
+                            ? (optIsBlock
+                                ? '<div dir="ltr" style="direction:ltr;text-align:left;unicode-bidi:isolate;margin-top:6px;">' + opt.html + '</div>'
+                                : '<span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block;">' + opt.html + '</span>')
+                            : '<span>' + opt.html + '</span>';
+                        return '<div style="padding:11px 0;border-bottom:1px solid var(--border-subtle);">' + badge + ' ' + optSpan + fbHtml + '</div>';
+                    });
+
+                if (optionFeedbacks.length > 0) {
+                    htmlParts.push(optionFeedbacks.join(""));
+                }
+
+                modalTextElement.innerHTML = htmlParts.length > 0 ? htmlParts.join("") : "توضیح بیشتری برای این سوال ثبت نشده است.";
+                if (typeof enhanceAllCodeBlocks === 'function') enhanceAllCodeBlocks();
+                dialog.showModal();
+            }
+
+            dialog.addEventListener("click", function(event) {
+                if (event.target === dialog) dialog.close();
+            });
+
+            function updateScore() {
+                const total = formattedQuestions.length || 1;
+                document.getElementById("correct-answers").textContent = toFaDigits(correct.size);
+                document.getElementById("wrong-answers").textContent = toFaDigits(incorrect.size);
+                const score = Number((correct.size / total) * 100).toFixed(0);
+                document.getElementById("current-score").textContent = toFaDigits(score) + "٪";
+            }
+
+            window.addEventListener("DOMContentLoaded", main);
+        </script>
+    
             </div>
 
     <div class="pro-lesson-end-nav online-only">
@@ -1854,8 +2127,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

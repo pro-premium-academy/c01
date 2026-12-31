@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="16.3 Code Exercise Constants-farsi.html">
-    <title>[تمرین کدنویسی] ثابت‌ها (Constants) | آکادمی پرو پرمیوم</title>
+    <title>[تمرین کدنویسی] ثابت‌ها | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "[تمرین کدنویسی] ثابت‌ها (<bdi class=\"ltr-token nowrap\">Constants<\/bdi>)", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><bdi class=\"ltr-token nowrap\">Variables<\/bdi> یا همان <bdi class=\"ltr-token nowrap\">متغیر<\/bdi>ها داده‌هایی را ذخیره می‌کنند که می‌توانند تغییر کنند. <\/p><p>نوع دیگری از کانتینر در <bdi class=\"ltr-token nowrap\">Swift<\/bdi>، <bdi class=\"ltr-token nowrap\">Constant<\/bdi> یا همان <bdi class=\"ltr-token nowrap\">ثابت<\/bdi> است. هنگامی که یک ثابت را اعلام (<bdi class=\"ltr-token nowrap\">Declare<\/bdi>) می‌کنید، <strong>داده‌ای که به آن اضافه می‌کنید نمی‌تواند تغییر کند. <\/strong><\/p><p>ثابت‌ها به جای <bdi class=\"ltr-token nowrap\">var<\/bdi> با استفاده از <bdi class=\"ltr-token nowrap\">let<\/bdi> اعلام می‌شوند. <\/p><p>این موضوع را در این تمرین کدنویسی امتحان کنید.<\/p><p>یک <bdi class=\"ltr-token nowrap\">ثابت<\/bdi> به نام <code>secondsInAnHour<\/code> که نشان‌دهنده تعداد ثانیه‌ها در یک ساعت است را اعلام کنید و آن عدد را در همان خط به آن اختصاص دهید. <bdi class=\"ltr-token nowrap\">نوع داده<\/bdi> این ثابت باید یک <bdi class=\"ltr-token nowrap\">عدد صحیح<\/bdi> باشد.<\/p>", "tests": [{"content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func testExample() {\n        self.prepareStdOut()\n        exercise()\n        XCTAssertEqual(self.getOutput(),\n                       \"3600\\n\",\n                       \"It should print '3600'\")\n    }\n}\n", "key": 0.22781061512262601, "file_name": "Evaluate.swift"}], "solutions": [{"content": "func exercise() {\n    \n    //Write your code here.\n    let secondsInAnHour = 3600\n    \n    // The line below will not work, because it is a constant and thus cannot be changed.\n    // secondsInAnHour = 1337\n    \n    \n    //Don't change the code below.\n    print(secondsInAnHour)\n\n}\n", "key": 0.25352982264624435, "file_name": "Exercise.swift"}]};
+            const quizData = {"title": "[تمرین کدنویسی] ثابت‌ها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p><bdi class=\"ltr-token nowrap\">Variables<\/bdi> داده‌هایی را ذخیره می‌کنند که می‌توانند تغییر کنند.<\/p><p>نوع دیگری از محفظه در <bdi class=\"ltr-token nowrap\">Swift<\/bdi>، <bdi class=\"ltr-token nowrap\">Constant<\/bdi> است. هنگامی که یک ثابت را اعلام می‌کنید، <strong>داده‌ای که به آن اضافه می‌کنید نمی‌تواند تغییر کند.<\/strong><\/p><p>ثابت‌ها به جای <bdi class=\"ltr-token nowrap\">var<\/bdi> با استفاده از <bdi class=\"ltr-token nowrap\">let<\/bdi> تعریف می‌شوند.<\/p><p>آن را در این تمرین کدنویسی امتحان کنید.<\/p><p>یک <bdi class=\"ltr-token nowrap\">Constant<\/bdi> به نام <bdi class=\"ltr-token nowrap\">secondsInAnHour<\/bdi> تعریف کنید که نشان‌دهنده تعداد ثانیه‌ها در یک ساعت است و آن عدد را در همان خط به آن اختصاص دهید. نوع داده این ثابت باید یک <bdi class=\"ltr-token nowrap\">Integer<\/bdi> باشد.<\/p>", "tests": [{"content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func testExample() {\n        self.prepareStdOut()\n        exercise()\n        XCTAssertEqual(self.getOutput(),\n                       \"3600\\n\",\n                       \"It should print '3600'\")\n    }\n}\n", "key": 0.22781061512262601, "file_name": "Evaluate.swift"}], "solutions": [{"content": "func exercise() {\n    \n    //Write your code here.\n    let secondsInAnHour = 3600\n    \n    // The line below will not work, because it is a constant and thus cannot be changed.\n    // secondsInAnHour = 1337\n    \n    \n    //Don't change the code below.\n    print(secondsInAnHour)\n\n}\n", "key": 0.25352982264624435, "file_name": "Exercise.swift"}], "quiz_title": "[Code Exercise] Constants"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

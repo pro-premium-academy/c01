@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="6. Step 5 Make the Ball Image Random-farsi.html">
-    <title>هدف | آکادمی پرو پرمیوم</title>
+    <title>هدف (GOAL) | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1447,43 +1499,43 @@
             <div class="content-wrapper">
 <ul>
   <li>
-    <p>از مولد تصادفی <bdi class="ltr-token nowrap">Swift</bdi> (<bdi class="ltr-token nowrap">random</bdi>) استفاده کنید تا هر بار که دکمه پرسش (<bdi class="ltr-token nowrap">Ask</bdi>) را فشار می‌دهید، <bdi class="ltr-token nowrap">Image View</bdi> تصویر توپ متفاوت و تصادفی را نمایش دهد.</p>
+    <p>از مولد تصادفی <bdi class="ltr-token nowrap">Swift</bdi> (<strong><bdi class="ltr-token nowrap">random</bdi></strong>) استفاده کنید تا هر بار که دکمه <bdi class="ltr-token nowrap">Ask</bdi> را فشار می‌دهید، <bdi class="ltr-token nowrap">ایمیج‌ویو</bdi> (<bdi class="ltr-token nowrap">Image View</bdi>) یک تصویر توپ متفاوت و تصادفی را نشان دهد.</p>
   </li>
 </ul>
 
 <aside class="callout callout-tip">
-  <strong>راهنمایی ۱:</strong> می‌توانید یک عدد صحیح تصادفی (عدد کامل) بین <bdi class="ltr-token nowrap">x</bdi> و <bdi class="ltr-token nowrap">y</bdi> را با کد زیر تولید کنید:
+  <strong>راهنمایی ۱:</strong> می‌توانید یک <bdi class="ltr-token">عدد صحیح (Integer)</bdi> تصادفی بین <bdi class="ltr-token nowrap">x</bdi> و <bdi class="ltr-token nowrap">y</bdi> را با استفاده از کد زیر تولید کنید:
 </aside>
 
-<pre><code class="language-swift">Int.random(in: x...y)</code></pre>
+<pre dir="ltr"><code class="language-swift">Int.random(in: x...y)</code></pre>
 
 <aside class="callout callout-tip">
-  <strong>راهنمایی ۲:</strong> سعی کنید عدد تصادفی تولید شده را چاپ (<bdi class="ltr-token nowrap">print</bdi>) کنید.
-</aside>
-
-<aside class="callout callout-tip">
-  <strong>راهنمایی ۳:</strong> ما از قبل یک <bdi class="ltr-token nowrap">Array</bdi> از تمام تصاویر توپ ایجاد کرده‌ایم و آن را <bdi class="ltr-token nowrap">ballArray</bdi> نامیده‌ایم.
+  <strong>راهنمایی ۲:</strong> چاپ کردن (چاپ در کنسول) عدد تصادفی را امتحان کنید.
 </aside>
 
 <aside class="callout callout-tip">
-  <strong>راهنمایی ۴:</strong> سعی کنید بفهمید چگونه می‌توان سومین عنصر موجود در <bdi class="ltr-token nowrap">Array</bdi> را چاپ کرد.
+  <strong>راهنمایی ۳:</strong> ما از قبل یک <bdi class="ltr-token nowrap">آرایه (Array)</bdi> از تمام تصاویر توپ ایجاد کرده‌ایم و آن را <bdi class="ltr-token nowrap">ballArray</bdi> نامگذاری کرده‌ایم.
 </aside>
 
-<pre><code class="language-swift">ballArray[x]</code></pre>
+<aside class="callout callout-tip">
+  <strong>راهنمایی ۴:</strong> سعی کنید نحوه چاپ کردن سومین عنصر موجود در <bdi class="ltr-token nowrap">آرایه (Array)</bdi> را پیدا کنید.
+</aside>
+
+<pre dir="ltr"><code class="language-swift">ballArray[x]</code></pre>
 
 <aside class="callout callout-tip">
-  <strong>راهنمایی ۵:</strong> سعی کنید از عدد تصادفی برای دریافت یک عنصر تصادفی از <bdi class="ltr-token nowrap">Array</bdi> استفاده کنید.
+  <strong>راهنمایی ۵:</strong> سعی کنید از عدد تصادفی برای دریافت یک عنصر تصادفی از <bdi class="ltr-token nowrap">آرایه (Array)</bdi> استفاده کنید.
 </aside>
 
 <ul>
   <li>
-    <p>اپلیکیشن خود را اجرا (<bdi class="ltr-token nowrap">Run</bdi>) کنید و از توپ جادویی ۸ (<bdi class="ltr-token">Magic 8 Ball</bdi>) بخواهید آینده را پیش‌بینی کند*</p>
+    <p>اپلیکیشن خود را <strong>اجرا (<bdi class="ltr-token nowrap">Run</bdi>)</strong> کنید و از توپ جادویی ۸ (<bdi class="ltr-token">Magic 8 Ball</bdi>) خود بخواهید آینده را پیش‌بینی کند*</p>
   </li>
 </ul>
 
-<p>* دقت ممکن است بسته به رتبه روان‌شناختی آیفون (<bdi class="ltr-token nowrap">IPR</bdi>) هر فرد متفاوت باشد.</p>
+<p>* دقت ممکن است بسته به رتبه بندی روانی آیفون (<bdi class="ltr-token nowrap">IPR</bdi>) هر فرد متفاوت باشد.</p>
 
-<h2>هدف</h2>
+<h2>هدف (<bdi class="ltr-token nowrap">GOAL</bdi>)</h2>
 
 <figure>
   <img class="pro-embedded-figure" data-pro-asset="1" src="../../_assets/fbd6e0f11f894f79.gif">
@@ -1752,8 +1804,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

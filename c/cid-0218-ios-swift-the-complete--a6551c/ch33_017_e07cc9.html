@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="13. Further Reading on Typography-farsi.html">
-    <title>کتاب‌ها | آکادمی پرو پرمیوم</title>
+    <title>مطالعه بیشتر درباره تایپوگرافی | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1443,28 +1495,28 @@
     
     <main id="pro-main-content" class="pro-page-shell">
         <article class="pro-lesson-article">
-            <div class="pro-lesson-meta"><span>جزوه و راهنمای جلسه</span></div>
+            <div class="pro-lesson-meta"><span>جزوه و راهنمای جلسه</span><span class="pro-meta-dot" aria-hidden="true">•</span><span>زمان مطالعه: ۱ دقیقه</span></div>
             <div class="content-wrapper">
 <div>
-<p>در ادامه مقالات و کتاب‌های ارزشمندی را معرفی کرده‌ام که از مطالعه آن‌ها لذت برده‌ام؛ این منابع به شما می‌آموزند که چگونه از <bdi class="ltr-token nowrap">Typography</bdi> (تایپوگرافی) در طراحی دیجیتال بهره ببرید. اگر علاقه‌مند به یادگیری بیشتر و کسب درکی عمیق در این زمینه هستید، مطالعه این منابع را از دست ندهید.</p>
+    <h1>مطالعه بیشتر درباره تایپوگرافی</h1>
+    <p>در ادامه مقالات و کتاب‌های فوق‌العاده‌ای را معرفی کرده‌ام که از مطالعه آن‌ها لذت برده‌ام. این منابع به شما می‌آموزند که چگونه از <bdi class="ltr-token nowrap">Typography</bdi> (تایپوگرافی) در طراحی دیجیتال به شکل بهینه‌تری استفاده کنید. اگر علاقه‌مند هستید اطلاعات بیشتری کسب کنید و درک عمیق‌تری به دست آورید، حتماً نگاهی به این موارد بیندازید.</p>
 
-<h2>کتاب‌ها</h2>
+    <h2>کتاب‌ها</h2>
 
-<div class="resource-link-card"><a href="https://www.amazon.co.uk/gp/product/1568989695/ref=as_li_tl?ie=UTF8&amp;camp=1634&amp;creative=6738&amp;creativeASIN=1568989695&amp;linkCode=as2&amp;tag=healthyliv0b8-21" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">amazon.co.uk</span><span class="resource-link-url" dir="ltr">https://www.amazon.co.uk/gp/product/1568989695/ref=as_li_tl?ie=UTF8&amp;camp=1634&amp;creative=6738&amp;creativeASIN=1568989695&amp;linkCode=as2&amp;tag=healthyliv0b8-21</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://www.amazon.co.uk/gp/product/1568989695/ref=as_li_tl?ie=UTF8&amp;camp=1634&amp;creative=6738&amp;creativeASIN=1568989695&amp;linkCode=as2&amp;tag=healthyliv0b8-21" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
+    <div class="resource-link-card"><a href="https://www.amazon.co.uk/gp/product/1568989695/ref=as_li_tl?ie=UTF8&amp;camp=1634&amp;creative=6738&amp;creativeASIN=1568989695&amp;linkCode=as2&amp;tag=healthyliv0b8-21" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">amazon.co.uk</span><span class="resource-link-url" dir="ltr">https://www.amazon.co.uk/gp/product/1568989695/ref=as_li_tl?ie=UTF8&amp;camp=1634&amp;creative=6738&amp;creativeASIN=1568989695&amp;linkCode=as2&amp;tag=healthyliv0b8-21</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://www.amazon.co.uk/gp/product/1568989695/ref=as_li_tl?ie=UTF8&amp;camp=1634&amp;creative=6738&amp;creativeASIN=1568989695&amp;linkCode=as2&amp;tag=healthyliv0b8-21" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
 
-<div>
-	<p><img src="https://lh4.googleusercontent.com/M7upPQnTJ5CEetAp31wyOuRIxkmF1EJTmHBq0Or-h3kBuQ4g-H_beQvZ_rzevgCQr0NCY6lZARVQX6X88NdXDVmiYF4uriX1bqjHuk-MB3PkdSKYXXPULly1eXBfJ5m6_nMkU7RE"></p>
-	
-	<div class="resource-link-card"><a href="https://medium.com/thinking-design/xd-essentials-typography-in-mobile-apps-7048abfb1cc5#.tu3y5hv6z" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">medium.com</span><span class="resource-link-url" dir="ltr">https://medium.com/thinking-design/xd-essentials-typography-in-mobile-apps-7048abfb1cc5#.tu3y5hv6z</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://medium.com/thinking-design/xd-essentials-typography-in-mobile-apps-7048abfb1cc5#.tu3y5hv6z" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
-	
-	<p><img src="https://lh5.googleusercontent.com/QhneTwatcUNu5VHYOer1dUp_Z-r0FDQmPYSO64HB3U97s6YWQj87ZPoHTsuWgtsdER7apgst0066VSHyPrHfb-VCq440WPXJdfyqvvoTwBKUtHRHQYSNBUYJBM3BX7NzvJkXo4OW"></p>
-	
-	<div class="resource-link-card"><a href="https://designschool.canva.com/blog/distinguished-typographers-share-their-favorite-fonts/" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">designschool.canva.com</span><span class="resource-link-url" dir="ltr">https://designschool.canva.com/blog/distinguished-typographers-share-their-favorite-fonts/</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://designschool.canva.com/blog/distinguished-typographers-share-their-favorite-fonts/" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
-	
-	<p><img src="https://lh5.googleusercontent.com/jLsQs6zelMaKmRFluKshU26N4aMaSyyjaWaZm5xji3NK_a48trGQG3I6T1Lvi4UmhdEwwo7mM6YNOwXw9UMlQD8A9prirakW2eXGi1D6ko2RIpR6t0Oq_ner6aphd6Kga6FRJhm1"></p>
-	
-	<div class="resource-link-card"><a href="https://www.fastcodesign.com/3028971/whats-the-difference-between-a-font-and-a-typeface" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">fastcodesign.com</span><span class="resource-link-url" dir="ltr">https://www.fastcodesign.com/3028971/whats-the-difference-between-a-font-and-a-typeface</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://www.fastcodesign.com/3028971/whats-the-difference-between-a-font-and-a-typeface" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
-</div>
+    <div>
+        <p><img src="https://lh4.googleusercontent.com/M7upPQnTJ5CEetAp31wyOuRIxkmF1EJTmHBq0Or-h3kBuQ4g-H_beQvZ_rzevgCQr0NCY6lZARVQX6X88NdXDVmiYF4uriX1bqjHuk-MB3PkdSKYXXPULly1eXBfJ5m6_nMkU7RE"></p>
+        <div class="resource-link-card"><a href="https://medium.com/thinking-design/xd-essentials-typography-in-mobile-apps-7048abfb1cc5#.tu3y5hv6z" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">medium.com</span><span class="resource-link-url" dir="ltr">https://medium.com/thinking-design/xd-essentials-typography-in-mobile-apps-7048abfb1cc5#.tu3y5hv6z</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://medium.com/thinking-design/xd-essentials-typography-in-mobile-apps-7048abfb1cc5#.tu3y5hv6z" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
+
+        <p><img src="https://lh5.googleusercontent.com/QhneTwatcUNu5VHYOer1dUp_Z-r0FDQmPYSO64HB3U97s6YWQj87ZPoHTsuWgtsdER7apgst0066VSHyPrHfb-VCq440WPXJdfyqvvoTwBKUtHRHQYSNBUYJBM3BX7NzvJkXo4OW"></p>
+        <div class="resource-link-card"><a href="https://designschool.canva.com/blog/distinguished-typographers-share-their-favorite-fonts/" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">designschool.canva.com</span><span class="resource-link-url" dir="ltr">https://designschool.canva.com/blog/distinguished-typographers-share-their-favorite-fonts/</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://designschool.canva.com/blog/distinguished-typographers-share-their-favorite-fonts/" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
+
+        <p><img src="https://lh5.googleusercontent.com/jLsQs6zelMaKmRFluKshU26N4aMaSyyjaWaZm5xji3NK_a48trGQG3I6T1Lvi4UmhdEwwo7mM6YNOwXw9UMlQD8A9prirakW2eXGi1D6ko2RIpR6t0Oq_ner6aphd6Kga6FRJhm1"></p>
+        <div>
+            <div class="resource-link-card"><a href="https://www.fastcodesign.com/3028971/whats-the-difference-between-a-font-and-a-typeface" target="_blank" rel="noopener noreferrer" class="resource-link-anchor" dir="ltr"><span class="resource-link-content"><span class="resource-link-domain" dir="ltr">fastcodesign.com</span><span class="resource-link-url" dir="ltr">https://www.fastcodesign.com/3028971/whats-the-difference-between-a-font-and-a-typeface</span></span><span class="resource-link-open-icon" aria-hidden="true"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span></a><button type="button" class="copy-link-btn" data-copy-url="https://www.fastcodesign.com/3028971/whats-the-difference-between-a-font-and-a-typeface" aria-label="کپی کردن آدرس لینک" title="کپی لینک"><svg class="pro-icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="pro-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button></div>
+        </div>
+    </div>
 </div>
             </div>
 
@@ -1730,8 +1782,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

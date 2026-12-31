@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="17.4 Code Exercise Randomisation-farsi.html">
-    <title>[تمرین کدنویسی] تصادفی‌سازی (Randomisation) | آکادمی پرو پرمیوم</title>
+    <title>[Code Exercise] تصادفی‌سازی | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "[تمرین کدنویسی] تصادفی‌سازی (<bdi class=\"ltr-token nowrap\">Randomisation<\/bdi>)", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>شما قصد دارید یک رمز عبورساز ایجاد کنید. ما یک آرایه به نام <code><strong>alphabet<\/strong><\/code> ایجاد کرده‌ایم که شامل تمام ۲۶ حرف الفبا است.<\/p><p>کدی بنویسید که به صورت تصادفی ۶ حرف را از بین الفبا انتخاب کند تا یک رمز عبور تصادفی ۶ کارکتری بسازد.<\/p><p>شما می‌توانید کد خود را در این آدرس تست کنید:&<bdi class=\"ltr-token nowrap\">nbsp<\/bdi>; <a href=\"https://repl.it/@appbrewery/randomisation-exercise#main.swift\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">https://repl.it/@appbrewery/randomisation-exercise#main.swift<\/a><\/p><p><br><\/p><p>راهنمایی: شما می‌توانید کاراکترها را با استفاده از علامت «+» با یکدیگر جمع کنید. به عنوان مثال:<\/p><pre class=\"prettyprint linenums\">var a = \"Angela\"\nvar b = \"Yu\"\nvar c = a + b\nprint(c) // خروجی این خواهد بود: \"AngelaYu\"<\/pre><p>نکته: متغیر <code>password<\/code> باید یک <bdi class=\"ltr-token nowrap\">String<\/bdi> از کاراکترها مانند \"<bdi class=\"ltr-token nowrap\">vacbae<\/bdi>\" یا \"<bdi class=\"ltr-token nowrap\">abcefg<\/bdi>\" باشد، و نباید یک آرایه باشد.<\/p><p><br><\/p>", "tests": [{"content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func testExample() {\n        self.prepareStdOut()\n        exercise()\n        let testString = self.getOutput()\n        let range = NSRange(location: 0, length: testString.utf16.count)\n        let regex = try! NSRegularExpression(pattern: \"^[a-z]{6}$\")\n        let correct = regex.firstMatch(in: testString, options: [], range: range) != nil\n        \n        XCTAssertEqual(correct,\n                       true,\n                       \"You should print a 6 character password which can contain any letter of the alphabet.\")\n    }\n}\n", "file_name": "Evaluate.swift", "key": 0.8458539460893792}], "solutions": [{"content": "func exercise() {\n    \n\n    let alphabet = [\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"q\",\"r\",\"s\",\"t\",\"u\",\"v\",\"w\",\"x\",\"y\",\"z\"]\n    \n    //The number of letters in alphabet equals 26\n    \n    var password = alphabet[Int.random(in: 0...25)] + alphabet[Int.random(in: 0...25)] + alphabet[Int.random(in: 0...25)] + alphabet[Int.random(in: 0...25)] + alphabet[Int.random(in: 0...25)] + alphabet[Int.random(in: 0...25)]  \n    \n    print(password)\n    \n    \n}", "file_name": "Exercise.swift", "key": 0.5885761965904623}]};
+            const quizData = {"title": "<bdi class=\"ltr-token nowrap\">[Code Exercise]<\/bdi> تصادفی‌سازی", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>شما قرار است یک تولیدکننده رمز عبور بسازید. ما یک آرایه به نام <code><strong>alphabet<\/strong><\/code> ایجاد کرده‌ایم که شامل تمام ۲۶ حرف الفبا است.<\/p><p>کدی بنویسید که به صورت تصادفی ۶ حرف را از الفبا انتخاب کند تا یک رمز عبور تصادفی ۶ کاراکتری بسازد.<\/p><p>شما می‌توانید کد خود را در این آدرس تست کنید: <a href=\"https://repl.it/@appbrewery/randomisation-exercise#main.swift\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">https://repl.it/@appbrewery/randomisation-exercise#main.swift<\/a><\/p><p><br><\/p><p>راهنمایی: شما می‌توانید کاراکترها را با استفاده از علامت «+» با هم جمع کنید. برای مثال:<\/p><pre class=\"prettyprint linenums\">var a = \"Angela\"\nvar b = \"Yu\"\nvar c = a + b\nprint(c) //خروجی به این صورت خواهد بود: \"AngelaYu\"<\/pre><p>نکته: متغیر <code>password<\/code> باید یک <bdi class=\"ltr-token nowrap\">String<\/bdi> از کاراکترها مانند \"<bdi class=\"ltr-token nowrap\">vacbae<\/bdi>\" یا \"<bdi class=\"ltr-token nowrap\">abcefg<\/bdi>\" باشد، و نباید یک آرایه باشد.<\/p><p><br><\/p>", "tests": [{"content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func testExample() {\n        self.prepareStdOut()\n        exercise()\n        let testString = self.getOutput()\n        let range = NSRange(location: 0, length: testString.utf16.count)\n        let regex = try! NSRegularExpression(pattern: \"^[a-z]{6}$\")\n        let correct = regex.firstMatch(in: testString, options: [], range: range) != nil\n        \n        XCTAssertEqual(correct,\n                       true,\n                       \"You should print a 6 character password which can contain any letter of the alphabet.\")\n    }\n}\n", "file_name": "Evaluate.swift", "key": 0.8458539460893792}], "solutions": [{"content": "func exercise() {\n    \n\n    let alphabet = [\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"q\",\"r\",\"s\",\"t\",\"u\",\"v\",\"w\",\"x\",\"y\",\"z\"]\n    \n    //The number of letters in alphabet equals 26\n    \n    var password = alphabet[Int.random(in: 0...25)] + alphabet[Int.random(in: 0...25)] + alphabet[Int.random(in: 0...25)] + alphabet[Int.random(in: 0...25)] + alphabet[Int.random(in: 0...25)] + alphabet[Int.random(in: 0...25)]  \n    \n    print(password)\n    \n    \n}", "file_name": "Exercise.swift", "key": 0.5885761965904623}], "quiz_title": "[Code Exercise] Randomisation"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

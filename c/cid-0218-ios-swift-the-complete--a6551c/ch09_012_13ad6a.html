@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="11.11 Coding Exercise Functions Part 3-farsi.html">
-    <title>[تمرین برنامه‌نویسی] توابع بخش ۳ | آکادمی پرو پرمیوم</title>
+    <title>[تمرین برنامه‌نویسی] توابع - بخش ۳ | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "[تمرین برنامه‌نویسی] توابع بخش ۳", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>با استفاده از آموخته‌های خود درباره توابعی که می‌توانند خروجی داشته باشند، تابعی به نام <code>isOdd(n: Int)<\/code> ایجاد کنید.<\/p><p>برای هر عدد صحیح داده‌شده‌ای که به تابع ارسال می‌شود، به عنوان مثال:<\/p><pre class=\"prettyprint linenums\">isOdd(n: 5)<\/pre><p>تابع بررسی می‌کند که آیا عدد <strong>فرد<\/strong> است یا خیر. اگر چنین باشد، باید مقدار <code>true<\/code> و در غیر این صورت مقدار <code>false<\/code> را به عنوان خروجی برگرداند. این مقادیر از نوع <bdi class=\"ltr-token nowrap\">Boolean<\/bdi> هستند و نه <bdi class=\"ltr-token nowrap\">String<\/bdi>.<\/p><p>نکته: نباید هیچ دستور <bdi class=\"ltr-token nowrap\">print<\/bdi> بنویسید. آزمون‌ها تنها زمانی موفق خواهند بود که نتیجه به عنوان خروجی برگردانده شود.<\/p><p>راهنمایی: می‌توانید از عملگر باقیمانده (<bdi class=\"ltr-token nowrap\">remainder operator<\/bdi>) برای بررسی بخش‌پذیری کامل یک عدد استفاده کنید.<\/p><div class=\"resource-link-card\"><a href=\"https://docs.swift.org/swift-book/LanguageGuide/BasicOperators.html#ID64\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"resource-link-anchor\" dir=\"ltr\"><span class=\"resource-link-content\"><span class=\"resource-link-domain\" dir=\"ltr\">docs.swift.org<\/span><span class=\"resource-link-url\" dir=\"ltr\">https://docs.swift.org/swift-book/LanguageGuide/BasicOperators.html#ID64<\/span><\/span><span class=\"resource-link-open-icon\" aria-hidden=\"true\"><svg class=\"pro-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"><\/path><polyline points=\"15 3 21 3 21 9\"><\/polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"><\/line><\/svg><\/span><\/a><button type=\"button\" class=\"copy-link-btn\" data-copy-url=\"https://docs.swift.org/swift-book/LanguageGuide/BasicOperators.html#ID64\" aria-label=\"کپی کردن آدرس لینک\" title=\"کپی لینک\"><svg class=\"pro-icon icon-copy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\" ry=\"2\"><\/rect><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"><\/path><\/svg><svg class=\"pro-icon icon-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"><\/polyline><\/svg><\/button><\/div><p>بدون تغییر دادن هیچ‌کدام از کدهای موجود، تابع شما باید بتواند نتیجه را <strong>خروجی<\/strong> دهد.<\/p><p>کدی را در این <bdi class=\"ltr-token nowrap\">Repl.it<\/bdi> امتحان کنید: <a href=\"https://repl.it/@appbrewery/functions-3-exercise#main.swift\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">https://repl.it/@appbrewery/functions-3-exercise#main.swift<\/a><\/p>", "tests": [{"key": 0.22181762814251949, "content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func test1() {\n     XCTAssertEqual(isOdd(n: 52),\n                       false,\n                       \"52 is not odd so the function should return false\")\n        \n    }\n        func test2() {\n     XCTAssertEqual(isOdd(n: 13),\n                       true,\n                       \"13 is odd so the function should return true\")\n        \n    }\n        func test3() {\n     XCTAssertEqual(isOdd(n: 995),\n                       true,\n                       \"995 is odd so the function should return true\")\n        \n    }\n}\n", "file_name": "Evaluate.swift"}], "solutions": [{"key": 0.2577841414940536, "file_name": "Exercise.swift", "content": "//Create your function here:\nfunc isOdd(n: Int) -> Bool {\n\tif n % 2 != 0 {\n\t\treturn true\n\t} else {\n\t\treturn false\n\t}\n}\n\n"}]};
+            const quizData = {"title": "[تمرین برنامه‌نویسی] توابع - بخش ۳", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>با استفاده از آموخته‌های خود درباره توابعی که می‌توانند خروجی داشته باشند، تابعی به نام <bdi class=\"ltr-token nowrap\"><code>isOdd(n: Int)<\/code><\/bdi> ایجاد کنید.<\/p><p>برای هر عدد صحیح داده‌شده که به تابع ارسال می‌شود، به عنوان مثال:<\/p><pre class=\"prettyprint linenums\">isOdd(n: 5)<\/pre><p>این تابع بررسی می‌کند که آیا عدد <strong>فرد<\/strong> (<bdi class=\"ltr-token nowrap\">odd<\/bdi>) است یا خیر. اگر چنین باشد، باید مقدار <bdi class=\"ltr-token nowrap\"><code>true<\/code><\/bdi> و در غیر این صورت مقدار <bdi class=\"ltr-token nowrap\"><code>false<\/code><\/bdi> را برگرداند. این مقادیر از نوع بولین (<bdi class=\"ltr-token nowrap\">Boolean<\/bdi>) هستند و نه رشته (<bdi class=\"ltr-token nowrap\">String<\/bdi>).<\/p><p>نکته: نباید هیچ دستور چاپ یا <bdi class=\"ltr-token nowrap\">print<\/bdi> بنویسید. آزمون‌ها تنها در صورتی موفق خواهند بود که نتیجه به عنوان خروجی بازگردانده شود.<\/p><p>راهنمایی: می‌توانید از عملگر باقیمانده (<bdi class=\"ltr-token nowrap\">remainder operator<\/bdi>) برای بررسی بخش‌پذیری کامل یک عدد استفاده کنید.<\/p><div class=\"resource-link-card\"><a href=\"https://docs.swift.org/swift-book/LanguageGuide/BasicOperators.html#ID64\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"resource-link-anchor\" dir=\"ltr\"><span class=\"resource-link-content\"><span class=\"resource-link-domain\" dir=\"ltr\">docs.swift.org<\/span><span class=\"resource-link-url\" dir=\"ltr\">https://docs.swift.org/swift-book/LanguageGuide/BasicOperators.html#ID64<\/span><\/span><span class=\"resource-link-open-icon\" aria-hidden=\"true\"><svg class=\"pro-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"><\/path><polyline points=\"15 3 21 3 21 9\"><\/polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"><\/line><\/svg><\/span><\/a><button type=\"button\" class=\"copy-link-btn\" data-copy-url=\"https://docs.swift.org/swift-book/LanguageGuide/BasicOperators.html#ID64\" aria-label=\"کپی کردن آدرس لینک\" title=\"کپی لینک\"><svg class=\"pro-icon icon-copy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\" ry=\"2\"><\/rect><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"><\/path><\/svg><svg class=\"pro-icon icon-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"><\/polyline><\/svg><\/button><\/div><p>بدون تغییر دادن هیچ‌کدام از کدهای موجود، تابع شما باید بتواند نتیجه را به عنوان <strong>خروجی<\/strong> ارائه دهد.<\/p><p>کدی را در این محیط امتحان کنید: <a href=\"https://repl.it/@appbrewery/functions-3-exercise#main.swift\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">https://repl.it/@appbrewery/functions-3-exercise#main.swift<\/a><\/p>", "tests": [{"key": 0.22181762814251949, "content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    func test1() {\n     XCTAssertEqual(isOdd(n: 52),\n                       false,\n                       \"52 is not odd so the function should return false\")\n        \n    }\n        func test2() {\n     XCTAssertEqual(isOdd(n: 13),\n                       true,\n                       \"13 is odd so the function should return true\")\n        \n    }\n        func test3() {\n     XCTAssertEqual(isOdd(n: 995),\n                       true,\n                       \"995 is odd so the function should return true\")\n        \n    }\n}\n", "file_name": "Evaluate.swift"}], "solutions": [{"key": 0.2577841414940536, "file_name": "Exercise.swift", "content": "//Create your function here:\nfunc isOdd(n: Int) -> Bool {\n\tif n % 2 != 0 {\n\t\treturn true\n\t} else {\n\t\treturn false\n\t}\n}\n\n"}], "quiz_title": "[Coding Exercise] Functions Part 3"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';

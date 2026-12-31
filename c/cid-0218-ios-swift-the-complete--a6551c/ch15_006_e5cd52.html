@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="pro-download-filename" content="5.12 Loops Coding Exercise-farsi.html">
-    <title>تمرین کدنویسی حلقه‌ها | آکادمی پرو پرمیوم</title>
+    <title>تمرین برنامه‌نویسی حلقه ها | آکادمی پرو پرمیوم</title>
 
     <!-- PRO_THEME_CSS_START -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,10 @@
             line-height: 1.9;
             overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         /* Auto Offline Archive Mode: hide online-only navigation & download buttons */
@@ -967,12 +971,60 @@
         }
         .question-lable label {
             flex: 1 1 auto;
+            min-width: 0;
             cursor: pointer;
             color: var(--text-body);
         }
         .question-lable label p {
             margin: 0;
             display: inline;
+        }
+        .question-lable.is-ltr-row {
+            direction: ltr;
+            text-align: left;
+        }
+        .question-lable.is-ltr-row label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-ltr-option:not(.is-ltr-row) label {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .question-lable.is-code-block-option label,
+        .question-lable.is-code-option label {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        code.quiz-code-option {
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.92em;
+            padding: 3px 8px;
+        }
+        .question-body-text .pro-code-wrapper,
+        .options-container .pro-code-wrapper,
+        #modal-text .pro-code-wrapper,
+        .inline-feedback-box .pro-code-wrapper {
+            font-weight: 400;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .question-body-text pre,
+        .options-container pre,
+        #modal-text pre,
+        .inline-feedback-box pre {
+            font-weight: 400;
+            direction: ltr;
+            text-align: left;
         }
         .question-lable.correct-answer {
             border-color: var(--success-border);
@@ -1474,7 +1526,7 @@
         </section>
 
         <script>
-            const quizData = {"title": "تمرین کدنویسی حلقه‌ها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>دنباله فیبوناچی سری اعدادی است که با جمع کردن <strong>۲ عدد قبلی<\/strong> ساخته می‌شود.<\/p><p>مثلاً: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34 ...<\/p><p>۲ عدد اول همیشه <strong>0<\/strong> و <strong>1<\/strong> هستند. <\/p><p>عدد سوم به شکل زیر محاسبه می‌شود:<\/p><p>0 + 1 = <strong>1<\/strong><\/p><p>عدد چهارم به شکل زیر محاسبه می‌شود:<\/p><p>1 + 1 = <strong>2<\/strong><\/p><p>و غیره.<\/p><p>تابعی ایجاد کنید که دنباله فیبوناچی را به صورت یک <bdi class=\"ltr-token nowrap\">Array<\/bdi> برای تعداد رقم‌های مشخص‌شده چاپ کند.<\/p><p>مثلاً فراخوانی <code>fibonacci(n: 5)<\/code> باید نتیجه زیر را چاپ کند:<\/p><p>[0, 1, 1, 2, 3]<\/p><p>اما فراخوانی <code>fibonacci(n: 10)<\/code> باید نتیجه زیر را چاپ کند:<\/p><p>[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]<\/p><p>برای تست کد خود، تابع را در یک <bdi class=\"ltr-token nowrap\">Swift<\/bdi> <bdi class=\"ltr-token nowrap\">Playground<\/bdi> یا <a href=\"https://replit.com/@appbrewery/loops-exercise\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">در این <bdi class=\"ltr-token nowrap\">repl.it<\/bdi><\/a> کپی کنید.<\/p>", "tests": [{"file_name": "Evaluate.swift", "content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    \n    var assignment = Assignment()\n\n    func testFibonacci10() {\n        self.prepareStdOut()\n        assignment.fibonacci(n: 10)\n        XCTAssertEqual(self.getOutput(),\n                       \"[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\\n\",\n                       \"The function should print'[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]'\")\n    }\n    \n    func testFibonacci5() {\n        self.prepareStdOut()\n        assignment.fibonacci(n: 5)\n        XCTAssertEqual(self.getOutput(),\n                       \"[0, 1, 1, 2, 3]\\n\",\n                       \"The function should print'[0, 1, 1, 2, 3]'\")\n    }\n    \n    func testFibonacci17() {\n        self.prepareStdOut()\n        assignment.fibonacci(n: 17)\n        XCTAssertEqual(self.getOutput(),\n                       \"[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987]\\n\",\n                       \"The function should print'[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987]'\")\n    }\n}\n\nextension Evaluate {\n    static var allTests : [(String, (Evaluate) -> () throws -> Void)] {\n        return [\n            (\"testFibonacci10\", testFibonacci10),\n            (\"testFibonacci5\", testFibonacci5),\n            (\"testFibonacci17\", testFibonacci17)\n        ]\n    }\n}\n"}], "solutions": [{"file_name": "Exercise.swift", "content": "class Assignment {\n\nfunc fibonacci(n: Int) {\n    \n   var n1 = 0\n   var n2 = 1\n   \n   if n == 0 {\n       print(\"Invalid\")\n   } else if n == 1 {\n       print(n1)\n   } else if n == 2 {\n       print(n1, n2)\n   } else {\n       var array = [n1, n2]\n        for digit in 2..<n {\n        let n3 = n1 + n2\n        n1 = n2\n        n2 = n3\n        array.append(n3)\n       }\n       print(array)\n   }\n}\n}"}]};
+            const quizData = {"title": "تمرین برنامه‌نویسی حلقه ها", "hasInstructions": false, "hasTests": true, "hasSolutions": true, "instructions": "<p>دنباله فیبوناچی (<bdi class=\"ltr-token nowrap\">Fibonacci sequence<\/bdi>) سلسله‌ای از اعداد است که با جمع کردن <strong>۲ عدد قبلی<\/strong> ساخته می‌شود.<\/p><p>مثال: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34 ...<\/p><p>۲ عدد اول همیشه <strong>0<\/strong> و <strong>1<\/strong> هستند.<\/p><p>عدد سوم به این شکل محاسبه می‌شود:<\/p><p>0 + 1 = <strong>1<\/strong><\/p><p>عدد چهارم به این شکل محاسبه می‌شود:<\/p><p>1 + 1 = <strong>2<\/strong><\/p><p>و به همین ترتیب.<\/p><p>تابعی ایجاد کنید که دنباله فیبوناچی را به عنوان یک <bdi class=\"ltr-token nowrap\">Array<\/bdi> برای تعداد رقم مشخص شده چاپ کند.<\/p><p>مثال: فراخوانی تابع <code>fibonacci(n: 5)<\/code> باید خروجی زیر را چاپ کند:<\/p><p>[0, 1, 1, 2, 3]<\/p><p>اما فراخوانی تابع <code>fibonacci(n: 10)<\/code> باید خروجی زیر را چاپ کند:<\/p><p>[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]<\/p><p>برای تست کردن کد خود، تابع را در یک <bdi class=\"ltr-token nowrap\">Swift Playground<\/bdi> یا <a href=\"https://replit.com/@appbrewery/loops-exercise\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"pro-inline-link\">در این <bdi class=\"ltr-token nowrap\">repl.it<\/bdi><\/a> کپی کنید.<\/p>", "tests": [{"file_name": "Evaluate.swift", "content": "import XCTest\nimport Foundation\n@testable import Base\n\nclass Evaluate: UMBaseTestCase {\n    \n    var assignment = Assignment()\n\n    func testFibonacci10() {\n        self.prepareStdOut()\n        assignment.fibonacci(n: 10)\n        XCTAssertEqual(self.getOutput(),\n                       \"[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\\n\",\n                       \"The function should print'[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]'\")\n    }\n    \n    func testFibonacci5() {\n        self.prepareStdOut()\n        assignment.fibonacci(n: 5)\n        XCTAssertEqual(self.getOutput(),\n                       \"[0, 1, 1, 2, 3]\\n\",\n                       \"The function should print'[0, 1, 1, 2, 3]'\")\n    }\n    \n    func testFibonacci17() {\n        self.prepareStdOut()\n        assignment.fibonacci(n: 17)\n        XCTAssertEqual(self.getOutput(),\n                       \"[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987]\\n\",\n                       \"The function should print'[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987]'\")\n    }\n}\n\nextension Evaluate {\n    static var allTests : [(String, (Evaluate) -> () throws -> Void)] {\n        return [\n            (\"testFibonacci10\", testFibonacci10),\n            (\"testFibonacci5\", testFibonacci5),\n            (\"testFibonacci17\", testFibonacci17)\n        ]\n    }\n}\n"}], "solutions": [{"file_name": "Exercise.swift", "content": "class Assignment {\n\nfunc fibonacci(n: Int) {\n    \n   var n1 = 0\n   var n2 = 1\n   \n   if n == 0 {\n       print(\"Invalid\")\n   } else if n == 1 {\n       print(n1)\n   } else if n == 2 {\n       print(n1, n2)\n   } else {\n       var array = [n1, n2]\n        for digit in 2..<n {\n        let n3 = n1 + n2\n        n1 = n2\n        n2 = n3\n        array.append(n3)\n       }\n       print(array)\n   }\n}\n}"}], "quiz_title": "Loops Coding Exercise"};
 
             function toggleSolutionSpoiler() {
                 const solDiv = document.getElementById("coding-solutions");
@@ -1804,8 +1856,9 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|extends|async|await|try|catch|finally|new|this|true|false|null|undefined|def|elif|None|True|False|public|private|protected|void|int|float|string|bool|interface|type|using|namespace)\b|\b(\d+(?:\.\d+)?)\b/gm;
-            return escaped.replace(tokenRegex, function(match, com, str, kw, num) {
+            const tokenRegex = /(^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma|undef|if|elif|else)\b)|(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|do|switch|case|default|break|continue|goto|import|from|export|class|extends|async|await|try|catch|finally|new|this|true|false|null|NULL|undefined|def|elif|None|True|False|public|private|protected|static|extern|void|int|float|double|char|long|short|signed|unsigned|struct|union|enum|typedef|sizeof|string|bool|interface|type|using|namespace|printf|scanf)\b|\b(\d+(?:\.\d+)?)\b/gm;
+            return escaped.replace(tokenRegex, function(match, preproc, com, str, kw, num) {
+                if (preproc) return '<span class="tok-kw">' + preproc + '</span>';
                 if (com) return '<span class="tok-com">' + com + '</span>';
                 if (str) return '<span class="tok-str">' + str + '</span>';
                 if (kw)  return '<span class="tok-kw">' + kw + '</span>';
